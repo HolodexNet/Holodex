@@ -119,8 +119,10 @@ npx wrangler r2 bucket delete holodex-mini
 
 ## Serving holodex.net during an outage
 
-Currently off: the December 2026 outage is over and both workers were deleted
-with `wrangler delete`. Redeploy as in "First deploy" to bring them back.
+Scheduled use: database maintenance on 2026-12-19, 1 PM to 5 PM PT (21:00 to
+01:00 UTC). The window lives in `src/lib/maintenance.ts` and is shown to
+visitors in their local time. Redeploy as in "First deploy" to bring the
+workers back, and roll back afterwards.
 
 To take over holodex.net, add zone routes to `routes` in `wrangler.site.jsonc`
 next to the `temp.holodex.net` custom domain, then `npm run deploy:site`.

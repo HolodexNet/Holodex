@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "preact/hooks"
+import { formatWindow } from "../lib/maintenance.ts"
 import "../styles/notice.css"
 
-const STORAGE_KEY = "mini.notice.v1"
+// Bumped per incident so visitors who dismissed an earlier notice see this one.
+const STORAGE_KEY = "mini.notice.v2"
 const SHOW_AGAIN_AFTER_MS = 24 * 60 * 60 * 1000
 
 const listeners = new Set<() => void>()
@@ -113,15 +115,17 @@ export function MaintenanceNotice() {
         </h2>
         <div id="notice-body" class="notice-body">
           <p>
-            Holodex is currently in maintenance due to an Internet Service
-            Provider outage affecting our servers. While it's being fixed, this
-            temporary page shows hololive streams that are live or coming up,
-            plus multiview. Accounts, favorites, archives, clips, search, TLdex
-            and everything else will return once service is restored. Thanks
-            for your patience!
+            Holodex is down for database upgrades and maintenance. This is
+            expected to take about 4 hours: {formatWindow()} (shown in your
+            local time). While it's underway, this temporary page shows
+            hololive streams that are live or coming up, plus multiview.
+            Accounts, favorites, archives, clips, search, TLdex and everything
+            else will return once maintenance is finished. Thanks for your
+            patience!
           </p>
           <p lang="ja">
-            現在、サーバーのインターネット回線（ISP）障害のため、Holodexはメンテナンス中です。復旧までの間、この臨時ページでホロライブの配信中・配信予定の枠とマルチビューをご利用いただけます。アカウント、お気に入り、アーカイブ、切り抜き、検索、TLdexなどの機能は復旧後に再開します。ご不便をおかけして申し訳ありません。
+            現在、データベースのアップグレードおよびメンテナンスのため、Holodexは停止しています。所要時間は約4時間の見込みです（{formatWindow("ja-JP")}
+            、お使いの現地時間で表示）。作業中は、この臨時ページでホロライブの配信中・配信予定の枠とマルチビューをご利用いただけます。アカウント、お気に入り、アーカイブ、切り抜き、検索、TLdexなどの機能はメンテナンス終了後に再開します。ご不便をおかけして申し訳ありません。
           </p>
         </div>
         <p class="notice-updates">

@@ -1,4 +1,5 @@
 import { GridIcon, InfoIcon } from "./icons.tsx"
+import { MAINTENANCE_END, formatLocal } from "../lib/maintenance.ts"
 import { openNotice } from "./notice.tsx"
 
 /** Header and the always-visible maintenance banner of the home page. */
@@ -10,7 +11,7 @@ export function SiteHeader({ current }: { current: "home" | "multiview" }) {
           <a class="brand" href="/" aria-label="Holodex home">
             <img src="/logo.svg" alt="" width="28" height="28" />
             <span class="brand-name">Holodex</span>
-            <span class="brand-tag">temporary</span>
+            <span class="brand-tag">maintenance</span>
           </a>
           <nav class="site-nav" aria-label="Main">
             <a href="/" aria-current={current === "home" ? "page" : undefined}>
@@ -37,8 +38,8 @@ export function SiteHeader({ current }: { current: "home" | "multiview" }) {
       </header>
       <div class="site-banner">
         <p>
-          Holodex is in maintenance due to an ISP outage. You're on a temporary
-          page.
+          Holodex is down for database maintenance (~4 hours, until{" "}
+          {formatLocal(MAINTENANCE_END)}). You're on a temporary page.
         </p>
         <button type="button" class="link-button" onClick={openNotice}>
           Details

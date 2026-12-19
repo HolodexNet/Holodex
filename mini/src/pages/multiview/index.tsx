@@ -191,7 +191,7 @@ export function MultiviewPage({ layout }: { layout: string | null }) {
 
   useEffect(() => {
     const previous = document.title
-    document.title = "Multiview - Holodex (temporary)"
+    document.title = "Multiview - Holodex (maintenance)"
     document.documentElement.classList.add("mv-lock")
     return () => {
       document.title = previous
