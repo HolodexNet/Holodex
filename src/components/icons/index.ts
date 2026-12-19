@@ -125,6 +125,7 @@ export { TrashIcon } from "./trash-icon";
 export { UserCircleIcon } from "./user-circle-icon";
 export { UserIcon } from "./user-icon";
 export { UserPlusIcon } from "./user-plus-icon";
+export { UsersFourIcon } from "./users-four-icon";
 export { UsersIcon } from "./users-icon";
 export { UsersThreeFillIcon } from "./users-three-fill-icon";
 export { UsersThreeIcon } from "./users-three-icon";

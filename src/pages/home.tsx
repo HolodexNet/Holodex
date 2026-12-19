@@ -10,6 +10,7 @@ import {
   CalendarBlankIcon,
   SlidersHorizontalIcon,
   TelevisionSimpleIcon,
+  UsersFourIcon,
 } from "@/components/icons"
 import {
   HomeTabsLayout,
@@ -25,7 +26,6 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { Separator } from "@/components/ui/separator"
-import { Switch } from "@/components/ui/switch"
 import { VideoList, VideoListSkeleton } from "@/components/video/video-list"
 import { ViewMenu } from "@/components/video/view-menu"
 import { useDocumentTitle } from "@/hooks/use-document-title"
@@ -115,14 +115,7 @@ function FilterPopover({
   const dateId = useId()
   const collateCollabs = useSettings((s) => s.collateCollabs)
   const set = useSettings((s) => s.set)
-  const filterCount = useSettings(
-    (s) =>
-      s.ignoredTopics.length +
-      Number(s.hideCollabStreams) +
-      Number(s.hidePlaceholder) +
-      Number(s.hideMissing)
-  )
-  const active = filterCount + (tab !== "live" && before ? 1 : 0)
+  const ignoredCount = useSettings((s) => s.ignoredTopics.length)
 
   return (
     <Popover>
@@ -137,7 +130,7 @@ function FilterPopover({
         }
       >
         <SlidersHorizontalIcon />
-        {active > 0 && (
+        {ignoredCount > 0 && (
           <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-primary ring-2 ring-background" />
         )}
       </PopoverTrigger>
@@ -305,17 +298,19 @@ export function HomePage({ favorites = false }: { favorites?: boolean }) {
       {tab === "live" && (
         <div className="mr-3 hidden shrink-0 items-center gap-4 xl:flex">
           <LiveSortControl value={liveSort} onChange={setLiveSort} />
-          <label
-            className="flex cursor-pointer items-center gap-2 text-xs text-muted-foreground"
+          <Button
+            variant={settings.collateCollabs ? "secondary" : "ghost"}
+            size="sm"
+            aria-pressed={settings.collateCollabs}
             title={t("views.home.collateCollabsHint")}
+            className="text-xs"
+            onClick={() =>
+              settings.set("collateCollabs", !settings.collateCollabs)
+            }
           >
-            <Switch
-              size="sm"
-              checked={settings.collateCollabs}
-              onCheckedChange={(value) => settings.set("collateCollabs", value)}
-            />
+            <UsersFourIcon />
             {t("views.home.collateCollabs")}
-          </label>
+          </Button>
         </div>
       )}
       <FilterPopover
