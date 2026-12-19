@@ -1,0 +1,144 @@
+import { useEffect, useRef, useState } from "preact/hooks"
+import "../styles/notice.css"
+
+const STORAGE_KEY = "mini.notice.v1"
+const SHOW_AGAIN_AFTER_MS = 24 * 60 * 60 * 1000
+
+const listeners = new Set<() => void>()
+
+/** Re-opens the dialog from any page. */
+export function openNotice() {
+  listeners.forEach((listener) => listener())
+}
+
+/** Storage can throw (private mode, blocked cookies): treat it as "never dismissed". */
+function shouldShow(): boolean {
+  try {
+    const dismissedAt = Number(localStorage.getItem(STORAGE_KEY))
+    return !(dismissedAt > 0) || Date.now() - dismissedAt > SHOW_AGAIN_AFTER_MS
+  } catch {
+    return true
+  }
+}
+
+function remember() {
+  try {
+    localStorage.setItem(STORAGE_KEY, String(Date.now()))
+  } catch {
+    // Without storage the notice simply shows on every visit.
+  }
+}
+
+const FOCUSABLE = "a[href], button:not([disabled])"
+
+export function MaintenanceNotice() {
+  const [open, setOpen] = useState(shouldShow)
+  const dialog = useRef<HTMLDivElement>(null)
+  const pressedBackdrop = useRef(false)
+  // Only calls stable setters, so the effect below may close over it.
+  const close = () => {
+    remember()
+    setOpen(false)
+  }
+
+  useEffect(() => {
+    const show = () => setOpen(true)
+    listeners.add(show)
+    return () => void listeners.delete(show)
+  }, [])
+
+  useEffect(() => {
+    if (!open) return
+    const previous = document.activeElement as HTMLElement | null
+    const { overflow } = document.body.style
+    document.body.style.overflow = "hidden"
+    dialog.current?.querySelector<HTMLElement>("button")?.focus()
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault()
+        event.stopPropagation()
+        close()
+      } else if (event.key === "Tab" && dialog.current) {
+        // Keep focus inside; the page behind is inert to keyboard users.
+        const items = [...dialog.current.querySelectorAll<HTMLElement>(FOCUSABLE)]
+        const first = items[0]
+        const last = items[items.length - 1]
+        if (!dialog.current.contains(document.activeElement)) {
+          event.preventDefault()
+          first?.focus()
+        } else if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault()
+          last?.focus()
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault()
+          first?.focus()
+        }
+      }
+    }
+    document.addEventListener("keydown", onKey, true)
+    return () => {
+      document.removeEventListener("keydown", onKey, true)
+      document.body.style.overflow = overflow
+      previous?.isConnected && previous.focus()
+    }
+  }, [open])
+
+  if (!open) return null
+
+  const dismiss = close
+  return (
+    <div
+      class="notice-backdrop"
+      onMouseDown={(event) => {
+        pressedBackdrop.current = event.target === event.currentTarget
+      }}
+      onClick={(event) => {
+        if (pressedBackdrop.current && event.target === event.currentTarget) {
+          dismiss()
+        }
+        pressedBackdrop.current = false
+      }}
+    >
+      <div
+        ref={dialog}
+        class="notice"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="notice-title"
+        aria-describedby="notice-body"
+      >
+        <h2 id="notice-title" class="notice-title">
+          Holodex is under maintenance
+        </h2>
+        <div id="notice-body" class="notice-body">
+          <p>
+            Holodex is currently in maintenance due to an Internet Service
+            Provider outage affecting our servers. While it's being fixed, this
+            temporary page shows hololive streams that are live or coming up,
+            plus multiview. Accounts, favorites, archives, clips, search, TLdex
+            and everything else will return once service is restored. Thanks
+            for your patience!
+          </p>
+          <p lang="ja">
+            現在、サーバーのインターネット回線（ISP）障害のため、Holodexはメンテナンス中です。復旧までの間、この臨時ページでホロライブの配信中・配信予定の枠とマルチビューをご利用いただけます。アカウント、お気に入り、アーカイブ、切り抜き、検索、TLdexなどの機能は復旧後に再開します。ご不便をおかけして申し訳ありません。
+          </p>
+        </div>
+        <p class="notice-updates">
+          <span>Updates:</span>
+          <a href="https://twitter.com/holodex" target="_blank" rel="noopener">
+            X (@holodex)
+          </a>
+          <a href="https://discord.gg/jctkgHBt4b" target="_blank" rel="noopener">
+            Discord
+          </a>
+        </p>
+        <div class="notice-actions">
+          <button type="button" class="notice-button" onClick={dismiss}>
+            Got it
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}

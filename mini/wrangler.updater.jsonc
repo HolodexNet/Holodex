@@ -1,0 +1,21 @@
+{
+  // Updater worker: cron only, no public URL. Writes live.json to R2.
+  // Secret: npx wrangler secret put GOOGLE_API_KEY -c wrangler.updater.jsonc
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "holodex-mini-updater",
+  "account_id": "36ff9050f63d7948f92ea82bf49abe1d",
+  "main": "workers/updater/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "holodex-mini" }],
+  "vars": {
+    // Workers Free allows 50 external fetches per run; on Workers Paid raise
+    // this (e.g. 500) so every channel's feed is read on every run.
+    "SUBREQUEST_BUDGET": "45",
+    // Keep in step with the cron above.
+    "INTERVAL_SEC": "300"
+  },
+  "observability": { "enabled": true }
+}

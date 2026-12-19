@@ -1,0 +1,25 @@
+{
+  // Site worker: serves the SPA (static assets, free) and the single data
+  // endpoint /api/live.json from R2. Only /api/* ever runs worker code.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "holodex-mini",
+  "account_id": "36ff9050f63d7948f92ea82bf49abe1d",
+  "main": "workers/site.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "temp.holodex.net", "custom_domain": true }
+    // To take over holodex.net during an outage, add the zone routes listed
+    // in README ("Serving holodex.net during an outage").
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "holodex-mini" }],
+  // Sampled so logging stays inside the free allowance at high traffic.
+  "observability": { "enabled": true, "head_sampling_rate": 0.01 }
+}

@@ -1,0 +1,111 @@
+/*
+ * Tokens and reset shared by every page. Colours follow Holodex v4's default
+ * theme (pink primary, blue complement on a cool neutral). Page styles live
+ * next to their components and only use these variables.
+ */
+:root {
+  color-scheme: light;
+  --bg: oklch(0.983 0.005 242);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.951 0.009 242);
+  --border: oklch(0.9 0.012 242);
+  --text: oklch(0.215 0.022 242);
+  --muted: oklch(0.5 0.02 242);
+  --primary: oklch(0.6878 0.1797 1.96);
+  --primary-text: oklch(0.99 0.01 1.96);
+  --complement: oklch(0.5 0.13 242);
+  --live: oklch(0.6 0.22 27);
+  --overlay: oklch(0.15 0.01 242 / 0.6);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 10px 30px oklch(0.2 0.02 242 / 0.18);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP",
+    "Noto Sans", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: oklch(0.165 0.014 242);
+    --surface: oklch(0.205 0.016 242);
+    --surface-2: oklch(0.262 0.019 242);
+    --border: oklch(0.3 0.02 242);
+    --text: oklch(0.972 0.006 242);
+    --muted: oklch(0.72 0.02 242);
+    --complement: oklch(0.77 0.115 242);
+    --overlay: oklch(0.05 0.01 242 / 0.7);
+    --shadow: 0 10px 30px oklch(0 0 0 / 0.45);
+  }
+}
+
+/* Multiview is always dark, whatever the system says. */
+.theme-dark {
+  color-scheme: dark;
+  --bg: oklch(0.12 0.01 242);
+  --surface: oklch(0.205 0.016 242);
+  --surface-2: oklch(0.262 0.019 242);
+  --border: oklch(0.3 0.02 242);
+  --text: oklch(0.972 0.006 242);
+  --muted: oklch(0.72 0.02 242);
+  --complement: oklch(0.77 0.115 242);
+  --overlay: oklch(0.05 0.01 242 / 0.7);
+  --shadow: 0 10px 30px oklch(0 0 0 / 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  min-height: 100dvh;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

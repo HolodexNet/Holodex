@@ -1,0 +1,28 @@
+{
+  "name": "holodex-mini",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Stand-alone emergency Holodex: hololive live list + multiview on Cloudflare Workers",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.app.json --noEmit && vite build",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.worker.json --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "dev:site": "npm run build && wrangler dev -c wrangler.site.jsonc",
+    "dev:updater": "wrangler dev -c wrangler.updater.jsonc --test-scheduled --port 8788",
+    "verify:channels": "node scripts/verify-channels.mjs",
+    "setup:bucket": "wrangler r2 bucket create holodex-mini",
+    "deploy:site": "npm run build && wrangler deploy -c wrangler.site.jsonc",
+    "deploy:updater": "wrangler deploy -c wrangler.updater.jsonc"
+  },
+  "dependencies": {
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "typescript": "~6.0.2",
+    "vite": "^8.4.4",
+    "wrangler": "^4.176.0"
+  }
+}
