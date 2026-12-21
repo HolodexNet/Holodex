@@ -3,6 +3,7 @@ import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
 import { visualizer } from "rollup-plugin-visualizer"
 import { defineConfig, loadEnv, type Plugin } from "vite"
+import wasm from "vite-plugin-wasm"
 import { parse as parseYaml } from "yaml"
 
 /** Locale files are YAML (Crowdin source format); expose them as JSON modules. */
@@ -39,6 +40,8 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       yaml(),
+      // Only the dev-only icons page loads wasm (@ternlight/mini).
+      wasm(),
       react({
         compiler: true,
       }),
@@ -50,6 +53,8 @@ export default defineConfig(({ mode }) => {
         template: "treemap",
       }),
     ],
+    // The wasm package must not be prebundled; the wasm plugin handles it.
+    optimizeDeps: { exclude: ["@ternlight/mini"] },
     resolve: {
       alias: {
         "@": resolve(import.meta.dirname, "./src"),

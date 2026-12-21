@@ -39,6 +39,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10",
+    "@ternlight/mini": "^0.1.1",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -57,7 +58,9 @@
     "rollup-plugin-visualizer": "^7.1.1",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8",
+    "vectoriadb": "^2.3.4",
     "vite": "^8.3.5",
+    "vite-plugin-wasm": "^3.6.0",
     "yaml": "^2.9.1"
   }
 }

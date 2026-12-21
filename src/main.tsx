@@ -175,6 +175,20 @@ const router = createBrowserRouter([
               Component: (await import("@/pages/channel-request")).default,
             }),
           },
+          // Dev-only: the constant condition lets the build drop the page.
+          ...(import.meta.env.DEV
+            ? [
+                {
+                  path: "/dev/icons",
+                  lazy: async () => {
+                    console.log("[icons] route matched, importing page...")
+                    const mod = await import("@/pages/dev-icons")
+                    console.log("[icons] page module loaded")
+                    return { Component: mod.default }
+                  },
+                },
+              ]
+            : []),
           { path: "/settings", element: <SettingsPage /> },
           { path: "/login", element: <LoginPage /> },
           ...PENDING_ROUTES.map((path) => ({
