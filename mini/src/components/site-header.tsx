@@ -4,6 +4,8 @@ import { openNotice } from "./notice.tsx"
 
 /** Header and the always-visible maintenance banner of the home page. */
 export function SiteHeader({ current }: { current: "home" | "multiview" }) {
+  const showWindow = Date.now() < MAINTENANCE_END
+
   return (
     <>
       <header class="site-header">
@@ -38,8 +40,9 @@ export function SiteHeader({ current }: { current: "home" | "multiview" }) {
       </header>
       <div class="site-banner">
         <p>
-          Holodex is down for database maintenance (~4 hours, until{" "}
-          {formatLocal(MAINTENANCE_END)}). You're on a temporary page.
+          Holodex is down for database maintenance
+          {showWindow && ` (~4 hours, until ${formatLocal(MAINTENANCE_END)})`}.
+          You're on a temporary page.
         </p>
         <button type="button" class="link-button" onClick={openNotice}>
           Details
