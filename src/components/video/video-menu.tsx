@@ -10,7 +10,6 @@ import {
   EyeSlashIcon,
   KeyboardIcon,
   LinkIcon,
-  LogoYoutubeIcon,
   LogoTwitchIcon,
   ArrowSquareOutIcon,
   NotePencilIcon,
@@ -76,9 +75,14 @@ function googleCalendarUrl(video: Video, title: string): string {
 export function VideoMenu({
   video,
   className,
+  open,
+  onOpenChange,
 }: {
   video: Video
   className?: string
+  /** Lets a parent (e.g. a right-click on the card) open the menu. */
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
 }) {
   const { t } = useT()
   const user = useAuth((state) => state.user)
@@ -122,7 +126,7 @@ export function VideoMenu({
   }
 
   return (
-    <DropdownMenu>
+    <DropdownMenu open={open} onOpenChange={onOpenChange}>
       <DropdownMenuTrigger
         render={
           <Button
@@ -145,7 +149,7 @@ export function VideoMenu({
             {source.provider === "twitch" ? (
               <LogoTwitchIcon className="text-muted-foreground" />
             ) : source.provider === "youtube" ? (
-              <LogoYoutubeIcon className="text-muted-foreground" />
+              <ArrowSquareOutIcon className="text-muted-foreground" />
             ) : (
               <ArrowSquareOutIcon className="text-muted-foreground" />
             )}

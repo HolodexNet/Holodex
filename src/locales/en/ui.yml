@@ -1851,8 +1851,8 @@ musicdex:
     emptyQueue: A little quiet in here.
     emptyQueueHint: Add a song from any collection.
   library:
-    bannerTitle: A place for your good finds.
-    bannerDescription: Make a mix for the commute, keep a favorite karaoke session, or save an artist radio for later.
+    bannerTitle: Keep track of your favorite things
+    bannerDescription: Whether that's a mix for commute, assembling a single artists' songs, or saving a radio.
     bannerAction: Sign in to start collecting
     artworkTitle: Your collection
     playlistName: Playlist name
@@ -1950,9 +1950,8 @@ musicdex:
 channelRequest:
   PageTitle: Request a channel
   intro: >-
-    Ask the moderators to add a channel, fix a listed channel's details, or
-    remove your own. Every request is reviewed by hand.
-  RequestType: What would you like to do?
+    The review process is manual, so if you like to rush it, drop a poke in the discord after submitting the form.
+  RequestType: How can we help?
   Types:
     AddVtuber: Add a VTuber
     AddClipper: Add a clipper or subber
@@ -1972,24 +1971,24 @@ channelRequest:
   ChannelPickHint: Find the channel by name, or paste its YouTube link.
   finder:
     clear: Clear
-    checking: Checking Holodex…
-    searching: Searching Holodex…
+    checking: Checking...
+    searching: Searching...
     matchesHeading: Already on Holodex?
     pickHeading: Pick the channel
     noMatches: Nothing on Holodex matches “{query}”.
     pasteLink: Not listed? Paste the channel's YouTube link to request it.
     listed: Already on Holodex
-    listedHint: No need to request it. If something about it is wrong, ask for a fix instead.
+    listedHint: No need to request it. If something about the channel is wrong, ask for a fix instead.
     openChannel: Open channel
     fixInstead: Fix its details instead
     change: Change
     notListed: Not on Holodex yet, so you can request it.
-    notListedUpdate: This channel isn't on Holodex, so there's nothing to change yet.
-    notListedRemove: This channel isn't on Holodex, so there's nothing to remove.
-    addVtuberInstead: Request it as a VTuber
-    addClipperInstead: Request it as a clipper
-    lookupFailed: Couldn't check Holodex right now. You can still send the request.
-    videoLink: That's a video link. Open the channel and copy its address instead.
+    notListedUpdate: This channel isn't on Holodex
+    notListedRemove: This channel isn't on Holodex
+    addVtuberInstead: Request as a VTuber
+    addClipperInstead: Request as a clipper
+    lookupFailed: Lookup failed, is holodex down?
+    videoLink: That's a video link. Channel links only please.
     vanityLink: >-
       Links with /c/ or /user/ can't be checked. Use the channel's @handle link
       or its /channel/UC… link instead.
@@ -2018,14 +2017,16 @@ channelRequest:
     official YouTube channel to be listed.<br /><br /><strong>Requests that
     mention “past lives” or other identities are rejected.</strong>
   ClipperRequirementText: >-
-    The channel should be at least 2 months old and post regularly, or have
-    posted more than 20 clips in a month. Daily floods of short clips, posting
-    only clips under a minute, and unflattering thumbnails all count against it,
-    and quality may be judged too.<br /><br />Clips should credit their sources
+    The channel should be at least 2 months old and post somewhat regularly, or is new and have
+    posted more than 10 clips in a month. Daily floods of short clips, posting
+    only clips under a minute, and unflattering thumbnails all count against.<br /><br />Clips should credit their sources
     with channel links, @mentions and video links. Overciting (say, linking all
     of Nijisanji) makes work for Holodex editors, and underciting (no links)
     hides the clips.<br /><br />Holodex corrects overciting automatically, but
-    not perfectly, so clippers who overcite may be removed to reduce noise.
+    not perfectly, so clippers who overcite may be removed to reduce noise.<br /><br />
+    <b style='text-decoration: underline;'>Regarding AI</b>: <i>Holodex doesn't explicitly forbid AI 
+    translations used in clips</i>, but will single-strike delist any clipper that produces <b>high impact mistranslation</b>, 
+    especially using machine translation. AI generated thumbnails will lead to delisting if they are distasteful. 
   DeletionRequirementText: >-
     Only channel owners can request removal. Leave a way to reach you, so we can
     confirm it's your channel.
