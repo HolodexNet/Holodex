@@ -545,6 +545,8 @@ views:
     scrollModeDescription: Load more videos automatically as you scroll. When off, a button loads the next page.
     hidePlaceholderStreamsMsg: Hide events and streams on other platforms that Holodex cannot play.
     hideMissingStreamsMsg: Hide streams that were deleted or made private.
+    hide247Streams: Hide 24/7 Streams
+    hide247StreamsMsg: Hide streams that have been live for more than 24 hours.
     blockedDescription: Videos from blocked channels are hidden everywhere on Holodex.
     unblock: Unblock
   app:

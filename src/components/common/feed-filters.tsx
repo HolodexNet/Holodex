@@ -56,6 +56,7 @@ export function FeedFilters() {
   const hideCollabStreams = useSettings((s) => s.hideCollabStreams)
   const hidePlaceholder = useSettings((s) => s.hidePlaceholder)
   const hideMissing = useSettings((s) => s.hideMissing)
+  const hide247 = useSettings((s) => s.hide247)
   const set = useSettings((s) => s.set)
 
   return (
@@ -95,6 +96,12 @@ export function FeedFilters() {
         description={t("views.settings.hideMissingStreamsMsg")}
         checked={hideMissing}
         onChange={(v) => set("hideMissing", v)}
+      />
+      <SwitchRow
+        label={t("views.settings.hide247Streams")}
+        description={t("views.settings.hide247StreamsMsg")}
+        checked={hide247}
+        onChange={(v) => set("hide247", v)}
       />
     </div>
   )

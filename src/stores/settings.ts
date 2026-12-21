@@ -55,6 +55,8 @@ export interface Settings {
   hidePlaceholder: boolean
   hideMissing: boolean
   hideCollabStreams: boolean
+  /** Hide streams that have been live for more than 24 hours. */
+  hide247: boolean
   ignoredTopics: string[]
   /** org name -> lowercased group names hidden from Home. */
   hiddenGroups: Record<string, string[]>
@@ -119,6 +121,7 @@ function defaults(): Settings {
     hidePlaceholder: false,
     hideMissing: false,
     hideCollabStreams: false,
+    hide247: false,
     ignoredTopics: [],
     hiddenGroups: {},
     blockedChannels: [],

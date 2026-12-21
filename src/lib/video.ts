@@ -80,6 +80,15 @@ export const youtubeUrl = (id: string) =>
   `https://www.youtube.com/watch?v=${id}`
 export const watchPath = (id: string) => `/watch/${id}`
 
+const DAY_MS = 24 * 60 * 60 * 1000
+
+/** A stream that has been on air for over a day, i.e. a 24/7 channel. */
+function isAlwaysOnStream(video: Video): boolean {
+  if (video.status !== "live" || !video.start_actual) return false
+  const started = new Date(video.start_actual).getTime()
+  return Number.isFinite(started) && Date.now() - started > DAY_MS
+}
+
 export interface FilterContext {
   settings: Pick<
     Settings,
@@ -88,6 +97,7 @@ export interface FilterContext {
     | "hiddenGroups"
     | "hidePlaceholder"
     | "hideMissing"
+    | "hide247"
   >
   favoriteIds: ReadonlySet<string>
   /** Organization the list is for; `null` on the favorites feed. */
@@ -122,6 +132,7 @@ export function createVideoFilter({
     if (settings.hidePlaceholder && isVideoPlaceholder(video)) return false
     if (settings.hideMissing && video.status === "missing") return false
     if (isGroupHidden(channel)) return false
+    if (settings.hide247 && isAlwaysOnStream(video)) return false
 
     // A video from outside the organization (and not from a favorite) is only
     // here because it features someone who is: a collab.

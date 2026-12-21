@@ -220,6 +220,7 @@ export function HomePage({ favorites = false }: { favorites?: boolean }) {
     hiddenGroups,
     hidePlaceholder,
     hideMissing,
+    hide247,
     hideCollabStreams,
   } = settings
   const filter = useMemo(
@@ -231,6 +232,7 @@ export function HomePage({ favorites = false }: { favorites?: boolean }) {
           hiddenGroups,
           hidePlaceholder,
           hideMissing,
+          hide247,
         },
         favoriteIds: new Set(favoriteChannels.map((f) => f.id)),
         org: favorites ? null : orgName,
@@ -246,6 +248,7 @@ export function HomePage({ favorites = false }: { favorites?: boolean }) {
       hiddenGroups,
       hidePlaceholder,
       hideMissing,
+      hide247,
       hideCollabStreams,
       favoriteChannels,
       favorites,
