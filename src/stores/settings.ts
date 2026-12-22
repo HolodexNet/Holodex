@@ -17,6 +17,7 @@ export type HomeViewMode = "grid" | "list" | "denseList"
 export type MusicSidebarMode = "menu" | "list"
 export type DefaultPage = "home" | "favorites" | "multiview"
 export type GridSize = 0 | 1 | 2
+export type HeaderSize = "tall" | "small"
 
 export interface Settings {
   /** UI language, one of UI_LANGS[].val */
@@ -38,10 +39,13 @@ export interface Settings {
   themeGroupOverrides: ThemeGroupOverrides
   /** Only explicit overrides are stored; omitted colours follow the layers above. */
   themeColorOverrides: ThemeColorOverrides
+  headerSize: HeaderSize
 
   defaultOpen: DefaultPage
   /** How Musicdex links are shown in the sidebar. */
   musicSidebarMode: MusicSidebarMode
+  /** Last Musicdex visit or sidebar mode choice; 0 before the first load. */
+  musicSeenAt: number
   /** Thumbnails open YouTube directly instead of the Holodex watch page. */
   redirectMode: boolean
   /** Load more results on scroll instead of on request. */
@@ -65,6 +69,8 @@ export interface Settings {
 
 interface SettingsStore extends Settings {
   set: <K extends keyof Settings>(key: K, value: Settings[K]) => void
+  /** True if this call collapsed the Musicdex links into a menu. */
+  trackMusicVisit: (inMusic: boolean) => boolean
   toggleBlocked: (channel: ChannelSummary) => void
   reset: () => void
 }
@@ -79,6 +85,8 @@ const ENGLISH_NAME_LANGS = new Set([
   "ru",
   "it",
 ])
+
+const MUSIC_IDLE_MS = 20 * 24 * 60 * 60 * 1000
 
 function browserLang(): string {
   return navigator.language || "en"
@@ -110,8 +118,10 @@ function defaults(): Settings {
     themeTuning: DEFAULT_TUNING,
     themeGroupOverrides: {},
     themeColorOverrides: {},
+    headerSize: "tall",
     defaultOpen: "home",
     musicSidebarMode: "list",
+    musicSeenAt: 0,
     redirectMode: false,
     scrollMode: true,
     homeViewMode: "grid",
@@ -166,10 +176,25 @@ function fromLegacy(): Partial<Settings> {
 
 export const useSettings = create<SettingsStore>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       ...defaults(),
       ...fromLegacy(),
-      set: (key, value) => set({ [key]: value } as Pick<Settings, typeof key>),
+      set: (key, value) => {
+        set({ [key]: value } as Pick<Settings, typeof key>)
+        if (key === "musicSidebarMode") set({ musicSeenAt: Date.now() })
+      },
+      trackMusicVisit: (inMusic) => {
+        const { musicSeenAt, musicSidebarMode } = get()
+        const now = Date.now()
+        if (inMusic || !musicSeenAt) {
+          set({ musicSeenAt: now })
+          return false
+        }
+        const collapse =
+          musicSidebarMode === "list" && now - musicSeenAt >= MUSIC_IDLE_MS
+        if (collapse) set({ musicSidebarMode: "menu" })
+        return collapse
+      },
       toggleBlocked: (channel) =>
         set((state) => {
           const exists = state.blockedChannels.some((c) => c.id === channel.id)

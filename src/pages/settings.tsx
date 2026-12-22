@@ -90,6 +90,7 @@ import {
   useSettings,
   type DefaultPage,
   type GridSize,
+  type HeaderSize,
   type MusicSidebarMode,
   type ThemeMode,
 } from "@/stores/settings"
@@ -1100,6 +1101,27 @@ export function SettingsPage() {
           description={t("views.settings.shareThemeMsg")}
         >
           <ThemeShare />
+        </Row>
+        <Row
+          label={t("views.settings.headerSize")}
+          description={t("views.settings.headerSizeDescription")}
+        >
+          <ToggleGroup
+            variant="outline"
+            spacing={0}
+            value={[settings.headerSize]}
+            onValueChange={(next) => {
+              const size = next[0] as HeaderSize | undefined
+              if (size) set("headerSize", size)
+            }}
+          >
+            <ToggleGroupItem value="tall">
+              {t("views.settings.headerSizeTall")}
+            </ToggleGroupItem>
+            <ToggleGroupItem value="small">
+              {t("views.settings.headerSizeSmall")}
+            </ToggleGroupItem>
+          </ToggleGroup>
         </Row>
         <Row
           label={t("views.settings.gridSizeLabel")}

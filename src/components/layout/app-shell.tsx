@@ -9,6 +9,7 @@ import { ReportHost } from "@/components/video/report"
 import { readSessionParams } from "@/lib/tlclient/session"
 import { useUi } from "@/stores/ui"
 import { useMusicPlayer } from "@/stores/music-player"
+import { useSettings } from "@/stores/settings"
 import { AppSidebar } from "./app-sidebar"
 import { BottomNav } from "./bottom-nav"
 import { Header } from "./header"
@@ -25,6 +26,7 @@ export function AppShell() {
   const sidebarOpen = useUi((s) => s.sidebarOpen)
   const setSidebarOpen = useUi((s) => s.setSidebarOpen)
   const hasMusic = useMusicPlayer((s) => !!s.current)
+  const smallHeader = useSettings((s) => s.headerSize === "small")
   // Stays mounted after the first song so the player can animate its own exit.
   const [playerLoaded, setPlayerLoaded] = useState(hasMusic)
   if (hasMusic && !playerLoaded) setPlayerLoaded(true)
@@ -40,8 +42,9 @@ export function AppShell() {
     <SidebarProvider
       open={sidebarOpen}
       data-music-playing={hasMusic || undefined}
+      data-small-header={smallHeader || undefined}
       onOpenChange={setSidebarOpen}
-      className={location.pathname === "/" ? "home-shell flex-col" : "flex-col"}
+      className="flex-col"
       style={
         {
           "--sidebar-width": "15rem",

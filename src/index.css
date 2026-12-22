@@ -64,7 +64,7 @@
  */
 :root {
   --radius: 0.625rem;
-  --header-height: 3.5rem;
+  --header-height: 4.5rem;
   --destructive: oklch(0.577 0.245 27.325);
   --live: oklch(0.6 0.235 25);
 
@@ -202,9 +202,14 @@
   contain-intrinsic-size: auto 3rem;
 }
 
-.home-shell {
-  --header-height: 4.5rem;
-  background: var(--background);
+[data-small-header] {
+  --header-height: 3.5rem;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --header-height: 3.5rem;
+  }
 }
 
 /* Only span two tracks when the feed actually has room for two columns. */
@@ -289,12 +294,6 @@
   .collaboration-perspectives-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-}
-
-@media (max-width: 639px) {
-  .home-shell {
-    --header-height: 3.5rem;
-  }
 }
 
 /* Reserve the persistent player's height throughout the shared app shell. */

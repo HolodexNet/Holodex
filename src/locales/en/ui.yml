@@ -434,7 +434,14 @@ views:
     musicSidebarModeDescription: Choose whether Musicdex links appear together in a menu or separately in the sidebar.
     musicSidebarMenu: Menu
     musicSidebarList: List
+    musicSidebarCollapsed: >-
+      You haven't been visiting musicdex that much, so we collapsed it into a
+      menu for you in the sidebar. Go to the settings to undo this.
     languageSettings: Language
+    headerSize: Header size
+    headerSizeDescription: Phones always use the smaller header.
+    headerSizeTall: Tall
+    headerSizeSmall: Smaller
     gridSizeLabel: Thumbnail/Grid Size
     gridSizeMsg: Change thumbnail/video grid size on Home/Favorites page
     gridSize:

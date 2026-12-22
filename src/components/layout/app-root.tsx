@@ -1,10 +1,12 @@
 import { useEffect } from "react"
-import { Outlet, ScrollRestoration } from "react-router"
+import { Outlet, ScrollRestoration, useLocation } from "react-router"
+import { toast } from "sonner"
 
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { api } from "@/lib/api"
-import { setLanguage } from "@/lib/i18n"
+import { setLanguage, useT } from "@/lib/i18n"
+import { isMusicLocation } from "@/lib/music-route"
 import { ThemeSync } from "@/lib/theme/use-theme"
 import { useAuth } from "@/stores/auth"
 import { useMusicPlayer } from "@/stores/music-player"
@@ -27,6 +29,21 @@ function useSessionRefresh() {
   }, [])
 }
 
+/** Not a string, so it retranslates if the language loads after the toast. */
+function MusicCollapsedMessage() {
+  const { t } = useT()
+  return t("views.settings.musicSidebarCollapsed")
+}
+
+function useMusicVisits() {
+  const location = useLocation()
+  const inMusic = isMusicLocation(location)
+  useEffect(() => {
+    if (useSettings.getState().trackMusicVisit(inMusic))
+      toast.info(<MusicCollapsedMessage />, { duration: 15_000 })
+  }, [inMusic, location.key])
+}
+
 /**
  * What every page shares, whether it sits in the app shell or takes over the
  * whole window: theme, language, the session and toasts.
@@ -36,6 +53,7 @@ export function AppRoot() {
   const hasMusic = useMusicPlayer((s) => !!s.current)
 
   useSessionRefresh()
+  useMusicVisits()
 
   useEffect(
     () =>
