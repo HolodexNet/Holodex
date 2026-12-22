@@ -467,15 +467,14 @@ views:
     themeDark: Dark
     themeSystem: System
     primaryColor: Change Primary Color
-    customColor: Custom
     resetColor: Reset
     computedPalette: Current Theme Colors
     colorPicker: "Choose {color}"
     colorHex: "{color} hex color"
     colorOpacity: "{color} opacity"
     resetNamedColor: "Reset {color}"
-    colorCustom: Custom
-    colorAutomatic: Automatic
+    colorCustom: Manually set
+    colorAutomatic: Auto-calculated
     editingPalette: "Editing the {mode} palette. Light and dark custom colors are saved separately."
     resetPalette: Reset palette
     themeColors: Theme colors
@@ -499,8 +498,7 @@ views:
     importThemeApply: Use this theme
     importThemeInvalid: This isn't a Holodex theme.
     themeImported: Theme imported.
-    colorGroupsTitle: Color groups
-    colorGroupsMsg: Slightly more granular color settings
+    colorGroupsTitle: Advanced Color Settings
     individualColors: "Individual colors ({count})"
     customCount: "{count} custom"
     contrastRatio: "Contrast {ratio}:1"

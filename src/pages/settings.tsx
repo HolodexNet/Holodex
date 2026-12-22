@@ -681,7 +681,6 @@ function ColorGroups() {
   return (
     <Disclosure
       title={t("views.settings.colorGroupsTitle")}
-      description={t("views.settings.colorGroupsMsg")}
       hint={
         customCount
           ? t("views.settings.customCount", { count: customCount })
