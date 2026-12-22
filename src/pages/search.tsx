@@ -1,5 +1,5 @@
 import { useId, useMemo, useState, type ReactNode } from "react"
-import { useInfiniteQuery } from "@tanstack/react-query"
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query"
 import { Link, useSearchParams } from "react-router"
 
 import { ChannelPicker } from "@/components/common/channel-picker"
@@ -342,41 +342,55 @@ export function SearchPage() {
   const update = (patch: Partial<SearchState>) =>
     setParams(toSearchParams({ ...state, ...patch }), { replace: true })
 
+  const commentFilters = {
+    comment: state.text,
+    lang: state.langs ?? clipLangs,
+    target: state.type === "all" ? ["stream", "clip"] : [state.type],
+    vch: state.channels,
+    org: state.orgs,
+    topic: state.topics,
+  }
+  // Keyed on the filters alone, so paging and re-sorting never recount.
+  const commentCount = useQuery({
+    queryKey: ["search-count", commentFilters],
+    enabled: ready && state.mode === "comments",
+    queryFn: ({ signal }) => api.countComments(commentFilters, signal),
+    staleTime: 3 * 60_000,
+  })
+
   const results = useInfiniteQuery({
     queryKey: ["search", state, state.type === "clip" ? clipLangs : null],
     enabled: ready,
     initialPageParam: 0,
     queryFn: async ({ pageParam, signal }) => {
       if (state.mode === "comments") {
-        const page = await api.searchComments(
-          {
-            comment: state.text,
-            sort: COMMENT_SORT[state.sort] ?? "newest",
-            lang: state.langs ?? clipLangs,
-            target: state.type === "all" ? ["stream", "clip"] : [state.type],
-            vch: state.channels,
-            org: state.orgs,
-            topic: state.topics,
-          },
+        const items = await api.searchComments(
+          { ...commentFilters, sort: COMMENT_SORT[state.sort] ?? "newest" },
           pageParam,
           PAGE_SIZE,
           signal
         )
-        return { ...page, totalExact: true }
+        // The server pages by matching comment, then groups them by video.
+        const matches = items.reduce(
+          (sum, video) => sum + (video.comments?.length ?? 0),
+          0
+        )
+        return { items, matches, total: undefined, totalExact: true }
       }
-      return api.searchVideos(
+      const page = await api.searchVideos(
         toVideoSearchQuery(state, clipLangs),
         state.sort,
         pageParam,
         PAGE_SIZE,
         signal
       )
+      return { ...page, matches: page.items.length }
     },
     getNextPageParam: (last, _pages, offset) => {
       const next = offset + PAGE_SIZE
-      if (last.items.length < PAGE_SIZE) return undefined
-      if (next >= Math.min(last.total, MAX_RESULTS - PAGE_SIZE))
-        return undefined
+      if (last.matches < PAGE_SIZE) return undefined
+      const total = last.total ?? commentCount.data ?? Infinity
+      if (next >= Math.min(total, MAX_RESULTS - PAGE_SIZE)) return undefined
       return next
     },
     staleTime: 3 * 60_000,
@@ -387,6 +401,7 @@ export function SearchPage() {
     [results.data]
   )
   const first = results.data?.pages[0]
+  const total = state.mode === "comments" ? commentCount.data : first?.total
 
   const sortOptions = SEARCH_SORTS.filter(
     (sort) => state.mode === "videos" || sort in COMMENT_SORT
@@ -555,10 +570,10 @@ export function SearchPage() {
     <div className="flex flex-1 flex-col gap-4 px-3 pt-4 pb-8 md:px-6">
       {toolbar}
       {filtersOpen && <FilterPanel state={state} update={update} />}
-      {ready && first && (
+      {ready && first && total !== undefined && (
         <p className="text-sm text-muted-foreground" aria-live="polite">
           {t("views.search.resultCount", [
-            `${first.totalExact ? "" : "≥ "}${first.total.toLocaleString(intlLocale(lang))}`,
+            `${first.totalExact ? "" : "≥ "}${total.toLocaleString(intlLocale(lang))}`,
           ])}
         </p>
       )}

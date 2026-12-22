@@ -244,10 +244,22 @@ export interface SearchPage {
   items: Video[]
 }
 
-export interface CommentSearchPage {
-  total: number
-  items: Video[]
+export interface CommentSearchQuery {
+  comment: string
+  sort: "newest" | "oldest" | "longest"
+  lang: string[]
+  target: string[]
+  vch: string[]
+  org: string[]
+  topic: string[]
 }
+
+/** Shared by the list and its count so both filter on exactly the same thing. */
+const commentSearchBody = <T extends { comment: string }>(params: T) => ({
+  ...params,
+  comment: [params.comment],
+  conditions: [],
+})
 
 export const api = {
   channels: (
@@ -490,39 +502,30 @@ export const api = {
 
   /** Timestamp-comment search has no v3 equivalent yet. */
   async searchComments(
-    params: {
-      comment: string
-      sort: "newest" | "oldest" | "longest"
-      lang: string[]
-      target: string[]
-      vch: string[]
-      org: string[]
-      topic: string[]
-    },
+    params: CommentSearchQuery,
     offset: number,
     limit: number,
     signal?: AbortSignal
-  ): Promise<CommentSearchPage> {
-    const res = await request<{ total: number | string; items: Video[] }>(
-      `${API}/v2/search/commentSearch`,
-      {
-        method: "POST",
-        body: {
-          ...params,
-          comment: [params.comment],
-          conditions: [],
-          paginated: true,
-          offset,
-          limit,
-        },
-        auth: true,
-        signal,
-      }
+  ): Promise<Video[]> {
+    const res = await request<Video[]>(`${API}/v2/search/commentSearch`, {
+      method: "POST",
+      body: { ...commentSearchBody(params), offset, limit },
+      auth: true,
+      signal,
+    })
+    return Array.isArray(res) ? res.map((v) => withMentionAdditions(v)) : []
+  },
+
+  /** Total matching comments (not videos), whatever the page or sort. */
+  async countComments(
+    params: Omit<CommentSearchQuery, "sort">,
+    signal?: AbortSignal
+  ): Promise<number> {
+    const res = await request<{ total: number }>(
+      `${API}/v2/search/commentSearch/count`,
+      { method: "POST", body: commentSearchBody(params), auth: true, signal }
     )
-    return {
-      total: Number(res.total) || 0,
-      items: (res.items ?? []).map((video) => withMentionAdditions(video)),
-    }
+    return res.total
   },
 
   // -- Reports ---------------------------------------------------------------
