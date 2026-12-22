@@ -15,7 +15,7 @@ interface LayoutProps {
 }
 
 /** Minimum card width per grid size; columns fill whatever room there is. */
-const CARD_MIN = ["17rem", "13.5rem", "11rem"] as const
+const CARD_MIN = ["20rem", "16rem", "13rem"] as const
 /** Phones get a fixed column count instead: one, two or three across. */
 const PHONE_COLUMNS = ["grid-cols-1", "grid-cols-2", "grid-cols-3"] as const
 

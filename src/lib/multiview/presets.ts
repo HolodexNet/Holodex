@@ -1,6 +1,8 @@
-import { decodeLayout, encodeRect } from "./codec.ts"
+import { instantiateSlots } from "./cells.ts"
+import { decodeLayout, encodeRect, permalinkPath } from "./codec.ts"
 import { directorRects } from "./director.ts"
-import type { DecodedLayout, NamedLayout } from "./types.ts"
+import { fillFirstEmptyCell, pickAutoPreset } from "./layout.ts"
+import type { DecodedLayout, MultiviewVideo, NamedLayout } from "./types.ts"
 
 export interface PresetDefinition {
   layout: string
@@ -193,6 +195,21 @@ export function decodeAutoLayout(table: AutoLayoutTable): DecodedLayout[] {
     const decoded = encoded ? decodeLayout(encoded) : null
     return decoded ? [decoded] : []
   })
+}
+
+/** A link playing all of these at once, or `null` if no layout holds them. */
+export function groupPath(videos: readonly MultiviewVideo[]): string | null {
+  const preset = pickAutoPreset(
+    decodeAutoLayout(defaultAutoLayout()),
+    videos.length
+  )
+  if (!preset) return null
+  return permalinkPath(
+    videos.reduce(
+      (cells, video) => fillFirstEmptyCell(cells, video) ?? cells,
+      instantiateSlots(preset.slots)
+    )
+  )
 }
 
 export interface PresetGroup {

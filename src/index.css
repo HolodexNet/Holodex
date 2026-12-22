@@ -217,16 +217,16 @@
   grid-auto-flow: row dense;
 }
 
-/* A shared surface gives most of the width to the selected preview. */
+/* One track each, so the preview lines up with the cards around it. */
 .collaboration-card[data-variant="grid"] {
   grid-column: span var(--collab-span, 1);
   grid-template-columns: var(--collab-columns, minmax(0, 1fr));
 }
 
+/* Beside the preview, the list tucks in closer than a neighbouring card would. */
 .collaboration-perspectives {
   align-self: stretch;
-  border-top: var(--collab-border-top, 1px) solid var(--border);
-  border-left: var(--collab-border-left, 0px) solid var(--border);
+  margin-left: var(--collab-panel-bleed, 0px);
 }
 
 .collaboration-perspectives-content {
@@ -237,36 +237,33 @@
 
 /* Thresholds are two --card-min tracks plus the column gap. */
 @media (min-width: 640px) {
-  @container (min-width: 35rem) {
+  @container (min-width: 41rem) {
     .video-feed[data-view-mode="grid"] > .collaboration-card {
       --collab-span: 2;
-      --collab-columns: minmax(0, 3fr) minmax(0, 2fr);
+      --collab-columns: repeat(2, minmax(0, 1fr));
       --collab-panel-position: absolute;
       --collab-panel-max-height: 100%;
-      --collab-border-top: 0px;
-      --collab-border-left: 1px;
+      --collab-panel-bleed: -0.5rem;
     }
   }
-  @container (min-width: 28rem) {
+  @container (min-width: 33rem) {
     .video-feed[data-view-mode="grid"][data-grid-size="1"]
       > .collaboration-card {
       --collab-span: 2;
-      --collab-columns: minmax(0, 3fr) minmax(0, 2fr);
+      --collab-columns: repeat(2, minmax(0, 1fr));
       --collab-panel-position: absolute;
       --collab-panel-max-height: 100%;
-      --collab-border-top: 0px;
-      --collab-border-left: 1px;
+      --collab-panel-bleed: -0.5rem;
     }
   }
-  @container (min-width: 23rem) {
+  @container (min-width: 27rem) {
     .video-feed[data-view-mode="grid"][data-grid-size="2"]
       > .collaboration-card {
       --collab-span: 2;
-      --collab-columns: minmax(0, 3fr) minmax(0, 2fr);
+      --collab-columns: repeat(2, minmax(0, 1fr));
       --collab-panel-position: absolute;
       --collab-panel-max-height: 100%;
-      --collab-border-top: 0px;
-      --collab-border-left: 1px;
+      --collab-panel-bleed: -0.5rem;
     }
   }
 }
@@ -281,6 +278,11 @@
 .collaboration-card:is([data-variant="list"], [data-variant="dense"]) {
   grid-column: 1 / -1;
   grid-template-columns: minmax(0, 1fr);
+}
+
+.collaboration-card:is([data-variant="list"], [data-variant="dense"])
+  .collaboration-perspectives {
+  border-top: 1px solid var(--border);
 }
 
 .collaboration-card:is([data-variant="list"], [data-variant="dense"])

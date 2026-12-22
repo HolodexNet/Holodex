@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react"
+import { useEffect, useMemo, useState, type ReactNode } from "react"
 import { Link } from "react-router"
 import { cn } from "cn"
 
@@ -7,18 +7,16 @@ import {
   CollaborationSelection,
   useSelectableVideo,
 } from "@/components/selection/use-selectable-video"
-import { EyeIcon, VideoCameraIcon } from "@/components/icons"
+import { EyeIcon, SquaresFourIcon, VideoCameraIcon } from "@/components/icons"
+import { Button } from "@/components/ui/button"
 import { useT } from "@/lib/i18n"
+import { groupPath } from "@/lib/multiview/presets"
+import { toMultiviewVideo } from "@/lib/multiview/stream"
 import { formatCount } from "@/lib/time"
 import type { Video } from "@/lib/types"
 import { channelName, videoThumbnail, videoTitle, watchPath } from "@/lib/video"
 import { useSettings } from "@/stores/settings"
-import {
-  THUMBNAIL_SIZES,
-  VideoCard,
-  VideoThumbnail,
-  type VideoCardVariant,
-} from "./video-card"
+import { THUMBNAIL_SIZES, VideoCard, type VideoCardVariant } from "./video-card"
 
 /**
  * Hover previews only while the list sits beside the preview. Stacked below
@@ -57,6 +55,12 @@ export function CollaborationCard({
     (sum, video) => sum + (video.live_viewers ?? 0),
     0
   )
+  const multiviewPath = useMemo(() => {
+    const streams = videos
+      .map(toMultiviewVideo)
+      .filter((stream) => stream !== null)
+    return streams.length > 1 ? groupPath(streams) : null
+  }, [videos])
 
   // Warm the same thumbnail candidates used by VideoCard for instant previews.
   useEffect(() => {
@@ -71,9 +75,16 @@ export function CollaborationCard({
     }
   }, [videos, hideThumbnail, variant])
 
+  // In the grid the preview is a bare, ordinary card aligned with its
+  // neighbours; only a faint surface behind the list ties the two together.
+  const grid = variant === "grid"
+
   return (
     <div
-      className="collaboration-card grid min-w-0 items-start overflow-hidden rounded-xl border border-brand/20 bg-card"
+      className={cn(
+        "collaboration-card grid min-w-0 items-start",
+        grid ? "gap-x-4 gap-y-2" : "overflow-hidden rounded-xl border bg-card"
+      )}
       data-collaboration-size={videos.length}
       data-variant={variant}
     >
@@ -83,24 +94,33 @@ export function CollaborationCard({
           variant={variant}
           compact={compact}
           discovery={discovery}
-          embedded
+          embedded={!grid}
         >
           {renderExtra?.(primary)}
         </VideoCard>
       </div>
       <div
-        className="collaboration-perspectives @container/perspectives relative min-h-0 min-w-0 overflow-hidden bg-primary/3"
+        className={cn(
+          "collaboration-perspectives @container/perspectives relative min-h-0 min-w-0 overflow-hidden bg-(--collab-surface)",
+          // Opaque, so the fade under the button can match it.
+          grid
+            ? "rounded-xl [--collab-surface:color-mix(in_oklab,var(--muted)_50%,var(--background))]"
+            : "[--collab-surface:var(--card)]"
+        )}
         role="group"
         aria-label={tc("views.home.collabPerspectives", videos.length)}
       >
         <div className="collaboration-perspectives-content inset-0 flex min-h-0 flex-col">
-          <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 pt-3 pb-2 text-[11px]">
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 pt-3 pb-2 text-xs">
             <CollaborationSelection videos={videos} />
             <span
-              className="flex shrink-0 items-center gap-1.5 font-semibold whitespace-nowrap text-brand"
+              className="flex shrink-0 items-center gap-1.5 font-semibold whitespace-nowrap"
               title={tc("views.home.collabPerspectives", videos.length)}
             >
-              <VideoCameraIcon className="size-4 shrink-0" aria-hidden="true" />
+              <VideoCameraIcon
+                className="size-4 shrink-0 text-brand"
+                aria-hidden="true"
+              />
               {/* Labels appear as the panel widens: perspectives first, then viewers. */}
               <span
                 aria-hidden="true"
@@ -127,80 +147,94 @@ export function CollaborationCard({
               </span>
             )}
           </div>
-          <div className="collaboration-perspectives-list flex min-h-0 flex-col gap-1 overflow-y-auto overscroll-contain px-2 pb-2">
-            {videos.map((video) => {
-              const name = channelName(video.channel, preferEnglish)
-              const selected = primary.id === video.id
-              return (
-                <PerspectiveRow
-                  key={video.id}
-                  video={video}
-                  // Move, not enter: scrolling under a still pointer is no intent.
-                  onPointerMove={(event) => {
-                    if (
-                      event.pointerType !== "touch" &&
-                      primary.id !== video.id &&
-                      isBesidePreview(event.currentTarget)
-                    )
-                      setSelectedId(video.id)
-                  }}
-                  onFocusCapture={() => setSelectedId(video.id)}
-                  className={cn(
-                    "group/card relative flex min-w-0 shrink-0 items-center gap-2 rounded-lg border transition-colors motion-reduce:transition-none data-selected:ring-2 data-selected:ring-brand",
-                    variant === "dense" ? "px-1 py-0.5" : "p-1",
-                    selected
-                      ? "border-brand/30 bg-brand/10"
-                      : "border-transparent focus-within:bg-primary/5 hover:bg-primary/5"
-                  )}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedId(video.id)}
-                    aria-pressed={selected}
-                    aria-label={t("views.home.previewPerspective", [name])}
-                    title={t("views.home.previewPerspective", [name])}
+          {/* The list runs to the bottom edge, scrolling under the button. */}
+          <div className="relative flex min-h-0 flex-1 flex-col">
+            <div
+              className={cn(
+                "collaboration-perspectives-list flex min-h-0 flex-col gap-1 overflow-y-auto overscroll-contain px-1.5",
+                multiviewPath ? "scroll-pb-14 pb-12" : "pb-1.5"
+              )}
+            >
+              {videos.map((video) => {
+                const name = channelName(video.channel, preferEnglish)
+                const selected = primary.id === video.id
+                return (
+                  <PerspectiveRow
+                    key={video.id}
+                    video={video}
+                    // Move, not enter: scrolling under a still pointer is no intent.
+                    onPointerMove={(event) => {
+                      if (
+                        event.pointerType !== "touch" &&
+                        primary.id !== video.id &&
+                        isBesidePreview(event.currentTarget)
+                      )
+                        setSelectedId(video.id)
+                    }}
+                    onFocusCapture={() => setSelectedId(video.id)}
                     className={cn(
-                      "relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-muted outline-none focus-ring-sm focus-visible:ring-offset-2 focus-visible:ring-offset-card",
-                      variant === "dense"
-                        ? "size-7 rounded-full"
-                        : hideThumbnail
-                          ? "size-9 rounded-full"
-                          : "aspect-video w-[clamp(2.75rem,30cqi,5rem)] rounded-md"
+                      "group/card relative flex min-w-0 shrink-0 items-center gap-3 rounded-lg transition-colors motion-reduce:transition-none data-selected:ring-2 data-selected:ring-brand data-selected:ring-inset",
+                      variant === "dense" ? "px-1 py-0.5" : "p-2",
+                      selected
+                        ? "bg-muted"
+                        : "focus-within:bg-muted/50 hover:bg-muted/50"
                     )}
                   >
-                    {hideThumbnail || variant === "dense" ? (
-                      <ChannelAvatar
-                        channel={video.channel}
-                        size={variant === "dense" ? 28 : 36}
-                      />
-                    ) : (
-                      <VideoThumbnail video={video} />
-                    )}
-                  </button>
-                  <Link
-                    data-selection-link
-                    to={watchPath(video.id)}
-                    aria-label={t("views.home.watchPerspective", [name])}
-                    title={videoTitle(video, preferEnglish)}
-                    className="min-w-0 flex-1 text-xs leading-snug outline-none hover:text-brand focus-visible:underline"
-                  >
-                    <span
+                    {/* Faces, not thumbnails: POVs often share their artwork. */}
+                    <button
+                      type="button"
+                      onClick={() => setSelectedId(video.id)}
+                      aria-pressed={selected}
+                      aria-label={t("views.home.previewPerspective", [name])}
+                      title={t("views.home.previewPerspective", [name])}
                       className={cn(
-                        "block truncate font-medium",
-                        selected && "text-brand"
+                        "inline-flex shrink-0 rounded-full focus-ring-sm outline-none",
+                        selected &&
+                          "ring-2 ring-brand ring-offset-2 ring-offset-muted"
                       )}
                     >
-                      {name}
-                    </span>
-                    {variant !== "dense" && (
-                      <span className="mt-0.5 hidden text-[11px] leading-snug text-muted-foreground @min-[12rem]/perspectives:line-clamp-2">
-                        {videoTitle(video, preferEnglish)}
+                      <ChannelAvatar
+                        channel={video.channel}
+                        size={variant === "dense" ? 24 : 36}
+                      />
+                    </button>
+                    <Link
+                      data-selection-link
+                      to={watchPath(video.id)}
+                      aria-label={t("views.home.watchPerspective", [name])}
+                      title={videoTitle(video, preferEnglish)}
+                      className="min-w-0 flex-1 text-xs leading-snug outline-none hover:text-brand focus-visible:underline"
+                    >
+                      <span className="block truncate text-[13px] font-medium">
+                        {name}
                       </span>
-                    )}
-                  </Link>
-                </PerspectiveRow>
-              )
-            })}
+                      {variant !== "dense" && (
+                        <span className="mt-0.5 hidden leading-snug text-muted-foreground @min-[12rem]/perspectives:line-clamp-2">
+                          {videoTitle(video, preferEnglish)}
+                        </span>
+                      )}
+                    </Link>
+                  </PerspectiveRow>
+                )
+              })}
+            </div>
+            {multiviewPath && (
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col bg-linear-to-t from-(--collab-surface) from-40% to-transparent px-1.5 pt-8 pb-1.5">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  nativeButton={false}
+                  render={<Link to={multiviewPath} />}
+                  title={t(
+                    "component.relatedVideo.simulcasts.linkToMultiview.tooltip"
+                  )}
+                  className="pointer-events-auto"
+                >
+                  <SquaresFourIcon />
+                  {t("component.mainNav.multiview")}
+                </Button>
+              </div>
+            )}
           </div>
         </div>
       </div>
