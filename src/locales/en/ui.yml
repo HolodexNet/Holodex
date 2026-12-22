@@ -11,9 +11,9 @@ talentHome:
   watchVideo: Watch video
   noVideos: A new world to explore
   officialChannel: Visit official channel
-  noVideosHint: No watchable videos are available here yet. Visit the official channel or come back for new uploads.
+  noVideosHint: There are no videos here
   recentUploads: Fresh from the channel
-  uploadsHint: Recent uploads, in their own words.
+  uploadsHint: Recent uploads
   clipsTitle: A little more of their world
   clipsHint: Recent clips from the community, in your selected languages.
   collabsTitle: Better together
@@ -305,7 +305,7 @@ views:
     blockedAreEmpty: You have no blocked channels.
   home:
     collateCollabs: Group collabs
-    collateCollabsHint: Group streams that are guessed as collabs to reduce clutter
+    collateCollabsHint: Reduce clutter by grouping streams that look like collabs
     collabPerspectives: '{n} perspective | {n} perspectives'
     collabViewers: '{0} across streams'
     previewPerspective: 'Preview {0} perspective'
@@ -406,13 +406,13 @@ views:
     darkModeMsg: Changes the theme between light mode and dark mode
     redirectModeLabel: Open on Youtube
     redirectModeMsg: >-
-      Clicking on video thumbnails will open it in Youtube, clicking the video
-      title will open on Holodex
+      Clicking on video thumbnail will open in Youtube, clicking the video
+      title opens it on Holodex
     useEnglishNameLabel: Use English Name
     useEnglishNameMsg: Uses English localized names for VTuber channels
     hideVideoThumbnailsLabel: Hide Video Thumbnails
     hideVideoThumbnailsMsg: >-
-      Hide video thumbnails, helps speed up loading time and less scrolling on
+      Hide video thumbnails - speed up loading time and less scrolling on
       mobile
     pushNotificationLabel: Push Notifications (Coming Soon)
     pushNotificationMsg: Enable push notification for favorited channels
@@ -435,8 +435,7 @@ views:
     musicSidebarMenu: Menu
     musicSidebarList: List
     musicSidebarCollapsed: >-
-      You haven't been visiting musicdex that much, so we collapsed it into a
-      menu for you in the sidebar. Go to the settings to undo this.
+      You haven't opened Musicdex much lately, so we moved its sidebar links into one menu. You can change this in Settings.
     languageSettings: Language
     headerSize: Header size
     headerSizeDescription: Phones always use the smaller header.
@@ -589,13 +588,11 @@ views:
         reconnecting: Auto Reconnecting...
         reconnectFailed: Could not reconnect
         notLive: >-
-          Stream is not live yet, please try again when the stream is within 15
-          minutes of being live
+          The stream isn't live yet. Try again within 15 minutes of start time.
         connectedToChat: Connected
         disconnectedToChat: Disconnected
       archiveNeedExtension: >-
-        Archive chat does not work without the {0} extension or other third
-        party extensions.
+        Archive chat does not work without the {0} extension
       hideSpoiler: Hide Spoiler
     removeFromPlaylist: Remove video from current playlist
     saveToPlaylist: Save video to current playlist
@@ -621,7 +618,7 @@ views:
     close: Close
     showall: Show all
   editor:
-    needlogin: You'll need to login to make edits to Holodex video and song metadata.
+    needlogin: You'll need to log in to make edits to Holodex video and song metadata.
     changeTopic:
       title: Change stream topic
       info: >-
@@ -856,9 +853,9 @@ views:
     changeLayout: Change Layout
     done: Done
     hints: Hints
-    presetsHint: Open <b>Presets menu</b> to switch layouts and configure auto layout
+    presetsHint: Switch layouts and configure auto layout choices
     mediaControlsHint1: Use <b>Media Controls</b> to mute and sync live streams
-    dragDropHint: Drag and drop streams from toolbar to cells to organize streams
+    dragDropHint: Drag streams from the toolbar into cells to arrange them
     reorderHint: Use Reorder Layout menu to change video/chat positions
     reorderLayout: Reorder Layout
     reorderLayoutDetail: Drag and drop icons to the desired position
@@ -868,8 +865,7 @@ views:
       offset: Offset
       seconds: sec
       nothingToSync: >-
-        Nothing to sync, please open two overlapping archives (eg. collab
-        streams)
+        Nothing to sync, please open two overlapping archives
       syncSettings: Sync Settings
       syncSettingsDetail: >-
         Videos are synced based on the stream start time, and can desync due to
@@ -1450,7 +1446,7 @@ curation:
   smartErrors:
     tooFew: 'Select at least {minimum} videos to edit.'
     tooMany: 'Select at most {maximum} videos for this action.'
-    streamsOnly: Simulcasts require stream videos only.
+    streamsOnly: Only streams can be grouped as a simulcast.
     noPlaceholders: This edit isn't available for placeholder videos.
     targetRequired: Enter a video ID or a Holodex / YouTube link.
     channelRequired: Choose the participant to remove.
@@ -1529,8 +1525,8 @@ videoEdit:
     endIsGuess: The end is a guess. Listen to check it.
     useTrackLength: 'Use track length ({time})'
     openTrack: Open track in Apple Music
-    unlink: Dissassociate Track Info
-    unlinkHint: Keep the name, without this track's cover and details.
+    unlink: Unlink Info
+    unlinkHint: Keep the name, but remove this track's cover image
     lengthLabel: Length
     done: Done
     searchTracks: Search for tracks
@@ -1612,9 +1608,9 @@ videoEdit:
       clock: Hours, minutes, seconds
       words: In words, in any language (1時間2分3秒)
       relative: Later or earlier than it is now
-      step: Step the part the caret is in
-      stepMore: Step by five
-      scroll: Scroll over a time to step it by a second
+      step: Move by 1s
+      stepMore: Step by 5s
+      scroll: Mousewheel to change value
   keys:
     title: Keyboard shortcuts
     description: Keys for adding and checking songs.
@@ -1859,7 +1855,7 @@ musicdex:
     emptyQueueHint: Add a song from any collection.
   library:
     bannerTitle: Keep track of your favorite things
-    bannerDescription: Whether that's a mix for commute, assembling a single artists' songs, or saving a radio.
+    bannerDescription: Make a mix for your commute, collect one artist's songs, or save a radio.
     bannerAction: Sign in to start collecting
     artworkTitle: Your collection
     playlistName: Playlist name
@@ -1927,8 +1923,8 @@ musicdex:
     loadMoreFavorites: Load more favorite channels
     loadingFavoriteMusic: Loading music from favorite channels…
     loadingFavorites: Loading favorite channels…
-    favoritesEmptyMusic: Favorite channels to discover their music here.
-    favoritesEmptyRadios: Favorite channels to discover their radios here.
+    favoritesEmptyMusic: Add channels to your favorites to see their music here.
+    favoritesEmptyRadios: Add channels to your favorites to see their radios here.
     signInTitle: Make yourself at home.
     signInDescription: Sign in with your Holodex account to bring your favorite channels into the listening room.
     signInAction: Sign in to Holodex
@@ -2058,14 +2054,14 @@ channelRequest:
     another: Send another request
 tlClient:
   title: TL Client
-  tagline: Translate a stream as it happens, into TLdex and into the stream's own chat.
+  tagline: Stream translation system for broadcasting TL to holodex users and youtube chat. 3rd Party bots also reflect translations to discord.
   finding: Finding the stream…
   errors:
     sendFailed: A line could not be posted
     editFailed: Could not edit the line
     deleteFailed: Could not delete the line
-    editMerged: Nothing to edit. TLdex had merged this line into an identical one another translator posted at the same moment. Your correction is still in the box; press Enter to send it as a new line.
-    deleteMerged: Only removed here. TLdex had merged this line into an identical one another translator posted at the same moment, and that one stays.
+    editMerged: Nothing to edit. TLdex had merged this line into an identical one another translator posted at the same moment.
+    deleteMerged: TLdex had merged this line into an identical one another translator posted at the same moment.
   setup:
     streamLabel: Stream
     streamPlaceholder: YouTube or Twitch link, video ID, or a custom room name
@@ -2120,8 +2116,8 @@ tlClient:
     login: Log in to post
     noDestinations: Turn on at least one place to post to.
     editing: Editing your line from {0}
-    editingHint: Enter saves, Esc cancels. Fixes reach the archive and later viewers; anyone watching live, and chat, keep what they saw.
-    stamp: Timed to {0}, when you started typing. Click to time it to now instead.
+    editingHint: Enter saves, Esc cancels. Your fix updates the TLdex archive. Live TLdex sessions and the youtube chat won't be updated (sorry!)
+    stamp: Timed to {0}. Click to use current time instead.
     keyboardAwayPlayer: The keyboard is in the player.
     keyboardAwayChat: The keyboard is in the chat.
     keyboardBack: Back to translating
@@ -2136,7 +2132,7 @@ tlClient:
     fromStream: Add participants
     fromStreamHint: A speaker for each channel in this stream
     title: Speakers
-    hint: The selected speaker's prefix and suffix go around every line you send. Tab and Shift+Tab switch between speakers. {0}+1 is no speaker, and {0}+2 to 9 pick the speakers by their number.
+    hint: Speakers auto-apply their own prefix & suffixes. Tab and Shift+Tab switch between speakers. {0}+[1] is no speaker, and {0}+[2~9] for quick switch
     name: Name
     prefix: Prefix
     suffix: Suffix
