@@ -51,7 +51,7 @@ export function TestTitles({
         <CaretRightIcon
           className={cn("size-4 transition-transform", open && "rotate-90")}
         />
-        Test titles
+        Add example test titles
         {checked.length > 0 && (
           <span
             className={cn(
@@ -74,7 +74,7 @@ export function TestTitles({
             ).map(([key, label]) => (
               <label key={key} className="grid gap-1 text-xs">
                 <span className="text-muted-foreground">
-                  {label}, one title per line
+                  {label}. Enter one title per line
                 </span>
                 <Textarea
                   value={samples[key]}
