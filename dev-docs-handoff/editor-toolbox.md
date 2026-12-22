@@ -1,6 +1,6 @@
 # Editor Toolbox: implementation spec
 
-Status: frontend built (`?mock=1` in dev serves fixtures); the holoapi routes are not. Covers the frontend (this repo) and the new `/api/editor/*` routes (holoapi). Read [conventions.md](conventions.md) and [curation.md](curation.md) first, and the repo's `CLAUDE.md` for code conventions.
+Status: frontend and holoapi routes built. Covers the frontend (this repo) and the new `/api/editor/*` routes (holoapi). Read [conventions.md](conventions.md) and [curation.md](curation.md) first, and the repo's `CLAUDE.md` for code conventions.
 
 ## 1. Goal and scope
 
@@ -63,7 +63,7 @@ When several topics match a title, the internal topic assignment engine weighs e
 │ ┌ regex (monospace, multiline, autosizing) ─────────────────────────┐ │
 │ │ メン限|メンバー(?:シップ)?限定|member(?:[-\s]?ship)?…             │ │
 │ └───────────────────────────────────────────────────────────────────┘ │
-│ Org [All ▾]  Type [Stream, Clip ▾]  Since [90 days ▾]     [Run ⌘↵]    │
+│ Org [All ▾]  Type [Stream, Placeholder ▾]  Since [90 days ▾] [Run ⌘↵]  │
 └───────────────────────────────────────────────────────────────────────┘
 ▸ Test titles (3 pass · 1 fail)
 [All 212] [No topic 61] [Same topic 140] [Other topic 11] [Gained 9] [Lost 2]
@@ -175,7 +175,7 @@ interface RegexTestRequest {
   topic_id?: string | null // may name a topic that does not exist yet
   significance?: number | null // the draft value, used to rank
   org?: string
-  types?: ("stream" | "clip" | "placeholder")[]
+  types?: ("stream" | "placeholder")[] // clips are never assessed for topics
   since?: string | null // ISO date; null means all time
   view?: "all" | "untagged" | "same" | "other" | "gained" | "lost"
   limit?: number // default 40, max 100
@@ -199,7 +199,7 @@ interface RegexTestResponse {
   rows: {
     id: string
     title: string
-    type: "stream" | "clip" | "placeholder"
+    type: "stream" | "placeholder"
     channel: { id: string; name: string; english_name?: string | null }
     available_at: string | null
     current_topic_id: string | null
@@ -217,7 +217,7 @@ interface RegexTestResponse {
 Example request:
 
 ```json
-{"pattern":"メン限|\\ymen[-\\s]?gen\\y","topic_id":"membersonly","significance":5,"types":["stream","clip"],"since":"2026-09-21","view":"all","limit":40}
+{"pattern":"メン限|\\ymen[-\\s]?gen\\y","topic_id":"membersonly","significance":5,"types":["stream","placeholder"],"since":"2026-09-21","view":"all","limit":40}
 ```
 
 Semantics:
@@ -255,7 +255,7 @@ Return 200 with per-item results even when some fail. Reuse the behaviour behind
 - Put pure logic in `src/lib/editor/` (no React or DOM, relative `.ts` imports): highlight segmentation from code-point spans (titles contain emoji and other astral characters, so do not slice by UTF-16 index), Quick Ops line parsing, and Lab URL state. Cover the first two with tests in `tests/`.
 - Reuse `components/ui` (Combobox, Dialog, Badge, Chip, Checkbox, Tabs or ToggleGroup, Kbd, Skeleton, Empty, Tooltip, Popover) and `StateMessage`. There is no table component; use a semantic `<table>` with a sticky header.
 - New icons: `npx iconx add <name>`.
-- The backend will not exist yet. Provide typed fixtures that are used only when `import.meta.env.DEV` and `?mock=1`, so the UI can be built and reviewed. They must not reach the production bundle. Without mocks, a 404 from an editor route shows "This tool's server support isn't deployed yet".
+- A 404 without a message from an editor route shows "This tool's server support isn't deployed yet".
 
 ### UI quality bar
 

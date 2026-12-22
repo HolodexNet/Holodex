@@ -2,7 +2,6 @@ import { Suspense } from "react"
 import { Link, Navigate, Route, Routes, useLocation } from "react-router"
 import { cn } from "cn"
 
-import { mocked } from "@/components/editor/client"
 import { Spinner } from "@/components/ui/spinner"
 import { useDocumentTitle } from "@/hooks/use-document-title"
 import { NotFoundPage } from "@/pages/not-ready"
@@ -13,7 +12,6 @@ export default function EditorApp() {
   const { pathname, search } = useLocation()
   const current = TOOLS.find((tool) => pathname === `/editor/${tool.path}`)
   useDocumentTitle(current ? `${current.label} · Editor` : "Editor Toolbox")
-  const query = mocked ? "?mock=1" : ""
 
   return (
     <div className="flex w-full gap-6 px-4 pt-4 pb-16 md:px-6">
@@ -22,7 +20,7 @@ export default function EditorApp() {
           {TOOLS.map((tool) => (
             <li key={tool.id}>
               <Link
-                to={`/editor/${tool.path}${query}`}
+                to={`/editor/${tool.path}`}
                 aria-current={tool === current ? "page" : undefined}
                 className={cn(
                   "flex gap-2.5 rounded-xl px-3 py-2 focus-ring",

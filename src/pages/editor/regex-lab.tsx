@@ -10,7 +10,7 @@ import { useBlocker, useSearchParams } from "react-router"
 import { cn } from "cn"
 
 import { ApplyBar } from "@/components/editor/apply-topic"
-import { editorApi, errorMessage, mocked } from "@/components/editor/client"
+import { editorApi, errorMessage } from "@/components/editor/client"
 import { ConfirmDialog } from "@/components/editor/confirm-dialog"
 import { ResultsTable } from "@/components/editor/results-table"
 import { SaveTopicDialog, TOPICS_KEY } from "@/components/editor/save-topic"
@@ -159,7 +159,6 @@ export default function RegexLab() {
   useEffect(() => {
     const timer = setTimeout(() => {
       const next = writeDraft(draft)
-      if (mocked) next.set("mock", "1")
       if (next.toString() !== window.location.search.slice(1))
         setParams(next, { replace: true, preventScrollReset: true })
     }, 300)

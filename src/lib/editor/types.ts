@@ -20,7 +20,7 @@ export interface TopicWrite extends TopicRules {
 
 export type TestView = "all" | "untagged" | "same" | "other" | "gained" | "lost"
 
-export type VideoKind = "stream" | "clip" | "placeholder"
+export type VideoKind = "stream" | "placeholder"
 
 export interface RegexTestRequest {
   pattern: string

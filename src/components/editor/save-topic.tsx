@@ -139,6 +139,10 @@ export function SaveTopicDialog({
           ? `Last run: gains ${impact.gained} videos, loses ${impact.lost}.`
           : "This draft has not been run, so its effect is unknown."}
       </p>
+      <Callout tone="warning">
+        It's preferred to use the discord bot to /topicset instead of using the web UI. The bot will show you more about how the
+        update is progressing. Are you sure you want to save here?
+      </Callout>
     </ConfirmDialog>
   )
 }

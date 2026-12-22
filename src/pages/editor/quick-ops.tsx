@@ -1,6 +1,7 @@
-import { useState } from "react"
+import { useId, useState } from "react"
 import { cn } from "cn"
 
+import { ChannelPicker } from "@/components/common/channel-picker"
 import { editorApi, errorMessage } from "@/components/editor/client"
 import { Button } from "@/components/ui/button"
 import { cardVariants } from "@/components/ui/card"
@@ -33,6 +34,7 @@ function OpsCard({
   action,
   parse,
   send,
+  channelSearch,
 }: {
   title: string
   hint: string
@@ -40,12 +42,21 @@ function OpsCard({
   action: string
   parse: (input: string) => ParsedLines
   send: (ids: string[]) => Promise<OpsResponse>
+  /** Offers picking channels by name, for those without a link at hand. */
+  channelSearch?: boolean
 }) {
   const [input, setInput] = useState("")
   const [results, setResults] = useState<OpsResult[]>([])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
-  const { ids, duplicates, invalid } = parse(input)
+  const [picked, setPicked] = useState<string[]>([])
+  const pickerId = useId()
+  const parsed = parse(input)
+  const { invalid } = parsed
+  const ids = [...new Set([...picked, ...parsed.ids])]
+  // A pasted line can repeat a picked channel.
+  const duplicates =
+    parsed.duplicates + picked.length + parsed.ids.length - ids.length
   const excess = ids.length - OPS_LIMIT
   const failed = results.filter((result) => result.status === "failed")
 
@@ -80,6 +91,19 @@ function OpsCard({
         <h2 className="text-sm font-semibold">{title}</h2>
         <p className="text-sm text-muted-foreground">{hint}</p>
       </div>
+      {channelSearch && (
+        <div>
+          <label htmlFor={pickerId} className="sr-only">
+            Search channels by name
+          </label>
+          <ChannelPicker
+            id={pickerId}
+            value={picked}
+            onChange={setPicked}
+            placeholder="Search channels by name"
+          />
+        </div>
+      )}
       <Textarea
         aria-label={title}
         spellCheck={false}
@@ -88,7 +112,7 @@ function OpsCard({
         value={input}
         onChange={(event) => setInput(event.target.value)}
       />
-      {input.trim() && (
+      {(input.trim() || picked.length > 0) && (
         <div className="text-sm" aria-live="polite">
           <p className="text-muted-foreground tabular-nums">
             {ids.length} valid
@@ -180,10 +204,11 @@ export default function QuickOps() {
       />
       <OpsCard
         title="Recrawl channels"
-        hint="One channel link, @handle or UC id per line."
+        hint="Search by name, or enter one link, @handle or UC id per line."
         placeholder="@handle"
         action="Queue recrawls"
         parse={parseChannelLines}
+        channelSearch
         send={(ids) => editorApi.recrawlChannels(ids)}
       />
     </div>

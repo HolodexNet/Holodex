@@ -6,11 +6,8 @@ import type {
   VideoKind,
 } from "./types.ts"
 
-export const VIDEO_KINDS: readonly VideoKind[] = [
-  "stream",
-  "clip",
-  "placeholder",
-]
+/** Clips are left out because topics are never assessed on them. */
+export const VIDEO_KINDS: readonly VideoKind[] = ["stream", "placeholder"]
 export const TEST_VIEWS: readonly TestView[] = [
   "all",
   "untagged",
@@ -43,7 +40,7 @@ export const DEFAULT_DRAFT: LabDraft = {
   topic: null,
   pattern: null,
   org: "",
-  types: ["stream", "clip"],
+  types: ["stream", "placeholder"],
   since: "90",
   view: "all",
 }
