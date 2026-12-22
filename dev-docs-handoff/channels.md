@@ -9,13 +9,16 @@ All routes require API access only, including bump.
 | Method/path | Request | Success | Notes/errors |
 |---|---|---|---|
 | GET `/v2/channels` | `limit=25`, `offset=0`, `sort=org`, `order=asc`, optional `type`, `org`, `suborg`, `lang=all` | `ChannelListItem[]` | Cache 180 seconds |
-| GET `/v2/channels/:id` | ID or `@handle` | Channel object with additional stored fields | 404 missing ID/handle; external channels excluded by ID; cache 2000 seconds |
+| GET `/v2/channels/:id` | ID or `@handle` | Channel object with additional stored fields | 404 missing ID/handle; external channels excluded by ID; cache 2000 seconds, invalidated by channel edits and the 10-minute metadata crawl |
 | GET `/v2/channels/:id/videos` | Video query | v2 video list | Defaults type `clip,stream`; forces uploader channel; caller can override default type |
+| GET `/v2/channels/:id/videos/count` | Same as `videos` | `{total:number}` | Same forced filters as `videos` |
 | GET `/v2/channels/:id/clips` | Video query | v2 video list | Forces `type=clip`, mentioned channel |
+| GET `/v2/channels/:id/clips/count` | Same as `clips` | `{total:number}` | Same forced filters as `clips` |
 | GET `/v2/channels/:id/collabs` | Video query | v2 video list | Forces `type=stream,placeholder`, mentioned channel |
+| GET `/v2/channels/:id/collabs/count` | Same as `collabs` | `{total:number}` | Same forced filters as `collabs` |
 | POST `/v2/channels/:id/bump` | No body needed | 202 status text | Schedules recrawl by clearing crawl time; no guarantee channel exists; does not resolve handles |
 
-Related-video routes cache for 180 seconds and accept filters described in [videos-and-live.md](videos-and-live.md). List sorting adds ID ascending as a tie-breaker. `org=All Vtubers` removes organization restriction. `suborg` filters the stored prefixed value, while `group` removes its first two characters. Non-all `lang` is comma-separated and also includes channels with null language.
+Related-video routes cache for up to 180 seconds, refreshed after the channel's videos change and accept filters described in [videos-and-live.md](videos-and-live.md). The `/count` routes use the same cache policy and accept `@handle`; usage is in [videos-and-live.md](videos-and-live.md#counting). List sorting adds ID ascending as a tie-breaker. `org=All Vtubers` removes organization restriction. `suborg` filters the stored prefixed value, while `group` removes its first two characters. Non-all `lang` is comma-separated and also includes channels with null language.
 
 Example: `GET /v2/channels?type=vtuber&org=Hololive&limit=25`.
 

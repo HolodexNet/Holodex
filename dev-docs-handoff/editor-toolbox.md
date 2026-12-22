@@ -1,0 +1,289 @@
+# Editor Toolbox: implementation spec
+
+Status: frontend built (`?mock=1` in dev serves fixtures); the holoapi routes are not. Covers the frontend (this repo) and the new `/api/editor/*` routes (holoapi). Read [conventions.md](conventions.md) and [curation.md](curation.md) first, and the repo's `CLAUDE.md` for code conventions.
+
+## 1. Goal and scope
+
+An internal toolbox inside Holodex for editors and admins, many of whom are not comfortable working with the database. It replaces the current external "Regex Tester" page, which runs a topic regex against the database and lists up to 40 matching rows (`title`, `regexp_matches`, `bit_len`, `current` topic, `id`).
+
+**Build now**
+
+1. Toolbox shell and access control
+2. Regex Lab
+3. Quick Ops
+
+**Not now** (do not build): channel approval queue (later addition), topic manager, placeholder management (will be public-side and contributable), audit log, channel metadata editor, report inbox.
+
+**Product rules**
+
+- English only. No i18n: write strings inline, add nothing to `ui.yml`.
+- Desktop only. Design for widths of 1024px and up; narrower screens only need to not break (horizontal scroll on the results table is fine). No bottom-nav entry.
+- No admin-only features. Editors and admins see the same things.
+- It ships to production, so the UI quality bar is the same as the public site.
+
+## 2. Access control
+
+- Add the capability `"toolbox.access"` to `Capability` and `CURATOR` in `src/lib/permissions.ts`, so `can(user, "toolbox.access")` is true for editors and admins.
+- Entry points, rendered only when `can()` is true:
+  - `src/components/layout/app-sidebar.tsx`: an "Editor Toolbox" item in the `site` list, always visible (not behind "Show more").
+  - `src/components/layout/user-menu.tsx`: a menu item next to "Settings".
+- Route guard on the whole `/editor` subtree: anyone else, logged out included, gets `NotFoundPage`. Do not redirect to login.
+- The role in `useAuth` is persisted and refreshed on load (`useSessionRefresh` in `app-root.tsx`), so it can be briefly stale. The server is the authority. On a 403 from any editor route, call `api.refreshSession()` and `setSession` with the result; the guard then reacts by itself.
+- Lazy-load everything under `/editor`, so ordinary visitors never download it.
+- Hiding the UI is not security. **Every `/api/editor/*` route must require a JWT and check the role currently stored for the user**, not only the JWT claim (same as the `/v3/smart/*` routes).
+
+## 3. Shell
+
+Routes in `src/main.tsx`, inside `AppShell`:
+
+| Path | Page |
+|---|---|
+| `/editor` | Redirects to `/editor/regex` |
+| `/editor/regex` | Regex Lab |
+| `/editor/ops` | Quick Ops |
+
+- Layout: a narrow secondary side navigation (about 12rem) listing the tools, with the tool filling the remaining width. `PageShell` tops out at `6xl`; the Lab needs the full width, so add a `full` width variant or skip `PageShell`.
+- Define tools in one array (`id`, `path`, `label`, `description`, `icon`, lazy component) that drives both the routes and the side navigation. Adding the approval queue later should mean adding one entry and one page.
+- Set the document title per tool (`src/hooks/use-document-title.ts`).
+
+## 4. Regex Lab
+
+### 4.1 What it does
+
+The editor picks a topic, edits its regex, sees which videos it matches and whether that topic would actually win each of them, then saves the regex and optionally applies the topic to videos.
+
+**Matching happens only on the server.** The regexes are Postgres syntax (for example `\y` is a word boundary), which JavaScript cannot reproduce faithfully. Never evaluate a topic regex in the browser.
+
+When several topics match a title, the internal topic assignment engine weighs each by the topic's `significance` and the match's bit length. This lets a short, desirable topic outweigh a longer word that is more generic. **The server computes the winner; the client never reimplements the weighting.**
+
+### 4.2 Layout
+
+```
+┌ Topic [ membersonly ▾ ]  Significance [ 5 ]          [Revert] [Save]  ┐
+│ ┌ regex (monospace, multiline, autosizing) ─────────────────────────┐ │
+│ │ メン限|メンバー(?:シップ)?限定|member(?:[-\s]?ship)?…             │ │
+│ └───────────────────────────────────────────────────────────────────┘ │
+│ Org [All ▾]  Type [Stream, Clip ▾]  Since [90 days ▾]     [Run ⌘↵]    │
+└───────────────────────────────────────────────────────────────────────┘
+▸ Test titles (3 pass · 1 fail)
+[All 212] [No topic 61] [Same topic 140] [Other topic 11] [Gained 9] [Lost 2]
+☐  thumb  Title with 【メン限】 highlighted   Channel  Date  Current  Winner
+```
+
+### 4.3 Behaviour
+
+**Topic picker**
+- Searchable `Combobox` over `GET /api/editor/topics`, showing video count and whether it has a regex.
+- Typing an unknown name offers `Create topic "x"`. Nothing is written until Save.
+- Selecting a topic loads its saved regex and significance. With unsaved edits, confirm before switching or leaving the page.
+- The Lab also works with no topic selected, as a plain tester: Winner, Gained/Lost, Save and Apply are hidden.
+
+**Running**
+- Runs on the button or Ctrl/Cmd+Enter only, never on each keystroke (queries are expensive and the client has a request budget). Show the matching shortcut label for the platform.
+- Cancel the in-flight request when a new run starts (pass `signal`). Keep the previous results visible, dimmed, while loading.
+- When the editor has changed since the shown results, mark them "out of date".
+- Show how long the query took and what was scanned ("212 matches since 21 Sep").
+- An invalid regex (400) shows the server's message directly under the editor. A timeout (504) suggests narrowing "Since" or simplifying the pattern.
+
+**Results**
+- Views: All, No topic, Same topic, Other topic, Gained, Lost. Each is a server-side `view`, so each list is complete and paged, not a slice of the first page. Page size 40 with "Load more".
+- Gained and Lost compare the draft with the saved regex. Disable them when the draft equals the saved one or the topic has none.
+- Columns: checkbox, thumbnail, title with matched spans highlighted, channel, date, current topic, winner.
+- Winner reads "This topic", or "`singing` beats it". A tooltip lists every candidate with significance, match bit length and strength.
+- Each title links to `/watch/{id}` in a new tab.
+
+**Test titles**
+- A collapsible list where the editor pastes titles marked "should match" or "should not match".
+- Sent with each run and evaluated by the server; each shows pass or fail with highlights.
+- Kept per topic in `localStorage`.
+
+**Save**
+- `PUT /api/editor/topics/{id}`. The confirmation shows the old and new regex, the significance change, and the Gained/Lost counts from the last run (or says it has not been run).
+- On 409 (someone else changed it), show their version beside the draft and let the editor reload or overwrite deliberately.
+- Saving changes how topics are assigned from then on. It does not retag existing videos; say so in the dialog.
+
+**Apply topic to selected videos**
+- A bar appears when rows are selected: "Apply `topic` to N videos". The topic must already be saved (exist on the server).
+- The confirmation states how many selected videos currently have a different topic and will be overwritten.
+- Uses the existing `api.curation.setTopics(planTopicEdit(ids, topic), signal)` (`POST /v2/topics/videos`, at most 2000 ids), then `reconcileVideoEdits`. Report `skipped_video_ids`; do not report success for them.
+- Offer Undo in the toast: restore the previous topics, one call per distinct previous topic (including `null`).
+
+**Convenience**
+- URL holds `topic`, `org`, `type`, `since`, `view` and the draft pattern, so a link reproduces a test. A link never saves anything.
+- History of the last 20 run patterns in `localStorage`, restorable from a menu.
+- A small cheat sheet popover for Postgres regex: `\y`, `\Y`, `\m`, `\M`, `(?:…)`, `(?!…)`, `\d`, `\s`, and how `\b` differs (in Postgres it is backspace, not a word boundary).
+
+## 5. Quick Ops
+
+Two cards, each a textarea taking one entry per line plus a run button.
+
+| Card | Accepts per line | Action |
+|---|---|---|
+| Add or refresh videos | YouTube URL, Holodex watch URL, or bare 11-character id | `POST /api/editor/videos/refresh` |
+| Recrawl channels | Channel URL, `@handle`, or `UC…` id | `POST /api/editor/channels/recrawl` |
+
+- Parse as the editor types and preview: N valid, N duplicates removed, and the invalid lines with the reason. Reuse `VIDEO_URL_REGEX` (`src/lib/consts.ts`) and `parseChannelInput` (`src/lib/channel-request.ts`). `VIDEO_URL_REGEX` does not accept a bare id, `shorts/` links or extra query parameters before `v=`; handle those in the new parser.
+- At most 50 valid entries per run. Invalid lines do not block the valid ones.
+- Show one result row per entry with status and message. Both actions only **queue** work, so say "Queued", never "Updated".
+- "Retry failed" resends only failed entries. No automatic retries.
+
+## 6. API contract (new, holoapi)
+
+Browser paths are `/api/editor/...`. Mount them the way `/v2` is mounted, taking the deployment's `/api` prefix and the dev proxy's `REWRITE_API_ROUTES` into account.
+
+**All routes:** JWT required; stored role must be `editor` or `admin`; no shared response caching; JSON in and out; errors are `{"message": "..."}`. 401 missing or invalid token, 403 not an editor, 400 invalid input.
+
+| Method and path | Purpose |
+|---|---|
+| GET `/api/editor/topics` | All topics with regex and significance |
+| PUT `/api/editor/topics/{id}` | Create or update a topic's regex and significance |
+| POST `/api/editor/regex/test` | Run a draft regex |
+| POST `/api/editor/videos/refresh` | Queue videos to be added or refreshed |
+| POST `/api/editor/channels/recrawl` | Queue channel recrawls |
+
+### Topics
+
+```typescript
+interface EditorTopic {
+  id: string
+  regex_hint: string | null
+  significance: number | null
+  count: number // videos currently carrying this topic
+}
+// GET /api/editor/topics            -> EditorTopic[]
+// PUT /api/editor/topics/{id}       -> EditorTopic
+interface TopicWrite {
+  regex_hint: string | null
+  significance: number | null
+  /** What the editor loaded; 409 if the stored value differs. Omit when creating. */
+  expected?: { regex_hint: string | null; significance: number | null }
+  /** Must be true to create; 409 if the topic already exists. */
+  create?: boolean
+}
+```
+
+- `{id}` is URL-encoded. An unknown id without `create` is 404.
+- A 409 body is `{"message": "...", "current": EditorTopic}`.
+- Validate the regex by compiling it in Postgres before storing (400 with the Postgres message).
+- Creating should also approve the topic. Do not reuse the current `POST /v2/topics` path as is: see the approval bug in [curation.md](curation.md).
+
+### Regex test
+
+```typescript
+interface RegexTestRequest {
+  pattern: string // 1 to 2000 characters
+  topic_id?: string | null // may name a topic that does not exist yet
+  significance?: number | null // the draft value, used to rank
+  org?: string
+  types?: ("stream" | "clip" | "placeholder")[]
+  since?: string | null // ISO date; null means all time
+  view?: "all" | "untagged" | "same" | "other" | "gained" | "lost"
+  limit?: number // default 40, max 100
+  offset?: number
+  samples?: string[] // test titles, at most 50
+}
+
+interface Span {
+  start: number // Unicode code points, inclusive
+  end: number // Unicode code points, exclusive
+}
+
+interface Candidate {
+  topic_id: string
+  significance: number | null
+  bit_length: number
+  strength: number
+}
+
+interface RegexTestResponse {
+  rows: {
+    id: string
+    title: string
+    type: "stream" | "clip" | "placeholder"
+    channel: { id: string; name: string; english_name?: string | null }
+    available_at: string | null
+    current_topic_id: string | null
+    matches: Span[] // empty for "lost" rows
+    winner_topic_id: string | null
+    candidates: Candidate[]
+  }[]
+  /** Over everything matching the filters, not only this page. */
+  counts: Record<"all" | "untagged" | "same" | "other" | "gained" | "lost", number>
+  samples: Span[][] // same order as the request
+  took_ms: number
+}
+```
+
+Example request:
+
+```json
+{"pattern":"メン限|\\ymen[-\\s]?gen\\y","topic_id":"membersonly","significance":5,"types":["stream","clip"],"since":"2026-09-21","view":"all","limit":40}
+```
+
+Semantics:
+
+- Match with the **same operator, flags and text columns as the topic assignment engine**, preferably by calling the same code.
+- `candidates` and `winner_topic_id` use the engine's own ranking, with the selected topic's saved regex and significance replaced by the draft ones. Without `topic_id`, return `winner_topic_id: null`, `candidates: []`, and zero for `same`, `other`, `gained` and `lost`; `untagged` still counts.
+- `gained`: matches the draft but not the saved regex. `lost`: the reverse.
+- Newest first.
+
+Safety: editors are running arbitrary regexes against production data.
+
+- Pass the pattern as a bound parameter, never by string concatenation.
+- Run in a read-only transaction with `statement_timeout` around 5s; on timeout return 504.
+- Rate limit and cap concurrency per user, so one slow pattern cannot starve the pool.
+
+### Quick Ops
+
+```typescript
+// POST /api/editor/videos/refresh    body: { ids: string[] }  // YouTube ids, max 50
+// POST /api/editor/channels/recrawl  body: { ids: string[] }  // UC ids or @handles, max 50
+interface OpsResponse {
+  results: {
+    id: string // exactly as sent
+    status: "queued" | "not_found" | "failed"
+    message?: string
+  }[]
+}
+```
+
+Return 200 with per-item results even when some fail. Reuse the behaviour behind `POST /v2/external/notice` and `POST /v2/channels/:id/bump`, but resolve handles and report unknown channels as `not_found`.
+
+## 7. Implementation notes (frontend)
+
+- Add an `api.editor` group in `src/lib/api.ts`, all calls with `auth: "required"`. The 409 body is needed by the UI, and `ApiError` currently keeps only the message: extend it to carry the parsed response body.
+- Put pure logic in `src/lib/editor/` (no React or DOM, relative `.ts` imports): highlight segmentation from code-point spans (titles contain emoji and other astral characters, so do not slice by UTF-16 index), Quick Ops line parsing, and Lab URL state. Cover the first two with tests in `tests/`.
+- Reuse `components/ui` (Combobox, Dialog, Badge, Chip, Checkbox, Tabs or ToggleGroup, Kbd, Skeleton, Empty, Tooltip, Popover) and `StateMessage`. There is no table component; use a semantic `<table>` with a sticky header.
+- New icons: `npx iconx add <name>`.
+- The backend will not exist yet. Provide typed fixtures that are used only when `import.meta.env.DEV` and `?mock=1`, so the UI can be built and reviewed. They must not reach the production bundle. Without mocks, a 404 from an editor route shows "This tool's server support isn't deployed yet".
+
+### UI quality bar
+
+- Dense, calm, work-tool layout: compact rows, aligned columns, tabular numbers, monospace only for patterns and ids. No decorative hero, gradients or marketing copy.
+- Highlights must be readable in light and dark themes and over CJK text; use theme tokens.
+- Every async surface has idle, loading, empty, error and success states. The idle Lab explains what to do in one line.
+- Keyboard: Ctrl/Cmd+Enter runs, Ctrl/Cmd+S saves (suppress the browser dialog), shift-click selects a range of rows.
+- Nothing destructive happens without a confirmation that states the exact effect.
+
+## 8. Acceptance checks
+
+1. A normal or logged-out user sees no entry point and gets Not Found on `/editor/*`; the editor bundle is not requested.
+2. An editor and an admin see both entry points and both tools.
+3. A demoted user with an old session loses the toolbox after the first 403.
+4. `\y` patterns run unchanged; highlights are correct on titles containing emoji before the match.
+5. Draft edits show "out of date" until rerun; Save warns if the draft was never run.
+6. A concurrent topic change produces the 409 flow, not a silent overwrite.
+7. Bulk apply reports skipped videos, and Undo restores mixed previous topics.
+8. Quick Ops with a mix of valid, duplicate and invalid lines sends only the unique valid ones.
+9. `npx tsc -p tsconfig.app.json --noEmit`, `npm run lint` and `npm test` pass.
+
+Do not do browser testing unless the person you are working for asks for it.
+
+## 9. To confirm with the backend owner
+
+These are assumptions from the old tool's columns and the maintainer's description, not verified against holoapi:
+
+1. How the topic assignment engine combines `significance` and bit length into `strength`, what exactly bit length measures (assumed: `bit_length` of the matched text), and how ties break.
+2. Which operator, flags and columns the engine matches against.
+3. The Postgres version: code-point match positions are simplest with `regexp_instr` (Postgres 15+).
+4. Whether "all time" is fast enough to offer in "Since".

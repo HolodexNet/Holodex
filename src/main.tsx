@@ -7,6 +7,7 @@ import { RouterProvider } from "react-router/dom"
 import "./index.css"
 import { AppRoot } from "@/components/layout/app-root"
 import { AppShell } from "@/components/layout/app-shell"
+import { EditorGate } from "@/components/layout/editor-gate"
 import { MusicPageLayout } from "@/components/layout/home-tabs-layout"
 import { Spinner } from "@/components/ui/spinner"
 import { setLanguage } from "@/lib/i18n"
@@ -189,6 +190,8 @@ const router = createBrowserRouter([
                 },
               ]
             : []),
+          // Editors and admins only; the gate loads the pages on demand.
+          { path: "/editor/*", element: <EditorGate /> },
           { path: "/settings", element: <SettingsPage /> },
           { path: "/login", element: <LoginPage /> },
           ...PENDING_ROUTES.map((path) => ({

@@ -10,6 +10,8 @@ All require API access. Optional JWT is attached only to v2 video/comment search
 |---|---|---|---|
 | POST `/v2/search/videoSearch` | `V2Search` | `Video[]` or `{total:number,items:Video[]}` | `paginated` controls container |
 | POST `/v2/search/commentSearch` | V2Search filters plus required `comment:string[]` | Video results with `comments` array, or `{total,items}` | Only comment[0] is used for text matching; conditions are ignored |
+| POST `/v2/search/videoSearch/count` | `V2Search`; `paginated`, `offset`, `limit` ignored | `{total:number}` | Not cached |
+| POST `/v2/search/commentSearch/count` | Same body as `commentSearch`, including `comment:string[]` | `{total:number}` | Counts matching comments, not distinct videos; not cached |
 | POST `/v2/search/channelSearch` | `{queryText,type?,limit?:30,offset?:0}` | `[{id,name,english_name}]` | Sorted subscriber count descending |
 | GET `/v2/search/autocomplete` | `q` string | `[{type,value,text}]` | Up to 30 results |
 | POST `/v3/search/videoSearch` | `V3Search` | Raw search response: `hits`, `aggregations`, `took`, etc. | limit>50 throws ordinary Error → 500 |
@@ -63,10 +65,10 @@ Use nonempty q/queryText for useful searches, positive integer limits, and nonne
 ## Business Logic & Edge Cases
 V2 conditions and requested involved channels are ANDed; multiple requested organizations are also ANDed by the implementation, despite an older comment describing OR. Topic/language lists use membership. V3 song filters map none to 0, one to 1, many to ≥2. No browser cursor decoding is needed for GET lists; POST search uses its separate array cursor.
 
-Renew is a GET mutation that crawls only streams and throttles each video for 10 minutes. It returns after upstream processing, so it may take longer than ordinary reads. It does not invalidate every saved-comment/detail cache immediately.
+Renew is a GET mutation that crawls only streams and throttles each video for 10 minutes. It returns after upstream processing, so it may take longer than ordinary reads. Saved comments and `c=1` video detail are invalidated once renewed comments are stored.
 
 ## Integration Notes
-Debounce autocomplete, discard out-of-order responses, and reset pagination on filter changes. Use paginated JSON booleans for POST v2 search. Avoid optimistic search results and disable duplicate renew clicks. There are no search-specific sockets.
+Debounce autocomplete, discard out-of-order responses, and reset pagination on filter changes. Use paginated JSON booleans for POST v2 search. When paging, call the `/count` route once per filter set and omit `paginated` from the search itself; see [Counting](videos-and-live.md#counting). Avoid optimistic search results and disable duplicate renew clicks. There are no search-specific sockets.
 
 ## Test Scenarios
 1. Empty autocomplete/search and incomplete nested video fields.

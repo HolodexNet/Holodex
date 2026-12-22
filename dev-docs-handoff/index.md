@@ -21,7 +21,7 @@ Generated from the current local holoapi backend on 2026-10-08. This directory d
 
 ## Route coverage
 
-131 explicit HTTP method/path registrations are covered below. Paths are relative to the API origin; trailing slashes are ignored. Auth/payload/response details belong to the linked feature document. Socket.IO subscriptions/events are covered by [translations.md](translations.md), separate from this HTTP inventory.
+140 explicit HTTP method/path registrations are covered below. Paths are relative to the API origin; trailing slashes are ignored. Auth/payload/response details belong to the linked feature document. Socket.IO subscriptions/events are covered by [translations.md](translations.md), separate from this HTTP inventory.
 
 | Method | Mounted path | Handoff |
 |---|---|---|
@@ -41,13 +41,18 @@ Generated from the current local holoapi backend on 2026-10-08. This directory d
 | GET | `/statics/layoutImage/:layout.png` | [static-feeds.md](static-feeds.md) |
 | GET | `/statics/oEmbed/:id.json` | [static-feeds.md](static-feeds.md) |
 | GET | `/v2/live` | [videos-and-live.md](videos-and-live.md) |
+| GET | `/v2/live/count` | [videos-and-live.md](videos-and-live.md) |
 | GET | `/v2/channels` | [channels.md](channels.md) |
 | GET | `/v2/channels/:id` | [channels.md](channels.md) |
 | GET | `/v2/channels/:id/videos` | [channels.md](channels.md) |
+| GET | `/v2/channels/:id/videos/count` | [channels.md](channels.md) |
 | GET | `/v2/channels/:id/clips` | [channels.md](channels.md) |
+| GET | `/v2/channels/:id/clips/count` | [channels.md](channels.md) |
 | GET | `/v2/channels/:id/collabs` | [channels.md](channels.md) |
+| GET | `/v2/channels/:id/collabs/count` | [channels.md](channels.md) |
 | POST | `/v2/channels/:id/bump` | [channels.md](channels.md) |
 | GET | `/v2/videos` | [videos-and-live.md](videos-and-live.md) |
+| GET | `/v2/videos/count` | [videos-and-live.md](videos-and-live.md) |
 | GET | `/v2/videos/:id` | [videos-and-live.md](videos-and-live.md) |
 | GET | `/v2/videos/:id/comments` | [search-and-comments.md](search-and-comments.md) |
 | GET | `/v2/videos/:id/topic` | [curation.md](curation.md) |
@@ -71,14 +76,18 @@ Generated from the current local holoapi backend on 2026-10-08. This directory d
 | GET | `/v2/topics/search` | [curation.md](curation.md) |
 | POST | `/v2/topics` | [curation.md](curation.md) |
 | POST | `/v2/topics/video` | [curation.md](curation.md) |
+| POST | `/v2/topics/videos` | [curation.md](curation.md) |
 | PATCH | `/v2/topics/:id/approve` | [curation.md](curation.md) |
 | GET | `/v2/users/favorites` | [auth-and-favorites.md](auth-and-favorites.md) |
 | PATCH | `/v2/users/favorites` | [auth-and-favorites.md](auth-and-favorites.md) |
 | GET | `/v2/users/playlists` | [video-playlists.md](video-playlists.md) |
 | GET | `/v2/users/videos` | [auth-and-favorites.md](auth-and-favorites.md) |
+| GET | `/v2/users/videos/count` | [auth-and-favorites.md](auth-and-favorites.md) |
 | GET | `/v2/users/live` | [auth-and-favorites.md](auth-and-favorites.md) |
 | POST | `/v2/search/videoSearch` | [search-and-comments.md](search-and-comments.md) |
+| POST | `/v2/search/videoSearch/count` | [search-and-comments.md](search-and-comments.md) |
 | POST | `/v2/search/commentSearch` | [search-and-comments.md](search-and-comments.md) |
+| POST | `/v2/search/commentSearch/count` | [search-and-comments.md](search-and-comments.md) |
 | GET | `/v2/search/autocomplete` | [search-and-comments.md](search-and-comments.md) |
 | POST | `/v2/search/channelSearch` | [search-and-comments.md](search-and-comments.md) |
 | GET | `/v2/playlist/:id` | [video-playlists.md](video-playlists.md) |
@@ -162,7 +171,7 @@ Generated from the current local holoapi backend on 2026-10-08. This directory d
 - Covered: every explicit registration reachable from the client API calendar/statics/v2/v3/redirect roots, plus the directly registered cluster metrics route. Framework-generated HEAD/OPTIONS and Socket.IO transport internals are not separate product contracts.
 - Not mounted: tag/rotation routes, bot routes, and commented-out v3 comment search. Their source presence does not make them available endpoints.
 - Other backend processes (image service, Discord bot, crawlers, scheduler) are outside this frontend client-API handoff. Deployment proxy prefixes, ingress restrictions, provider configuration and upstream service schemas require environment-specific verification.
-- Important current-code limitations: bulk mentions edits only the first video; favorite discovery caching can bypass JWT and cross user boundaries; empty favorite video filters can broaden results; playlist saves have inconsistent concurrency handling; several GET routes mutate state. These are documented as existing behavior, not fixed by this documentation change.
+- Important current-code limitations: bulk mentions edits only the first video; empty favorite video filters can broaden results; playlist saves have inconsistent concurrency handling; several GET routes mutate state. These are documented as existing behavior, not fixed by this documentation change.
 - The checked-in OpenAPI inventory is not a payload schema and can lag local routes (including cluster metrics). The mounted source graph is authoritative for this handoff.
 
 ## Refresh and verification

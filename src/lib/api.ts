@@ -1,6 +1,13 @@
 import { ALL_VTUBERS } from "@/lib/consts"
 import { apiRequestBudget } from "@/lib/api-rate-limit"
 import type { ChannelRequestBody } from "@/lib/channel-request"
+import type {
+  EditorTopic,
+  OpsResponse,
+  RegexTestRequest,
+  RegexTestResponse,
+  TopicWrite,
+} from "@/lib/editor/types"
 import { withMentionAdditions } from "@/lib/mention-cache"
 import type { ReportField } from "@/lib/report"
 import type { TopicPlan } from "@/lib/selection-actions/topics"
@@ -41,12 +48,20 @@ export class ApiError extends Error {
   status: number
   /** Seconds to wait before retrying, when the server said so (429). */
   retryAfter?: number
+  /** The parsed response body, for errors that carry more than a message. */
+  body?: unknown
 
-  constructor(status: number, message: string, retryAfter?: number) {
+  constructor(
+    status: number,
+    message: string,
+    retryAfter?: number,
+    body?: unknown
+  ) {
     super(message)
     this.name = "ApiError"
     this.status = status
     this.retryAfter = retryAfter
+    this.body = body
   }
 }
 
@@ -120,11 +135,33 @@ async function request<T>(
           ? data
           : undefined
     const retryAfter = Number(res.headers.get("Retry-After")) || undefined
-    throw new ApiError(res.status, detail || res.statusText, retryAfter)
+    throw new ApiError(res.status, detail || res.statusText, retryAfter, data)
   }
 
   return data as T
 }
+
+/**
+ * A route the server lacks answers 200 with an HTML page rather than 404, so
+ * the toolbox checks each response's shape before trusting it.
+ */
+async function editorRequest<T>(
+  path: string,
+  valid: (data: unknown) => boolean,
+  options: RequestOptions
+): Promise<T> {
+  const data = await request<unknown>(`${API}/editor/${path}`, {
+    ...options,
+    auth: "required",
+  })
+  if (typeof data === "string") throw new ApiError(404, "Not deployed")
+  if (!data || !valid(data))
+    throw new ApiError(502, "The server sent an unexpected response.")
+  return data as T
+}
+
+const hasResults = (data: unknown) =>
+  Array.isArray((data as OpsResponse).results)
 
 /**
  * A stream that never started stays "upcoming"/"live" in the index. Hide
@@ -555,6 +592,35 @@ export const api = {
     return (Array.isArray(res) ? res : (res.items ?? [])).map((video) =>
       withMentionAdditions(video)
     )
+  },
+
+  editor: {
+    topics: (signal?: AbortSignal) =>
+      editorRequest<EditorTopic[]>("topics", Array.isArray, { signal }),
+    saveTopic: (id: string, body: TopicWrite, signal?: AbortSignal) =>
+      editorRequest<EditorTopic>(
+        `topics/${encodeURIComponent(id)}`,
+        (data) => typeof (data as EditorTopic).id === "string",
+        { method: "PUT", body, signal }
+      ),
+    testRegex: (body: RegexTestRequest, signal?: AbortSignal) =>
+      editorRequest<RegexTestResponse>(
+        "regex/test",
+        (data) => Array.isArray((data as RegexTestResponse).rows),
+        { method: "POST", body, signal }
+      ),
+    refreshVideos: (ids: string[], signal?: AbortSignal) =>
+      editorRequest<OpsResponse>("videos/refresh", hasResults, {
+        method: "POST",
+        body: { ids },
+        signal,
+      }),
+    recrawlChannels: (ids: string[], signal?: AbortSignal) =>
+      editorRequest<OpsResponse>("channels/recrawl", hasResults, {
+        method: "POST",
+        body: { ids },
+        signal,
+      }),
   },
 
   curation: {

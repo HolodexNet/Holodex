@@ -2028,7 +2028,7 @@ channelRequest:
     not perfectly, so clippers who overcite may be removed to reduce noise.<br /><br />
     <b style='text-decoration: underline;'>Regarding AI</b>: <i>Holodex doesn't explicitly forbid AI 
     translations used in clips</i>, but will single-strike delist any clipper that produces <b>high impact mistranslation</b>, 
-    especially using machine translation. AI generated thumbnails will lead to delisting if they are distasteful. 
+    especially using machine translation. We will not accept clippers that use blatantly AI generated thumbnails. 
   DeletionRequirementText: >-
     Only channel owners can request removal. Leave a way to reach you, so we can
     confirm it's your channel.

@@ -9,8 +9,8 @@ All routes pass API access; JWT is required for PUT/DELETE. Optional JWT on lega
 | Method/path | Request | Success / errors |
 |---|---|---|
 | POST `/v2/songs/latest` | `{org?,channel_id?,video_id?,q?,offset?:0,limit?:25,paginated?:boolean}` | Song array or `{total:number|string,items:Song[]}` |
-| GET `/v2/songs/hot` | `org?`, `channel_id?` | Ranked song array; channel falls back to latest 20 if empty; cache 600 seconds |
-| GET `/v2/songs/:id` | Song ID | Song object when found; missing has no explicit 404; cache 10 seconds |
+| GET `/v2/songs/hot` | `org?`, `channel_id?` | Ranked song array; channel falls back to latest 20 if empty; cache 600 seconds, refreshed after song edits |
+| GET `/v2/songs/:id` | Song ID | Song object when found; missing has no explicit 404; cache 600 seconds, invalidated on song edits |
 | PUT `/v2/songs` | Song write below, JWT | Numeric changed count |
 | DELETE `/v2/songs` | `{id,video_id}`, JWT | Numeric deleted count |
 | GET `/v2/songs/record/:id` | Optional JWT | 200 `{"error":"Deprecated API"}` |
@@ -46,10 +46,10 @@ All paths below are prefixed `/v2/musicdex`. `JWT` is required user auth; reads 
 | GET `/discovery/org/:org` | API access | Organization | Discovery object |
 | GET `/discovery/org/:org/playlists` | API access | Required `type=sgp|ugp|radio`, `offset` | `{items:PlaylistStub[],total:number}`, up to 100 |
 | GET `/discovery/channel/:channelId` | API access | Channel ID | Discovery object |
-| GET `/discovery/favorites` | JWT (cache caveat below) | None | Personalized discovery |
-| GET `/discovery/favorites/playlists` | JWT (cache caveat below) | Required type, offset | `{items,total}`, up to 100 |
+| GET `/discovery/favorites` | JWT | None | Personalized discovery |
+| GET `/discovery/favorites/playlists` | JWT | Required type, offset | `{items,total}`, up to 100 |
 
-Discovery GETs cache for 180 seconds. Discovery object includes `version:1`, `channels`, `recommended:{playlists:[]}`, and optional `recentSingingStreams:[{video,playlist?}]`. A singing stream can be present without its generated playlist. org/channel discovery recommendations are randomized; missing sections are legitimate.
+Discovery GETs cache for 180 seconds (per user for favorites); song edits and favorites changes invalidate them. Discovery object includes `version:1`, `channels`, `recommended:{playlists:[]}`, and optional `recentSingingStreams:[{video,playlist?}]`. A singing stream can be present without its generated playlist. org/channel discovery recommendations are randomized; missing sections are legitimate.
 
 ## Data Models / DTOs
 ```typescript
@@ -98,7 +98,7 @@ No comprehensive song timestamp/name validation is performed. Mirror sensible no
 - Unlisted playlists are readable by owner or when owner is 1 (system owner); otherwise 401. Conditional 304 is checked before visibility in the controller. Do not assume If-Modified-Since is an authorization check.
 - Incremental add appends without deduplicating; remove removes matching song IDs. Both handlers send OK even if the owner-scoped update touched no rows. Confirm with read-back.
 - Likes/stars are idempotent on duplicate insert. Invalid/missing identifiers can yield 400 or assertion-generated 500. Like listing uses ascending creation order; history uses ascending timestamps and limits 50 rather than a guaranteed newest-first order.
-- Personalized discovery route cache is keyed only by URL and executes before JWT validation. A cache hit can bypass user validation and serve another user's cached discovery. Treat these two routes as blocked for reliable private integration until fixed; client-side user caches cannot repair backend isolation.
+- Personalized discovery routes validate the JWT before the cache and cache per user, so responses are never shared across accounts.
 - `All_Vtubers` is special-cased only in part of org discovery; other branches use the supplied string as a real org. Do not assume the video-query `All Vtubers` sentinel works throughout discovery.
 
 ## Integration Notes

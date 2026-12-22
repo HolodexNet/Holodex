@@ -8,12 +8,14 @@ Auth for all routes below: API access gate; no user JWT required. Common failure
 
 | Method/path | Request | Success | Errors/notes |
 |---|---|---|---|
-| GET `/v2/videos` | Filters below | `Video[]`, or `{total,items}` with truthy `paginated` | Server cache 180 seconds |
+| GET `/v2/videos` | Filters below | `Video[]`, or `{total,items}` with truthy `paginated` | Server cache up to 180 seconds, refreshed after changes (minimum age 30 seconds) |
+| GET `/v2/videos/count` | Same filters as `/v2/videos` | `{total:number}` | Cached like the list; see Counting below |
 | GET `/v3/videos` | Filters below plus `nextPage` | `{approximateTotal,items,nextPage?}` | Explicit max-age=180; no route cache |
-| GET `/v2/videos/:id` | Optional `c=1`, `lang=en` | Full video; optional `comments`, `same_source_clips` | 404 `Video id <id> not found`; cache 180 seconds |
-| GET `/v3/videos/:id` | Optional `c=1`, `lang=en` | Indexed full video; optional same additions | 404 `Video id not found`; cache 180 seconds |
-| GET `/v2/live` | Common filters; defaults below | v2 list container | 400 if supplied status includes `past`; cache 120 seconds |
-| GET `/v3/live` | v3 common filters | v3 list container | 400 on `past`; downstream failures sent with 500; cache 120 seconds |
+| GET `/v2/videos/:id` | Optional `c=1`, `lang=en` | Full video; optional `comments`, `same_source_clips` | 404 `Video id <id> not found`; cached until the video changes (180 seconds with `lang`) |
+| GET `/v3/videos/:id` | Optional `c=1`, `lang=en` | Indexed full video; optional same additions | 404 `Video id not found`; cached until the video is re-indexed (180 seconds with `lang`) |
+| GET `/v2/live` | Common filters; defaults below | v2 list container | 400 if supplied status includes `past`; cache up to 120 seconds, refreshed after status changes (minimum age 20 seconds) |
+| GET `/v2/live/count` | Same filters and defaults as `/v2/live` | `{total:number}` | 400 if `status` includes `past`; cached like the list |
+| GET `/v3/live` | v3 common filters | v3 list container | 400 on `past`; downstream failures sent with 500; cache up to 120 seconds, refreshed after re-indexing (minimum age 20 seconds) |
 
 Common list query:
 
@@ -43,6 +45,26 @@ Illustrative v3 list:
 {"approximateTotal":1,"items":[{"id":"abcdefghijk","title":"Live concert","type":"stream","status":"live","channel":{"id":"UC_example","name":"Example talent"},"available_at":1791504000000}]}
 ```
 
+## Counting
+
+The v2 SQL video lists have a matching `/count` route, so a client can fetch the total once instead of on every page. v3 and the list responses are unchanged.
+
+| List | Count |
+|---|---|
+| GET `/v2/videos` | GET `/v2/videos/count` |
+| GET `/v2/live` | GET `/v2/live/count` |
+| GET `/v2/channels/:id/videos` (also `clips`, `collabs`) | See [channels.md](channels.md) |
+| GET `/v2/users/videos` | See [auth-and-favorites.md](auth-and-favorites.md) |
+| POST `/v2/search/videoSearch`, `commentSearch` | See [search-and-comments.md](search-and-comments.md) |
+
+1. Call the count route with the same filters as the list.
+2. Page the list **without** `paginated`. It returns a plain array and runs no count query. `paginated=false` still counts, so omit the field.
+3. Fetch the count again only when filters change or the list is refreshed.
+
+- The response is `{"total":123}`, with `total` always a number. The list's own `paginated` container can return it as a string.
+- `limit`, `offset` and `paginated` do not change the total. Leave them out so all pages share one cache entry.
+- Count and list are cached separately, so they can briefly disagree after a change. Stop paging on a short or empty page rather than trusting the total.
+
 ## Data Models / DTOs
 Use `Video` and `VideoRef` from [conventions.md](conventions.md).
 
@@ -66,7 +88,7 @@ interface VideoDetail extends Video {
 - v3's uploader filter currently supplies a scalar to an indexed `terms` query, and array topic filters are not consistently supported. Treat those filter combinations as requiring integration verification/backend correction.
 
 ## Integration Notes
-Fetch the list, then detail only for selected items. Keep previous live cards visible while refreshing and distinguish missing schedules from ended streams. Poll no faster than the 120-second live route cache if expecting REST freshness. Chat/video socket updates are in [translations.md](translations.md). Re-fetch after editor mutations; immediate catalog convergence is not guaranteed.
+Fetch the list, then detail only for selected items. Keep previous live cards visible while refreshing and distinguish missing schedules from ended streams. Polling live routes faster than every 20-30 seconds returns the same cached list. Chat/video socket updates are in [translations.md](translations.md). Re-fetch after editor mutations; detail routes reflect them within a few seconds, lists after their minimum age.
 
 ## Test Scenarios
 1. Empty list and detail 404 render independently.
@@ -74,3 +96,4 @@ Fetch the list, then detail only for selected items. Keep previous live cards vi
 3. `status=past` on live returns 400.
 4. Placeholder without YouTube link does not launch an invalid YouTube player.
 5. Detail `c=1` and language-specific related clips handle absent arrays.
+6. A `/count` total matches the `paginated` total for the same filters.

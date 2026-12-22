@@ -10,6 +10,7 @@ import {
   UserCircleIcon,
   UserIcon,
   UserPlusIcon,
+  WrenchIcon,
 } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import {
@@ -24,6 +25,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useT } from "@/lib/i18n"
+import { can } from "@/lib/permissions"
 import { queryClient } from "@/lib/queries"
 import { useAuth } from "@/stores/auth"
 import { useSettings, type ThemeMode } from "@/stores/settings"
@@ -106,6 +108,12 @@ export function UserMenu() {
           <GearSixIcon />
           {t("component.mainNav.settings")}
         </DropdownMenuItem>
+        {can(user, "toolbox.access") && (
+          <DropdownMenuItem render={<Link to="/editor" />}>
+            <WrenchIcon />
+            Editor Toolbox
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem render={<Link to="/addChannel" />}>
           <UserPlusIcon />
           {t("views.about.add_my_channel")}

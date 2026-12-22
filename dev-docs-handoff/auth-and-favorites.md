@@ -20,6 +20,7 @@ Every endpoint still passes the shared API gate. `JWT` below means a required us
 | GET `/v2/users/favorites` | JWT | None | Favorite channel summaries |
 | PATCH `/v2/users/favorites` | JWT | `FavoriteOperation[]` | Updated favorite summaries |
 | GET `/v2/users/videos` | JWT | v2 video query | v2 video list container; max-age=30 |
+| GET `/v2/users/videos/count` | JWT | Same filters as `/v2/users/videos` | `{total:number}`; max-age=30. See [Counting](videos-and-live.md#counting) |
 | GET `/v2/users/live` | Optional JWT | `channels` comma-separated IDs or logged-in favorites; optional `includePlaceholder` | Cached live video array; max-age=30 |
 
 Example favorites patch:
@@ -56,7 +57,7 @@ Provider service is one of `google`, `discord`, `twitter`. Google token is an ID
 - createKey is a GET mutation. It returns a row count, not the generated key: after success, fetch `/v2/user/check` and update API access credentials. Prior key validation can remain cached for up to 10 minutes.
 - Duplicate favorite adds are ignored. Unknown operation names are ignored. Adds/removes are issued concurrently, so do not send contradictory operations for the same channel in one batch.
 - `/v2/users/live` returns 400 plain text `No "channels" included in parameters and not logged in` without channels or user. Explicit channels override favorites.
-- Empty logged-in favorite lists passed to `/v2/users/videos` do not create a channel restriction in the shared video query; the result can be a broad catalog list. Handle empty favorites in the UI before fetching.
+- Empty logged-in favorite lists passed to `/v2/users/videos` do not create a channel restriction in the shared video query; the result can be a broad catalog list. Handle empty favorites in the UI before fetching. `/v2/users/videos/count` behaves the same way.
 - The API gate's login exception references `/v2/login`, whereas registered login routes are `/v2/user/login`. Third-party OAuth entry/callback access therefore needs deployment verification; a browser navigation cannot simply attach an X-APIKEY header.
 
 ## Integration Notes

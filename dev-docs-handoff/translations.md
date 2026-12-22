@@ -9,10 +9,10 @@ Every HTTP route passes the API gate. `identity` means optional valid JWT, falli
 | Method/path | Auth | Request | Success/errors |
 |---|---|---|---|
 | GET `/v2/videos/:id/chats` | API access | Query below | Chat rows ascending; cache 30 seconds |
-| POST `/v2/videos/:id/chats` | identity | `?lang=en`; message payload below | `{res:number,id:string}` |
+| POST `/v2/videos/:id/chats` | identity | `?lang=en`; message payload below | `{res:number,id:string}`; `res` is 1 when the line was written, 0 when it merged into an existing row (whose `id` is returned) |
 | POST `/v2/videos/:id/chatsBulk` | identity | `?lang=en`; message array | Array of insertion results; partial writes possible |
-| PUT `/v2/videos/:id/chats` | identity | `?lang=en`; `{id,timestamp,message,duration?}` | Updated row array |
-| DELETE `/v2/videos/:id/chats` | identity | `?cid=<messageId>` | Deleted row array |
+| PUT `/v2/videos/:id/chats` | identity | `?lang=<row's lang>` (defaults to `en`); `{id,timestamp,message,duration?}` | Number of rows updated; 0 (still HTTP 200) when the row is missing or not yours |
+| DELETE `/v2/videos/:id/chats` | identity | `?cid=<messageId>` | Number of rows deleted; 0 (still HTTP 200) when the row is missing or not yours to delete |
 | POST `/v2/videos/:id/scripteditor/log` | identity | `?lang=en`; transaction array | Result array, or `{type:"Err",res:...}` at 200 |
 | PUT `/v3/videos/:id/script` | JWT | `ScriptUpload` below | `{success,updatedCount,insertedCount,errors:[]}` |
 | GET `/v2/tlutil` | JWT effectively required | `limit=20,offset=0,video_id?` | `[{video_id,custom_video_id,title,lang,entry_count}]` |
@@ -58,7 +58,9 @@ Transaction entries are `{type:"Add",data:{tempid,name,timestamp,message,duratio
 Translation languages: `ja,ko,zh,es,ru,en,id,tl,tc`. Submission source is `user` or `MChad`; youtube is forbidden. Name must be nonempty. Non-broadcast transaction-log Add requires timestamp >1262307600000 and <now+12 hours. Broadcast submission can infer missing timestamp as server time. High-security streams require approved creator IDs.
 
 ## Business Logic & Edge Cases
-v2 submissions deduplicate nearby YouTube/user translations by normalized text and timestamp proximity. PUT/DELETE ordinary users act on their own translations; editor/admin can override, while owner/moderator/verified messages are protected. Most v2 write failures are caught and sent as 500 plain text. Bulk/transaction entries execute concurrently and are not all-or-nothing; transaction failures can return an error object at HTTP 200.
+v2 submissions to catalog videos deduplicate translations in the same lang within ±5 seconds whose text matches after the language prefix (`[EN] `, `en: `), whitespace and punctuation are removed. A user submission that matches its own earlier line (a retry) returns that line's id without writing. One that matches a YouTube chat copy takes that row over: the row keeps its id but gets the user's name, text, timestamp, source and creator, so a line forked to both TLDex and YouTube chat is stored once, as the user's. A user submission never merges into another translator's line. Custom rooms skip deduplication, so retries there create duplicates. Edits are not broadcast to live viewers.
+
+PUT edits only the caller's own `user` translation rows, for every role. DELETE: users delete their own translation lines, editors any translation line, admins any row (including owner/moderator/vtuber messages). Script-editor Delete transactions follow the same rules. Most v2 write failures are caught and sent as 500 plain text. Bulk/transaction entries execute concurrently and are not all-or-nothing; transaction failures can return an error object at HTTP 200.
 
 v3 upload upserts client IDs, restricts existing updates to editable translation rows, and records per-message errors. HTTP 200 can mean `success:false`; inspect errors/counts and retain unsaved messages. Database errors inside the transaction may still cause a whole-request failure. This upload does not broadcast each message through the live chat emitter.
 
