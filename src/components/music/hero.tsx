@@ -117,7 +117,7 @@ export function MusicHero({
     ) ||
     picks.find((playlist) => playlist.id.startsWith(":weekly")) ||
     picks[0]
-  const formatted = featured ? formatMusicPlaylist(featured, english) : null
+  const formatted = featured ? formatMusicPlaylist(t, featured, english) : null
   const covers = featured
     ? [
         featured,
@@ -195,7 +195,7 @@ export function MusicHero({
         />
         {covers.length ? (
           covers.map((playlist, index) => {
-            const cover = formatMusicPlaylist(playlist, english)
+            const cover = formatMusicPlaylist(t, playlist, english)
             return (
               <Link
                 to={cover.href}

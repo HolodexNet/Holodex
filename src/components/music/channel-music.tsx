@@ -275,7 +275,7 @@ function ChannelMusicOverview({ channel }: { channel: Channel }) {
               count={streams.length}
             >
               {streams.map(({ video, playlist }) => {
-                const formatted = formatMusicPlaylist(playlist!, english)
+                const formatted = formatMusicPlaylist(t, playlist!, english)
                 const performed = date(video.available_at ?? video.published_at)
                 const count = playlist!.content!.length
                 return (

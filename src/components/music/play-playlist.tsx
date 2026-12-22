@@ -32,7 +32,7 @@ export function PlayPlaylistButton({
   const playing = useMusicPlayer(
     (s) => s.source?.id === playlist.id && s.playing
   )
-  const formatted = formatMusicPlaylist(playlist, english)
+  const formatted = formatMusicPlaylist(t, playlist, english)
   const playLabel = playing
     ? t("musicdex.common.pauseLabel", { title: formatted.title })
     : t("musicdex.common.playLabel", { title: formatted.title })

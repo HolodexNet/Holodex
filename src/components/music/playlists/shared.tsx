@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
-import { useT } from "@/lib/i18n"
+import { useT, type Translator } from "@/lib/i18n"
 import { musicApi } from "@/lib/musicdex/api"
 import type { PlaylistStub, Song } from "@/lib/musicdex/types"
 import { formatMusicPlaylist } from "@/lib/musicdex/format"
@@ -38,14 +38,15 @@ export function useMusicInvalidation() {
   return () => client.invalidateQueries({ queryKey: ["musicdex"] })
 }
 
-export function playlistHref(playlist: PlaylistStub) {
-  return formatMusicPlaylist(playlist).href
+export function playlistHref(t: Translator["t"], playlist: PlaylistStub) {
+  return formatMusicPlaylist(t, playlist).href
 }
 
 export function playlistTitle(
+  t: Translator["t"],
   playlist: PlaylistStub & { description?: string | null }
 ) {
-  return formatMusicPlaylist(playlist).title
+  return formatMusicPlaylist(t, playlist).title
 }
 
 export function AddSongToPlaylist({ song }: { song: Song }) {
@@ -127,7 +128,7 @@ export function AddSongToPlaylist({ song }: { song: Song }) {
                 disabled={add.isPending}
                 onClick={() => add.mutate(p.id)}
               >
-                {playlistTitle(p)}
+                {playlistTitle(t, p)}
               </DropdownMenuItem>
             ))
           )}

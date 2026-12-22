@@ -77,12 +77,12 @@ function LibraryMenu({
                   key={item.id}
                   render={
                     <Link
-                      to={playlistHref(item)}
+                      to={playlistHref(t, item)}
                       onClick={() => setOpenMobile(false)}
                     />
                   }
                 >
-                  {playlistTitle(item)}
+                  {playlistTitle(t, item)}
                 </DropdownMenuItem>
               ))
             )}
@@ -187,7 +187,11 @@ export function MusicSidebar() {
                     {nav.map(({ to, label, icon }) => (
                       <DropdownMenuItem
                         key={to}
-                        className={isActive(to) ? "bg-accent text-accent-foreground cursor-pointer" : 'cursor-pointer'}
+                        className={
+                          isActive(to)
+                            ? "cursor-pointer bg-accent text-accent-foreground"
+                            : "cursor-pointer"
+                        }
                         render={
                           <Link to={to} onClick={() => setOpenMobile(false)} />
                         }

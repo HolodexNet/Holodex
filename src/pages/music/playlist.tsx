@@ -85,19 +85,13 @@ function PlaylistEditor({
         session.userId !== undefined &&
         useAuth.getState().jwt === session.jwt &&
         useAuth.getState().user?.id === session.userId
-      if (!sameSession())
-        throw new Error(t("musicdex.playlist.sessionChanged"))
+      if (!sameSession()) throw new Error(t("musicdex.playlist.sessionChanged"))
       const current = await musicApi.playlist(playlist.id)
-      if (!sameSession())
-        throw new Error(t("musicdex.playlist.sessionChanged"))
+      if (!sameSession()) throw new Error(t("musicdex.playlist.sessionChanged"))
       if (playlistSnapshot(current) !== baseline)
-        throw new Error(
-          t("musicdex.playlist.changedSinceEdit")
-        )
+        throw new Error(t("musicdex.playlist.changedSinceEdit"))
       if (String(current.owner) !== String(session.userId))
-        throw new Error(
-          t("musicdex.playlist.notOwner")
-        )
+        throw new Error(t("musicdex.playlist.notOwner"))
       const ids = songs.map((song) => song.id)
       await musicApi.writePlaylist({
         id: playlist.id,
@@ -109,18 +103,14 @@ function PlaylistEditor({
         content: ids,
         updated_at: current.updated_at,
       })
-      if (!sameSession())
-        throw new Error(t("musicdex.playlist.sessionChanged"))
+      if (!sameSession()) throw new Error(t("musicdex.playlist.sessionChanged"))
       let saved: Playlist
       try {
         saved = await musicApi.playlist(playlist.id)
       } catch {
-        throw new Error(
-          t("musicdex.playlist.saveUnconfirmed")
-        )
+        throw new Error(t("musicdex.playlist.saveUnconfirmed"))
       }
-      if (!sameSession())
-        throw new Error(t("musicdex.playlist.sessionChanged"))
+      if (!sameSession()) throw new Error(t("musicdex.playlist.sessionChanged"))
       if (
         saved.title !== title.trim() ||
         (saved.description ?? "") !== description ||
@@ -128,9 +118,7 @@ function PlaylistEditor({
         JSON.stringify((saved.content ?? []).map((song) => song.id)) !==
           JSON.stringify(ids)
       ) {
-        throw new Error(
-          t("musicdex.playlist.serverMismatch")
-        )
+        throw new Error(t("musicdex.playlist.serverMismatch"))
       }
     },
     onSuccess: async () => {
@@ -198,11 +186,12 @@ function PlaylistEditor({
         </div>
         {save.isError && (
           <p role="alert" className="text-sm text-destructive">
-            {save.error.message ||
-              t("musicdex.playlist.saveFailed")}
+            {save.error.message || t("musicdex.playlist.saveFailed")}
           </p>
         )}
-        <h2 className="text-lg font-semibold">{t("musicdex.playlist.songs")}</h2>
+        <h2 className="text-lg font-semibold">
+          {t("musicdex.playlist.songs")}
+        </h2>
         {!songs.length ? (
           <p className="text-muted-foreground">
             {t("musicdex.playlist.noSongsEditor")}
@@ -296,7 +285,7 @@ export function MusicPlaylistDetail({ radio = false }: { radio?: boolean }) {
   })
   useDocumentTitle(
     query.data
-      ? playlistTitle(query.data)
+      ? playlistTitle(t, query.data)
       : radio
         ? t("musicdex.radio.documentTitle")
         : t("musicdex.playlist.documentTitle")
@@ -350,7 +339,7 @@ export function MusicPlaylistDetail({ radio = false }: { radio?: boolean }) {
       </div>
     )
   const playlist = query.data
-  const formatted = formatMusicPlaylist(playlist, english)
+  const formatted = formatMusicPlaylist(t, playlist, english)
   const title = formatted.title
   const songs = playlist.content ?? []
   const owner =
@@ -504,7 +493,9 @@ export function MusicPlaylistDetail({ radio = false }: { radio?: boolean }) {
                   </DialogTrigger>
                   <DialogContent>
                     <DialogHeader>
-                      <DialogTitle>{t("musicdex.playlist.deleteTitle")}</DialogTitle>
+                      <DialogTitle>
+                        {t("musicdex.playlist.deleteTitle")}
+                      </DialogTitle>
                       <DialogDescription>
                         {t("musicdex.playlist.deleteDescription", { title })}
                       </DialogDescription>

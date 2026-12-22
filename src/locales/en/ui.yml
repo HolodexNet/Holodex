@@ -43,10 +43,6 @@ channelPages:
 component:
   apiError:
     title: Gomenasorry!
-    textBeforeTwitter: 'There was an error retrieving content, please check twitter '
-    textAfterTwitter: ' or report an error through the'
-    aboutPage: About page
-    afterAboutPageHyperlink: .
     generic: The content could not be loaded. Check your connection and try again.
     rateLimited: Too many requests at once. Give it a moment, then try again.
     retry: Try again
@@ -193,15 +189,6 @@ component:
   orgMusic:
     monthlyTopForOrg: Monthly Top Plays for {0}
     weeklyTopForOrg: Weekly Top Plays for {0}
-  installPrompt:
-    title: Install Holodex
-    callToAction: Watching videos on Holodex works best when added to home screen
-    notNowBtn: Not Now
-    installBtn: Install
-    iOS:
-      popup: Install Holodex on iOS
-      afterExportIcon: then 'Add to Home Screen
-      beforeExportIcon: Tap
   media:
     remove: Remove
   comment:
@@ -249,20 +236,6 @@ component:
       - Incorrect video topic
       - Incorrect channel mentions
       - This {0} does not belong to {1}
-  thirdpartycookie:
-    explanation: >-
-      Because of how your internet browser works, some browsers with strict
-      <b>Third Party Cookie</b> policies, or those blocking
-      <kbd>YouTube.com</kbd> cookies may find it difficult to log into / use
-      Youtube chat. <br /><br /> You can fix this by whitelisting
-      <kbd>Youtube.com</kbd> in Third Party Cookie blockers, or decreasing your
-      cookie security / privacy level for <kbd>Holodex.net</kbd>. <br /><br />
-      We included some websites that provide more information on how to do this.
-    dialogTitle: Using Youtube Chat on Holodex
-    alertText: >-
-      Your browser privacy setting is making it impossible to log-in to Youtube
-      chat. Click here for more info
-    neverShowAgain: Never Show Alert Again
   playlist:
     menu:
       export-playlist: Export Playlist
@@ -340,18 +313,6 @@ views:
     exportYtPlaylist: Youtube Playlist
     exportCsv: CSV File
     selectionSelect50: Select 50
-    exportYTExplanation: >-
-      The youtube playlist created by this feature is <b>unlisted</b> and may be
-      deleted by Youtube. <br /> Because Youtube's feature incompleteness, you
-      need to do the following to save the <b>unlisted</b> Youtube playlist to
-      your account.
-    exportYTHeading: Saving Youtube Playlist Instructions
-    exportYTInstructions: >-
-      <b class="red--text">Step 1</b>: Play the youtube playlist, and change the
-      player UI into mini-player. <br /><br /> <b class="red--text">Step 2</b>:
-      Pick any video and add it to the Queue. <br /><br /> <b
-      class="red--text">Step 3</b>: The Playlist is now save-able. Click save to
-      save it.
     sort:
       dateaddedEarliestFirst: Date Added to Library, earliest first
       dateaddedLatestFirst: Date Added to Library, latest first
@@ -630,10 +591,6 @@ views:
     sources:
       title: Sources/Clips (in development)
   login:
-    apikeyMsg: >-
-      You can use API key to query Holodex API programmatically. Only one key
-      per account. After getting a new key, the old key will expire within 0-24
-      hours.
     apikeyNew: Get new API Key
     failed: Login failed. Please try again.
     ownedYtChannel: Owned Youtube Channel
@@ -649,10 +606,6 @@ views:
       - Login with Google
       - Login with Discord
       - Login with Twitter
-    twitterMsg:
-      - Due to Twitter API policy change, Twitter Login is likely to no longer work after Feb 9th.
-      - You are only using Twitter Login at the moment. We strongly recommend linking a different login method now to prevent lockout. (on different devices or after a browser wipe).
-      - If you are failing to log into Holodex user via Twitter account (and have not bound any other login methods), please contact us on Twitter DMs or Discord for support.
     username: Username
     usernameBtn:
       - Change
@@ -833,7 +786,6 @@ views:
         Have a cool layout to share? Use the share button and let us know on our
         <a href="https://discord.gg/jctkgHBt4b">Discord server</a>!
       custom: My Layouts
-      toggleAutoLayout: Toggle use layout in auto
       remove: Delete
       desktop: Desktop
       mobile: Mobile

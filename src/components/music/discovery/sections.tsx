@@ -49,9 +49,9 @@ export function MusicPlaylistCard({
   playlist: PlaylistStub
   className?: string
 }) {
-  useT() // formatMusicPlaylist translates through getT(); re-render on language change
+  const { t } = useT()
   const english = useSettings((s) => s.useEnglishName)
-  const formatted = formatMusicPlaylist(playlist, english)
+  const formatted = formatMusicPlaylist(t, playlist, english)
   return (
     <article
       className={cn(
@@ -290,7 +290,7 @@ export function DiscoverySections({
                 </div>
               ))}
             {streams.map(({ video, playlist }) => {
-              const formatted = formatMusicPlaylist(playlist!, english)
+              const formatted = formatMusicPlaylist(t, playlist!, english)
               return (
                 <article
                   className="group w-[min(340px,80%)] shrink-0 snap-start"

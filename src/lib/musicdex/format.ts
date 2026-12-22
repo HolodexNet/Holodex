@@ -1,16 +1,16 @@
 import { ALL_VTUBERS } from "../consts.ts"
-import { getT } from "../i18n"
-import type { Playlist, PlaylistStub } from "./types"
+import type { Translator } from "../i18n.ts"
+import type { Playlist, PlaylistStub } from "./types.ts"
 
 /**
  * Musicdex generated playlist IDs carry their display context in the ID and description.
- * Labels come from getT(), so callers must subscribe with useT() to re-render on language change.
+ * Takes `t` from the caller, which keeps this loadable without the i18n store.
  */
 export function formatMusicPlaylist(
+  t: Translator["t"],
   playlist: PlaylistStub | Playlist,
   preferEnglish = true
 ) {
-  const { t } = getT()
   const [type, raw = ""] = playlist.id.split(/[[\]]/)
   const params = new URLSearchParams(raw.replace(/,/g, "&"))
   let data: {
