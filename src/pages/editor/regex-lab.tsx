@@ -491,7 +491,7 @@ export default function RegexLab() {
 
       {!run ? (
         <EmptyNote>
-          Write a pattern and run it to see which videos it matches
+          Use example titles or run against real videos. Hit Run to see which videos it matches
           {topic ? ` and whether ${topic} would win them` : ""}.
         </EmptyNote>
       ) : results.isError && !results.data ? (
