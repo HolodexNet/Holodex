@@ -139,6 +139,8 @@ component:
       all: All
   search:
     searchLabel: Search
+    searchType: Search type
+    searchVideos: Search videos
     placeholder: Search videos, channels, topics
     removeFilter: Remove {0}
     clearAll: Clear all

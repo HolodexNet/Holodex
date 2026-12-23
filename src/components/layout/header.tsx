@@ -34,22 +34,24 @@ function SearchControl({
   autoFocus?: boolean
   onCommit?: () => void
 }) {
+  const { t } = useT()
   return (
     <div className="flex min-w-0 flex-1 items-center gap-1">
       <div
         role="group"
-        aria-label="Search type"
-        className="flex shrink-0 gap-0.5 rounded-2xl border border-input bg-background/60 p-0.5"
+        aria-label={t("component.search.searchType")}
+        className="flex shrink-0 gap-0.5 rounded-2xl bg-muted p-0.5"
       >
         <Button
           variant={music ? "ghost" : "secondary"}
           size="icon-sm"
+          nativeButton={false}
           render={
             <Link
               to="/search"
-              aria-label="Video"
-              title="Video"
-              aria-current={!music ? "page" : undefined}
+              aria-label={t("component.search.searchVideos")}
+              title={t("component.search.searchVideos")}
+              aria-current={!music || undefined}
               onClick={onCommit}
             />
           }
@@ -59,12 +61,13 @@ function SearchControl({
         <Button
           variant={music ? "secondary" : "ghost"}
           size="icon-sm"
+          nativeButton={false}
           render={
             <Link
               to="/music/search"
-              aria-label="Music"
-              title="Music"
-              aria-current={music ? "page" : undefined}
+              aria-label={t("musicdex.sidebar.searchMusic")}
+              title={t("musicdex.sidebar.searchMusic")}
+              aria-current={music || undefined}
               onClick={onCommit}
             />
           }
