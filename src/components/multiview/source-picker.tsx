@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { cn } from "cn"
 
 import {
   CaretDownIcon,
@@ -16,6 +17,7 @@ import {
 } from "@/components/ui/popover"
 import { ALL_VTUBERS } from "@/lib/consts"
 import { useT } from "@/lib/i18n"
+import { useOrgs } from "@/lib/queries"
 import type { Org } from "@/lib/types"
 import { useOrgStore } from "@/stores/org"
 import { ToolbarTip } from "./toolbar-tip"
@@ -23,6 +25,12 @@ import type { VideoSourceChoice } from "./use-source-videos"
 
 const rowClass =
   "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm outline-none hover:bg-muted focus-visible:bg-muted data-[active=true]:bg-muted"
+
+/** Stored selections can lack an icon, so look them up in the feed. */
+function useResolveOrg() {
+  const orgs = useOrgs()
+  return (org: Org) => orgs.data?.find((o) => o.name === org.name) ?? org
+}
 
 /** The fixed choices and starred organizations; used inline and in a popover. */
 export function SourceList({
@@ -38,6 +46,7 @@ export function SourceList({
   const starred = useOrgStore((s) => s.orgFavorites)
   const setCurrentOrg = useOrgStore((s) => s.setCurrentOrg)
   const [dialogOpen, setDialogOpen] = useState(false)
+  const resolveOrg = useResolveOrg()
 
   const pickOrg = (org: Org) => {
     setCurrentOrg(org)
@@ -87,6 +96,7 @@ export function SourceList({
       <div className="my-1 h-px bg-border" />
       {starred
         .filter((org) => org.name !== ALL_VTUBERS)
+        .map(resolveOrg)
         .map((org) => (
           <button
             key={org.name}
@@ -126,7 +136,7 @@ export function sourceLabel(
     case "playlist":
       return t("component.mainNav.playlist")
     case "org":
-      return source.org.short || source.org.name
+      return source.org.name
     case "url":
       return "URL"
   }
@@ -144,6 +154,7 @@ export function SourcePicker({
   const [open, setOpen] = useState(false)
   const label = t("views.multiview.tips.videoSource")
   const current = sourceLabel(value, t)
+  const resolveOrg = useResolveOrg()
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <ToolbarTip
@@ -156,13 +167,19 @@ export function SourcePicker({
               <Button
                 variant="outline"
                 size="sm"
-                className="max-w-36 shrink-0"
+                className={cn(
+                  "max-w-48 shrink-0",
+                  value.kind === "org" && "gap-1.5 pl-1.5"
+                )}
                 aria-label={`${label}: ${current}`}
               />
             }
           />
         }
       >
+        {value.kind === "org" && (
+          <OrgIcon org={resolveOrg(value.org)} className="size-5" />
+        )}
         {value.kind === "url" &&
           (value.provider === "twitch" ? (
             <LogoTwitchIcon data-icon="inline-start" />
