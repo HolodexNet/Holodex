@@ -32,6 +32,7 @@ export { CopyIcon } from "./copy-icon";
 export { CornersInIcon } from "./corners-in-icon";
 export { CornersOutIcon } from "./corners-out-icon";
 export { CrosshairSimpleIcon } from "./crosshair-simple-icon";
+export { DotsThreeIcon } from "./dots-three-icon";
 export { DotsThreeVerticalIcon } from "./dots-three-vertical-icon";
 export { EarIcon } from "./ear-icon";
 export { EraserIcon } from "./eraser-icon";

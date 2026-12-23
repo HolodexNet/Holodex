@@ -76,8 +76,8 @@ component:
     loading: Loading organizations…
     manage: Manage organizations
     change: Change organization (currently {0})
-    hint: Star the organizations you follow to keep them in the quick switcher.
-    star: Star {0}
+    hint: Pick orgs to always show in the sidebar
+    show: Show {0} in the sidebar
     moveUp: Move {0} up
     moveDown: Move {0} down
     noMatch: No organization matches.

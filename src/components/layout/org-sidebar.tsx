@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Link, useLocation, useNavigate } from "react-router"
 
-import { StarIcon } from "@/components/icons"
+import { DotsThreeIcon } from "@/components/icons"
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -49,7 +49,7 @@ export function OrgSidebar() {
       <SidebarHeader>
         <OrgSelector sidebar onSelect={select} />
       </SidebarHeader>
-      <SidebarGroup className="pt-2">
+      <SidebarGroup className="pt-0">
         <SidebarGroupContent>
           <SidebarMenu>
             {favorites.map((favorite) => {
@@ -88,21 +88,17 @@ export function OrgSidebar() {
               <SidebarMenuButton
                 size="sm"
                 tooltip={t("component.orgSelector.manage")}
-                className="mt-1 text-muted-foreground"
+                className="h-6 py-0 text-[11px] text-muted-foreground/70"
                 onClick={() => setManageOpen(true)}
               >
-                <StarIcon />
+                <DotsThreeIcon />
                 <span>{t("component.orgSelector.manage")}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarGroupContent>
       </SidebarGroup>
-      <OrgDialog
-        open={manageOpen}
-        onOpenChange={setManageOpen}
-        onSelect={select}
-      />
+      <OrgDialog open={manageOpen} onOpenChange={setManageOpen} />
     </>
   )
 }

@@ -7,10 +7,9 @@ import {
   CaretDownIcon,
   GlobeIcon,
   MagnifyingGlassIcon,
-  StarFillIcon,
-  StarIcon,
 } from "@/components/icons"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import {
   Dialog,
   DialogContent,
@@ -86,7 +85,7 @@ export function OrgIcon({
 }
 
 /**
- * Search the full organization directory, with starred organizations first.
+ * Search the full organization directory, with checked organizations first.
  * Resolve stored selections against the feed so existing preferences get icons.
  */
 export function OrgSelector({
@@ -128,11 +127,11 @@ export function OrgSelector({
               aria-label={t("component.orgSelector.change", [currentOrg.name])}
               title={t("component.orgSelector.change", [currentOrg.name])}
               className={cn(
-                "group flex h-9 min-w-0 items-center rounded-lg border border-border bg-background/40 text-sm font-medium outline-none hover:bg-foreground/5 focus-ring aria-expanded:bg-foreground/5",
+                "group flex h-9 min-w-0 items-center rounded-lg border border-border bg-background/40 text-sm font-medium focus-ring outline-none hover:bg-foreground/5 aria-expanded:bg-foreground/5",
                 // In the sidebar, match menu rows: 24px icon column at the
                 // same inset (pl-4 minus the 1px border) and gap-3.
                 sidebar
-                  ? "w-full gap-3 pr-3 pl-[15px] group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"
+                  ? "w-full gap-3 pr-3 pl-3.75 group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"
                   : "max-w-44 gap-2 px-3"
               )}
             />
@@ -223,15 +222,12 @@ export function OrgSelector({
         </PopoverContent>
       </Popover>
 
-      <OrgDialog
-        open={dialogOpen}
-        onOpenChange={setDialogOpen}
-        onSelect={onSelect}
-      />
+      <OrgDialog open={dialogOpen} onOpenChange={setDialogOpen} />
     </>
   )
 }
 
+/** Picks an organization when given `onSelect`, else ticks sidebar ones. */
 export function OrgDialog({
   open,
   onOpenChange,
@@ -245,12 +241,11 @@ export function OrgDialog({
   const orgs = useOrgs()
   const currentOrg = useOrgStore((s) => s.currentOrg)
   const favorites = useOrgStore((s) => s.orgFavorites)
-  const setCurrentOrg = useOrgStore((s) => s.setCurrentOrg)
   const toggleFavorite = useOrgStore((s) => s.toggleFavorite)
   const moveFavorite = useOrgStore((s) => s.moveFavorite)
   const [search, setSearch] = useState("")
 
-  // Starred organizations first, in the viewer's order; then everything else
+  // Checked organizations first, in the viewer's order; then everything else
   // in the directory's own order (largest first).
   const sorted = useMemo(() => {
     const all = [ALL_ORG, ...(orgs.data ?? [])]
@@ -270,7 +265,8 @@ export function OrgDialog({
   }, [orgs.data, favorites, search])
 
   const pick = (org: Org) => {
-    ;(onSelect ?? setCurrentOrg)({ ...org, short: orgShortName(org) })
+    if (!onSelect) return toggleFavorite(org)
+    onSelect({ ...org, short: orgShortName(org) })
     onOpenChange(false)
     setSearch("")
   }
@@ -280,9 +276,11 @@ export function OrgDialog({
       <DialogContent className="flex max-h-[min(44rem,calc(100svh-2rem))] flex-col gap-4 p-4 sm:max-w-lg sm:p-5">
         <DialogHeader className="px-1">
           <DialogTitle>{t("views.channels.sortOptions.org")}</DialogTitle>
-          <DialogDescription>
-            {t("component.orgSelector.hint")}
-          </DialogDescription>
+          {!onSelect && (
+            <DialogDescription>
+              {t("component.orgSelector.hint")}
+            </DialogDescription>
+          )}
         </DialogHeader>
         <InputGroup>
           <InputGroupAddon>
@@ -305,25 +303,23 @@ export function OrgDialog({
                 key={org.name}
                 className={cn(
                   "group/org flex items-center gap-1 rounded-xl pr-1 hover:bg-accent",
-                  org.name === currentOrg.name && "bg-accent"
+                  onSelect && org.name === currentOrg.name && "bg-accent"
                 )}
               >
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-pressed={starred}
-                  aria-label={t("component.orgSelector.star", [org.name])}
-                  className={cn(
-                    "hover:bg-transparent",
-                    starred ? "text-amber-400" : "text-muted-foreground/60"
-                  )}
-                  onClick={() => toggleFavorite(org)}
-                >
-                  {starred ? <StarFillIcon /> : <StarIcon />}
-                </Button>
+                {!onSelect && (
+                  <Checkbox
+                    checked={starred}
+                    aria-label={t("component.orgSelector.show", [org.name])}
+                    className="mx-2"
+                    onCheckedChange={() => toggleFavorite(org)}
+                  />
+                )}
                 <button
                   type="button"
-                  className="flex min-w-0 flex-1 items-center gap-3 py-1.5 text-left text-sm outline-none focus-visible:underline"
+                  className={cn(
+                    "flex min-w-0 flex-1 items-center gap-3 py-1.5 text-left text-sm outline-none focus-visible:underline",
+                    onSelect && "pl-2"
+                  )}
                   onClick={() => pick(org)}
                 >
                   <OrgIcon org={org} />
@@ -336,7 +332,7 @@ export function OrgDialog({
                     )}
                   </span>
                 </button>
-                {starred && !search && (
+                {!onSelect && starred && !search && (
                   <>
                     <Button
                       variant="ghost"
