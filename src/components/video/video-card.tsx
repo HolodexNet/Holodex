@@ -5,11 +5,6 @@ import { cn } from "cn"
 import { ChannelAvatar } from "@/components/common/channel-avatar"
 import { useSelectableVideo } from "@/components/selection/use-selectable-video"
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
-import {
   BroadcastIcon,
   CalendarBlankIcon,
   ChatbubblesIcon,
@@ -19,14 +14,9 @@ import {
   LogoYoutubeIcon,
   MusicNotesFillIcon,
 } from "@/components/icons"
-import { useNowMinutes, useNowSeconds } from "@/hooks/use-now"
+import { useNowSeconds } from "@/hooks/use-now"
 import { useT } from "@/lib/i18n"
-import {
-  formatCount,
-  formatDistance,
-  formatDuration,
-  formatAbsoluteInTimeZones,
-} from "@/lib/time"
+import { formatCount, formatDuration } from "@/lib/time"
 import type { ChannelSummary, Video } from "@/lib/types"
 import {
   channelName,
@@ -40,6 +30,7 @@ import { isVideoPlaceholder, videoSource } from "@/lib/video-source"
 import { useSettings } from "@/stores/settings"
 import { PlaceholderDialog } from "./placeholder-dialog"
 import { VideoMenu } from "./video-menu"
+import { VideoTime } from "./video-time"
 import { Badge } from "@/components/ui/badge"
 
 export type VideoCardVariant = "grid" | "list" | "dense"
@@ -284,13 +275,10 @@ function VideoCardImpl({
   embedded = false,
   children,
 }: VideoCardProps) {
-  const translator = useT()
-  const { t, tc, lang } = translator
-  const now = useNowMinutes()
+  const { t, tc, lang } = useT()
   const preferEnglish = useSettings((s) => s.useEnglishName)
   const redirectMode = useSettings((s) => s.redirectMode)
   const hideThumbnail = useSettings((s) => s.hideThumbnail)
-  const timestampTimeZones = useSettings((s) => s.timestampTimeZones)
   const [placeholderOpen, setPlaceholderOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const rightClicked = useRef(false)
@@ -338,18 +326,6 @@ function VideoCardImpl({
             rel: "noopener noreferrer",
           }
         : null
-
-  const time =
-    video.status === "upcoming"
-      ? formatDistance(
-          video.start_scheduled ?? video.available_at,
-          translator,
-          now,
-          { future: true }
-        )
-      : isLive
-        ? t("component.videoCard.liveNow")
-        : formatDistance(video.available_at, translator, now)
 
   const clips = clipCount(video)
   const viewers = video.live_viewers ?? 0
@@ -456,47 +432,7 @@ function VideoCardImpl({
 
   const timeLine = (
     <span className="truncate">
-      {video.available_at ? (
-        <Tooltip>
-          <TooltipTrigger
-            render={
-              <time
-                dateTime={new Date(video.available_at).toISOString()}
-                tabIndex={0}
-                className={cn(
-                  "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-                  isLive && "font-medium text-live"
-                )}
-              >
-                {time}
-              </time>
-            }
-          />
-          <TooltipContent
-            side="top"
-            align="start"
-            sideOffset={8}
-            className="block max-w-[min(20rem,calc(100vw-1rem))] rounded-xl border border-border bg-popover px-3.5 py-1 text-left font-normal whitespace-normal text-popover-foreground shadow-lg *:aria-hidden:bg-popover"
-          >
-            <div className="divide-y divide-border">
-              {formatAbsoluteInTimeZones(
-                video.available_at,
-                lang,
-                timestampTimeZones
-              ).map(({ timeZone, value }) => (
-                <p
-                  key={timeZone}
-                  className="py-2 text-[13px] leading-snug font-medium wrap-break-word tabular-nums"
-                >
-                  {value}
-                </p>
-              ))}
-            </div>
-          </TooltipContent>
-        </Tooltip>
-      ) : (
-        <time className={cn(isLive && "font-medium text-live")}>{time}</time>
-      )}
+      <VideoTime video={video} />
       {detail && <> • {detail}</>}
     </span>
   )

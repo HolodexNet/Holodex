@@ -1,4 +1,8 @@
+import { useRef, useState } from "react"
+import { cn } from "cn"
+
 import { ChannelAvatar } from "@/components/common/channel-avatar"
+import { ImageLightbox } from "@/components/common/image-lightbox"
 import { ArrowSquareOutIcon, LogoYoutubeIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import {
@@ -10,10 +14,10 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { useT } from "@/lib/i18n"
-import { formatAbsolute } from "@/lib/time"
 import type { Video } from "@/lib/types"
-import { channelName, videoTitle } from "@/lib/video"
+import { channelName, proxiedThumbnail, videoTitle } from "@/lib/video"
 import { useSettings } from "@/stores/settings"
+import { VideoTime } from "./video-time"
 
 interface Credits {
   discord?: { user?: string; link?: string }
@@ -35,9 +39,15 @@ export function PlaceholderDialog({
   open: boolean
   onOpenChange: (open: boolean) => void
 }) {
-  const { t, lang } = useT()
+  const { t } = useT()
   const preferEnglish = useSettings((s) => s.useEnglishName)
   const credits = (video as Video & { credits?: Credits }).credits
+  const title = useRef<HTMLHeadingElement>(null)
+  const [imageFailed, setImageFailed] = useState(false)
+  const image =
+    video.thumbnail && !imageFailed
+      ? proxiedThumbnail(video.thumbnail, "maxres")
+      : null
   const scheduled = video.placeholderType === "scheduled-yt-stream"
 
   const creditLines = [
@@ -61,15 +71,37 @@ export function PlaceholderDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent
+        // Not the timestamp: focusing it would open its tooltip.
+        initialFocus={title}
+        // Or the card behind opens its own menu instead of the browser's.
+        onContextMenu={(event) => event.stopPropagation()}
+        className={cn(
+          "max-h-[calc(100dvh-2rem)] grid-cols-[minmax(0,1fr)] overflow-y-auto",
+          image ? "sm:max-w-3xl" : "sm:max-w-lg"
+        )}
+      >
         <DialogHeader>
-          <DialogTitle className="pr-8 leading-snug">
+          <DialogTitle
+            ref={title}
+            tabIndex={-1}
+            className="pr-8 leading-snug outline-none"
+          >
             {videoTitle(video, preferEnglish)}
           </DialogTitle>
-          <DialogDescription className="whitespace-pre-line">
-            {formatAbsolute(video.start_scheduled ?? video.available_at, lang)}
+          <DialogDescription>
+            <VideoTime video={video} />
           </DialogDescription>
         </DialogHeader>
+
+        {image && (
+          <ImageLightbox
+            src={image}
+            title={videoTitle(video, preferEnglish)}
+            onError={() => setImageFailed(true)}
+            className="aspect-video max-h-[50dvh] bg-muted"
+          />
+        )}
 
         <div className="flex items-center gap-3">
           <ChannelAvatar channel={video.channel} size={40} />
