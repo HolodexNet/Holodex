@@ -77,8 +77,9 @@ export function ChannelCard({
         )}
         <div
           className={cn(
-            "relative shrink-0",
-            !list && "z-10 -mt-10 ml-4 w-fit rounded-full ring-4 ring-card"
+            "relative flex shrink-0",
+            !list &&
+              "z-10 -mt-10 ml-4 w-fit rounded-full ring-4 ring-card transition-[translate,scale,box-shadow] duration-300 ease-out group-hover:ring-primary group-has-focus-visible:ring-primary motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:scale-103 motion-safe:group-hover:delay-50 motion-safe:group-has-focus-visible:-translate-y-1 motion-safe:group-has-focus-visible:scale-103"
           )}
         >
           <ChannelAvatar channel={channel} size={list ? 48 : 64} />

@@ -1,10 +1,8 @@
 import { useEffect, useEffectEvent, useState } from "react"
 import {
   keepPreviousData,
-  useInfiniteQuery,
   useQuery,
   useQueryClient,
-  type InfiniteData,
 } from "@tanstack/react-query"
 import { useBlocker, useSearchParams } from "react-router"
 import { cn } from "cn"
@@ -36,6 +34,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
+import { Toggle } from "@/components/ui/toggle"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { ApiError } from "@/lib/api"
 import {
@@ -59,7 +58,6 @@ import type {
 } from "@/lib/editor/types"
 import { useOrgs } from "@/lib/queries"
 
-const PAGE_SIZE = 40
 const MAX_PATTERN = 2000
 const HISTORY_KEY = "holodex-v3/editor-history"
 const samplesKey = (topic: string | null) =>
@@ -177,30 +175,20 @@ export default function RegexLab() {
       ? "all"
       : draft.view
 
-  const queryKey = ["editor", "test", run?.id, run?.request, view]
-  const results = useInfiniteQuery({
-    queryKey,
-    queryFn: ({ pageParam, signal }) =>
-      editorApi.testRegex(
-        { ...run!.request, view, limit: PAGE_SIZE, offset: pageParam },
-        signal
-      ),
+  const results = useQuery({
+    queryKey: ["editor", "test", run?.id, run?.request, view],
+    queryFn: ({ signal }) =>
+      editorApi.testRegex({ ...run!.request, view }, signal),
     enabled: !!run,
-    initialPageParam: 0,
-    getNextPageParam: (last, pages) => {
-      const loaded = pages.reduce((sum, page) => sum + page.rows.length, 0)
-      return last.rows.length && loaded < last.counts[view] ? loaded : undefined
-    },
     placeholderData: keepPreviousData,
     staleTime: Infinity,
-    gcTime: 0,
     retry: false,
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
   })
-  const first = results.data?.pages[0]
-  const rows = results.data?.pages.flatMap((page) => page.rows) ?? []
-  const loading = results.isFetching && !results.isFetchingNextPage
+  const data = results.data
+  const rows = data?.rows ?? []
+  const loading = results.isFetching
   const badPattern =
     results.error instanceof ApiError && results.error.status === 400
 
@@ -276,29 +264,28 @@ export default function RegexLab() {
     })
 
   const tagged = (now: Map<string, string | null>) => {
-    client.setQueriesData<InfiniteData<RegexTestResponse, number>>(
+    client.setQueriesData<RegexTestResponse>(
       { queryKey: ["editor", "test"] },
-      (data) =>
-        data && {
-          ...data,
-          pages: data.pages.map((page) => ({
-            ...page,
-            rows: page.rows.map((row) =>
-              now.has(row.id)
-                ? { ...row, current_topic_id: now.get(row.id)! }
-                : row
-            ),
-          })),
+      (cached) =>
+        cached && {
+          ...cached,
+          rows: cached.rows.map((row) =>
+            now.has(row.id)
+              ? { ...row, current_topic_id: now.get(row.id)!, manual: true }
+              : row
+          ),
         }
     )
   }
 
   const compares =
     !!saved?.regex_hint && !!run && run.request.pattern !== saved.regex_hint
-  const impact =
-    first && !outOfDate && !results.isPlaceholderData && saved?.regex_hint
-      ? { gained: first.counts.gained, lost: first.counts.lost }
-      : null
+  const effect =
+    !data || outOfDate
+      ? "This draft has not been run, so its effect is unknown."
+      : compares
+        ? "The Gained and Lost views of your last run show what this changes."
+        : null
 
   return (
     <div className="flex flex-col gap-4">
@@ -435,6 +422,14 @@ export default function RegexLab() {
           onChange={(since) => patch({ since })}
           options={SINCE_OPTIONS.map((option) => ({ ...option }))}
         />
+        <Toggle
+          variant="outline"
+          size="sm"
+          pressed={draft.manual}
+          onPressedChange={(manual) => patch({ manual })}
+        >
+          Manually tagged only
+        </Toggle>
         <div className="ml-auto flex items-center gap-2">
           <Popover>
             <PopoverTrigger render={<Button variant="ghost" size="sm" />}>
@@ -486,134 +481,126 @@ export default function RegexLab() {
           store(samplesKey(topic), next)
         }}
         tested={run?.request.samples ?? []}
-        results={first?.samples}
+        results={data?.samples}
       />
 
       {!run ? (
         <EmptyNote>
-          Use example titles or run against real videos. Hit Run to see which videos it matches
+          Use example titles or run against real videos. Hit Run to see which
+          videos it matches
           {topic ? ` and whether ${topic} would win them` : ""}.
         </EmptyNote>
-      ) : results.isError && !results.data ? (
-        !badPattern && (
-          <Callout tone="destructive" role="alert" className="items-center">
-            <span className="flex-1">
-              {results.error instanceof ApiError && results.error.status === 504
-                ? "The query took too long. Narrow “Since” or simplify the pattern."
-                : errorMessage(results.error)}
-            </span>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => void results.refetch()}
-            >
-              Try again
-            </Button>
-          </Callout>
-        )
-      ) : !first ? (
-        <div className="grid gap-2" role="status" aria-label="Running">
-          {Array.from({ length: 8 }, (_, index) => (
-            <Skeleton key={index} className="h-11" />
-          ))}
-        </div>
       ) : (
-        <div className="flex flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <ToggleGroup
-              aria-label="View"
-              size="sm"
-              spacing={1}
-              value={[view]}
-              onValueChange={(next) => {
-                if (next[0]) patch({ view: next[0] as TestView })
-              }}
-            >
-              {TEST_VIEWS.filter(
-                (name) => topic || name === "all" || name === "untagged"
-              ).map((name) => {
-                const disabled =
-                  (name === "gained" || name === "lost") && !compares
-                return (
-                  <ToggleGroupItem
-                    key={name}
-                    value={name}
-                    disabled={disabled}
-                    title={
-                      disabled
-                        ? "Change the saved regex and run to compare"
-                        : undefined
-                    }
-                  >
-                    {VIEW_LABELS[name]}
-                    {!disabled && (
-                      <span className="text-muted-foreground tabular-nums">
-                        {first.counts[name]}
-                      </span>
-                    )}
-                  </ToggleGroupItem>
-                )
-              })}
-            </ToggleGroup>
-            <p
-              className="ml-auto text-xs text-muted-foreground tabular-nums"
-              aria-live="polite"
-            >
-              {outOfDate && (
-                <span className="mr-2 font-medium text-amber-700 dark:text-amber-400">
-                  Out of date
-                </span>
-              )}
-              {first.counts.all} matches{" "}
-              {run.request.since ? `since ${run.request.since}` : "of all time"}{" "}
-              · {first.took_ms} ms
-            </p>
-          </div>
+        !badPattern && (
+          <div className="flex flex-col gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <ToggleGroup
+                aria-label="View"
+                size="sm"
+                spacing={1}
+                value={[view]}
+                onValueChange={(next) => {
+                  if (next[0]) patch({ view: next[0] as TestView })
+                }}
+              >
+                {TEST_VIEWS.filter(
+                  (name) => topic || name === "all" || name === "untagged"
+                ).map((name) => {
+                  const disabled =
+                    (name === "gained" || name === "lost") && !compares
+                  return (
+                    <ToggleGroupItem
+                      key={name}
+                      value={name}
+                      disabled={disabled}
+                      title={
+                        disabled
+                          ? "Change the saved regex and run to compare"
+                          : undefined
+                      }
+                    >
+                      {VIEW_LABELS[name]}
+                    </ToggleGroupItem>
+                  )
+                })}
+              </ToggleGroup>
+              <p
+                className="ml-auto text-xs text-muted-foreground tabular-nums"
+                aria-live="polite"
+              >
+                {outOfDate && (
+                  <span className="mr-2 font-medium text-amber-700 dark:text-amber-400">
+                    Out of date
+                  </span>
+                )}
+                {data && !results.isPlaceholderData && (
+                  <>
+                    {data.has_more ? "Newest " : ""}
+                    {rows.length} {rows.length === 1 ? "match" : "matches"}{" "}
+                    {run.request.since
+                      ? `since ${run.request.since}`
+                      : "of all time"}{" "}
+                    · {data.took_ms} ms
+                  </>
+                )}
+              </p>
+            </div>
 
-          <div
-            className={cn(
-              "overflow-x-auto transition-opacity lg:overflow-x-visible",
-              loading && "opacity-50"
+            {results.isError ? (
+              <Callout tone="destructive" role="alert" className="items-center">
+                <span className="flex-1">
+                  {results.error instanceof ApiError &&
+                  results.error.status === 504
+                    ? "The query took too long. Narrow “Since” or simplify the pattern."
+                    : errorMessage(results.error)}
+                </span>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => void results.refetch()}
+                >
+                  Try again
+                </Button>
+              </Callout>
+            ) : !data ? (
+              <div className="grid gap-2" role="status" aria-label="Running">
+                {Array.from({ length: 8 }, (_, index) => (
+                  <Skeleton key={index} className="h-11" />
+                ))}
+              </div>
+            ) : (
+              <>
+                <div
+                  className={cn(
+                    "overflow-x-auto transition-opacity lg:overflow-x-visible",
+                    loading && "opacity-50"
+                  )}
+                  aria-busy={loading}
+                >
+                  <ResultsTable
+                    rows={rows}
+                    topic={run.request.topic_id ?? null}
+                    selected={selected}
+                    onSelect={select}
+                  />
+                </div>
+                {!rows.length && <EmptyNote>No videos in this view.</EmptyNote>}
+                {topic && selected.size > 0 && (
+                  <ApplyBar
+                    topic={topic}
+                    unsaved={!saved}
+                    // The table's copy is current after an Undo; the selected one isn't.
+                    rows={[...selected.values()].map(
+                      (row) => rows.find((entry) => entry.id === row.id) ?? row
+                    )}
+                    onClear={() => setSelected(new Map())}
+                    onTagged={tagged}
+                  />
+                )}
+              </>
             )}
-            aria-busy={loading}
-          >
-            <ResultsTable
-              rows={rows}
-              topic={run.request.topic_id ?? null}
-              selected={selected}
-              onSelect={select}
-            />
           </div>
-          {!rows.length && <EmptyNote>No videos in this view.</EmptyNote>}
-          {results.isError && (
-            <p role="alert" className="text-sm text-destructive">
-              {errorMessage(results.error)}
-            </p>
-          )}
-          {results.hasNextPage && (
-            <Button
-              variant="outline"
-              className="self-center"
-              disabled={results.isFetching}
-              onClick={() => void results.fetchNextPage()}
-            >
-              {results.isFetchingNextPage && <Spinner />}
-              Load more
-            </Button>
-          )}
-          {topic && selected.size > 0 && (
-            <ApplyBar
-              topic={topic}
-              unsaved={!saved}
-              // The table's copy is current after an Undo; the selected one isn't.
-              rows={[...selected.values()].map(
-                (row) => rows.find((entry) => entry.id === row.id) ?? row
-              )}
-              onClear={() => setSelected(new Map())}
-              onTagged={tagged}
-            />
-          )}
-        </div>
+        )
       )}
 
       {saving && topic && (
@@ -621,7 +608,7 @@ export default function RegexLab() {
           topicId={topic}
           saved={saved as EditorTopic | undefined}
           draft={{ regex_hint: pattern || null, significance }}
-          impact={impact}
+          effect={effect}
           onSaved={() => {
             patch({ pattern: null, significance: undefined })
             // Gained and lost were relative to the regex just replaced.

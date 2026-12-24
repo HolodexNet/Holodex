@@ -10,6 +10,15 @@ const WIDE_BANNER_WIDTHS = [
   { code: 4, width: 2560 },
 ]
 
+// The curved edge swings on hover. To keep it still, delete the hover classes here.
+const ACCENT_CURVE =
+  "bg-primary/50 transition-[clip-path,background-color] duration-500 ease-out [clip-path:ellipse(90%_103%_at_30%_0%)] group-hover:bg-primary group-has-focus-visible:bg-primary motion-safe:group-hover:[clip-path:ellipse(90%_99%_at_45%_0%)] motion-safe:group-has-focus-visible:[clip-path:ellipse(90%_99%_at_45%_0%)]"
+const ART_CURVE =
+  "transition-[clip-path] duration-500 ease-out [clip-path:ellipse(90%_100%_at_30%_0%)] motion-safe:group-hover:[clip-path:ellipse(90%_92%_at_45%_0%)] motion-safe:group-has-focus-visible:[clip-path:ellipse(90%_92%_at_45%_0%)]"
+
+const ART_ZOOM =
+  "transition-[scale] duration-500 ease-out motion-safe:group-hover:scale-102 motion-safe:group-has-focus-visible:scale-102"
+
 export function ChannelBanner({
   channel,
   className,
@@ -51,32 +60,24 @@ export function ChannelBanner({
     >
       <div className="absolute -top-24 -right-12 size-80 rounded-full border-40 border-primary/10" />
       <div className="absolute -bottom-40 left-[15%] size-96 rounded-full border border-complement/20" />
-      {curved && (
-        <div className="absolute inset-0 bg-primary/50 [clip-path:ellipse(90%_103%_at_30%_0%)]" />
-      )}
-      {!curtain && banner && failed !== banner && (
-        <img
-          src={banner}
-          srcSet={srcSet}
-          sizes={srcSet ? sizes : undefined}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          referrerPolicy="no-referrer"
-          className={cn(
-            "absolute inset-0 size-full object-cover",
-            curved && "[clip-path:ellipse(90%_100%_at_30%_0%)]"
-          )}
-          onError={() => setFailed(banner)}
-        />
-      )}
+      {curved && <div className={cn("absolute inset-0", ACCENT_CURVE)} />}
+      <div className={cn("absolute inset-0", curved && ART_CURVE)}>
+        {!curtain && banner && failed !== banner && (
+          <img
+            src={banner}
+            srcSet={srcSet}
+            sizes={srcSet ? sizes : undefined}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className={cn("size-full object-cover", curved && ART_ZOOM)}
+            onError={() => setFailed(banner)}
+          />
+        )}
+      </div>
       {curtain && (
-        <div
-          className={cn(
-            "absolute inset-0",
-            curved && "[clip-path:ellipse(90%_100%_at_30%_0%)]"
-          )}
-        >
+        <div className={cn("absolute inset-0", curved && ART_CURVE)}>
           <ChannelCurtain channel={channel} banner={banner} />
         </div>
       )}

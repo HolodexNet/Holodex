@@ -1,5 +1,6 @@
 import { useRef } from "react"
 
+import { CheckIcon } from "@/components/icons"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
   Tooltip,
@@ -98,6 +99,7 @@ export function ResultsTable({
           <th className="w-40 max-xl:hidden">Channel</th>
           <th className="w-24 max-xl:hidden">Date</th>
           <th className="w-28">Current</th>
+          <th className="w-16">Manual</th>
           {topic && <th className="w-32">Winner</th>}
         </tr>
       </thead>
@@ -162,6 +164,13 @@ export function ResultsTable({
             </td>
             <td>
               {row.current_topic_id ?? (
+                <span className="text-muted-foreground">—</span>
+              )}
+            </td>
+            <td>
+              {row.manual ? (
+                <CheckIcon role="img" aria-label="Manually tagged" />
+              ) : (
                 <span className="text-muted-foreground">—</span>
               )}
             </td>

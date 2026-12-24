@@ -29,9 +29,10 @@ export interface RegexTestRequest {
   org?: string
   types?: VideoKind[]
   since?: string | null
+  /** Only videos whose topic a person set. */
+  manual?: boolean
   view?: TestView
   limit?: number
-  offset?: number
   samples?: string[]
 }
 
@@ -55,14 +56,18 @@ export interface TestRow {
   channel: { id: string; name: string; english_name?: string | null }
   available_at: string | null
   current_topic_id: string | null
+  /** A person set or cleared the topic, so it is no longer assigned automatically. */
+  manual: boolean
   matches: Span[]
   winner_topic_id: string | null
   candidates: Candidate[]
 }
 
 export interface RegexTestResponse {
+  /** The newest matches in the requested view. */
   rows: TestRow[]
-  counts: Record<TestView, number>
+  /** There are older matches than these; they are not counted. */
+  has_more: boolean
   samples: Span[][]
   took_ms: number
 }

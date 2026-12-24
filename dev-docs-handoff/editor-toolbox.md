@@ -63,11 +63,11 @@ When several topics match a title, the internal topic assignment engine weighs e
 │ ┌ regex (monospace, multiline, autosizing) ─────────────────────────┐ │
 │ │ メン限|メンバー(?:シップ)?限定|member(?:[-\s]?ship)?…             │ │
 │ └───────────────────────────────────────────────────────────────────┘ │
-│ Org [All ▾]  Type [Stream, Placeholder ▾]  Since [90 days ▾] [Run ⌘↵]  │
+│ Org [All ▾] Type [Stream, Placeholder ▾] Since [All time ▾] [Manual] [Run ⌘↵] │
 └───────────────────────────────────────────────────────────────────────┘
 ▸ Test titles (3 pass · 1 fail)
-[All 212] [No topic 61] [Same topic 140] [Other topic 11] [Gained 9] [Lost 2]
-☐  thumb  Title with 【メン限】 highlighted   Channel  Date  Current  Winner
+[All] [No topic] [Same topic] [Other topic] [Gained] [Lost]      Newest 100 matches
+☐  thumb  Title with 【メン限】 highlighted   Channel  Date  Current  Manual  Winner
 ```
 
 ### 4.3 Behaviour
@@ -82,13 +82,14 @@ When several topics match a title, the internal topic assignment engine weighs e
 - Runs on the button or Ctrl/Cmd+Enter only, never on each keystroke (queries are expensive and the client has a request budget). Show the matching shortcut label for the platform.
 - Cancel the in-flight request when a new run starts (pass `signal`). Keep the previous results visible, dimmed, while loading.
 - When the editor has changed since the shown results, mark them "out of date".
-- Show how long the query took and what was scanned ("212 matches since 21 Sep").
+- Show how long the query took and what it found ("12 matches since 21 Sep", or "Newest 100 matches of all time").
 - An invalid regex (400) shows the server's message directly under the editor. A timeout (504) suggests narrowing "Since" or simplifying the pattern.
 
 **Results**
-- Views: All, No topic, Same topic, Other topic, Gained, Lost. Each is a server-side `view`, so each list is complete and paged, not a slice of the first page. Page size 40 with "Load more".
+- Views: All, No topic, Same topic, Other topic, Gained, Lost. Each is a server-side `view` holding the newest 100 videos that satisfy it, not a slice of All. There is no paging and there are no per-view counts: see "Speed" below.
+- "Manually tagged only" narrows every view to videos whose topic a person set or cleared.
 - Gained and Lost compare the draft with the saved regex. Disable them when the draft equals the saved one or the topic has none.
-- Columns: checkbox, thumbnail, title with matched spans highlighted, channel, date, current topic, winner.
+- Columns: checkbox, thumbnail, title with matched spans highlighted, channel, date, current topic, manual, winner.
 - Winner reads "This topic", or "`singing` beats it". A tooltip lists every candidate with significance, match bit length and strength.
 - Each title links to `/watch/{id}` in a new tab.
 
@@ -98,7 +99,7 @@ When several topics match a title, the internal topic assignment engine weighs e
 - Kept per topic in `localStorage`.
 
 **Save**
-- `PUT /api/editor/topics/{id}`. The confirmation shows the old and new regex, the significance change, and the Gained/Lost counts from the last run (or says it has not been run).
+- `PUT /api/editor/topics/{id}`. The confirmation shows the old and new regex and the significance change, and points to the Gained and Lost views (or says the draft has not been run).
 - On 409 (someone else changed it), show their version beside the draft and let the editor reload or overwrite deliberately.
 - Saving changes how topics are assigned from then on. It does not retag existing videos; say so in the dialog.
 
@@ -177,9 +178,9 @@ interface RegexTestRequest {
   org?: string
   types?: ("stream" | "placeholder")[] // clips are never assessed for topics
   since?: string | null // ISO date; null means all time
+  manual?: boolean // only topic_approver_id > 1; 1 and -1 are the crawler's own
   view?: "all" | "untagged" | "same" | "other" | "gained" | "lost"
-  limit?: number // default 40, max 100
-  offset?: number
+  limit?: number // default and max 100
   samples?: string[] // test titles, at most 50
 }
 
@@ -203,12 +204,12 @@ interface RegexTestResponse {
     channel: { id: string; name: string; english_name?: string | null }
     available_at: string | null
     current_topic_id: string | null
+    manual: boolean
     matches: Span[] // empty for "lost" rows
     winner_topic_id: string | null
     candidates: Candidate[]
   }[]
-  /** Over everything matching the filters, not only this page. */
-  counts: Record<"all" | "untagged" | "same" | "other" | "gained" | "lost", number>
+  has_more: boolean // older videos in this view were not returned
   samples: Span[][] // same order as the request
   took_ms: number
 }
@@ -217,20 +218,22 @@ interface RegexTestResponse {
 Example request:
 
 ```json
-{"pattern":"メン限|\\ymen[-\\s]?gen\\y","topic_id":"membersonly","significance":5,"types":["stream","placeholder"],"since":"2026-09-21","view":"all","limit":40}
+{"pattern":"メン限|\\ymen[-\\s]?gen\\y","topic_id":"membersonly","significance":5,"types":["stream","placeholder"],"since":"2026-09-21","view":"all"}
 ```
 
 Semantics:
 
 - Match with the **same operator, flags and text columns as the topic assignment engine**, preferably by calling the same code.
-- `candidates` and `winner_topic_id` use the engine's own ranking, with the selected topic's saved regex and significance replaced by the draft ones. Without `topic_id`, return `winner_topic_id: null`, `candidates: []`, and zero for `same`, `other`, `gained` and `lost`; `untagged` still counts.
+- `candidates` and `winner_topic_id` use the engine's own ranking, with the selected topic's saved regex and significance replaced by the draft ones. Without `topic_id`, return `winner_topic_id: null`, `candidates: []`, and no rows for `same`, `other`, `gained` and `lost`; `untagged` still works.
 - `gained`: matches the draft but not the saved regex. `lost`: the reverse.
 - Newest first.
+
+Speed: a topic regex costs up to about 100µs per title over millions of videos, so counting every match cannot work. The server walks the 100,000 most recently published videos in date order, stopping once it has enough, and only falls back to a parallel scan of the whole table when that is not enough.
 
 Safety: editors are running arbitrary regexes against production data.
 
 - Pass the pattern as a bound parameter, never by string concatenation.
-- Run in a read-only transaction with `statement_timeout` around 5s; on timeout return 504.
+- Run in a read-only transaction with `statement_timeout` of 30s; on timeout return 504.
 - Rate limit and cap concurrency per user, so one slow pattern cannot starve the pool.
 
 ### Quick Ops

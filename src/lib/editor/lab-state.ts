@@ -33,6 +33,7 @@ export interface LabDraft {
   org: string
   types: VideoKind[]
   since: Since
+  manual: boolean
   view: TestView
 }
 
@@ -41,7 +42,8 @@ export const DEFAULT_DRAFT: LabDraft = {
   pattern: null,
   org: "",
   types: ["stream", "placeholder"],
-  since: "90",
+  since: "all",
+  manual: false,
   view: "all",
 }
 
@@ -60,6 +62,7 @@ export function readDraft(params: URLSearchParams): LabDraft {
     since:
       SINCE_OPTIONS.find((option) => option.value === params.get("since"))
         ?.value ?? DEFAULT_DRAFT.since,
+    manual: params.get("manual") === "1",
     view:
       TEST_VIEWS.find((view) => view === params.get("view")) ??
       DEFAULT_DRAFT.view,
@@ -74,6 +77,7 @@ export function writeDraft(draft: LabDraft): URLSearchParams {
   if (draft.types.join() !== DEFAULT_DRAFT.types.join())
     params.set("type", draft.types.join())
   if (draft.since !== DEFAULT_DRAFT.since) params.set("since", draft.since)
+  if (draft.manual) params.set("manual", "1")
   if (draft.view !== DEFAULT_DRAFT.view) params.set("view", draft.view)
   if (draft.pattern !== null) params.set("pattern", draft.pattern)
   return params
@@ -129,6 +133,7 @@ export function testRequest(
     org: draft.org || undefined,
     types: draft.types,
     since: sinceDate(draft.since, now),
+    manual: draft.manual,
     samples: sampleLines(samples).map((sample) => sample.title),
   }
 }

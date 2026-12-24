@@ -29,7 +29,7 @@ export function SaveTopicDialog({
   topicId,
   saved,
   draft,
-  impact,
+  effect,
   onSaved,
   onReload,
   onClose,
@@ -38,8 +38,8 @@ export function SaveTopicDialog({
   /** Undefined when the topic is new. */
   saved: EditorTopic | undefined
   draft: TopicRules
-  /** Gained and lost counts, when the last run tested exactly this draft. */
-  impact: { gained: number; lost: number } | null
+  /** What is known about the draft's effect from the last run. */
+  effect: string | null
   onSaved: () => void
   /** Drop the draft in favour of the server's version. */
   onReload: () => void
@@ -134,14 +134,11 @@ export function SaveTopicDialog({
           {draft.significance ?? "none"}
         </span>
       </p>
-      <p className="text-muted-foreground">
-        {impact
-          ? `Last run: gains ${impact.gained} videos, loses ${impact.lost}.`
-          : "This draft has not been run, so its effect is unknown."}
-      </p>
+      {effect && <p className="text-muted-foreground">{effect}</p>}
       <Callout tone="warning">
-        It's preferred to use the discord bot to /topicset instead of using the web UI. The bot will show you more about how the
-        update is progressing. Are you sure you want to save here?
+        It's preferred to use the discord bot to /topicset instead of using the
+        web UI. The bot will show you more about how the update is progressing.
+        Are you sure you want to save here?
       </Callout>
     </ConfirmDialog>
   )
