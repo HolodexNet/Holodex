@@ -1,6 +1,51 @@
+talentHome:
+  overview: 概览
+  startWatching: 开始观看
+  liveNow: 正在直播
+  upNext: 下一场直播
+  latestUpload: 最新视频
+  recentClip: 最近的剪辑
+  recentCollab: 最近的联动
+  joinStream: 进入直播
+  openStream: 打开直播
+  watchVideo: 观看视频
+  noVideos: 等你探索的新世界
+  officialChannel: 访问官方频道
+  noVideosHint: 这里没有视频
+  recentUploads: 频道新内容
+  uploadsHint: 最近上传
+  clipsTitle: 更多精彩内容
+  clipsHint: 社区制作的最新剪辑，按你选择的语言显示。
+  collabsTitle: 一起更精彩
+  collabsHint: 该艺人在其他频道出镜的最近视频。
+  viewAll: 查看全部
+  fullProfile: 阅读完整简介
+  exploreHint: 浏览TA的视频、社区剪辑和联动，或访问官方频道。
+  musicTitle: 音乐
+  recentMusic: 最近视频中的音乐
+  openMusicdex: 探索Musicdex
+  noSchedule: 目前没有正在进行或即将开始的直播。请查看官方频道的公告。
+  directoryTitle: 找到你的下一个最爱。
+  directoryHint: 每个频道都是一个独特的世界。进来看看直播、剪辑和音乐，从这里开始吧。
+  visitProfile: 探索频道
+channelPages:
+  other: 其他
+  independent: 个人势
+  inactive: 已停止活动
+  noChannels: 未找到频道
+  noDescription: 该频道暂未提供简介。
+  emptyTab: 试试其他标签页，或加载更多视频。剪辑也会受到你的语言设置和已屏蔽频道的影响。
+  notFound: 未找到频道或页面
+  navigation: 频道导航
+  videoCount: 视频
+  clipCount: 剪辑
+  totalViews: 总播放量
 component:
   apiError:
     title: 灰常抱歉！
+    generic: 无法加载内容。请检查网络连接后重试。
+    rateLimited: 请求过于频繁。请稍等片刻再试。
+    retry: 重试
     textBeforeTwitter: '加载时出错，请通过Twitter获取最新情况'
     textAfterTwitter: '或通过'
     aboutPage: 关于我们
@@ -25,6 +70,21 @@ component:
     unblock: 移除黑名单
     block: 在Holodex上将这个频道加入黑名单
     blocked: 黑名单
+    blockedNotice: 你已屏蔽该频道。其视频、剪辑和直播在整个Holodex中都不会显示。
+    blockedToast: 已屏蔽{0}，其视频现已隐藏。
+    unblockedToast: 已取消屏蔽{0}。
+    undo: 撤销
+  loadMore: 加载更多
+  orgSelector:
+    search: 搜索团体…
+    loading: 正在加载团体…
+    manage: 管理团体
+    change: 更换团体（当前为{0}）
+    hint: 选择要始终显示在侧边栏中的团体
+    show: 在侧边栏中显示{0}
+    moveUp: 上移{0}
+    moveDown: 下移{0}
+    noMatch: 没有匹配的团体。
   mainNav:
     home: 首页
     favorites: 收藏夹
@@ -40,11 +100,16 @@ component:
     multiview: 多视图
     points: 点
     playlist: 播放队列
+    toggleSidebar: 展开或收起导航
   videoCard:
+    openOnPlatform: 在{platform}上打开
     clips: '{n}部剪辑'
     watching: '{0}人正在观看'
     liveNow: 直播中
     edit: 编辑
+    editVideo: 编辑视频
+    blockChannel: 屏蔽频道
+    unblockChannel: 取消屏蔽频道
     copiedToClipboard: 链接已复制到剪贴板
     copyLink: 复制Holodex链接
     premiere: 首映
@@ -53,17 +118,20 @@ component:
     totalSongs: 已标时间戳的歌曲
     tlPresence: 过去30分钟内有实时翻译
     uncertainPlaceholder: 开始时间未正式说明，实际开始时间可能有所不同。
-    typeScheduledYT: 直播预约
+    typeScheduledYT: 草稿直播
     typeExternalStream: 外部直播
     typeEventPlaceholder: 预定活动
     openClient: 开启翻译客户端
     openScriptEditor: 开启脚本编辑器
     popoutChat: 弹出 YouTube 聊天
     uploadScript: 上传翻译脚本
+    copyFailed: 无法复制链接。
+    moreActions: 更多操作
+    viewChannel: 查看频道
   videoDescription:
     description: 说明
   video:
-    comment: { }
+    comment: {}
   description:
     showLess: 收起
     showMore: 展开
@@ -75,6 +143,14 @@ component:
       all: 全部
   search:
     searchLabel: 搜索
+    searchType: 搜索类型
+    searchVideos: 搜索视频
+    placeholder: 搜索视频、频道、标签
+    removeFilter: 移除{0}
+    clearAll: 全部清除
+    noMatch: 没有匹配项
+    typeToSearch: 输入以搜索
+    searching: 正在搜索…
     type:
       channel: 频道
       topic: 标签
@@ -87,6 +163,13 @@ component:
   relatedVideo:
     clipsLabel: 剪辑
     simulcastsLabel: 同时联播
+    simulcasts:
+      linkToMultiview:
+        tooltip: 在多视图中打开所有同时联播
+        error:
+          layoutBuildFailure: 创建多视图链接时出错。请在GitHub或Discord上提交错误报告。
+          noDefaultLayout: 多视图没有适合{videoCount}个视频的版面。
+          noSimulcasts: 该视频没有同时联播。
     refersLabel: 引用
     sourcesLabel: 来源
     songsLabel: 歌曲
@@ -131,6 +214,28 @@ component:
     comments: Holodex应该采取什么行动？
     success: 举报已提交，谢谢！
     consider: 考虑使用过滤器并且丢弃此报告
+    reasonsLabel: 有什么问题？
+    submit: 发送举报
+    commentsHint: English / 日本語 / 繁體中文 OK
+    commentOptional: 选填。你建议的更改会一并提交。
+    commentMissing: 请告诉管理员需要更改什么。
+    commentShort: 请再补充一些细节。过短的举报会被忽略。
+    commentLong: 请控制在{max}个字符以内。
+    failed: 无法发送举报。你填写的内容没有丢失，请稍后重试。
+    notFound: Holodex已不再收录该视频，因此无法举报。
+    blockInstead: 改为屏蔽该频道
+    fixedDirectly: 你可以自行修正，更改会立即保存。只需举报你无法更改的内容。
+    signInToFix: 登录后即可自行修正。
+    topicCurrent: 当前标签
+    topicSuggest: 建议标签
+    topicSuggestNone: 建议移除标签
+    topicSuggestedNone: 建议不设标签
+    mentionsFlagged: 这些是其他人添加的，因此会在举报中作为移除建议提交。
+    mentionsMarkRemove: 将{name}标为错误
+    mentionsUnmark: 保留{name}
+    mentionsUnsuggest: 不再建议{name}
+    mentionsSuggestAdd: 建议遗漏的人
+    dispute: 举报用于有害或误导性内容，而不是因为不认同频道的风格或翻译选择。小问题请直接给作者留言。如果你完全不想看到该频道，可以将其屏蔽。
     reasons:
       - 视频的标签不正确
       - 视频品质过低/含有误导性内容
@@ -164,6 +269,7 @@ component:
     scheduledEvent: 已预订
     editorCredit: 本活动由 Holodex编辑者 {0} 创建。
     creditTitleText: '鸣谢：'
+    enlargeImage: 放大图片
 views:
   channel:
     video: 视频
@@ -187,9 +293,24 @@ views:
     favoritesAreEmpty: 您的收藏夹为空！
     blockedAreEmpty: 您没有添加任何频道进黑名单
   home:
+    collateCollabs: 合并联动
+    collateCollabsHint: 将看起来像联动的直播归为一组，让列表更清爽
+    collabPerspectives: '{n}个视角'
+    collabViewers: 所有直播共{0}
+    previewPerspective: 预览{0}的视角
+    watchPerspective: 观看{0}的视角
+    upcomingStreams: 即将开始
     liveOrUpcomingHeading: 直播中 / 即将开始
     recentVideosHeading: 最新视频
     noStreams: 目前没有直播或直播预约
+    noVideos: 没有可显示的视频
+    filters: 筛选
+    sortStartTime: 开始时间
+    sortViewers: 观看人数最多
+    uploadedBefore: 上传日期早于
+    viewGrid: 网格
+    viewList: 列表
+    viewCompact: 紧凑列表
     recentVideoToggles:
       all: 全部
       official: 存档
@@ -218,6 +339,10 @@ views:
       dateaddedLatestFirst: 按加入日期排序（最新）
       dateuploadedLatestFirst: 按上传日期排序（最新）
       dateuploadedEarliestFirst: 按上传日期排序（最早）
+  notReady:
+    title: 该页面正在重建
+    description: 它尚未加入新版Holodex。你仍可以在当前网站上使用。
+    openLegacy: 在holodex.net上打开
   notFound:
     title: 未找到内容
     back: 返回首页
@@ -226,6 +351,9 @@ views:
       newest: 最新的
       oldest: 最早的
       longest: 最长
+      shortest: 最短
+      relevance: 相关度
+      views: 播放量最高
     type:
       all: 全部
       official: 官方
@@ -234,6 +362,25 @@ views:
       目前无法通过 <kbd>视频内容</kbd> 与 <kbd>所属团体</kbd> 搜索<b>剪辑</b>视频。
     sortByLabel: 排序方式
     typeDropdownLabel: 类型
+    searchIn: 搜索范围
+    inTitles: 标题和频道
+    inComments: 时间轴评论
+    dateRange: 日期范围
+    dateFrom: 从
+    dateTo: 至
+    songs: 歌曲
+    songsAny: 不限
+    songsNone: 没有歌曲
+    songsOne: 一首歌
+    songsMany: 多首歌
+    clipLanguages: 剪辑语言
+    clipLanguagesDefault: 正在使用设置中的剪辑语言。
+    resultCount: '{0}条结果'
+    promptTitle: 搜索Holodex
+    promptDescription: 在搜索栏中输入，或使用上方的筛选条件缩小范围。
+    noResults: 没有结果
+    noResultsHint: 请尝试其他关键词或减少筛选条件。
+    clearFilters: 清除筛选
   settings:
     title: 设置
     darkModeLabel: 深色模式
@@ -261,7 +408,16 @@ views:
       进入 holodex.net 或是点击左上角网站logo时默认开启此页面。
     videoFeedSettings: 视频相关设置
     siteNavigationSettings: 全局设定
+    musicSidebarMode: 在侧边栏中以菜单／列表形式显示Musicdex
+    musicSidebarModeDescription: 选择将Musicdex链接合并到一个菜单中，还是在侧边栏中分别显示。
+    musicSidebarMenu: 菜单
+    musicSidebarList: 列表
+    musicSidebarCollapsed: 你最近不常打开Musicdex，所以我们把它的侧边栏链接收进了一个菜单。你可以在设置中更改。
     languageSettings: 语言设置
+    headerSize: 页眉大小
+    headerSizeDescription: 手机始终使用较小的页眉。
+    headerSizeTall: 较高
+    headerSizeSmall: 较小
     gridSizeLabel: 缩略图/网格大小
     gridSizeMsg: 设定首页和我的收藏页面的视频缩略图大小
     gridSize:
@@ -276,6 +432,104 @@ views:
     ignoredTopicsMsg: 在主页和收藏夹页面中隐藏以下标签的视频
     theme: 主题
     moreSettings: 更多设置
+    interfaceLanguage: 界面语言
+    timestampTooltips: 时间提示
+    timestampTimeZonesLabel: 显示的时区
+    timestampTimeZonesDescription: 选择鼠标悬停在视频时间上时显示哪些时区。如果都不选，则显示本地时间。
+    timeZoneSearch: 搜索时区…
+    localTimeZone: 本地时间（{zone}）
+    themeMode: 外观
+    themeLight: 浅色
+    themeDark: 深色
+    themeSystem: 跟随系统
+    primaryColor: 更改主色
+    resetColor: 重置
+    computedPalette: 当前主题颜色
+    colorPicker: 选择{color}
+    colorHex: '{color}的十六进制颜色'
+    colorOpacity: '{color}的不透明度'
+    resetNamedColor: 重置{color}
+    colorCustom: 手动设置
+    colorAutomatic: 自动计算
+    editingPalette: 正在编辑{mode}配色。浅色和深色的自定义颜色分别保存。
+    resetPalette: 重置配色
+    themeColors: 主题颜色
+    secondaryColor: 次要颜色
+    secondaryColorMsg: 为背景和文字着色，也用于次要强调色。
+    secondaryAuto: 自动
+    secondaryTriadA: 三等分色 (+120°)
+    secondaryTriadB: 三等分色 (−120°)
+    secondaryComplementary: 互补色 (180°)
+    surfaceTint: 表面着色
+    surfaceTintMsg: 次要颜色对背景和文字着色的强度。0%为中性灰。
+    contrast: 对比度
+    contrastMsg: 设为100%时，深色模式为纯黑，浅色模式为纯白。
+    shareTheme: 分享主题
+    shareThemeMsg: 备份你的主题，或转移到其他设备。在Discord上分享给我们，说不定会成为预设！
+    copyTheme: 复制主题
+    themeCopied: 主题已复制到剪贴板。
+    themeCopyFailed: 无法复制主题。
+    importTheme: 导入主题
+    importThemeMsg: 粘贴复制的主题。它会替换你当前浅色和深色模式的主题颜色。
+    importThemeApply: 使用此主题
+    importThemeInvalid: 这不是Holodex主题。
+    themeImported: 主题已导入。
+    colorGroupsTitle: 高级颜色设置
+    individualColors: 单独颜色（{count}）
+    customCount: '{count}项自定义'
+    contrastRatio: 对比度 {ratio}:1
+    contrastLow: 对比度过低 {ratio}:1
+    colorGroups:
+      surfaces: 背景
+      text: 文字
+      brand: 主要强调色
+      onPrimary: 主色上的文字
+      secondary: 次要强调色
+      borders: 边框
+      status: 状态颜色
+    colors:
+      complement: 互补色
+      background: 页面背景
+      card: 卡片背景
+      popover: 弹出框背景
+      header: 页眉背景
+      secondary: 次要背景
+      muted: 柔和背景
+      accent: 悬停背景
+      foreground: 页面文字
+      card-foreground: 卡片文字
+      popover-foreground: 弹出框文字
+      primary-foreground: 主色上的文字
+      secondary-foreground: 次要文字
+      muted-foreground: 柔和文字
+      accent-foreground: 悬停文字
+      brand: 品牌文字和图标
+      complement-soft: 柔和互补色
+      border: 边框
+      input: 输入框边框
+      ring: 焦点环
+      destructive: 危险操作
+      live: 直播标识
+      sidebar: 侧边栏背景
+      sidebar-foreground: 侧边栏文字
+      sidebar-primary: 侧边栏主色
+      sidebar-primary-foreground: 侧边栏主色上的文字
+      sidebar-accent: 侧边栏悬停背景
+      sidebar-accent-foreground: 侧边栏悬停文字
+      sidebar-border: 侧边栏边框
+      sidebar-ring: 侧边栏焦点环
+    palettePrimary: 主色
+    paletteComplement: 互补色
+    paletteHeader: 页眉
+    paletteSurface: 表面
+    paletteBase: 基底
+    scrollModeDescription: 滚动时自动加载更多视频。关闭后，需点击按钮加载下一页。
+    hidePlaceholderStreamsMsg: 隐藏Holodex无法播放的其他平台活动和直播。
+    hideMissingStreamsMsg: 隐藏已删除或设为私享的直播。
+    hide247Streams: 隐藏24小时直播
+    hide247StreamsMsg: 隐藏持续直播超过24小时的直播。
+    blockedDescription: 被屏蔽频道的视频在Holodex的任何地方都不会显示。
+    unblock: 取消屏蔽
   app:
     update_available: 有可用更新
     update_btn: 更新
@@ -287,6 +541,7 @@ views:
   about:
     add_my_channel: 将我的频道加入Holodex
   watch:
+    loading: 正在加载视频…
     theaterMode: 剧院模式（Alt + T）
     mentionIconLabel: 提及
     chat:
@@ -353,6 +608,7 @@ views:
     apikeyMsg: >-
       您可以通过API密钥的方式来存取Holodex API。一个账号最多只能获取一个密钥。获取新API密钥后，旧密钥将会于0~24小时内过期。
     apikeyNew: 获取新的API密钥
+    failed: 登录失败，请重试。
     ownedYtChannel: 拥有的YouTube频道
     futureYtcOwnerMessage: >-
       我们未来预计将会提供频道拥有者在Holodex上编辑视频资料的功能。
@@ -381,13 +637,169 @@ views:
     addframe: 添加单元格
     muteAll: 全部静音
     unmuteAll: 取消全部静音
-    muteOthers: 静音其余视频
-    muteOthersDetail: 仅开启指定一个视频的声音输出
+    muteOthers: 音频焦点
+    muteOthersDetail: 同一时间只有一场直播有声音。取消另一场的静音后，声音会转到那边。
+    audioFocus:
+      unmuting: 正在取消{0}的静音…
+      hearing: 正在收听{0}
+      paused: 声音在{0}，但它已暂停
+      silenced: 已静音
+      soundOff: 声音关闭
+      soundOn: 声音开启
+      volume: '{0}：{1}%'
+    director:
+      mode: 导播模式
+      swap: 将{0}放到大屏幕
+      swapMuted: '{0}已静音'
+      noBigScreen: 当前版面没有大屏幕。导播模式会把最大的视频作为大屏幕。
+      layout: 导播版面
+      equalsHint: 这些视频大小相同。导播版面由一个大屏幕和其下方一排其余视频组成。
+      noLayout: 导播版面至少需要两个视频，并且要有足够空间把所有内容排成一行。
+    control:
+      close: 关闭
+      cell: 控件
+      dock: 放入版面
+      float: 以浮动窗口显示
+    keyboardFocus:
+      tab: 快捷键已暂停 · 点击恢复
+      advertTitle: 某个视频正在接收键盘输入
+      advertDetail: 你现在按下的键会传给该视频的播放器，因此多视图快捷键无法响应。出现这种情况时会显示此标签，点击即可恢复。
+    shortcuts:
+      title: 键盘快捷键
+      detail: 点击按键即可更改。在你输入文字、使用滑块或菜单时，快捷键不会生效。
+      hint: 按<b>?</b>查看并重新绑定键盘快捷键
+      groupPlayback: 播放
+      groupAudio: 音频
+      groupLayout: 版面
+      groupEditing: 编辑版面时
+      playPause: 全部播放或暂停
+      seekBack: 后退10秒
+      seekForward: 前进10秒
+      mute: 全部静音，或恢复声音
+      hearPrevious: 将声音移到上一场直播
+      hearNext: 将声音移到下一场直播
+      volumeUp: 提高音量
+      volumeDown: 降低音量
+      toolbar: 显示或隐藏工具栏
+      help: 显示此列表
+      screenNext: 大屏幕切换到下一场直播
+      screenPrevious: 大屏幕切换到上一场直播
+      swapPosition: 将视频{0}放到大屏幕
+      swapRow: 将指定编号的视频放到大屏幕
+      syncBar: 显示或隐藏同步栏
+      syncPlayPause: 播放或暂停时间线
+      syncBack: 时间线后退10秒
+      syncForward: 时间线前进10秒
+      syncSlower: 减速
+      syncFaster: 加速
+      displaced: 该按键原本用于“{0}”，现在“{0}”没有按键了。
+      reserved: 该按键用于浏览页面，请选择其他按键。
+      characterKeys: 单键快捷键
+      characterKeysDetail: 单独的字母、数字和符号键。如果与屏幕阅读器或语音控制冲突，请将其关闭；使用Ctrl、Alt或Command的快捷键仍然有效。
+      resetAll: 全部重置
+      reset: 重置{0}
+      change: 更改{0}的按键，当前为{1}
+      none: 无
+      pressKey: 请按下按键…
+      editMove: 移动选中的单元格
+      editResize: 调整选中单元格的大小
+      editDelete: 删除选中的单元格
+      editLeave: 取消拖动，或退出编辑版面
     autoLayoutTip: 点击任意频道即可使用自动布局模式开始观看
     createLayoutTip: 通过添加单元格或使用预设来创建你自己的布局
     openToolbarTip: 开启控制栏以开始使用多窗工具
     archiveSync: 存档同步
+    chat: 聊天
+    tl: 翻译
+    tlEmpty: 还没有翻译。
+    addVideo: 添加视频
+    refresh: 刷新
+    noRoom: 没有空间再放一个单元格了。请先调整大小或移除一个。
+    noVideos: 目前这里没有可显示的内容。
+    playerLoadFailed: 无法加载播放器。
+    noVodChat: Twitch不提供过往直播的聊天回放。
+    archiveBefore: 显示此日期之前的视频
+    fillEmptyCells: 用当前直播填满空单元格
+    clearAll: 清空所有单元格
+    collapseToolbar: 隐藏工具栏
+    expandToolbar: 显示工具栏
+    tips:
+      siteMenu: 返回Holodex
+      siteMenuDetail: 退出多视图
+      videoSource: 更改快速访问的团体
+      videoSourceDetail: 更改快速访问，显示其他团体或你收藏的频道。你甚至可以通过网址添加视频。
+      refresh: 点击检查新直播
+      addVideo: 查找直播或粘贴链接，它会在屏幕上获得自己的位置。
+      edit: 你可以拖动视频、调整大小，或拖拽创建新的单元格，直到屏幕布局合你心意。
+      presets: 选择现成的排列，或配置自动版面的默认设置。
+      addCell: 在屏幕上添加一个空单元格，可放入视频或聊天。
+      director: 将最大的视频作为主屏幕，只需点击一下或按数字键即可把其他视频换上来。
+      mediaControls: 在一处播放、暂停并设置所有视频的音量。
+      archiveSync: 将过往直播排在同一条时间线上，像直播时一样同步播放。微调偏移即可完美对齐。
+      save: 以你指定的名称保存当前版面，之后可随时从版面配置中选用。
+      clear: 清空屏幕，重新开始。此操作无法撤销。
+      clearEditing: 清空屏幕，重新开始。可用撤销恢复。
+      fullScreen: 使用浏览器的全屏功能让多视图全屏显示。
+      exitFullScreen: 返回普通浏览器窗口。
+      shortcuts: 列出控制多视图的按键。你可以重新绑定和自定义。
+      permalink: 生成当前版面（包括视频）的链接，方便分享或以后再打开。
+      moreActions: 由于屏幕尺寸限制，部分工具已隐藏
+      collapseToolbar: 收起快速访问工具栏。点击角落的小箭头即可恢复。
+      expandToolbar: 重新显示工具栏。
+      undo: 撤销上一次版面更改。
+      redo: 恢复刚刚撤销的更改。
+      discard: 将版面恢复到开始编辑时的状态。
+      done: 完成编辑并保留更改。
+    editHint: <b>编辑版面</b>可让你拖动单元格来移动或交换、从任意边缘调整大小，以及绘制新的单元格
+    play: 播放
+    pause: 暂停
+    mute: 静音
+    unmute: 取消静音
+    fastForward: 两倍速
+    volume: 音量
+    volumeAll: 所有直播的音量
+    playAll: 全部播放
+    pauseAll: 全部暂停
+    reloadAll: 全部重新加载
+    syncAll: 追上直播进度
+    tlMembersOnly: 该视频仅限会员观看。请播放视频以查看TLdex和翻译。
+    tlUnexpectedError: 发生意外错误。
+    tlBlockedCount: '{0}条已屏蔽消息'
+    tlLoadAll: 全部加载
+    tlBlock: 屏蔽频道
+    tlUnblock: 取消屏蔽
+    tlEditBlocked: 编辑屏蔽列表
+    tlNothingBlocked: 没有屏蔽任何人。
+    tlBack: 返回
+    edit:
+      enter: 编辑版面
+      hint: 拖动以移动 • 放到单元格上以交换 • 拖动边缘以调整大小，会推开相邻的单元格 • 拖动空白处以绘制单元格
+      cellLabel: 单元格，{0}×{1}。方向键移动，Shift加方向键调整大小，Delete删除。
+      undo: 撤销
+      redo: 重做
+      discard: 放弃更改
+      bind: 拖到视频上，将此聊天与其关联
+      replace: 选择其他视频
+      reload: 重新加载
+      clear: 清空此单元格
+      delete: 删除此单元格
+    chatTarget:
+      change: 选择此聊天对应的视频
+      onGrid: 当前版面中的视频
+      offGrid: 未显示
+      offGridHint: '{0}不在当前版面的视频中'
+      none: 无视频
+      auto: 自动
+      autoHint: 跟随还没有聊天的视频
+      other: 其他直播…
+      otherHint: 不在当前版面中的直播的聊天
+      previous: 上一个视频
+      next: 下一个视频
+      waiting: 添加视频后即可在此查看其聊天，也可以从上方菜单中选择直播。
+      pickTitle: 为此聊天选择直播
     preset:
+      none: 无
+      noCustom: 你保存的版面会显示在这里。
       shareOnDiscord: >-
         有一个很棒的布局要分享？将该布局的永久链接分享至我们的 <a href="https://discord.gg/jctkgHBt4b">Discord服务器</a> 吧！
       custom: 我的布局
@@ -404,6 +816,7 @@ views:
       selectLive: 选择直播
       addCustomVideo: 添加自定义视频
     fullScreen: 全屏显示
+    exitFullScreen: 退出全屏
     mediaControls: 媒体控制面板
     mediaControlsEmpty: 加入任意视频后即会显示控制按钮
     editAutoLayout: 自动排版设定
@@ -411,13 +824,17 @@ views:
     done: 完成
     hints: 小贴士
     presetsHint: 开启版面配置来变更布局与自动排版模式的设定
-    mediaControlsHint1: 使用媒体控制面板来静音或是同步 (
+    mediaControlsHint1: 使用<b>媒体控制面板</b>来静音和同步直播
     mediaControlsHint2: ) 直播
     dragDropHint: 从置顶栏拖曳直播至不同单元格来自定义显示位置
     reorderHint: 使用布局调整面板来快速更改视频/聊天室位置
     reorderLayout: 布局调整面板
     reorderLayoutDetail: 将图标拖放到所需位置
     sync:
+      playbackRate: 播放速度
+      shareAtTime: 复制当前时间的链接
+      offset: 偏移
+      seconds: 秒
       nothingToSync: >-
         没有视频可供同步，请开启两个以上且直播时间点重叠的视频存档(例如多视角的联动直播)
       syncSettings: 同步设置
@@ -443,6 +860,12 @@ views:
       three: 修复Youtube聊天窗口中内存泄漏的问题
       four: >-
         修复 YouTube 播放器的实验性功能（例：禁用多窗直播 / 直播等待室未显示缩略图）
+    raycast:
+      features:
+        - 显示正在进行的直播
+        - 搜索存档
+        - 搜索剪辑
+        - 搜索频道
   tlClient:
     menu:
       title: 菜单
@@ -630,23 +1053,887 @@ about:
       - 二次创作管理条例
   changelog:
     title: 更新日志
+    heading: 新内容
+    full: 完整更新日志
+    unavailable: 无法加载更新日志。
   news:
     title: 最新消息
   bookmarklet:
     title: 书签跳转功能
     description: >-
       将以下书签脚本拖拉至您的浏览器书签栏，能更轻松的从 YouTube 页面快速跳转至 Holodex 页面
+    open: 在Holodex中打开
+    openBeta: 在Holodex Beta中打开
+    dragHint: 把我拖到书签栏
+    clickHint: 书签小程序需要从书签栏运行，请把此按钮拖到书签栏，而不是点击它。
+  nav:
+    label: 本页内容
+    numbers: 数据库统计
+    thanks: 感谢
+    pitchIn: 参与贡献
+    extras: 附加内容
+    faq: 常见问题
+    updates: 更新
+    finePrint: 细则
+  hero:
+    title: 由粉丝打造，为粉丝服务。
+    liveNow: '{org}目前有{n}位艺人正在直播'
+    liveNowAll: 目前有{n}位艺人正在直播
+  general:
+    summary:
+      '1': Holodex按出镜艺人整理剪辑和联动，收录视频和歌回中演唱的歌曲，按世代和分部归类各个事务所与团体，提供收藏等个性化功能，并通过社区字幕工具提升直播观看体验。
+      '2': 我们遵守hololive production的二次创作协议，并力求对其他团体给予同样的尊重。本平台在YouTube Data API和嵌入播放器服务条款的范围内运营。如对我们的服务有任何疑问，请通过Discord或Twitter私信联系我们。
+    credits:
+      addRequest: （如果你想把自己的名字加入此名单，请在Discord上戳我们一下！）
+  stats:
+    title: 数据库一览
+    vtubers: VTuber
+    subbers: 剪辑与字幕制作者
+    videos: 视频
+    songs: 已标记的歌曲
+    lastMonth: 近一个月 +{n}
+    yesterday: 昨天 +{n}
+    updated: 统计于{time}
+    updatedNow: 刚刚统计
+    orgs: 涵盖{n}个团体，以及众多个人势。
+    unavailable: 数字正在休息，请稍后再试。
+  thanks:
+    title: 超级感谢
+    description: Holodex是一个兴趣项目，服务器住在地下室的一堆废铁里
+    sender: Holodex
+    amount: 感谢
+    talents:
+      to: 致各位艺人
+      message: 这一切存在的理由，感谢你们的每一场直播！
+    subbers:
+      to: 致剪辑者与翻译者
+    editors:
+      to: 致我们的编辑
+      message: 你们一百多人标记标签、为歌回歌曲打轴，并修正各种错误的联动链接。没有你们，我们就乱成一团了。
+    holotools:
+      to: 致HoloTools
+    translators:
+      to: 致我们的翻译者
+      message: Holodex支持{n}种语言（其中有几种非常搞笑），全部由志愿者翻译。
+    contributors:
+      to: 致每一位提交修正的人
+      message: 你们提交的数百份错误报告、拉取请求和想法
+    crew: 团队成员
+    oshi: 推
+    translatorsTitle: 由粉丝翻译
+  roles:
+    creator: 创建者
+    admin: 管理员
+    developer: 开发者
+    designer: 设计师
+    twitch: Twitch支持
+    editor: 编辑
+  pitchIn:
+    title: 来和我们一起玩吧！
+    discord:
+      title: 来Discord聊聊
+      body: 报告错误、提出功能建议，或者吐槽网站上的奇怪bug
+    translate:
+      title: 翻译Holodex
+      body: 在Crowdin上修正翻译或补充缺失的翻译。
+      action: 打开Crowdin
+    edit:
+      title: 为歌曲打轴、标记直播
+      body: 任何拥有账号的人都可以为视频添加歌曲、标签和联动提及。
+      action: 登录后开始编辑
+      loggedIn: 打开任意视频的菜单，选择“编辑视频”。
+    request:
+      title: 缺少某个频道？
+      body: 申请添加我们尚未收录的VTuber或剪辑频道。
+    github:
+      title: 提交拉取请求
+      body: 你正在浏览的这个网站是开源的。
+    api:
+      title: 使用API
+      body: Holodex为机器人、扩展程序和粉丝网站提供公开API。可在账号页面获取密钥。
+    kofi:
+      title: 赞助
+      body: Ko-fi捐款用于支付服务器费用。
+  quicklink:
+    apiDocs: API
+  extensions:
+    heading: 让Holodex更进一步
+    description: 让观看体验更舒适的小工具。
+    github: 从GitHub安装
+    raycast: Raycast扩展（macOS）
+    raycastStore: 在Raycast Store获取
+  faqGroups:
+    watching: 观看与聊天
+    account: 你的账号与数据
+    creators: 致剪辑与字幕制作者
+    project: 关于本项目
+  faqExtra:
+    copyLink: 复制此回答的链接
+    linkCopied: 链接已复制。
+    ytchatWhy: 由于Holodex不是YouTube，浏览器会拒绝共享YouTube的登录Cookie，因此你看起来像是未登录。这会影响YouTube聊天、观看记录和其他个性化功能。
+    ytchatQuickFix: 快速解决
+    ytchatLearnMore: 刷新后，点击嵌入窗口中出现的“了解详情”链接。这会让浏览器信任Holodex，再次刷新后YouTube的Cookie就能正常使用。
+    ytchatFirefox: Firefox
+    ytchatFirefoxSteps:
+      '0': 在地址栏中打开{0}。
+      '1': 搜索{0}。
+      '2': 将值设为{0}。
+    ytchatOther: 其他浏览器
+    autoplayHint: 大多数浏览器将其放在地址栏的网站设置图标下，设置名称为“自动播放”或“声音”。
+  contact:
+    discord: 加入Holodex Discord
+    twitter: 在Twitter上私信我们
+    issues: 在GitHub上报告错误
+  finePrint:
+    title: 细则
+    youtubeTos: 使用本网站即表示你同意受{0}的约束。
+    youtubeTosLink: YouTube服务条款
+selection:
+  label: 视频选择
+  start: 选择视频
+  startHere: 选择视频
+  done: 完成选择
+  count: 已选{count}个
+  selectVideo: 选择{title}
+  deselectVideo: 取消选择{title}
+  selectGroup: 选择全部{count}个视角
+  selectLoaded: 选择{count}个视频
+  copyLinks: 复制链接
+  review: 已选视频
+  clear: 取消全选
+  close: 关闭
+  remove: 取消选择
+  limit: 最多可选择{count}个视频。
+  actionLimit: 此操作最多可选择{count}个视频。
+playlists:
+  videos: 没有视频 | 1个视频 | {count}个视频
+  updated: 更新于{time}
+  view: 查看
+  play: 全部播放
+  playSelected: 在迷你播放器中播放
+  nothingToPlay: 这些视频都无法在此播放。
+  notPlayable: 已跳过{count}个无法在此播放的视频。
+  upNextCount: 接下来：没有视频 | 接下来：1个视频 | 接下来：{count}个视频
+  logIn: 登录以创建播放列表
+  logInHint: 播放列表会保存到你的Holodex账号。
+  added: 已添加到{name} | 已将{count}个视频添加到{name}
+  alreadyIn: 已在{name}中 | 全部{count}个视频均已在{name}中
+  placeholdersOnly: 占位视频无法保存到播放列表。
+  removed: 已从{name}移除 | 已从{name}移除{count}个视频
+  saveFailed: 无法保存对{name}的更改。
+  saving: 正在保存…
+  empty: 还没有视频
+  emptyLibrary: 还没有播放列表
+  findVideos: 查找视频
+  filterLists: 筛选播放列表
+  noMatches: 没有与“{query}”匹配的内容。
+  notFound: 该播放列表不存在
+  notFoundHint: 它可能已被删除。
+  all: 所有播放列表
+  copyLink: 复制播放列表链接
+  linkCopied: 链接已复制。拥有链接的任何人都可以查看此播放列表。
+  exportCsv: 导出为CSV
+  exportFailed: 无法加载此播放列表。
+  saveCopy: 保存副本
+  name: 名称
+  withVideos: 包含{count}个视频
+  nameTaken: 你已经有一个同名的播放列表。
+  addInstead: 改为添加到该列表
+  createFailed: 无法创建播放列表，请重试。
+  created: 已创建{name}
+  deleteTitle: 删除{name}？
+  deleteHint: 此操作无法撤销，指向它的链接也会失效。
+  deleteFailed: 无法删除播放列表，请重试。
+  deleted: 已删除{name}
+  remove: 从播放列表中移除
+  unavailable: 不可用
+  removeUnavailable: 移除{count}个不可用的视频
+  sorted: 播放列表已排序
+  sortTitle: 标题
+  sortChannel: 频道
+  reorder: 移动{title}。请使用上下方向键。
+  moved: 已移动到第{position}位，共{total}个
+  moveTop: 移到顶部
+  moveBottom: 移到底部
+  legacy: 你有一个来自旧版Holodex的未保存播放列表“{name}”，包含{count}个视频。
+  legacySave: 保存
+  legacyDismiss: 忽略
+curation:
+  topics:
+    title: 设置标签…
+    description: 为所选视频选择标签。
+    choose: 选择标签…
+    clear: 清除标签
+    empty: 没有匹配的标签。
+    loading: 正在加载标签…
+    loadFailed: 无法加载标签，请重新加载列表。
+    userHint: 你可以更改自己添加的标签，或为尚无标签的视频添加标签。
+    summary: 将此视频的标签设为“{topic}”。 | 将{count}个视频的标签设为“{topic}”。
+    clearSummary: 清除此视频的标签。 | 清除{count}个视频的标签。
+    running: 正在保存标签…
+    checking: 正在检查更新…
+    stop: 停止
+    stopping: 正在停止…
+    save: 保存标签
+    done: 完成
+    tryAgain: 重试
+    checkAgain: 再次检查
+    editRemaining: 编辑剩余视频
+    resultTopic: 标签：{topic}
+    allUpdated: 已更新{count}个视频的标签。
+    allCleared: 已清除{count}个视频的标签。
+    partialUpdated: 已更新{count}个视频的标签（共{total}个）。
+    partialCleared: 已清除{count}个视频的标签（共{total}个）。
+    skippedReason: 该视频不可用，或你没有编辑权限。
+    unconfirmedHint: 部分更新无法确认。请再次检查是否已保存。
+    cleared: 已清除
+    states:
+      confirmed: 已更新
+      skipped: 未更新
+      unverified: 无法确认
+      failed: 未更新
+      notAttempted: 未更新
+    errors:
+      stopped: 已在保存前停止。
+      sessionChanged: 请重新登录以编辑标签。
+      forbidden: 你没有编辑这些标签的权限。
+      rateLimited: 请求过多，请稍等片刻再试。
+      rejected: 无法保存标签。请检查你的选择后重试。
+  editVideos: 编辑视频
+  addMentions: 添加提及…
+  description: 为此视频添加参与者。 | 为{count}个视频添加参与者。
+  channels: 参与者
+  pickChannels: 查找艺人…
+  limits: 最多{videos}个视频、{channels}位参与者和{requests}条新提及。
+  previewButton: 检查更改
+  preparing: 正在加载参与者…
+  previewSummary: 无需新增提及。 | 添加1条提及。 | 添加{count}条提及。
+  mentionResult: 未添加提及。 | 已添加1条提及。 | 已添加{count}条提及。
+  runningProgress: 正在添加提及…
+  back: 返回
+  apply: 保存更改
+  saveMentions: 添加提及
+  stop: 停止
+  stopping: 正在停止…
+  done: 完成
+  tryAgain: 重试
+  reviewRemaining: 编辑剩余视频
+  preview:
+    add: 添加参与者
+    existing: 已提及
+    uploader: 已是频道主
+    placeholder: 提及不可用
+  states:
+    pending: 等待中
+    checking: 正在检查…
+    confirmed: 已添加
+    failed: 未添加
+    unknown: 无法确认
+    notAttempted: 未添加
+  errors:
+    videoLimit: 最多选择{count}个视频。
+    channelLimit: 请选择1至{count}位参与者。
+    operationLimit: 一次最多可添加{count}条提及。请减少视频或参与者。
+    readFailed: 无法加载参与者，请重试。
+    previewChanged: 参与者已发生变化，请重新检查此视频。
+    forbidden: 你没有添加这些提及的权限。
+    sessionChanged: 请重新打开编辑器，以当前账号继续。
+    rateLimited: 请求过多，请稍等片刻再试。
+    rejected: 无法添加该参与者。请检查视频后重试。
+    unknown: 无法确认是否已添加该参与者。
+    notApplied: 未添加该参与者。
+  targetVideo: 目标视频
+  otherVideo: 其他视频…
+  videoIdOrUrl: 视频ID或Holodex／YouTube网址
+  targetChannel: 要移除的参与者
+  chooseChannel: 选择已提及的参与者…
+  includePageVideo: 将本页视频也加入该组
+  targetExcluded: 所选视频本身不会被编辑。
+  noParticipants: 这些视频中未找到艺人。
+  confirmRemoval: 请输入{count}以确认移除这些视频的所有提及。
+  smartLimits: 请选择{minimum}–{maximum}个视频。
+  checkResults: 再次检查
+  reviewAgain: 再次编辑视频
+  smartRunning: 正在保存更改…
+  smartChecking: 正在检查更新…
+  updatedVideos: 已更新{count}个视频。
+  partialUpdatedVideos: 已更新{done}个视频（共{total}个）。
+  smartUnconfirmed: 部分更新无法确认。请再次检查是否已保存。
+  smart:
+    merge-participants: 合并参与者
+    make-simulcast: 归为同时联播
+    make-refer: 添加引用
+    dissociate-video: 取消与视频的关联…
+    dissociate-channel: 移除参与者…
+    remove-mentions: 移除所有提及
+  smartDescription:
+    merge-participants: 将该组的艺人和频道主添加到每个所选视频。
+    make-simulcast: 将这些直播归为同一活动的不同视角。
+    make-refer: 将每个所选视频标记为其他视频的引用。
+    dissociate-video: 移除与所选视频之间的来源、引用和同时联播关联，包括它指向该组的同时联播关联。
+    dissociate-channel: 从所选视频中移除一位参与者。频道主保持不变。
+    remove-mentions: 移除所选视频中的所有参与者提及。频道主保持不变。
+  smartSummary:
+    merge-participants: 在{count}个视频之间共享参与者。
+    make-simulcast: 将{count}场直播归为同时联播。
+    make-refer: 在{count}个视频之间添加引用。
+    dissociate-video: 取消此视频与“{target}”的关联。 | 取消{count}个视频与“{target}”的关联。
+    dissociate-channel: 从此视频中移除“{target}”。 | 从{count}个视频中移除“{target}”。
+    remove-mentions: 移除此视频的所有提及。 | 移除{count}个视频的所有提及。
+  smartStates:
+    confirmed: 已更新
+    unverified: 无法确认
+    failed: 未更新
+    notAttempted: 未更新
+  smartErrors:
+    tooFew: 请至少选择{minimum}个视频进行编辑。
+    tooMany: 此操作最多可选择{maximum}个视频。
+    streamsOnly: 只有直播可以归为同时联播。
+    noPlaceholders: 占位视频无法使用此编辑。
+    targetRequired: 请输入视频ID或Holodex／YouTube链接。
+    channelRequired: 请选择要移除的参与者。
+    participantTypeUnknown: 无法识别这些视频中的艺人，请重试。
+    videoMissing: 无法加载其中一个视频。请检查你的选择后重试。
+    tooManyChanges: 这将添加超过500条提及。请减少视频。
+    previewChanged: 这些视频已发生变化。保存前请重新检查更改。
+    readFailed: 无法加载视频信息，请重试。
+    stopped: 已在保存前停止。
+    sessionChanged: 请重新打开编辑器，以当前账号继续。
+    forbidden: 你没有进行这些更改的权限。
+    rateLimited: 请求过多，请稍等片刻再试。
+    rejected: 无法保存这些更改。请检查你的选择后重试。
+    unknown: 无法确认更改是否已保存。
+videoEdit:
+  undo: 撤销
+  saved: 已保存
+  logIn: 登录
+  quick:
+    menu: 快速编辑…
+    openEditor: 打开完整编辑器
+  tabs:
+    label: 要编辑的内容
+    details: 标签与参与者
+    music: 歌曲
+  player:
+    failed: 该视频无法在此播放。你仍可以手动输入时间。
+    keyboardLost: 快捷键已暂停 · 点击恢复
+  queue:
+    start: 编辑此视频 | 逐个编辑（{count}）
+    position: '{index} / {total}'
+    previous: 上一个视频
+    next: 下一个
+    finish: 完成
+  topic:
+    title: 标签
+    none: 还没有标签
+    cleared: 标签已清除
+    loadFailed: 无法加载此视频的标签。
+    locked: 该标签由其他贡献者设置。只有本人或编辑可以更改。
+    ownHint: 该标签由你设置，因此你可以更改。只有编辑可以移除标签。
+  mentions:
+    title: 参与者
+    host: 频道主
+    add: 添加{name}
+    remove: 移除{name}
+    removed: 已移除{name}
+    removeFailed: 无法移除该参与者，请重试。
+    notYours: 该参与者由其他人添加。只有本人或编辑可以移除。
+  songs:
+    count: 还没有歌曲 | 1首歌 | {count}首歌
+    none: 此视频还没有添加歌曲。
+    add: 添加歌曲
+    addOne: 添加{name}
+    addAll: 添加{count}首歌
+    addedMany: 已添加{count}首歌
+    writtenAs: 原文为“{text}”
+    useWritten: 按原文使用
+    untitled: 未命名歌曲
+    namePlaceholder: 查找曲目，或输入名称
+    artistPlaceholder: 歌曲的演唱者
+    endLabel: 结束
+    usePlayhead: 使用当前位置（{time}）
+    hearStart: 试听开头
+    hearEnd: 试听结尾
+    onHolodex: 已收录于Holodex
+    searchPartial: 部分音乐来源无法访问，请稍后重试。
+    noTracks: 没有匹配的曲目。直接使用你输入的名称也可以。
+    markedForRemoval: 保存时将移除这首歌。
+    restore: 保留歌曲
+    remove: 移除
+    locked: 这首歌由其他贡献者添加。只有本人或编辑可以更改。
+    didYouMean: 是其中之一吗？
+    commentsSay: '{time}附近的评论：'
+    useThis: 使用这个
+    endIsGuess: 结束时间是推测的，请试听确认。
+    useTrackLength: 使用曲目长度（{time}）
+    openTrack: 在Apple Music中打开曲目
+    unlink: 取消关联信息
+    unlinkHint: 保留名称，但移除该曲目的封面图片
+    lengthLabel: 时长
+    done: 完成
+    searchTracks: 搜索曲目
+    enterKeeps: 保留你输入的内容
+    enterTakes: 使用第一个匹配项
+    swap: 互换
+    swapHint: 当歌名和歌手填反时，将两者互换。
+    playingNow: 视频当前正播放到这首歌
+    removedOne: 已移除“{name}”
+    goToOther: 前往
+    fixes:
+      length: 将时长设为{time}
+      videoEnd: 随视频结束（{time}）
+      beforeNext: 在下一首开始时结束（{time}）
+      afterPrevious: 在上一首结束时开始（{time}）
+    needsAttention: 需要处理
+    loadFailed: 无法加载此视频的歌曲。
+    restored: 已恢复之前未保存的{count}项更改。
+    discard: 放弃
+    states:
+      new: 新增
+      edited: 已编辑
+      removed: 将移除
+      checked: 已检查
+    issues:
+      name: 需要填写名称。
+      order: 结束时间必须晚于开始时间。
+      short: 作为歌曲太短了，至少需要13秒。
+      pastEnd: 结束时间超出了视频长度。
+      overlap: 与“{name}”重叠{time}。
+    saveResults:
+      refused: 你没有更改这首歌的权限。
+      failed: 无法保存这首歌。
+      unknown: 无法确认是否已保存。为保险起见，请再保存一次。
+    save:
+      action: 保存{count}项更改
+      saving: 正在保存…
+      allSaved: 已全部保存
+      done: 已保存{count}项更改。
+      partial: 已保存{saved}项更改（共{total}项）。
+      blocked: 有{count}首歌需要修正后才能保存。
+      show: 显示
+      stopped:
+        session: 请重新登录以保存。
+        rateLimited: 请求过多。请稍等片刻，然后再次保存。
+        connection: 连接已断开。你的更改仍在，请再次保存。
+  setlist:
+    tab: 歌单评论
+    commentsTab: 所有评论（{count}）
+    fromComment: 换用其他评论提取歌单
+    fromDescription: 来自视频简介
+    fromPaste: 已粘贴
+    sourcePosition: '{label}（{index} / {total}）'
+    previousSource: 上一个歌单
+    nextSource: 下一个歌单
+    allAdded: 已全部添加
+    added: 已添加
+    playFrom: 从此处播放
+    noText: 没有简介
+    noneFound: 评论中还没有歌单。
+    renew: 检查新评论
+    renewLimited: 刚刚检查过评论，请过几分钟再试。
+    renewFailed: 无法检查新评论。
+    commentsFound: 未找到带时间戳的评论。 | 找到1条带时间戳的评论。 | 找到{count}条带时间戳的评论。
+    pasteTitle: 粘贴歌单
+    pasteDescription: 每行一首歌，每行都要带时间。
+    pasteFound: 还没有找到歌曲 | 找到1首歌 | 找到{count}首歌
+    pasteUnread: 有{count}行没有时间，已被忽略。
+    pasteUse: 使用此歌单
+    confirmNext: 没问题，下一个
+    checkedProgress: 已检查{checked} / {total}
+    emptyList: 从评论中添加歌单，或在歌曲开始时按S。
+  time:
+    notATime: 不是有效时间
+    clamped: 视频在{time}结束
+    formats: 1:02:03、3m20s或+30。可用↑ ↓或滚轮调整。
+    help:
+      title: 输入时间
+      clock: 时、分、秒
+      words: 可用任何语言的文字（1時間2分3秒）
+      relative: 比当前时间更晚或更早
+      step: 移动1秒
+      stepMore: 每次移动5秒
+      scroll: 用鼠标滚轮更改数值
+  keys:
+    title: 键盘快捷键
+    description: 用于添加和检查歌曲的按键。
+    groups:
+      playback: 播放
+      marking: 标记歌曲
+      list: 列表
+    toggle: 播放或暂停
+    back5: 后退5秒
+    forward5: 前进5秒
+    back1: 后退1秒
+    forward1: 前进1秒
+    back10: 后退10秒
+    forward10: 前进10秒
+    nextHint: 跳到评论中的下一首歌
+    markStart: 歌曲从这里开始
+    markEnd: 歌曲到这里结束
+    hearStart: 试听开头
+    hearEnd: 试听结尾
+    startEarlier: 开始时间提前1秒
+    startLater: 开始时间推后1秒
+    endEarlier: 结束时间提前1秒
+    endLater: 结束时间推后1秒
+    previous: 上一首歌
+    next: 下一首歌
+    confirm: 确认并继续
+    cancel: 关闭
+    remove: 移除歌曲
+    search: 查找曲目
+    undo: 撤销
+    redo: 重做
+    save: 保存
+    help: 显示此列表
+musicdex:
+  common:
+    bestOf: 精选
+    loadingMusic: 正在加载音乐
+    keepListening: 继续收听
+    playLabel: 播放{title}
+    pauseLabel: 暂停{title}
+    noPlayableSongs: 此合集中还没有可播放的歌曲。
+    couldNotStart: 无法播放此合集。
+    loadingPlaylist: 正在加载播放列表
+    loadingRadio: 正在加载电台
+    loadingLikedSongs: 正在加载喜欢的歌曲
+    loadingPopularSongs: 正在加载热门歌曲
+    loadingArtistCollections: 正在加载歌手合集
+    playAll: 全部播放
+    addToQueue: 添加到队列
+    addedToQueue: 已将{count}首歌添加到队列
+  format:
+    title:
+      artistRadio: 歌手电台
+      trending: 热门趋势歌曲
+      dailyMix: 每日推荐
+      dailyMixFor: 每日推荐：{name}
+      weeklyMix: 每周推荐
+      orgWeeklyMix: '{org}每周推荐'
+      myWeeklyMix: 我的每周推荐
+      history: 最近播放
+      latest: 最新歌曲
+      orgLatest: '{org}最新动态'
+      coversAndOriginals: 翻唱与原创
+      orgBestOf: '{org}精选'
+      orgRecentCovers: '{org}近期翻唱与原创'
+      singingStream: 歌回
+      untitled: 未命名播放列表
+    kind:
+      artistRadio: 歌手电台
+      singingSession: 歌回
+      dailyMix: 每日推荐
+      weeklyMix: 每周推荐
+      coversAndOriginals: 翻唱与原创
+      newDiscoveries: 新发现
+      community: 社区播放列表
+      musicdexMix: Musicdex推荐
+    cover:
+      dailyMix: 每日推荐
+      weeklyMix: 每周推荐
+    description:
+      radio: 以{title}为主题的电台。
+      radioFallback: 以你喜爱的音乐为主题的电台。
+      video: 按演唱顺序排列的歌曲。
+      mix: 值得反复回味的翻唱、原创与演出。
+  search:
+    formLabel: Musicdex搜索
+    inputLabel: 搜索Musicdex中的歌曲和歌手
+    placeholder: 搜索歌曲和歌手
+    submitLabel: 搜索音乐
+    documentTitle: 音乐搜索
+    sourceTitle: 音乐搜索
+    queryLabel: 搜索音乐
+    queryPlaceholder: 搜索歌曲或歌手
+    songName: 歌名
+    songPlaceholder: 歌曲标题
+    songChip: 歌曲：{value}
+    originalArtist: 原唱
+    artistPlaceholder: 创作者或首唱者
+    artistChip: 歌手：{value}
+    channels: 频道
+    channelPlaceholder: 输入艺人名字
+    organization: 团体
+    allOrganizations: 所有团体
+    subOrganizations: 子团体
+    anySubOrganization: 任意子团体
+    fromDate: 开始日期
+    toDate: 结束日期
+    fromChip: 从{date}起
+    toChip: 至{date}
+    typeStream: 直播
+    sortBy: 排序方式
+    sort: 排序
+    sortLatest: 最新
+    clearAll: 全部清除
+    searching: 正在搜索音乐…
+    found: 未找到歌曲 | 找到1首歌 | 找到{total}首歌
+    noResults: 未找到歌曲
+    noResultsHint: 请尝试其他关键词或更改筛选条件。
+    resultCap: 仅显示前{limit}条结果。请细化搜索或筛选条件以查找更多歌曲。
+  playlists:
+    addToPlaylist: 添加到播放列表
+    addMenuLabel: 添加到Musicdex播放列表
+    signInToAdd: 登录以添加歌曲
+    loadingPlaylists: 正在加载播放列表…
+    loadPlaylistsFailed: 无法加载播放列表
+    noPlaylists: 还没有播放列表
+    songAdded: 已添加到播放列表
+    addFailed: 无法确认歌曲是否已添加。请刷新播放列表后再试。
+  sidebar:
+    loading: 正在加载…
+    loadFailed: 无法加载项目
+    noItems: 还没有内容
+    openLibrary: 打开音乐库
+    searchMusic: 搜索音乐
+    likedSongs: 喜欢的歌曲
+    radios: 电台
+    playlists: Musicdex播放列表
+  hero:
+    title: Music<span class="text-brand">dex</span>，一切为了<span class="text-brand">{subject}</span>
+    yourOshis: 你的推
+    description: 借助社区提交的标记，收听她们的歌回和YouTube视频中的歌曲，并组成播放列表。
+    favoritesDescription: 直接进入你收藏的演出、保存的歌回和最爱的VTuber曲目。
+    queueSavedTracks: 将已保存曲目加入队列
+    launchTalentRadio: 启动艺人电台
+    playSpotlightMix: 播放焦点推荐
+    indexingTracks: 正在收录曲目...
+    searchVtubersOrMvs: 搜索VTuber或MV
+    manageLibrary: 管理音乐库
+    exploreRadios: 探索电台
+    featuredCollection: 精选合集：{title}
+    yourNextFavorite: 你的下一个最爱
+    inTheSpotlight: 焦点推荐
+  songList:
+    signInToLike: 登录以标记喜欢的歌曲
+    likeFailed: 无法更新喜欢状态
+    likeSong: 喜欢这首歌
+    unlikeSong: 取消喜欢
+    addedToQueue: 已添加到队列
+    nowPlaying: 正在播放
+    musicVideo: 音乐视频
+    singingStream: 歌回
+    openOnYoutube: 在YouTube上打开此演出
+    loadingSongs: 正在加载歌曲
+    noSongsFound: 未找到歌曲。
+    trackArtist: 曲目 / 歌手
+    performed: 演唱时间
+    time: 时长
+    showMore: 显示更多歌曲（{shown} / {total}）
+  discovery:
+    seeAll: 查看全部
+    explore: 探索{title}
+    scrollLeft: 向左滚动{title}
+    scrollRight: 向右滚动{title}
+    oshiMixes: 推的推荐
+    orgMixes: '{name}推荐'
+    oshiRadios: 推的电台
+    orgRadios: '{name}电台'
+    freshFromStage: 新鲜出炉的演出
+    freshFromStageDescription: 最新歌曲
+    loading: 正在加载音乐推荐
+    performances: '{count}次演唱'
+    community: 来自社区
+    communityDescription: 粉丝精选合集。
+    nextFavoriteVoice: 遇见你下一个最爱的声音
+  channel:
+    popular: 热门
+    queueCount: 队列（{count}）
+    addedToQueue: 已将{count}首歌添加到队列
+    showMore: 显示更多
+    showLess: 收起
+    noMusicTitle: 还没有收录音乐
+    noMusicDescription: '{name}已收录的演出会显示在这里。'
+    latestStreams: 最新直播
+    songCount: '{count}首歌'
+    performedOn: 演唱于{date}
+    featuring: 参与：{name}
+    discoverMoreFrom: 探索更多{org}内容
+    discoverMoreArtists: 探索更多歌手
+    backToOverview: 返回音乐概览
+    allSongs: 所有歌曲
+    searchSongs: 搜索歌曲
+    seeAllSongs: 查看所有歌曲
+    indexedPerformances: 已收录{name}的1场演出。 | 已收录{name}的{total}场演出。
+    songPages: 歌曲分页
+    previous: 上一页
+    next: 下一个
+    page: 第{page}页
+    pageOf: 第{page}页，共{pages}页
+  player:
+    videoFrame: 音乐视频播放器
+    musicPlayer: 音乐播放器
+    unknownArtist: 未知歌手
+    from: 来自{title}
+    skipping: 无法在此播放，正在跳过…
+    cannotPlay: 该视频无法在此播放。
+    autoplayBlocked: 播放被阻止。请按播放键重试。
+    youtubeLoadFailed: 无法加载YouTube播放器。
+    tooManyFailures: 连续多首无法播放。
+    radioEmpty: 没有返回更多电台歌曲。
+    radioFailed: 无法加载更多电台歌曲。
+    retryRadio: 重试电台
+    skip: 跳过
+    shuffle: 随机播放
+    repeatLabel: 循环：{mode}
+    repeatNone: 关闭
+    repeatAll: 全部
+    repeatOne: 单曲
+    seek: 进度
+    upNext: 接下来
+    upNextCount: 接下来：没有歌曲 | 接下来：1首歌 | 接下来：{count}首歌
+    enterFullscreen: 进入全屏
+    expandPlayer: 展开播放器
+    collapsePlayer: 收起播放器
+    openListeningView: 打开收听界面
+    backToBrowsing: 返回浏览
+    closePlayer: 关闭播放器
+    onAirRadio: 直播中 / 歌手电台
+    nowPlayingEyebrow: 正在播放
+    clearQueue: 清除
+    removeFromQueue: 从队列中移除{name}
+    emptyQueue: 这里有点安静。
+    emptyQueueHint: 从任意合集中添加歌曲吧。
+  library:
+    bannerTitle: 记录你喜爱的一切
+    bannerDescription: 为通勤制作歌单，收集某位歌手的歌曲，或保存一个电台。
+    bannerAction: 登录以开始收集
+    artworkTitle: 你的收藏
+    playlistName: 播放列表名称
+    description: 说明
+    create: 创建
+    creating: 正在创建…
+    cancel: 取消
+    newPlaylist: 新建播放列表
+    playlistCreated: 播放列表已创建
+    createFailed: 无法确认播放列表是否已创建。请先查看你的音乐库再重试。
+    yourPlaylists: 你的播放列表
+    playlistCount: 你的收藏中有{count}个Musicdex播放列表。
+    blankPage: 现在还是一张白纸，快去创建一个吧！
+    loadMineFailed: 无法加载你的播放列表。
+    loadingStarred: 正在加载星标内容…
+    loadStarredFailed: 无法加载星标内容。
+    noPlaylists: 你还没有创建播放列表。
+    savedPlaylists: 已保存的播放列表和电台
+    noStarred: 为播放列表或电台加星标后，就能在这里找到。
+  radio:
+    documentTitle: 音乐电台
+    couldNotLoad: 无法加载电台
+    startRadio: 播放电台
+    moreSongs: 收听时会自动加入更多歌曲
+    songCount: 先从{count}首歌开始
+  playlist:
+    documentTitle: 音乐播放列表
+    couldNotLoad: 无法加载播放列表
+    unavailableOrPrivate: 它可能不可用或为私享。
+    playCollection: 播放合集
+    saveToLibrary: 保存到音乐库
+    saved: 已保存
+    edit: 编辑播放列表
+    deleteTitle: 删除播放列表？
+    deleteDescription: 这将永久删除{title}。
+    deleteConfirm: 删除播放列表
+    deleting: 正在删除...
+    deleted: 播放列表已删除
+    deleteFailed: 无法删除播放列表
+    starFailed: 无法更新星标
+    starStatusFailed: 无法加载星标状态。
+    refreshFailed: 无法刷新此播放列表，正在显示之前加载的数据。
+    noSongs: 还没有歌曲。
+    publicPlaylist: 公开播放列表
+    onlyYou: 仅自己可见
+    durationHours: '{hours}小时'
+    durationMinutes: '{minutes}分钟'
+    songs: 歌曲
+    noSongsEditor: 此播放列表还没有歌曲。请从歌曲列表中添加。
+    moveUp: 上移{name}
+    moveDown: 下移{name}
+    removeSong: 移除{name}
+    playlistSaved: 播放列表已保存
+    saveFailed: 无法保存播放列表。你的草稿已保留。
+    sessionChanged: 你的登录状态已改变。你的草稿已保留。
+    changedSinceEdit: 此播放列表在你开始编辑后发生了变化。你的草稿已保留；请取消并重新打开以查看最新版本。
+    notOwner: 你不再是此播放列表的所有者。你的草稿已保留。
+    saveUnconfirmed: 已发送保存请求，但无法确认结果。你的草稿已保留；重试前请先检查播放列表。
+    serverMismatch: 服务器返回的播放列表内容不一致。你的草稿已保留；请刷新播放列表进行检查。
+  home:
+    popularSongs: 热门歌曲
+    popularSongsDescription: 根据Musicdex听众得出的热门歌曲。
+    trendingSongs: '{org}热门歌曲'
+    noTrendingSongs: 未找到热门歌曲。
+    loadMoreFavorites: 加载更多收藏频道
+    loadingFavoriteMusic: 正在加载收藏频道的音乐…
+    loadingFavorites: 正在加载收藏频道…
+    favoritesEmptyMusic: 将频道添加到收藏夹，即可在此查看其音乐。
+    favoritesEmptyRadios: 将频道添加到收藏夹，即可在此查看其电台。
+    signInTitle: 请随意，就像在家一样。
+    signInDescription: 使用Holodex账号登录，把你收藏的频道带进听歌房。
+    signInAction: 登录Holodex
+    signIn: 登录
+    signInToSeeLiked: 登录以查看你喜欢的歌曲
+    favoritesArtworkTitle: 你的收藏夹
+    loadingLikedSongs: 正在加载喜欢的歌曲…
+    noLikedSongs: 还没有喜欢的歌曲。
+    noLikedSongsTitle: 还没有喜欢的歌曲
+    likedDocumentTitle: 喜欢的歌曲
+    playSongsOnPage: 播放本页歌曲
+    addPageToQueue: 将本页加入队列
+    loadingSavedRadios: 正在加载已保存的电台…
+    savedRadios: 已保存的电台
+    noSavedRadios: 你还没有保存电台。
+    loadingRadios: 正在加载电台
+    loadingFavoriteChannels: 正在加载收藏频道
+    noRadiosForOrg: 未找到{org}的电台
+    noRadiosForFavorites: 未找到你收藏频道的电台
+    tuneIn: 收听
+    communityPlaylists: 社区播放列表
+    playlists: 播放列表
+    browseDocumentTitle: '{org} {title}'
+    loadingPlaylists: 正在加载播放列表
+    noPlaylistsForOrg: 未找到{org}的播放列表
 channelRequest:
   RequestType: '请求类型：'
   Types:
-    AddVtuber: 在Holodex上添加一位Vtuber▶️来跟踪TA的频道以及获取相关剪辑。
+    AddVtuber: 添加VTuber
     AddClipper: 向Holodex添加剪辑/烤肉MAN频道
     ModifyExistingInfo: 修改现有频道信息
     DeleteChannel: 删除我的频道
+  typeHints:
+    AddVtuber: 追踪TA的直播，以及相关的剪辑。
+    AddClipper: 收录剪辑或翻译VTuber直播的频道。
+    ModifyExistingInfo: 更正已收录频道的名称、团体、语言或链接。
+    DeleteChannel: 适用于希望将自己的频道从Holodex移除的频道所有者。
+  ChannelLabel: YouTube频道
+  ChannelPlaceholder: youtube.com/@handle，或频道名称
+  ChannelHint: 粘贴频道的YouTube链接。不确定是否已收录？可先输入名称查询。
+  ChannelPickPlaceholder: 按名称搜索，或粘贴链接
+  ChannelPickHint: 按名称查找频道，或粘贴其YouTube链接。
+  finder:
+    clear: 清除
+    checking: 正在检查...
+    searching: 正在搜索...
+    matchesHeading: 已在Holodex上？
+    pickHeading: 选择频道
+    noMatches: Holodex上没有与“{query}”匹配的内容。
+    pasteLink: 没有找到？粘贴频道的YouTube链接即可申请。
+    listed: 已在Holodex上
+    listedHint: 无需申请。如果频道信息有误，请改为申请更正。
+    openChannel: 打开频道
+    fixInstead: 改为更正其信息
+    change: 更改
+    notListed: 尚未在Holodex上，你可以申请添加。
+    notListedUpdate: 该频道不在Holodex上
+    notListedRemove: 该频道不在Holodex上
+    addVtuberInstead: 作为VTuber申请
+    addClipperInstead: 作为剪辑频道申请
+    lookupFailed: 查询失败，是不是Holodex挂了？
+    videoLink: 这是视频链接。请只填写频道链接。
+    vanityLink: 无法检查包含/c/或/user/的链接。请改用频道的@handle链接或/channel/UC…链接。
   DirectContactDisclaimer: >-
-    请随时离开您的Discord id，电子邮件或Twitter。 如果您需要联系(此信息将保持隐私)我们可以提供反馈。 只有holodex 管理员才能看到此信息。
-    欢迎留下你的Discord ID、电子邮件或Twitter，以便于我们需要进一步联系你（这些信息都将会保密），相关信息只有Holodex管理员才能看到。
+    请随时离开您的Discord id，电子邮件或Twitter。 如果您需要联系(此信息将保持隐私)我们可以提供反馈。 只有holodex 管理员才能看到此信息。 欢迎留下你的Discord ID、电子邮件或Twitter，以便于我们需要进一步联系你（这些信息都将会保密），相关信息只有Holodex管理员才能看到。
   DirectContactLabel: 联系方式（可选）
+  DirectContactRequiredLabel: 我们如何联系你？
   TwitterHandle: 这个频道的Twitter（可选）
   VtuberGroupLabel: VTuber所属团体（选填）
   VtuberGroupHint: 这个Vtuber隶属于哪个团体？
@@ -656,11 +1943,157 @@ channelRequest:
   EnglishNameLabel: 频道的英文名称
   Comments: 备注
   CommentsHint: 还有其他想告诉我们
-  VtuberRequirementText: >-
-    个人势Vtuber最低要求1.5万名订阅者以上，但如果这个Vtuber所属团队已在Holodex名单内，则不需要达到以上要求。<br /><br />至于是否添加新的团体进Holodex名单内，将取决于他们的平均订阅数量。<br /><br />Twitch主播必须有YouTube频道才可以加入名单中。
-  ClipperRequirementText: >-
-    翻译剪辑频道的审核标准如下：该频道至少需要有两个月的视频上传历史并且定时更新频道内容或在一个月内发布20多个剪辑。此外管理员也会依照该频道内容的质量来决定是否通过审核—Holodex不接受每天洗版式的大量更新短视频，或是上传的翻译剪辑内容几乎全数都低于&lt;一分钟的频道，使用钓鱼/误导式缩图的翻译剪辑片段也包含在不通过的标准之内。<br /><br />另外一点要注意的是，剪辑者应于视频描述字段填写「实况/视频出处」、「@YouTube频道」或是「Vtuber频道连接」来注明视频来源，过度标注（例如在描述字段填写一堆彩虹社成员连接）会增加Holodex编辑者群们的负担，而没有标注（未标明来源）将会导致Holodex后台无法判定其内容使否为精华剪辑，进而导致该视频不会出现于Holodex页面上。<br /><br />Holodex数据库虽然有标注的自动错误修正机制，但此机制运作并不稳定，过度标注可能会导致管理员们被迫于Holodex上移除其频道内容以避免相关问题重复出现。
+  UpdateCommentsHint: 请说明哪里有误，以及应该是什么。
+  VtuberRequirementText: 个人势VTuber至少需要15000名订阅者。属于Holodex已收录团体的VTuber均可接受。<br /><br />新团体会根据其成员的平均订阅数决定是否添加。<br /><br />Twitch主播需要有官方YouTube频道才能被收录。<br /><br /><strong>提及“前世”或其他身份的申请将被拒绝。</strong>
+  ClipperRequirementText: "频道应至少创建2个月并较为定期地发布内容；如果是新频道，则需在一个月内发布超过10个剪辑。每天大量发布短剪辑、只发布不足一分钟的剪辑，以及使用有损形象的缩略图，都会影响审核。<br /><br />剪辑应通过频道链接、@提及和视频链接注明来源。过度标注（例如链接整个彩虹社）会给Holodex编辑增加工作量，而标注不足（没有链接）会导致剪辑被隐藏。<br /><br />Holodex会自动修正过度标注，但并不完美，因此过度标注的剪辑者可能会被移除以减少干扰。<br /><br /> <b style='text-decoration: underline;'>关于AI</b>：<i>Holodex并未明确禁止在剪辑中使用AI翻译</i>，但任何剪辑者一旦出现<b>影响严重的误译</b>，尤其是使用机器翻译造成的，将被直接下架，不予二次机会。我们不接受使用明显由AI生成的缩略图的剪辑者。"
   DeletionRequirementText: >-
     仅限频道的所有者提出删除请求，请提供您的联系信息以便我们核实。
+  errors:
+    channelMissing: 请粘贴频道的YouTube链接。
+    channelPick: 请选择Holodex上已有的频道。
+    langMissing: 请选择该频道主要使用的语言。
+    twitterInvalid: 请输入@handle或x.com链接。
+    contactMissing: 请留下联系方式，以便我们确认你是频道所有者。
+    nothingToChange: 请告诉我们需要更改什么。
+    commentsLong: 请控制在{max}个字符以内。
+    duplicate: 该频道在最近几天内已有人申请，正在等待管理员审核，无需重复提交。
+    failed: 无法发送申请。请检查网络连接后重试。
+  send: 发送申请
+  sent:
+    title: 申请已发送
+    body: 感谢！每份申请都由管理员人工审核。可能需要一些时间，并且不是所有申请都会通过。
+    another: 再发送一份申请
   PageTitle: Holodex频道追踪申请表
+  intro: 审核由人工进行，如果你比较着急，可以在提交表单后到Discord上戳我们一下。
   ChannelURLErrorFeedback: 网址格式必须是 https://www.youtube.com/channel/UC_____ 或 https://www.youtube.com/@_____
+tlClient:
+  title: 翻译客户端
+  tagline: 将翻译推送给Holodex用户和YouTube聊天的直播翻译系统。第三方机器人也会将翻译转发到Discord。
+  finding: 正在查找直播…
+  errors:
+    sendFailed: 有一行未能发布
+    editFailed: 无法编辑该行
+    deleteFailed: 无法删除该行
+    editMerged: 没有可编辑的内容。TLdex已将该行与另一位翻译者同时发布的相同内容合并。
+    deleteMerged: TLdex已将该行与另一位翻译者同时发布的相同内容合并。
+  setup:
+    streamLabel: 直播
+    streamPlaceholder: YouTube或Twitch链接、视频ID或自定义房间名
+    choose: 使用
+    language: 翻译为
+    start: 开始翻译
+    loginNeeded: 登录后才能发布翻译。你仍可以先设置好会话。
+    recent: 最近的会话
+    liveNow: 正在直播和即将开始
+    filter: 按标题或频道筛选
+    noStreams: 没有匹配的正在进行或即将开始的直播。
+    customRoom: Holodex未收录此直播。内容将发送到名为“{0}”的自定义TLdex房间，其他工具可以通过该名称找到它们。
+    collabs: 联动直播
+    collabsHint: 每一行也会发送到这些直播的TLdex房间，任何视角的观众都能看到。
+    suggested: 此直播的其他视角
+    addCollab: 通过链接或ID添加其他直播
+    add: 添加
+    change: 更改
+    remove: 移除
+  layout:
+    resize: 调整面板大小
+    player: 直播播放器
+    togglePlayer: 播放器
+    toggleChat: 聊天
+  chat:
+    title: 直播聊天
+    noExtension: 翻译由Holodex+扩展程序输入到聊天中，但未检测到该扩展。请安装后重新加载此页面，以便发布到聊天。
+  feed:
+    title: 房间
+    live: 直播中
+    connecting: 正在连接…
+    roomClosed: 直播开始前15分钟开放
+    translators: 没有其他翻译者 | 还有1位翻译者 | 还有{n}位翻译者
+    loadOlder: 加载更早的内容
+    empty: 还没有翻译。你发送的内容会显示在这里。
+    newLines: 新内容
+    you: 你
+    edited: （已编辑）
+    tooLongForChat: 对聊天来说太长，因此只发送到了TLdex
+    sending: 正在发送
+    failed: 未能发布到所有位置
+    sent: 已发布
+    edit: 编辑
+    delete: 删除
+    confirmDelete: 删除？
+  composer:
+    label: 翻译
+    placeholder: 输入翻译，然后按Enter
+    placeholderEditing: 修改该行，然后按Enter保存
+    send: 发送
+    save: 保存
+    login: 登录以发布
+    noDestinations: 请至少开启一个发布位置。
+    editing: 正在编辑你在{0}的内容
+    editingHint: Enter保存，Esc取消。你的修正会更新TLdex存档，但不会更新进行中的TLdex会话和YouTube聊天（抱歉！）
+    stamp: 时间定为{0}。点击可改用当前时间。
+    keyboardAwayPlayer: 键盘输入正在播放器中。
+    keyboardAwayChat: 键盘输入正在聊天中。
+    keyboardBack: 返回翻译
+    tooLong: 超出{1}字符的聊天上限{0}个字符。这一行只会发送到TLdex。
+    charsLeft: 聊天还可输入{0}个字符
+  speakers:
+    label: 说话人
+    none: 无说话人
+    add: 添加说话人
+    namePlaceholder: 说话人名称
+    edit: 编辑说话人
+    fromStream: 添加参与者
+    fromStreamHint: 为此直播中的每个频道添加一位说话人
+    title: 说话人
+    hint: 说话人会自动套用各自的前缀和后缀。用Tab和Shift+Tab切换说话人。{0}+[1]为无说话人，{0}+[2~9]可快速切换
+    name: 名称
+    prefix: 前缀
+    suffix: 后缀
+    moveUp: 上移
+    moveDown: 下移
+    empty: 还没有说话人。请添加你要翻译的人，或添加♪之类的歌词标记。
+    replace: 使用参与者
+    full: 最多8位说话人
+  destinations:
+    label: 发布到
+    room: TLdex房间
+    customRoom: 自定义TLdex房间
+    youtubeChat: YouTube聊天
+    twitchChat: Twitch聊天
+    connecting: 正在连接聊天
+    off: 新内容不发送到此处
+    chatTagHint: 发送到聊天的内容以{0}开头
+  header:
+    back: 离开翻译客户端
+    streams: 直播
+    streamsTitle: 此会话中的直播
+    main: 主要
+    makeMain: 设为主要
+    newSession: 新会话
+    custom: 自定义房间
+    live: 直播中
+    upcoming: 即将开始
+    ended: 已结束
+    shortcuts: 键盘快捷键
+    settings: 翻译客户端设置
+  shortcuts:
+    send: 发送该行
+    nextSpeaker: 下一位说话人
+    previousSpeaker: 上一位说话人
+    pickSpeaker: 按编号选择说话人
+    noSpeaker: 无说话人
+    editLast: 输入框为空时，编辑你的上一行
+    walkLines: 编辑时在你的各行之间切换
+    cancel: 取消编辑，或清空输入框
+    anywhere: 在页面任意位置输入都会进入输入框
+  settings:
+    postingAs: 发布身份
+    chatTag: 聊天标记
+    chatTagHint: 显示在发送到聊天的内容前面，让观众和TLdex知道这是翻译。留空则跟随语言设置。
+    stampOnType: 以首次按键的时间为准
+    stampOnTypeHint: 这样存档字幕会与说话的时间对齐，而不是你输入完成的时间。搁置超过一分钟的草稿以发送时间为准。
+    tabCycles: 用Tab切换说话人
+    tabCyclesHint: 关闭后，Tab将用于在控件之间移动。
+    fontSize: 房间文字大小（px）
+    localTime: 显示时钟时间，而不是直播时间

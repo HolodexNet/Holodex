@@ -45,8 +45,6 @@ if (
 /** Routes of the previous UI that have not been rebuilt yet. */
 const PENDING_ROUTES = [
   "/add_placeholder",
-  "/playlists",
-  "/library",
   "/scripteditor",
   "/scriptmanager",
   "/relaybot",
@@ -96,6 +94,22 @@ const router = createBrowserRouter([
           { path: "/org/:org/channels", element: <ChannelsPage /> },
           { path: "/channel/:id/:tab?", element: <ChannelPage /> },
           { path: "/search", element: <SearchPage /> },
+          {
+            path: "/playlist",
+            lazy: async () => ({
+              Component: (await import("@/pages/playlists")).default,
+            }),
+          },
+          {
+            path: "/playlist/:id",
+            lazy: async () => ({
+              Component: (await import("@/pages/playlist")).default,
+            }),
+          },
+          // The previous UI's addresses. It had already turned everyone's
+          // library of saved videos into a playlist.
+          { path: "/playlists", element: <Navigate to="/playlist" replace /> },
+          { path: "/library", element: <Navigate to="/playlist" replace /> },
           { path: "/music", element: <Navigate to="/#music" replace /> },
           {
             path: "/music/org/:org",

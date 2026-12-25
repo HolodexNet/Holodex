@@ -1,6 +1,51 @@
+talentHome:
+  overview: Áttekintés
+  startWatching: Kezdd el nézni
+  liveNow: Most élőben
+  upNext: Következő stream
+  latestUpload: Legújabb feltöltés
+  recentClip: Friss klip
+  recentCollab: Friss collab
+  joinStream: Csatlakozás a streamhez
+  openStream: Stream megnyitása
+  watchVideo: Videó megnézése
+  noVideos: Egy új világ vár felfedezésre
+  officialChannel: Hivatalos csatorna megnyitása
+  noVideosHint: Itt nincsenek videók
+  recentUploads: Újdonságok a csatornáról
+  uploadsHint: Friss feltöltések
+  clipsTitle: Még egy kicsit a világából
+  clipsHint: Friss klipek a közösségtől, az általad választott nyelveken.
+  collabsTitle: Együtt jobb
+  collabsHint: Friss videók más csatornákon, amelyekben ez a talent is szerepel.
+  viewAll: Összes megtekintése
+  fullProfile: Teljes profil elolvasása
+  exploreHint: Fedezd fel a feltöltéseit, a közösségi klipeket és a collabokat, vagy látogasd meg a hivatalos csatornáját.
+  musicTitle: Zene
+  recentMusic: Zene a friss feltöltésekben
+  openMusicdex: Musicdex felfedezése
+  noSchedule: Jelenleg nincs élő vagy közelgő stream. A bejelentéseket a hivatalos csatornán találod.
+  directoryTitle: Találd meg a következő kedvenced.
+  directoryHint: Minden csatorna egy külön világ. Lépj be a streamekért, klipekért, zenékért, és innen indulhatsz is.
+  visitProfile: Csatorna felfedezése
+channelPages:
+  other: Egyéb
+  independent: Független
+  inactive: Inaktív
+  noChannels: Nem található csatorna
+  noDescription: Ennek a csatornának még nincs leírása.
+  emptyTab: Próbálj ki egy másik lapot, vagy tölts be több videót. A klipek a nyelvi beállításaidat és a blokkolt csatornáidat is követik.
+  notFound: A csatorna vagy az oldal nem található
+  navigation: Csatorna navigációja
+  videoCount: Videók
+  clipCount: Klipek
+  totalViews: Összes megtekintés
 component:
   apiError:
     title: Gomenasorry!
+    generic: A tartalmat nem sikerült betölteni. Ellenőrizd a kapcsolatot, és próbáld újra.
+    rateLimited: Túl sok kérés egyszerre. Várj egy kicsit, majd próbáld újra.
+    retry: Újra
     textBeforeTwitter: 'Hiba történt a tartalmak visszakeresése során, kérlek nézd a Twittert '
     textAfterTwitter: ' vagy jelentsd itt:'
     aboutPage: Az oldalról
@@ -25,6 +70,21 @@ component:
     unblock: Csatorna tiltásának feloldása
     block: Csatorna tiltása Holodexen
     blocked: Letiltva
+    blockedNotice: Blokkoltad ezt a csatornát. A videói, klipjei és streamjei az egész Holodexen rejtve vannak.
+    blockedToast: '{0} blokkolva. A videói mostantól rejtve vannak.'
+    unblockedToast: '{0} blokkolása feloldva.'
+    undo: Visszavonás
+  loadMore: Több betöltése
+  orgSelector:
+    search: Szervezetek keresése…
+    loading: Szervezetek betöltése…
+    manage: Szervezetek kezelése
+    change: Szervezet váltása (jelenleg {0})
+    hint: Válaszd ki, mely szervezetek legyenek mindig az oldalsávban
+    show: '{0} megjelenítése az oldalsávban'
+    moveUp: '{0} mozgatása felfelé'
+    moveDown: '{0} mozgatása lefelé'
+    noMatch: Nincs egyező szervezet.
   mainNav:
     home: Kezdőlap
     favorites: Kedvencek
@@ -40,11 +100,16 @@ component:
     multiview: MultiView
     points: pont
     playlist: Lejátszási lista
+    toggleSidebar: Navigáció megnyitása vagy bezárása
   videoCard:
+    openOnPlatform: 'Megnyitás itt: {platform}'
     clips: '{n} Klip'
     watching: '{0} néző'
     liveNow: Élőben
     edit: Szerkesztés
+    editVideo: Videó szerkesztése
+    blockChannel: Csatorna blokkolása
+    unblockChannel: Csatorna blokkolásának feloldása
     copiedToClipboard: Vágólapra másolva.
     copyLink: Holodex link másolása
     premiere: Bemutató
@@ -53,17 +118,20 @@ component:
     totalSongs: Időbélyegzett dalok száma
     tlPresence: Aktív fordító az utolsó 30 percben
     uncertainPlaceholder: A kezdés időpontja nincs hivatalosan megerősítve, eltérhet a valóságtól.
-    typeScheduledYT: Beütemezett stream
+    typeScheduledYT: Tervezett (piszkozat) stream
     typeExternalStream: Külső Stream
     typeEventPlaceholder: Beütemezett esemény
     openClient: Fordító kliens megnyitása
     openScriptEditor: Script szerkesztő megnyitása
     popoutChat: Felugró ablak YouTube chat
     uploadScript: Fordítás script feltöltése
+    copyFailed: Nem sikerült a linket másolni.
+    moreActions: További műveletek
+    viewChannel: Csatorna megtekintése
   videoDescription:
     description: Leírás
   video:
-    comment: { }
+    comment: {}
   description:
     showLess: Kevesebb megjelenítése
     showMore: Továbbiak megjelenítése
@@ -75,6 +143,14 @@ component:
       all: Összes
   search:
     searchLabel: Keresés
+    searchType: Keresés típusa
+    searchVideos: Videók keresése
+    placeholder: Videók, csatornák, témák keresése
+    removeFilter: '{0} eltávolítása'
+    clearAll: Összes törlése
+    noMatch: Nincs találat
+    typeToSearch: Kezdj el gépelni a kereséshez
+    searching: Keresés…
     type:
       channel: csatorna
       topic: téma
@@ -87,6 +163,13 @@ component:
   relatedVideo:
     clipsLabel: klipek
     simulcastsLabel: közvetítések
+    simulcasts:
+      linkToMultiview:
+        tooltip: Minden közvetítés megnyitása MultiView-ban
+        error:
+          layoutBuildFailure: Hiba történt a MultiView link létrehozásakor. Kérlek, jelentsd a hibát GitHubon vagy Discordon.
+          noDefaultLayout: A MultiView-ban nincs elrendezés {videoCount} videóhoz.
+          noSimulcasts: Ehhez a videóhoz nincs másik közvetítés.
     refersLabel: utal
     sourcesLabel: források
     songsLabel: dalok
@@ -131,6 +214,28 @@ component:
     comments: Mit kéne a Holodexnek tennie?
     success: Visszajelzés elküldve. Köszönjük!
     consider: Gondold át a szűrő használatát és ezen jelentés elvetését
+    reasonsLabel: Mi a gond?
+    submit: Jelentés küldése
+    commentsHint: English / 日本語 / 繁體中文 OK
+    commentOptional: Nem kötelező. A javasolt módosításaid is bekerülnek.
+    commentMissing: Írd meg a moderátoroknak, min kellene változtatni.
+    commentShort: Írj egy kicsit részletesebben. A túl rövid jelentéseket elvetjük.
+    commentLong: Legfeljebb {max} karakter lehet.
+    failed: Nem sikerült elküldeni a jelentést. Semmi sem veszett el abból, amit írtál, próbáld újra egy kicsit később.
+    notFound: Ez a videó már nincs fenn a Holodexen, ezért nem lehet jelenteni.
+    blockInstead: Inkább a csatorna blokkolása
+    fixedDirectly: Ezt te is kijavíthatod, és a módosítások azonnal mentődnek. Csak azt jelentsd, amit nem tudtál megváltoztatni.
+    signInToFix: Jelentkezz be, és javítsd ki magad.
+    topicCurrent: Jelenlegi téma
+    topicSuggest: Téma javaslása
+    topicSuggestNone: Eltávolítás javaslása
+    topicSuggestedNone: 'Javaslat: ne legyen téma'
+    mentionsFlagged: Ezeket valaki más adta hozzá, ezért a jelentésedbe kerülnek eltávolításra.
+    mentionsMarkRemove: '{name} megjelölése hibásként'
+    mentionsUnmark: '{name} megtartása'
+    mentionsUnsuggest: '{name} javaslatának visszavonása'
+    mentionsSuggestAdd: Hiányzó személy javaslása
+    dispute: A jelentés a káros vagy félrevezető tartalmakra való, nem arra, ha nem tetszik egy csatorna stílusa vagy fordítása. Apróságok esetén inkább hagyj megjegyzést a készítőnek. Ha egyáltalán nem szeretnéd látni ezt a csatornát, blokkolhatod.
     reasons:
       - Rosszul címkézett videó
       - Veszélyesen alacsony minőség/Félrevezető tartalom
@@ -164,6 +269,7 @@ component:
     scheduledEvent: Beütemezve
     editorCredit: Holodex szerkesztő által állított esemény {0}.
     creditTitleText: 'Közreműködők:'
+    enlargeImage: Kép nagyítása
 views:
   channel:
     video: Videók
@@ -187,9 +293,24 @@ views:
     favoritesAreEmpty: Még nincsenek kedvenceid!
     blockedAreEmpty: Még egy csatornát sem blokkoltál.
   home:
+    collateCollabs: Collabok csoportosítása
+    collateCollabsHint: 'Átláthatóbb nézet: összevonja a collabnak tűnő streameket'
+    collabPerspectives: '{n} nézőpont'
+    collabViewers: '{0} az összes streamen'
+    previewPerspective: '{0} nézőpontjának előnézete'
+    watchPerspective: '{0} nézőpontjának megnézése'
+    upcomingStreams: Hamarosan
     liveOrUpcomingHeading: Élő / Hamarosan
     recentVideosHeading: Legújabb videók
     noStreams: Nincs élő vagy bejelentett stream jelenleg
+    noVideos: Nincs megjeleníthető videó
+    filters: Szűrők
+    sortStartTime: Kezdési idő
+    sortViewers: Legtöbb néző
+    uploadedBefore: Feltöltve ez előtt
+    viewGrid: Rács
+    viewList: Lista
+    viewCompact: Tömör lista
     recentVideoToggles:
       all: Összes
       official: Korábbi streamek
@@ -218,6 +339,10 @@ views:
       dateaddedLatestFirst: Könyvtárhoz adás dátuma, későbbiek előbb
       dateuploadedLatestFirst: Feltöltés dátuma, későbbiek előbb
       dateuploadedEarliestFirst: Feltöltés dátuma, korábbiak előbb
+  notReady:
+    title: Ez az oldal átépítés alatt áll
+    description: Még nem része az új Holodexnek. A jelenlegi oldalon továbbra is használhatod.
+    openLegacy: Megnyitás a holodex.net oldalon
   notFound:
     title: Tartalom nem található
     back: Vissza a főoldalra
@@ -226,6 +351,9 @@ views:
       newest: Legújabb
       oldest: Legrégibb
       longest: Leghosszabb
+      shortest: Legrövidebb
+      relevance: Relevancia
+      views: Legnézettebb
     type:
       all: Összes
       official: Hivatalos
@@ -234,6 +362,25 @@ views:
       Jelenleg klipek keresése <kbd>Téma</kbd> és <kbd>Szervezet</kbd> által nem támogatott. Nem lesznek <b>klipek</b> előhozva.
     sortByLabel: Rendezés
     typeDropdownLabel: Típus
+    searchIn: Keresés helye
+    inTitles: Címek és csatornák
+    inComments: Időbélyeges megjegyzések
+    dateRange: Időszak
+    dateFrom: Ettől
+    dateTo: Eddig
+    songs: Dalok
+    songsAny: Bármennyi
+    songsNone: Nincs dal
+    songsOne: Egy dal
+    songsMany: Több dal
+    clipLanguages: Klipek nyelve
+    clipLanguagesDefault: A beállításaidban megadott klipnyelveket használjuk.
+    resultCount: '{0} találat'
+    promptTitle: Keresés a Holodexen
+    promptDescription: Írj a keresősávba, vagy szűkíts a fenti szűrőkkel.
+    noResults: Nincs találat
+    noResultsHint: Próbálj más szavakat vagy kevesebb szűrőt.
+    clearFilters: Szűrők törlése
   settings:
     title: Beállítások
     darkModeLabel: Sötét mód
@@ -261,7 +408,16 @@ views:
       Ennek az oldalnak megnyitása alapértelmezettként a Holodex.net meglátogatásakor, vagy a bal fenti logóra kattintáskor.
     videoFeedSettings: Videó beállítások
     siteNavigationSettings: Oldal navigáció
+    musicSidebarMode: A Musicdex megjelenítése menüként / listaként az oldalsávban
+    musicSidebarModeDescription: Válaszd ki, hogy a Musicdex linkjei egy menüben vagy külön jelenjenek meg az oldalsávban.
+    musicSidebarMenu: Menü
+    musicSidebarList: Lista
+    musicSidebarCollapsed: Mostanában ritkán nyitottad meg a Musicdexet, ezért a linkjeit egyetlen menübe gyűjtöttük. Ezt a Beállításokban módosíthatod.
     languageSettings: Nyelv
+    headerSize: Fejléc mérete
+    headerSizeDescription: Telefonon mindig a kisebb fejléc jelenik meg.
+    headerSizeTall: Magas
+    headerSizeSmall: Kisebb
     gridSizeLabel: Indexkép mérete
     gridSizeMsg: Az indexkép méretének változtatása a Főoldalon/Kedvenceknél
     gridSize:
@@ -276,6 +432,104 @@ views:
     ignoredTopicsMsg: Elrejti a Kezdőlapból és a Kedvencekből a videókat ebben a témában
     theme: Téma
     moreSettings: További beállítások
+    interfaceLanguage: Felület nyelve
+    timestampTooltips: Időpontok súgóbuborékjai
+    timestampTimeZonesLabel: Megjelenített időzónák
+    timestampTimeZonesDescription: Válaszd ki, mely időzónák jelenjenek meg, amikor az egeret a videók időpontja fölé viszed. Ha egyet sem választasz, a helyi idő látszik.
+    timeZoneSearch: Időzónák keresése…
+    localTimeZone: Helyi idő ({zone})
+    themeMode: Megjelenés
+    themeLight: Világos
+    themeDark: Sötét
+    themeSystem: Rendszer
+    primaryColor: Elsődleges szín módosítása
+    resetColor: Visszaállítás
+    computedPalette: Jelenlegi témaszínek
+    colorPicker: '{color} kiválasztása'
+    colorHex: '{color} hexadecimális színe'
+    colorOpacity: '{color} átlátszatlansága'
+    resetNamedColor: '{color} visszaállítása'
+    colorCustom: Kézzel beállítva
+    colorAutomatic: Automatikusan számolva
+    editingPalette: A(z) {mode} mód palettáját szerkeszted. A világos és a sötét egyéni színek külön mentődnek.
+    resetPalette: Paletta visszaállítása
+    themeColors: Témaszínek
+    secondaryColor: Másodlagos szín
+    secondaryColorMsg: Árnyalja a hátteret és a szöveget. A másodlagos kiemelésekhez is ezt használjuk.
+    secondaryAuto: Automatikus
+    secondaryTriadA: Triád (+120°)
+    secondaryTriadB: Triád (−120°)
+    secondaryComplementary: Kiegészítő (180°)
+    surfaceTint: Felületek árnyalása
+    surfaceTintMsg: Mennyire színezze a másodlagos szín a hátteret és a szöveget. 0%-on semleges szürke.
+    contrast: Kontraszt
+    contrastMsg: 100%-on a sötét mód teljesen fekete, a világos mód teljesen fehér.
+    shareTheme: Téma megosztása
+    shareThemeMsg: Készíts biztonsági mentést a témádról, vagy vidd át másik eszközre. Oszd meg velünk Discordon, és talán előre beállított téma lesz belőle!
+    copyTheme: Téma másolása
+    themeCopied: Téma a vágólapra másolva.
+    themeCopyFailed: Nem sikerült a témát másolni.
+    importTheme: Téma importálása
+    importThemeMsg: Illessz be egy kimásolt témát. Lecseréli a jelenlegi színeidet világos és sötét módban is.
+    importThemeApply: Téma használata
+    importThemeInvalid: Ez nem Holodex-téma.
+    themeImported: Téma importálva.
+    colorGroupsTitle: Speciális színbeállítások
+    individualColors: Egyedi színek ({count})
+    customCount: '{count} egyéni'
+    contrastRatio: Kontraszt {ratio}:1
+    contrastLow: Alacsony kontraszt {ratio}:1
+    colorGroups:
+      surfaces: Hátterek
+      text: Szöveg
+      brand: Elsődleges kiemelések
+      onPrimary: Szöveg az elsődleges színen
+      secondary: Másodlagos kiemelések
+      borders: Szegélyek
+      status: Állapotszínek
+    colors:
+      complement: Kiegészítő szín
+      background: Oldal háttere
+      card: Kártyák háttere
+      popover: Felugró ablakok háttere
+      header: Fejléc háttere
+      secondary: Másodlagos háttér
+      muted: Halvány háttér
+      accent: Háttér rámutatáskor
+      foreground: Oldal szövege
+      card-foreground: Kártyák szövege
+      popover-foreground: Felugró ablakok szövege
+      primary-foreground: Szöveg az elsődleges színen
+      secondary-foreground: Másodlagos szöveg
+      muted-foreground: Halvány szöveg
+      accent-foreground: Szöveg rámutatáskor
+      brand: Márkaszöveg és ikonok
+      complement-soft: Lágy kiegészítő
+      border: Szegélyek
+      input: Beviteli mezők szegélye
+      ring: Fókuszgyűrűk
+      destructive: Végleges műveletek
+      live: Élő jelzések
+      sidebar: Oldalsáv háttere
+      sidebar-foreground: Oldalsáv szövege
+      sidebar-primary: Oldalsáv elsődleges színe
+      sidebar-primary-foreground: Szöveg az oldalsáv elsődleges színén
+      sidebar-accent: Oldalsáv háttere rámutatáskor
+      sidebar-accent-foreground: Oldalsáv szövege rámutatáskor
+      sidebar-border: Oldalsáv szegélyei
+      sidebar-ring: Oldalsáv fókuszgyűrűi
+    palettePrimary: Elsődleges
+    paletteComplement: Kiegészítő
+    paletteHeader: Fejléc
+    paletteSurface: Felület
+    paletteBase: Alap
+    scrollModeDescription: Görgetés közben automatikusan további videókat tölt be. Kikapcsolva egy gomb tölti be a következő oldalt.
+    hidePlaceholderStreamsMsg: Elrejti azokat a más platformokon futó eseményeket és streameket, amelyeket a Holodex nem tud lejátszani.
+    hideMissingStreamsMsg: Elrejti a törölt vagy priváttá tett streameket.
+    hide247Streams: 24/7 streamek elrejtése
+    hide247StreamsMsg: Elrejti a több mint 24 órája élő streameket.
+    blockedDescription: A blokkolt csatornák videói mindenhol rejtve vannak a Holodexen.
+    unblock: Feloldás
   app:
     update_available: Frissítés elérhető
     update_btn: Frissítés
@@ -287,6 +541,7 @@ views:
   about:
     add_my_channel: Csatorna igénylés
   watch:
+    loading: Videó betöltése…
     theaterMode: Mozi mód (alt + t)
     mentionIconLabel: EMLÍTÉSEK
     chat:
@@ -353,6 +608,7 @@ views:
     apikeyMsg: >-
       Az API kulcsot a Holodex API programozott lekérdezéséhez használhatod. Csak egy kulcs felhasználónként! Miután új kulcsot kaptál, a régi lejár 0-24 órán belül.
     apikeyNew: Új API kulcs kérése
+    failed: Sikertelen bejelentkezés. Kérlek, próbáld újra.
     ownedYtChannel: Birtokolt Youtube csatorna
     futureYtcOwnerMessage: >-
       A jövőben tervezünk több funkciót biztosítani csatorna tulajdonosoknak, mint például metaadatok szerkesztése a saját videóikhoz.
@@ -381,13 +637,169 @@ views:
     addframe: Cella hozzáadása
     muteAll: Minden némítása
     unmuteAll: Minden némítás visszavonása
-    muteOthers: Többi némítása
-    muteOthersDetail: Minden streamet -kivéve egyet- némít
+    muteOthers: Hangfókusz
+    muteOthersDetail: Egyszerre csak egy streamnek van hangja. Ha egy másikat visszahangosítasz, a hang átkerül oda.
+    audioFocus:
+      unmuting: '{0} visszahangosítása…'
+      hearing: 'Most hallható: {0}'
+      paused: 'A hang itt van: {0}, de szünetel'
+      silenced: Némítva
+      soundOff: Hang ki
+      soundOn: Hang be
+      volume: '{0}: {1}%'
+    director:
+      mode: Rendező mód
+      swap: '{0} a nagy képernyőre'
+      swapMuted: '{0} némítva van'
+      noBigScreen: Ebben az elrendezésben nincs nagy képernyő. A Rendező mód a legnagyobb videót teszi nagy képernyővé.
+      layout: Rendezői elrendezés
+      equalsHint: Ezek a videók mind egyforma méretűek. A rendezői elrendezésben egy nagy képernyő van, alatta egy sorban a többi.
+      noLayout: A rendezői elrendezéshez legalább két videó kell, és annyi hely, hogy minden elférjen egy sorban.
+    control:
+      close: Bezárás
+      cell: Vezérlők
+      dock: Beillesztés az elrendezésbe
+      float: Lebegtetés ablakban
+    keyboardFocus:
+      tab: Gyorsbillentyűk szünetelnek · Kattints a folytatáshoz
+      advertTitle: Egy videónál van a billentyűzet
+      advertDetail: A most lenyomott billentyűk annak a videónak a lejátszójához jutnak, így a MultiView gyorsbillentyűi nem kapják meg őket. Ez a fül mindig megjelenik, amikor ez történik. Kattints rá, hogy visszakapd őket.
+    shortcuts:
+      title: Gyorsbillentyűk
+      detail: Kattints egy billentyűre a módosításához. A gyorsbillentyűk nem zavarnak, amíg gépelsz, csúszkát vagy menüt használsz.
+      hint: Nyomd meg a <b>?</b> gombot a gyorsbillentyűk megtekintéséhez és átállításához
+      groupPlayback: Lejátszás
+      groupAudio: Hang
+      groupLayout: Elrendezés
+      groupEditing: Az elrendezés szerkesztése közben
+      playPause: Minden lejátszása vagy szüneteltetése
+      seekBack: 10 másodperc vissza
+      seekForward: 10 másodperc előre
+      mute: Minden némítása, vagy a hang visszahozása
+      hearPrevious: Hang átadása az előző streamnek
+      hearNext: Hang átadása a következő streamnek
+      volumeUp: Hangosítás
+      volumeDown: Halkítás
+      toolbar: Eszköztár megjelenítése vagy elrejtése
+      help: Lista megjelenítése
+      screenNext: Következő stream a nagy képernyőn
+      screenPrevious: Előző stream a nagy képernyőn
+      swapPosition: '{0}. videó a nagy képernyőre'
+      swapRow: Számozott videó a nagy képernyőre
+      syncBar: Szinkronsáv megjelenítése vagy elrejtése
+      syncPlayPause: Idővonal lejátszása vagy szüneteltetése
+      syncBack: Idővonal 10 másodperccel vissza
+      syncForward: Idővonal 10 másodperccel előre
+      syncSlower: Lassabban
+      syncFaster: Gyorsabban
+      displaced: 'Ez a billentyű ehhez tartozott: „{0}”, amelynek így most nincs billentyűje.'
+      reserved: Erre a billentyűre az oldalon való mozgáshoz van szükség, válassz másikat.
+      characterKeys: Egybillentyűs parancsok
+      characterKeysDetail: Önmagukban álló betűk, számok és jelek. Kapcsold ki, ha ütköznek képernyőolvasóval vagy hangvezérléssel; a Ctrl, Alt vagy Command billentyűs parancsok továbbra is működnek.
+      resetAll: Összes visszaállítása
+      reset: '{0} visszaállítása'
+      change: '{0} billentyűjének módosítása, jelenleg {1}'
+      none: Nincs
+      pressKey: Nyomj meg egy billentyűt…
+      editMove: Kijelölt cella mozgatása
+      editResize: Kijelölt cella átméretezése
+      editDelete: Kijelölt cella törlése
+      editLeave: Húzás megszakítása vagy kilépés a szerkesztésből
     autoLayoutTip: Kattints egy csatornára, hogy elkezdd nézni auto elrendezéssel
     createLayoutTip: Készítsd el a saját elrendezésed több cella hozzáadásával, vagy egy előrendezés használatával
     openToolbarTip: Nyisd meg az eszköztárat a MultiView használatához
     archiveSync: Archív szinkronizáció
+    chat: Chat
+    tl: TL
+    tlEmpty: Még nincsenek fordítások.
+    addVideo: Videó hozzáadása
+    refresh: Frissítés
+    noRoom: Nincs hely újabb cellának. Előbb méretezz át vagy távolíts el egyet.
+    noVideos: Jelenleg nincs itt semmi látnivaló.
+    playerLoadFailed: Nem sikerült betölteni a lejátszót.
+    noVodChat: A Twitchen a korábbi adásokhoz nincs chat-visszajátszás.
+    archiveBefore: Videók mutatása ezen dátum előttről
+    fillEmptyCells: Üres cellák feltöltése az aktuális videókkal
+    clearAll: Összes cella kiürítése
+    collapseToolbar: Eszköztár elrejtése
+    expandToolbar: Eszköztár megjelenítése
+    tips:
+      siteMenu: Vissza a Holodexre
+      siteMenuDetail: Kilépés a MultiView-ból
+      videoSource: Gyorselérés szervezetének módosítása
+      videoSourceDetail: Állítsd be, hogy a Gyorselérés másik szervezetet vagy a kedvenc csatornáidat mutassa. Videót URL alapján is hozzáadhatsz.
+      refresh: Kattints az új streamek kereséséhez
+      addVideo: Keress egy streamet vagy illessz be egy linket, és saját helyet kap a képernyőn.
+      edit: Lehetővé teszi, hogy húzással áthelyezd és átméretezd a videókat, illetve új cellákat hozz létre, amíg a képernyő olyan nem lesz, amilyennek szeretnéd.
+      presets: Válassz egy kész elrendezést, vagy állítsd be az automatikus elrendezés alapértékeit.
+      addCell: Üres cellát ad a képernyőhöz, amelybe videót vagy chatet tehetsz.
+      director: A legnagyobb videót teszi fő képernyővé, így egy kattintással vagy számbillentyűvel másik videót cserélhetsz a helyére.
+      mediaControls: Minden videó lejátszása, szüneteltetése és hangereje egy helyen.
+      archiveSync: Egy idővonalra igazítja a korábbi streameket, hogy szinkronban fussanak, mintha élőben néznéd. Az eltolások finomhangolásával tökéletes lesz.
+      save: Az általad választott néven menti ezt az elrendezést, hogy később az Előrendezések közül újra kiválaszthasd.
+      clear: Mindent levesz a képernyőről, hogy újrakezdhesd. Nem vonható vissza.
+      clearEditing: Mindent levesz a képernyőről, hogy újrakezdhesd. A Visszavonás visszahozza.
+      fullScreen: Teljes képernyőre teszi a MultiView-t a böngésződ teljes képernyős funkciójával.
+      exitFullScreen: Vissza a normál böngészőablakhoz.
+      shortcuts: A MultiView-t vezérlő billentyűk listája. Átállíthatod és testre szabhatod őket.
+      permalink: Linket ad pontosan ehhez az elrendezéshez, a videókkal együtt, hogy megoszd vagy később visszatérj hozzá.
+      moreActions: Néhány eszköz a képernyőméret miatt rejtve van
+      collapseToolbar: Összecsukja ezt a gyorselérési sávot. A sarokban lévő kis nyíllal hozhatod vissza.
+      expandToolbar: Visszahozza az eszköztárat.
+      undo: Visszavonja az elrendezés utolsó módosítását.
+      redo: Visszahozza az imént visszavont módosítást.
+      discard: Visszaállítja az elrendezést a szerkesztés kezdetekori állapotába.
+      done: Befejezi a szerkesztést és megtartja a módosításokat.
+    editHint: Az <b>Elrendezés szerkesztése</b> módban húzással mozgathatod vagy felcserélheted a cellákat, bármelyik szélüknél átméretezheted őket, és újakat rajzolhatsz
+    play: Lejátszás
+    pause: Szünet
+    mute: Némítás
+    unmute: Visszahangosítás
+    fastForward: Dupla sebesség
+    volume: Hangerő
+    volumeAll: Minden stream hangereje
+    playAll: Összes lejátszása
+    pauseAll: Összes szüneteltetése
+    reloadAll: Összes újratöltése
+    syncAll: Élő streamek utolérése
+    tlMembersOnly: Ez a videó csak tagoknak szól. Indítsd el a videót a TLdex és a fordítások megtekintéséhez.
+    tlUnexpectedError: Váratlan hiba történt.
+    tlBlockedCount: '{0} blokkolt üzenet'
+    tlLoadAll: Összes betöltése
+    tlBlock: Csatorna blokkolása
+    tlUnblock: Feloldás
+    tlEditBlocked: Blokkolási lista szerkesztése
+    tlNothingBlocked: Senki sincs blokkolva.
+    tlBack: Vissza
+    edit:
+      enter: Elrendezés szerkesztése
+      hint: Húzással mozgathatod • Cellára ejtve helyet cserélnek • A szélét húzva átméretezed, és eltolja, amibe ütközik • Üres helyen húzva cellát rajzolsz
+      cellLabel: Cella, {0}×{1}. A nyilak mozgatják, a Shift és a nyilak átméretezik, a Delete eltávolítja.
+      undo: Visszavonás
+      redo: Újra
+      discard: Módosítások elvetése
+      bind: Húzd egy videóra, hogy ehhez a chathez kapcsold
+      replace: Másik videó választása
+      reload: Újratöltés
+      clear: Cella kiürítése
+      delete: Cella törlése
+    chatTarget:
+      change: Válaszd ki, melyik videóhoz tartozik ez a chat
+      onGrid: Videók ebben az elrendezésben
+      offGrid: Nem látható
+      offGridHint: '{0} nem szerepel ennek az elrendezésnek a videói között'
+      none: Nincs videó
+      auto: Automatikus
+      autoHint: Azt a videót követi, amelynek még nincs chatje
+      other: Másik stream…
+      otherHint: Olyan stream chatje, amely nincs ebben az elrendezésben
+      previous: Előző videó
+      next: Következő videó
+      waiting: Adj hozzá egy videót, hogy itt lásd a chatjét, vagy válassz streamet a fenti menüből.
+      pickTitle: Válassz streamet ehhez a chathez
     preset:
+      none: Nincs
+      noCustom: Itt jelennek meg az elmentett elrendezéseid.
       shareOnDiscord: >-
         Van egy jópofa elrendezésed? Használd a megosztás gombot és mutasd meg a <a href="https://discord.gg/jctkgHBt4b"> Discord szerverünkön</a>!
       custom: Elrendezéseim
@@ -404,6 +816,7 @@ views:
       selectLive: Élő adás kiválasztása
       addCustomVideo: Videó hozzáadása linkel
     fullScreen: Teljes képernyő
+    exitFullScreen: Kilépés a teljes képernyőből
     mediaControls: Média vezérlők
     mediaControlsEmpty: A lejátszott videók itt fognak megjelenni
     editAutoLayout: Auto-elrendezés szerkesztése
@@ -411,13 +824,17 @@ views:
     done: Kész
     hints: Súgó
     presetsHint: Nyisd meg az előrendezések menüt az elrendezések váltásához és auto-elrendezés beállításához
-    mediaControlsHint1: Használd a Média irányításokat, hogy némíts és összehangolj (
+    mediaControlsHint1: A <b>Média vezérlőkkel</b> némíthatod és szinkronizálhatod az élő streameket
     mediaControlsHint2: ) élő közvetítéseket
     dragDropHint: Húzz streameket az eszköztárból a cellákhoz, hogy elrendezd a streameket
     reorderHint: Használd a Kiosztás átrendezése gombot, hogy megcserélje a chat és videó pozícióját
     reorderLayout: Kiosztás átrendezése
     reorderLayoutDetail: Húzz ikonokat a kívánt pozícióba
     sync:
+      playbackRate: Lejátszási sebesség
+      shareAtTime: Link másolása ehhez az időponthoz
+      offset: Eltolás
+      seconds: mp
       nothingToSync: >-
         Nincs mit szinkronba tenni, nyiss meg legalább 2 streamet (pl. vendég streameket)
       syncSettings: Szinkronizálási beállítások
@@ -443,6 +860,12 @@ views:
       three: Megjavítja a memória folyást a Youtube élő csevegésében
       four: >-
         Megjavítja a kísérleti zászlókat Youtube lejátszóban (Például több stream kikapcsolása, várószoba indexképe nem látszódik) és még több!
+    raycast:
+      features:
+        - Folyamatban lévő élő streamek mutatása
+        - Keresés az archívumban
+        - Klipek keresése
+        - Csatornák keresése
   tlClient:
     menu:
       title: Menü
@@ -628,22 +1051,887 @@ about:
       - Származtatott Munkavállalói Licencszerződés szerint
   changelog:
     title: Változtatások
+    heading: Újdonságok
+    full: Teljes változásnapló
+    unavailable: Nem sikerült betölteni a változásnaplót.
   news:
     title: Újdonságok
   bookmarklet:
     title: Könyvjelzők
     description: >-
       Húzd ezeket a könyvjelzőket a könyvjelző sávodba, hogy megnyiss egy YouTube oldalt Holodexen könnyedén:
+    open: Megnyitás a Holodexben
+    openBeta: Megnyitás a Holodex Betában
+    dragHint: Húzz a könyvjelzősávodra
+    clickHint: A bookmarkletek a könyvjelzősávról futnak, ezért kattintás helyett húzd oda ezt a gombot.
+  nav:
+    label: Ezen az oldalon
+    numbers: Adatbázis-statisztika
+    thanks: Köszönjük
+    pitchIn: Segíts te is
+    extras: Extrák
+    faq: GYIK
+    updates: Frissítések
+    finePrint: Apró betűs rész
+  hero:
+    title: Rajongóktól rajongóknak.
+    liveNow: '{n} talent élőben itt: {org}'
+    liveNowAll: '{n} talent élőben most'
+  general:
+    summary:
+      '1': A Holodex a szereplő talentek szerint rendszerezi a klipeket és collabokat, katalogizálja a videókban és karaoke streameken előadott dalokat, generáció és ág szerint csoportosítja az ügynökségeket és csapatokat, személyre szabott funkciókat ad a kedvencek mentéséhez, és közösségi feliratozó eszközökkel teszi jobbá az élő streamek nézését.
+      '2': Betartjuk a hololive production származékos művekre vonatkozó megállapodását, és más szervezetek felé is hasonló tisztelettel fordulunk. Platformunk a YouTube Data API és a beágyazott lejátszó szolgáltatási feltételei szerint működik. Ha kérdésed van a szolgáltatással kapcsolatban, írj nekünk Discordon vagy Twitter DM-ben.
+    credits:
+      addRequest: (Ha szeretnéd, hogy a neved felkerüljön erre a listára, bökj meg minket Discordon!)
+  stats:
+    title: Az archívum mélyén
+    vtubers: VTuberek
+    subbers: Klipperek és fordítók
+    videos: Videók
+    songs: Időzített dalok
+    lastMonth: +{n} az elmúlt hónapban
+    yesterday: +{n} tegnap
+    updated: 'Számolva: {time}'
+    updatedNow: Éppen most számolva
+    orgs: '{n} szervezet és rengeteg független.'
+    unavailable: A számok most pihennek. Próbáld újra egy kicsit később.
+  thanks:
+    title: Szuper köszönet
+    description: A Holodex hobbiprojekt, a szerver egy pincében lakik egy doboz ócskavas tetején
+    sender: Holodex
+    amount: köszönet
+    talents:
+      to: A talenteknek
+      message: Miattatok létezik mindez, köszönjük a rengeteg streamet!
+    subbers:
+      to: A klippereknek és fordítóknak
+    editors:
+      to: A szerkesztőinknek
+      message: Több mint 100-an címkézitek a témákat, időzítitek a karaoke dalokat, és javítjátok a rossz collab-linkeket. Nélkületek itt teljes káosz lenne.
+    holotools:
+      to: A HoloToolsnak
+    translators:
+      to: A fordítóinknak
+      message: A Holodex {n} nyelven érhető el (pár közülük igen bolondos), és mindet önkéntesek fordították.
+    contributors:
+      to: Mindenkinek, aki javítást küldött
+      message: Több száz hibajelentés, pull request és ötlet, amit beküldtetek
+    crew: A csapat
+    oshi: Oshi
+    translatorsTitle: Rajongók fordításában
+  roles:
+    creator: Alkotó
+    admin: Admin
+    developer: Fejlesztő
+    designer: Dizájner
+    twitch: Twitch-támogatás
+    editor: Szerkesztő
+  pitchIn:
+    title: Gyere, lazíts velünk!
+    discord:
+      title: Lógj velünk Discordon
+      body: Jelents hibákat, javasolj funkciókat, vagy panaszkodj az oldal valamelyik fura hibájára
+    translate:
+      title: Fordítsd a Holodexet
+      body: Javíts ki egy fordítást, vagy adj hozzá egy hiányzót a Crowdinon.
+      action: Crowdin megnyitása
+    edit:
+      title: Időzíts dalokat és címkézz streameket
+      body: Fiókkal bárki hozzáadhat dalokat, témákat és collab-említéseket bármelyik videóhoz.
+      action: Jelentkezz be a szerkesztéshez
+      loggedIn: Nyisd meg bármelyik videó menüjét, és válaszd a „Videó szerkesztése” lehetőséget.
+    request:
+      title: Hiányzik egy csatorna?
+      body: Kérd egy olyan VTuber- vagy klippercsatorna felvételét, amely még nincs a listánkon.
+    github:
+      title: Küldj pull requestet
+      body: Az oldal, amelyet most nézel, nyílt forráskódú.
+    api:
+      title: Használd az API-t
+      body: A Holodexnek nyilvános API-ja van botokhoz, bővítményekhez és rajongói oldalakhoz. Kulcsot a fiókod oldalán kérhetsz.
+    kofi:
+      title: Szállj be a költségekbe
+      body: A Ko-fi adományok a szerver fenntartását segítik.
+  quicklink:
+    apiDocs: API
+  extensions:
+    heading: Hozz ki többet a Holodexből
+    description: Apró eszközök, amelyekkel kicsit kényelmesebb a nézés.
+    github: Telepítés GitHubról
+    raycast: Raycast-bővítmény (macOS)
+    raycastStore: Letöltés a Raycast Store-ból
+  faqGroups:
+    watching: Nézés és csevegés
+    account: Fiókod és adataid
+    creators: Klippereknek és fordítóknak
+    project: A projektről
+  faqExtra:
+    copyLink: A válasz linkjének másolása
+    linkCopied: Link másolva.
+    ytchatWhy: Mivel a Holodex nem a YouTube, a böngésződ nem hajlandó megosztani a YouTube bejelentkezési sütijét, ezért úgy tűnik, mintha ki lennél jelentkezve. Ez érinti a YouTube-chatet, a megtekintési előzményeket és más személyre szabott funkciókat.
+    ytchatQuickFix: Gyors megoldás
+    ytchatLearnMore: Kattints a „További információ” linkre, amely közvetlenül a frissítés után jelenik meg a beágyazott ablakban. Ezzel jelzed a böngészőnek, hogy a Holodex megbízható, így egy újabb frissítés után működni fognak a YouTube sütijei.
+    ytchatFirefox: Firefox
+    ytchatFirefoxSteps:
+      '0': 'Nyisd meg ezt a címsorban: {0}.'
+      '1': 'Keress rá erre: {0}.'
+      '2': 'Állítsd az értéket erre: {0}.'
+    ytchatOther: Más böngészők
+    autoplayHint: A legtöbb böngészőben ez a címsor webhelybeállítások ikonja alatt található, „Automatikus lejátszás” vagy „Hang” néven.
+  contact:
+    discord: Csatlakozz a Holodex Discordhoz
+    twitter: Írj nekünk Twitteren
+    issues: Hiba jelentése GitHubon
+  finePrint:
+    title: Az apró betűs rész
+    youtubeTos: 'Az oldal használatával elfogadod a következőt: {0}.'
+    youtubeTosLink: YouTube Szolgáltatási Feltételek
+selection:
+  label: Videók kijelölése
+  start: Videók kijelölése
+  startHere: Videó kijelölése
+  done: Kijelölés kész
+  count: '{count} kijelölve'
+  selectVideo: '{title} kijelölése'
+  deselectVideo: '{title} kijelölésének megszüntetése'
+  selectGroup: Mind a(z) {count} nézőpont kijelölése
+  selectLoaded: '{count} videó kijelölése'
+  copyLinks: Linkek másolása
+  review: Kijelölt videók
+  clear: Összes kijelölés megszüntetése
+  close: Bezárás
+  remove: Kijelölés megszüntetése
+  limit: Legfeljebb {count} videót jelölhetsz ki.
+  actionLimit: Ehhez a művelethez legfeljebb {count} videót jelölj ki.
+playlists:
+  videos: Nincs videó | 1 videó | {count} videó
+  updated: 'Frissítve: {time}'
+  view: Megtekintés
+  play: Összes lejátszása
+  playSelected: Lejátszás a minilejátszóban
+  nothingToPlay: Ezek közül egyik sem játszható le itt.
+  notPlayable: '{count} videó kihagyva, mert itt nem játszható le.'
+  upNextCount: 'Következik: nincs videó | Következik: 1 videó | Következik: {count} videó'
+  logIn: Jelentkezz be lejátszási listák készítéséhez
+  logInHint: A lejátszási listák a Holodex-fiókodba mentődnek.
+  added: 'Hozzáadva ide: {name} | {count} videó hozzáadva ide: {name}'
+  alreadyIn: 'Már szerepel itt: {name} | Mind a(z) {count} videó már szerepel itt: {name}'
+  placeholdersOnly: A helyőrzők nem menthetők lejátszási listába.
+  removed: 'Eltávolítva innen: {name} | {count} videó eltávolítva innen: {name}'
+  saveFailed: 'Nem sikerült menteni a módosításokat itt: {name}.'
+  saving: Mentés…
+  empty: Még nincsenek videók
+  emptyLibrary: Még nincsenek lejátszási listák
+  findVideos: Videók keresése
+  filterLists: Lejátszási listák szűrése
+  noMatches: 'Nincs találat erre: „{query}”.'
+  notFound: Ez a lejátszási lista nem létezik
+  notFoundHint: Lehet, hogy törölték.
+  all: Összes lejátszási lista
+  copyLink: Lejátszási lista linkjének másolása
+  linkCopied: Link másolva. Akinél megvan, az megnézheti ezt a lejátszási listát.
+  exportCsv: Exportálás CSV-be
+  exportFailed: Nem sikerült betölteni ezt a lejátszási listát.
+  saveCopy: Másolat mentése
+  name: Név
+  withVideos: '{count} videóval'
+  nameTaken: Már van ilyen nevű lejátszási listád.
+  addInstead: Inkább ahhoz adom hozzá
+  createFailed: Nem sikerült létrehozni a lejátszási listát. Próbáld újra.
+  created: '{name} létrehozva'
+  deleteTitle: 'Törlöd ezt: {name}?'
+  deleteHint: Nem vonható vissza, és a rá mutató linkek sem fognak működni.
+  deleteFailed: Nem sikerült törölni a lejátszási listát. Próbáld újra.
+  deleted: '{name} törölve'
+  remove: Eltávolítás a lejátszási listából
+  unavailable: Nem elérhető
+  removeUnavailable: '{count} nem elérhető videó eltávolítása'
+  sorted: Lejátszási lista rendezve
+  sortTitle: Cím
+  sortChannel: Csatorna
+  reorder: '{title} mozgatása. Használd a fel és le nyilakat.'
+  moved: 'Áthelyezve ide: {position} / {total}'
+  moveTop: Legfelülre
+  moveBottom: Legalulra
+  legacy: 'Van egy mentetlen lejátszási listád a régi Holodexről: {name}, {count} videóval.'
+  legacySave: Mentés
+  legacyDismiss: Elvetés
+curation:
+  topics:
+    title: Téma beállítása…
+    description: Válassz témát a kijelölt videókhoz.
+    choose: Válassz témát…
+    clear: Téma törlése
+    empty: Nincs egyező téma.
+    loading: Témák betöltése…
+    loadFailed: Nem sikerült betölteni a témákat. Próbáld újra betölteni a listát.
+    userHint: Módosíthatod az általad hozzáadott témákat, vagy témát adhatsz ahhoz, aminek még nincs.
+    summary: A videó témája legyen „{topic}”. | {count} videó témája legyen „{topic}”.
+    clearSummary: A videó témájának törlése. | {count} videó témájának törlése.
+    running: Témák mentése…
+    checking: Frissítések ellenőrzése…
+    stop: Leállítás
+    stopping: Leállítás…
+    save: Téma mentése
+    done: Kész
+    tryAgain: Újra
+    checkAgain: Ellenőrzés újra
+    editRemaining: Hátralévő videók szerkesztése
+    resultTopic: 'Téma: {topic}'
+    allUpdated: '{count} videó témája frissítve.'
+    allCleared: '{count} videó témája törölve.'
+    partialUpdated: '{total} videóból {count} témája frissítve.'
+    partialCleared: '{total} videóból {count} témája törölve.'
+    skippedReason: Ez a videó nem elérhető, vagy nincs jogosultságod a szerkesztéséhez.
+    unconfirmedHint: Néhány frissítést nem sikerült megerősíteni. Ellenőrizd újra, hogy mentődtek-e.
+    cleared: Törölve
+    states:
+      confirmed: Frissítve
+      skipped: Nincs frissítve
+      unverified: Nem megerősíthető
+      failed: Nincs frissítve
+      notAttempted: Nincs frissítve
+    errors:
+      stopped: Mentés előtt leállítva.
+      sessionChanged: A témák szerkesztéséhez jelentkezz be újra.
+      forbidden: Nincs jogosultságod ezeknek a témáknak a szerkesztéséhez.
+      rateLimited: Túl sok kérés. Várj egy kicsit, mielőtt újra próbálod.
+      rejected: Nem sikerült menteni a témát. Ellenőrizd a választásod, és próbáld újra.
+  editVideos: Videók szerkesztése
+  addMentions: Említések hozzáadása…
+  description: Résztvevők hozzáadása ehhez a videóhoz. | Résztvevők hozzáadása {count} videóhoz.
+  channels: Résztvevők
+  pickChannels: Talent keresése…
+  limits: Legfeljebb {videos} videó, {channels} résztvevő és {requests} új említés.
+  previewButton: Módosítások áttekintése
+  preparing: Résztvevők betöltése…
+  previewSummary: Nincs szükség új említésre. | 1 említés hozzáadása. | {count} említés hozzáadása.
+  mentionResult: Nem lett említés hozzáadva. | 1 említés hozzáadva. | {count} említés hozzáadva.
+  runningProgress: Említések hozzáadása…
+  back: Vissza
+  apply: Módosítások mentése
+  saveMentions: Említések hozzáadása
+  stop: Leállítás
+  stopping: Leállítás…
+  done: Kész
+  tryAgain: Újra
+  reviewRemaining: Hátralévő videók szerkesztése
+  preview:
+    add: Résztvevő hozzáadása
+    existing: Már említve van
+    uploader: Már ő a házigazda
+    placeholder: Az említések nem elérhetők
+  states:
+    pending: Várakozik
+    checking: Ellenőrzés…
+    confirmed: Hozzáadva
+    failed: Nincs hozzáadva
+    unknown: Nem megerősíthető
+    notAttempted: Nincs hozzáadva
+  errors:
+    videoLimit: Legfeljebb {count} videót jelölj ki.
+    channelLimit: 1 és {count} közötti résztvevőt válassz.
+    operationLimit: Egyszerre legfeljebb {count} említést adhatsz hozzá. Válassz kevesebb videót vagy résztvevőt.
+    readFailed: Nem sikerült betölteni a résztvevőket. Próbáld újra.
+    previewChanged: A résztvevők megváltoztak. Nézd át újra ezt a videót.
+    forbidden: Nincs jogosultságod ezeknek az említéseknek a hozzáadásához.
+    sessionChanged: A jelenlegi fiókoddal való folytatáshoz nyisd meg újra a szerkesztőt.
+    rateLimited: Túl sok kérés. Várj egy kicsit, mielőtt újra próbálod.
+    rejected: Nem sikerült hozzáadni ezt a résztvevőt. Ellenőrizd a videót, és próbáld újra.
+    unknown: Nem sikerült megerősíteni, hogy a résztvevő hozzá lett-e adva.
+    notApplied: Ez a résztvevő nem lett hozzáadva.
+  targetVideo: Célvideó
+  otherVideo: Másik videó…
+  videoIdOrUrl: Videóazonosító vagy Holodex- / YouTube-URL
+  targetChannel: Eltávolítandó résztvevő
+  chooseChannel: Válassz egy említett résztvevőt…
+  includePageVideo: Az oldal videója is kerüljön a csoportba
+  targetExcluded: A kiválasztott videó nem módosul.
+  noParticipants: Ezekben a videókban nem található talent.
+  confirmRemoval: Írd be, hogy {count}, ezzel megerősítve az összes említés eltávolítását ezekből a videókból.
+  smartLimits: Válassz {minimum}–{maximum} videót.
+  checkResults: Ellenőrzés újra
+  reviewAgain: Videók szerkesztése újra
+  smartRunning: Módosítások mentése…
+  smartChecking: Frissítések ellenőrzése…
+  updatedVideos: '{count} videó frissítve.'
+  partialUpdatedVideos: '{total} videóból {done} frissítve.'
+  smartUnconfirmed: Néhány frissítést nem sikerült megerősíteni. Ellenőrizd újra, hogy mentődtek-e.
+  smart:
+    merge-participants: Résztvevők egyesítése
+    make-simulcast: Csoportosítás közös közvetítésként
+    make-refer: Hivatkozások hozzáadása
+    dissociate-video: Leválasztás videóról…
+    dissociate-channel: Résztvevő eltávolítása…
+    remove-mentions: Összes említés eltávolítása
+  smartDescription:
+    merge-participants: A csoport talentjeit és házigazdáit hozzáadja minden kijelölt videóhoz.
+    make-simulcast: Ugyanazon esemény nézőpontjaiként csoportosítja ezeket a streameket.
+    make-refer: Minden kijelölt videót a többi hivatkozásaként jelöl meg.
+    dissociate-video: Eltávolítja a kiválasztott videóhoz fűződő forrás-, hivatkozás- és közvetítéskapcsolatokat, beleértve a videóról erre a csoportra visszamutató közvetítéskapcsolatokat is.
+    dissociate-channel: Eltávolít egy résztvevőt a kijelölt videókból. A házigazda marad.
+    remove-mentions: Eltávolítja az összes résztvevő említését a kijelölt videókból. A házigazda marad.
+  smartSummary:
+    merge-participants: Résztvevők megosztása {count} videó között.
+    make-simulcast: '{count} stream csoportosítása közös közvetítésként.'
+    make-refer: Hivatkozások hozzáadása {count} videó között.
+    dissociate-video: 'A videó leválasztása erről: „{target}”. | {count} videó leválasztása erről: „{target}”.'
+    dissociate-channel: „{target}” eltávolítása ebből a videóból. | „{target}” eltávolítása {count} videóból.
+    remove-mentions: Összes említés eltávolítása ebből a videóból. | Összes említés eltávolítása {count} videóból.
+  smartStates:
+    confirmed: Frissítve
+    unverified: Nem megerősíthető
+    failed: Nincs frissítve
+    notAttempted: Nincs frissítve
+  smartErrors:
+    tooFew: A szerkesztéshez jelölj ki legalább {minimum} videót.
+    tooMany: Ehhez a művelethez legfeljebb {maximum} videót jelölj ki.
+    streamsOnly: Csak streamek csoportosíthatók közös közvetítésként.
+    noPlaceholders: Ez a szerkesztés helyőrző videóknál nem érhető el.
+    targetRequired: Adj meg egy videóazonosítót vagy Holodex- / YouTube-linket.
+    channelRequired: Válaszd ki az eltávolítandó résztvevőt.
+    participantTypeUnknown: Nem sikerült azonosítani a talenteket ezekben a videókban. Próbáld újra.
+    videoMissing: Az egyik videót nem sikerült betölteni. Ellenőrizd a kijelölést, és próbáld újra.
+    tooManyChanges: Ez több mint 500 említést adna hozzá. Válassz kevesebb videót.
+    previewChanged: Ezek a videók megváltoztak. Mentés előtt nézd át újra a módosításokat.
+    readFailed: Nem sikerült betölteni a videó adatait. Próbáld újra.
+    stopped: Mentés előtt leállítva.
+    sessionChanged: A jelenlegi fiókoddal való folytatáshoz nyisd meg újra a szerkesztőt.
+    forbidden: Nincs jogosultságod ezekhez a módosításokhoz.
+    rateLimited: Túl sok kérés. Várj egy kicsit, mielőtt újra próbálod.
+    rejected: Nem sikerült menteni a módosításokat. Ellenőrizd a kijelölést, és próbáld újra.
+    unknown: Nem sikerült megerősíteni, hogy a módosítások mentődtek-e.
+videoEdit:
+  undo: Visszavonás
+  saved: Mentve
+  logIn: Bejelentkezés
+  quick:
+    menu: Gyors szerkesztés…
+    openEditor: Teljes szerkesztő megnyitása
+  tabs:
+    label: Mit szerkesztesz
+    details: Téma és résztvevők
+    music: Dalok
+  player:
+    failed: Ez a videó itt nem játszható le. Az időpontokat így is beírhatod.
+    keyboardLost: Gyorsbillentyűk szünetelnek · Kattints a folytatáshoz
+  queue:
+    start: Videó szerkesztése | Szerkesztés egyenként ({count})
+    position: '{index} / {total}'
+    previous: Előző videó
+    next: Következő
+    finish: Befejezés
+  topic:
+    title: Téma
+    none: Még nincs téma
+    cleared: Téma törölve
+    loadFailed: Nem sikerült betölteni a videó témáját.
+    locked: Ezt a témát egy másik közreműködő állította be. Csak ő vagy egy szerkesztő módosíthatja.
+    ownHint: Ezt a témát te állítottad be, ezért módosíthatod. Eltávolítani csak a szerkesztők tudják.
+  mentions:
+    title: Résztvevők
+    host: Házigazda
+    add: '{name} hozzáadása'
+    remove: '{name} eltávolítása'
+    removed: '{name} eltávolítva'
+    removeFailed: Nem sikerült eltávolítani ezt a résztvevőt. Próbáld újra.
+    notYours: Ezt a résztvevőt valaki más adta hozzá. Csak ő vagy egy szerkesztő távolíthatja el.
+  songs:
+    count: Még nincsenek dalok | 1 dal | {count} dal
+    none: Ehhez a videóhoz még nem adtak hozzá dalokat.
+    add: Dal hozzáadása
+    addOne: '{name} hozzáadása'
+    addAll: '{count} dal hozzáadása'
+    addedMany: '{count} dal hozzáadva'
+    writtenAs: 'Így szerepel: „{text}”'
+    useWritten: Használat a leírt formában
+    untitled: Névtelen dal
+    namePlaceholder: Keress egy számot, vagy írj be egy nevet
+    artistPlaceholder: Kinek a dala
+    endLabel: Vége
+    usePlayhead: Jelenlegi pozíció használata ({time})
+    hearStart: Eleje meghallgatása
+    hearEnd: Vége meghallgatása
+    onHolodex: Holodexen
+    searchPartial: Nem sikerült minden zenei forrást elérni. Próbáld újra egy kicsit később.
+    noTracks: Nincs egyező szám. A beírt név is megteszi.
+    markedForRemoval: Ez a dal mentéskor el lesz távolítva.
+    restore: Dal megtartása
+    remove: Eltávolítás
+    locked: Ezt a dalt egy másik közreműködő adta hozzá. Csak ő vagy egy szerkesztő módosíthatja.
+    didYouMean: Ezek közül valamelyik?
+    commentsSay: 'Megjegyzések {time} körül:'
+    useThis: Ezt használom
+    endIsGuess: A vége csak becslés. Hallgasd meg az ellenőrzéshez.
+    useTrackLength: A szám hosszának használata ({time})
+    openTrack: Szám megnyitása az Apple Musicban
+    unlink: Adatok leválasztása
+    unlinkHint: A név megmarad, de a szám borítóképe eltűnik
+    lengthLabel: Hossz
+    done: Kész
+    searchTracks: Számok keresése
+    enterKeeps: megtartja, amit beírtál
+    enterTakes: az első találatot választja
+    swap: Csere
+    swapHint: Felcseréli a címet és az előadót, ha fordítva kerültek be.
+    playingNow: A videó most éppen ennél a dalnál tart
+    removedOne: „{name}” eltávolítva
+    goToOther: Ugrás oda
+    fixes:
+      length: Legyen {time} hosszú
+      videoEnd: Érjen véget a videóval ({time})
+      beforeNext: Érjen véget, amikor a következő kezdődik ({time})
+      afterPrevious: Kezdődjön, amikor az előző véget ér ({time})
+    needsAttention: Figyelmet igényel
+    loadFailed: Nem sikerült betölteni a videó dalait.
+    restored: '{count} korábbi, mentetlen módosítás visszaállítva.'
+    discard: Elvetés
+    states:
+      new: Új
+      edited: Szerkesztve
+      removed: Eltávolításra vár
+      checked: Ellenőrizve
+    issues:
+      name: Név szükséges.
+      order: A végének a kezdés után kell lennie.
+      short: Túl rövid ahhoz, hogy dal legyen. Legalább 13 másodperc kell.
+      pastEnd: A videó vége után ér véget.
+      overlap: '{time} átfedés ezzel: „{name}”.'
+    saveResults:
+      refused: Nincs jogosultságod ennek a dalnak a módosításához.
+      failed: Nem sikerült menteni ezt a dalt.
+      unknown: Nem sikerült megerősíteni a mentést. A biztonság kedvéért mentsd el újra.
+    save:
+      action: '{count} módosítás mentése'
+      saving: Mentés…
+      allSaved: Minden mentve
+      done: '{count} módosítás mentve.'
+      partial: '{total} módosításból {saved} mentve.'
+      blocked: Mentés előtt {count} dalt ki kell javítani.
+      show: Megjelenítés
+      stopped:
+        session: A mentéshez jelentkezz be újra.
+        rateLimited: Túl sok kérés. Várj egy kicsit, majd mentsd el újra.
+        connection: Megszakadt a kapcsolat. A módosításaid megvannak, mentsd el újra.
+  setlist:
+    tab: Setlistes megjegyzések
+    commentsTab: Összes megjegyzés ({count})
+    fromComment: Váltás másik megjegyzésre a setlist kinyeréséhez
+    fromDescription: A leírásból
+    fromPaste: Beillesztve
+    sourcePosition: '{label} ({index} / {total})'
+    previousSource: Előző setlist
+    nextSource: Következő setlist
+    allAdded: Mind hozzáadva
+    added: Már hozzáadva
+    playFrom: Lejátszás innen
+    noText: Nincs leírás
+    noneFound: Még nincs setlist a megjegyzésekben.
+    renew: Új megjegyzések keresése
+    renewLimited: A megjegyzéseket nemrég ellenőriztük. Próbáld újra pár perc múlva.
+    renewFailed: Nem sikerült új megjegyzéseket keresni.
+    commentsFound: Nincs időbélyeges megjegyzés. | 1 időbélyeges megjegyzés található. | {count} időbélyeges megjegyzés található.
+    pasteTitle: Setlist beillesztése
+    pasteDescription: Soronként egy dal, minden sorban egy időponttal.
+    pasteFound: Még nincs talált dal | 1 dal található | {count} dal található
+    pasteUnread: '{count} sorban nincs időpont, ezért kimaradt.'
+    pasteUse: Setlist használata
+    confirmNext: Jónak tűnik, tovább
+    checkedProgress: '{checked} / {total} ellenőrizve'
+    emptyList: Add hozzá a setlistet a megjegyzésekből, vagy nyomj S-t, amikor egy dal elkezdődik.
+  time:
+    notATime: Ez nem időpont
+    clamped: A videó {time}-nál véget ér
+    formats: 1:02:03, 3m20s vagy +30. A ↑ ↓ gombokkal vagy görgetéssel léptethető.
+    help:
+      title: Időpont beírása
+      clock: Óra, perc, másodperc
+      words: Szavakkal, bármilyen nyelven (1時間2分3秒)
+      relative: A mostaninál későbbi vagy korábbi
+      step: 1 mp-es lépés
+      stepMore: 5 mp-es lépés
+      scroll: Egérgörgővel módosítható az érték
+  keys:
+    title: Gyorsbillentyűk
+    description: Billentyűk dalok hozzáadásához és ellenőrzéséhez.
+    groups:
+      playback: Lejátszás
+      marking: Dalok megjelölése
+      list: A lista
+    toggle: Lejátszás vagy szünet
+    back5: 5 másodperc vissza
+    forward5: 5 másodperc előre
+    back1: 1 másodperc vissza
+    forward1: 1 másodperc előre
+    back10: 10 másodperc vissza
+    forward10: 10 másodperc előre
+    nextHint: Ugrás a megjegyzések következő dalára
+    markStart: Itt kezdődik a dal
+    markEnd: Itt ér véget a dal
+    hearStart: Eleje meghallgatása
+    hearEnd: Vége meghallgatása
+    startEarlier: Kezdés 1 másodperccel korábban
+    startLater: Kezdés 1 másodperccel később
+    endEarlier: Befejezés 1 másodperccel korábban
+    endLater: Befejezés 1 másodperccel később
+    previous: Előző dal
+    next: Következő dal
+    confirm: Megerősítés és tovább
+    cancel: Bezárás
+    remove: Dal eltávolítása
+    search: Szám keresése
+    undo: Visszavonás
+    redo: Újra
+    save: Mentés
+    help: Lista megjelenítése
+musicdex:
+  common:
+    bestOf: 'Legjobbak:'
+    loadingMusic: Zene betöltése
+    keepListening: Hallgasd tovább
+    playLabel: '{title} lejátszása'
+    pauseLabel: '{title} szüneteltetése'
+    noPlayableSongs: Ebben a gyűjteményben még nincsenek lejátszható dalok.
+    couldNotStart: Nem sikerült elindítani ezt a gyűjteményt.
+    loadingPlaylist: Lejátszási lista betöltése
+    loadingRadio: Rádió betöltése
+    loadingLikedSongs: Kedvelt dalok betöltése
+    loadingPopularSongs: Népszerű dalok betöltése
+    loadingArtistCollections: Előadói gyűjtemények betöltése
+    playAll: Összes lejátszása
+    addToQueue: Hozzáadás a várólistához
+    addedToQueue: '{count} dal hozzáadva a várólistához'
+  format:
+    title:
+      artistRadio: Előadórádió
+      trending: Felkapott dalok
+      dailyMix: Napi mix
+      dailyMixFor: 'Napi mix: {name}'
+      weeklyMix: Heti mix
+      orgWeeklyMix: '{org} heti mix'
+      myWeeklyMix: Heti mixem
+      history: Nemrég lejátszott
+      latest: Legújabb dalok
+      orgLatest: '{org} újdonságai'
+      coversAndOriginals: Feldolgozások és saját dalok
+      orgBestOf: '{org} legjobbjai'
+      orgRecentCovers: '{org} friss feldolgozásai és saját dalai'
+      singingStream: Énekes stream
+      untitled: Névtelen lejátszási lista
+    kind:
+      artistRadio: Előadórádió
+      singingSession: Énekes stream
+      dailyMix: Napi mix
+      weeklyMix: Heti mix
+      coversAndOriginals: Feldolgozások és saját dalok
+      newDiscoveries: Új felfedezések
+      community: Közösségi lejátszási lista
+      musicdexMix: Musicdex mix
+    cover:
+      dailyMix: NAPI MIX
+      weeklyMix: HETI MIX
+    description:
+      radio: '{title} köré épülő állomás.'
+      radioFallback: A kedvenc zenéid köré épülő állomás.
+      video: A dalok az elhangzás sorrendjében.
+      mix: Feldolgozások, saját dalok és előadások, amelyekhez érdemes visszatérni.
+  search:
+    formLabel: Musicdex kereső
+    inputLabel: Dalok és előadók keresése a Musicdexen
+    placeholder: Dalok és előadók keresése
+    submitLabel: Zene keresése
+    documentTitle: Zenekereső
+    sourceTitle: Zenekereső
+    queryLabel: Zene keresése
+    queryPlaceholder: Dalok vagy előadók keresése
+    songName: Dal neve
+    songPlaceholder: A dal címe
+    songChip: 'Dal: {value}'
+    originalArtist: Eredeti előadó
+    artistPlaceholder: Aki írta vagy először énekelte
+    artistChip: 'Előadó: {value}'
+    channels: Csatornák
+    channelPlaceholder: Írd be egy talent nevét
+    organization: Szervezet
+    allOrganizations: Minden szervezet
+    subOrganizations: Alszervezetek
+    anySubOrganization: Bármely alszervezet
+    fromDate: Kezdő dátum
+    toDate: Záró dátum
+    fromChip: 'Ettől: {date}'
+    toChip: 'Eddig: {date}'
+    typeStream: Stream
+    sortBy: Rendezés
+    sort: Rendezés
+    sortLatest: Legújabb
+    clearAll: Összes törlése
+    searching: Zene keresése…
+    found: Nem található dal | 1 dal található | {total} dal található
+    noResults: Nem található dal
+    noResultsHint: Próbálj másik keresést, vagy módosítsd a szűrőket.
+    resultCap: Az első {limit} találat látható. Szűkítsd a keresést vagy a szűrőket további dalokért.
+  playlists:
+    addToPlaylist: Hozzáadás lejátszási listához
+    addMenuLabel: Hozzáadás Musicdex lejátszási listához
+    signInToAdd: Jelentkezz be dalok hozzáadásához
+    loadingPlaylists: Lejátszási listák betöltése…
+    loadPlaylistsFailed: Nem sikerült betölteni a lejátszási listákat
+    noPlaylists: Még nincsenek lejátszási listák
+    songAdded: Hozzáadva a lejátszási listához
+    addFailed: Nem sikerült megerősíteni, hogy a dal hozzá lett adva. Frissítsd a lejátszási listát, mielőtt újra próbálod.
+  sidebar:
+    loading: Betöltés…
+    loadFailed: Nem sikerült betölteni az elemeket
+    noItems: Még nincs itt semmi
+    openLibrary: Zenei könyvtár megnyitása
+    searchMusic: Zene keresése
+    likedSongs: Kedvelt dalok
+    radios: Rádiók
+    playlists: Musicdex lejátszási listák
+  hero:
+    title: 'A Music<span class="text-brand">dex</span> lényege: <span class="text-brand">{subject}</span>'
+    yourOshis: az oshijaid
+    description: Hallgasd az énekes streamjeiket és YouTube-feltöltéseiket, és állíts össze belőlük lejátszási listákat a közösség által beküldött címkéknek köszönhetően.
+    favoritesDescription: Ugorj egyből az elmentett előadásaidhoz, karaoke streamjeidhez és kedvenc VTuber-dalaidhoz.
+    queueSavedTracks: Mentett számok a várólistára
+    launchTalentRadio: Talentrádió indítása
+    playSpotlightMix: Reflektorfény mix lejátszása
+    indexingTracks: Számok indexelése...
+    searchVtubersOrMvs: VTuberek vagy MV-k keresése
+    manageLibrary: Könyvtár kezelése
+    exploreRadios: Rádiók felfedezése
+    featuredCollection: 'Kiemelt gyűjtemény: {title}'
+    yourNextFavorite: A következő kedvenced
+    inTheSpotlight: REFLEKTORFÉNYBEN
+  songList:
+    signInToLike: Jelentkezz be dalok kedveléséhez
+    likeFailed: Nem sikerült frissíteni a kedvelést
+    likeSong: Dal kedvelése
+    unlikeSong: Kedvelés visszavonása
+    addedToQueue: Hozzáadva a várólistához
+    nowPlaying: Most szól
+    musicVideo: Videóklip
+    singingStream: Énekes stream
+    openOnYoutube: Előadás megnyitása a YouTube-on
+    loadingSongs: Dalok betöltése
+    noSongsFound: Nem található dal.
+    trackArtist: Szám / Előadó
+    performed: Előadva
+    time: Idő
+    showMore: További dalok ({shown} / {total})
+  discovery:
+    seeAll: Összes
+    explore: '{title} felfedezése'
+    scrollLeft: '{title} görgetése balra'
+    scrollRight: '{title} görgetése jobbra'
+    oshiMixes: Oshi mixek
+    orgMixes: '{name} mixek'
+    oshiRadios: Oshi rádiók
+    orgRadios: '{name} rádiók'
+    freshFromStage: Frissen a színpadról
+    freshFromStageDescription: Legújabb dalok
+    loading: Zenei ajánlások betöltése
+    performances: '{count} előadás'
+    community: A közösségtől
+    communityDescription: Rajongók által válogatott gyűjtemények.
+    nextFavoriteVoice: Ismerd meg a következő kedvenc hangod
+  channel:
+    popular: Népszerű
+    queueCount: Várólista ({count})
+    addedToQueue: '{count} dal hozzáadva a várólistához'
+    showMore: Több
+    showLess: Kevesebb
+    noMusicTitle: Még nincs indexelt zene
+    noMusicDescription: '{name} indexelt előadásai itt jelennek meg.'
+    latestStreams: Legújabb streamek
+    songCount: '{count} dal'
+    performedOn: 'Előadva: {date}'
+    featuring: 'Közreműködik: {name}'
+    discoverMoreFrom: 'Fedezz fel többet innen: {org}'
+    discoverMoreArtists: Fedezz fel több előadót
+    backToOverview: Vissza a zenei áttekintéshez
+    allSongs: Összes dal
+    searchSongs: Dalok keresése
+    seeAllSongs: Összes dal megtekintése
+    indexedPerformances: '{name} 1 indexelt előadása. | {name} {total} indexelt előadása.'
+    songPages: Dalok oldalai
+    previous: Előző
+    next: Következő
+    page: '{page}. oldal'
+    pageOf: '{page}. oldal, összesen {pages}'
+  player:
+    videoFrame: Videóklip-lejátszó
+    musicPlayer: Zenelejátszó
+    unknownArtist: Ismeretlen előadó
+    from: 'Innen: {title}'
+    skipping: Itt nem játszható le. Kihagyás…
+    cannotPlay: Ez a videó itt nem játszható le.
+    autoplayBlocked: A lejátszás le lett tiltva. Nyomd meg a lejátszást az újrapróbáláshoz.
+    youtubeLoadFailed: Nem sikerült betölteni a YouTube-lejátszót.
+    tooManyFailures: Egymás után többet sem sikerült lejátszani.
+    radioEmpty: A rádió nem adott vissza több dalt.
+    radioFailed: Nem sikerült több rádiós dalt betölteni.
+    retryRadio: Rádió újrapróbálása
+    skip: Kihagyás
+    shuffle: Véletlen sorrend
+    repeatLabel: 'Ismétlés: {mode}'
+    repeatNone: nincs
+    repeatAll: mind
+    repeatOne: egy
+    seek: Tekerés
+    upNext: Következik
+    upNextCount: 'Következik: nincs dal | Következik: 1 dal | Következik: {count} dal'
+    enterFullscreen: Teljes képernyő
+    expandPlayer: Lejátszó kinyitása
+    collapsePlayer: Lejátszó összecsukása
+    openListeningView: Zenehallgató nézet megnyitása
+    backToBrowsing: Vissza a böngészéshez
+    closePlayer: Lejátszó bezárása
+    onAirRadio: ADÁSBAN / ELŐADÓRÁDIÓ
+    nowPlayingEyebrow: MOST SZÓL
+    clearQueue: Törlés
+    removeFromQueue: '{name} eltávolítása a várólistáról'
+    emptyQueue: Kicsit csendes itt minden.
+    emptyQueueHint: Adj hozzá egy dalt bármelyik gyűjteményből.
+  library:
+    bannerTitle: Tartsd egy helyen a kedvenceidet
+    bannerDescription: Készíts mixet az útra, gyűjtsd össze egy előadó dalait, vagy ments el egy rádiót.
+    bannerAction: Jelentkezz be, és kezdj el gyűjteni
+    artworkTitle: A gyűjteményed
+    playlistName: Lejátszási lista neve
+    description: Leírás
+    create: Létrehozás
+    creating: Létrehozás…
+    cancel: Mégse
+    newPlaylist: Új lejátszási lista
+    playlistCreated: Lejátszási lista létrehozva
+    createFailed: Nem sikerült megerősíteni a lejátszási lista létrehozását. Nézd meg a könyvtárad, mielőtt újra próbálod.
+    yourPlaylists: Lejátszási listáid
+    playlistCount: '{count} Musicdex lejátszási lista a gyűjteményedben.'
+    blankPage: Egyelőre üres lap, készíts egyet!
+    loadMineFailed: Nem sikerült betölteni a lejátszási listáidat.
+    loadingStarred: Csillagozott elemek betöltése…
+    loadStarredFailed: Nem sikerült betölteni a csillagozott elemeket.
+    noPlaylists: Még nem hoztál létre lejátszási listát.
+    savedPlaylists: Mentett lejátszási listák és rádiók
+    noStarred: Csillagozz meg egy lejátszási listát vagy rádiót, hogy itt megtaláld.
+  radio:
+    documentTitle: Zenei rádió
+    couldNotLoad: Nem sikerült betölteni a rádiót
+    startRadio: Rádió indítása
+    moreSongs: Hallgatás közben újabb dalok jönnek
+    songCount: '{count} dal a kezdéshez'
+  playlist:
+    documentTitle: Zenei lejátszási lista
+    couldNotLoad: Nem sikerült betölteni a lejátszási listát
+    unavailableOrPrivate: Lehet, hogy nem elérhető vagy privát.
+    playCollection: Gyűjtemény lejátszása
+    saveToLibrary: Mentés a könyvtárba
+    saved: Mentve
+    edit: Lejátszási lista szerkesztése
+    deleteTitle: Törlöd a lejátszási listát?
+    deleteDescription: 'Ezzel véglegesen törlöd ezt: {title}.'
+    deleteConfirm: Lejátszási lista törlése
+    deleting: Törlés...
+    deleted: Lejátszási lista törölve
+    deleteFailed: Nem sikerült törölni a lejátszási listát
+    starFailed: Nem sikerült frissíteni a csillagozást
+    starStatusFailed: Nem sikerült betölteni a csillagozás állapotát.
+    refreshFailed: Nem sikerült frissíteni ezt a lejátszási listát; a korábban betöltött adatok láthatók.
+    noSongs: Még nincsenek dalok.
+    publicPlaylist: Nyilvános lejátszási lista
+    onlyYou: Csak te
+    durationHours: '{hours} ó'
+    durationMinutes: '{minutes} p'
+    songs: Dalok
+    noSongsEditor: Ebben a lejátszási listában még nincsenek dalok. Adj hozzá dalokat egy dallistából.
+    moveUp: '{name} mozgatása felfelé'
+    moveDown: '{name} mozgatása lefelé'
+    removeSong: '{name} eltávolítása'
+    playlistSaved: Lejátszási lista mentve
+    saveFailed: Nem sikerült menteni a lejátszási listát. A piszkozatod megmaradt.
+    sessionChanged: A munkameneted megváltozott. A piszkozatod megmaradt.
+    changedSinceEdit: Ez a lejátszási lista megváltozott, mióta elkezdted szerkeszteni. A piszkozatod megmaradt; a legújabb változathoz lépj ki, és nyisd meg újra.
+    notOwner: Ez a lejátszási lista már nem a tiéd. A piszkozatod megmaradt.
+    saveUnconfirmed: A mentést elküldtük, de nem sikerült megerősíteni. A piszkozatod megmaradt; nézd meg a lejátszási listát, mielőtt újra próbálod.
+    serverMismatch: A szerver eltérő tartalmat küldött vissza. A piszkozatod megmaradt; frissítsd a lejátszási listát az áttekintéshez.
+  home:
+    popularSongs: Népszerű dalok
+    popularSongsDescription: Felkapott dalok a Musicdex hallgatói szerint.
+    trendingSongs: '{org} felkapott dalai'
+    noTrendingSongs: Nincsenek felkapott dalok.
+    loadMoreFavorites: További kedvenc csatornák betöltése
+    loadingFavoriteMusic: Kedvenc csatornák zenéinek betöltése…
+    loadingFavorites: Kedvenc csatornák betöltése…
+    favoritesEmptyMusic: Adj csatornákat a kedvenceidhez, hogy itt lásd a zenéiket.
+    favoritesEmptyRadios: Adj csatornákat a kedvenceidhez, hogy itt lásd a rádióikat.
+    signInTitle: Érezd magad otthon.
+    signInDescription: Jelentkezz be a Holodex-fiókoddal, és hozd el a kedvenc csatornáidat a zenehallgató szobába.
+    signInAction: Bejelentkezés a Holodexre
+    signIn: Bejelentkezés
+    signInToSeeLiked: Jelentkezz be a kedvelt dalaid megtekintéséhez
+    favoritesArtworkTitle: Kedvenceid
+    loadingLikedSongs: Kedvelt dalok betöltése…
+    noLikedSongs: Még nincsenek kedvelt dalok.
+    noLikedSongsTitle: Még nincsenek kedvelt dalok
+    likedDocumentTitle: Kedvelt dalok
+    playSongsOnPage: Az oldal dalainak lejátszása
+    addPageToQueue: Oldal hozzáadása a várólistához
+    loadingSavedRadios: Mentett rádiók betöltése…
+    savedRadios: Mentett rádiók
+    noSavedRadios: Még nincsenek mentett rádióid.
+    loadingRadios: Rádiók betöltése
+    loadingFavoriteChannels: Kedvenc csatornák betöltése
+    noRadiosForOrg: 'Nem található rádió ehhez: {org}'
+    noRadiosForFavorites: Nem található rádió a kedvenc csatornáidhoz
+    tuneIn: Hallgatás
+    communityPlaylists: Közösségi lejátszási listák
+    playlists: Lejátszási listák
+    browseDocumentTitle: '{org}: {title}'
+    loadingPlaylists: Lejátszási listák betöltése
+    noPlaylistsForOrg: 'Nem található lejátszási lista ehhez: {org}'
 channelRequest:
   RequestType: 'Kérvény típusa:'
   Types:
-    AddVtuber: Vtubert hozzáadása ▶️ a Holodexhez, hogy kövesse a csatornáját és klipjeit.
+    AddVtuber: VTuber hozzáadása
     AddClipper: Klipper/fordító csatorna hozzáadása Holodexhez
     ModifyExistingInfo: Létező csatorna információ frissítése
     DeleteChannel: Saját csatorna törlése
+  typeHints:
+    AddVtuber: Kövesd a streamjeit és a róla készült klipeket.
+    AddClipper: Olyan csatorna felvétele, amely VTuber-streameket klippel vagy fordít.
+    ModifyExistingInfo: Egy listázott csatorna nevének, csoportjának, nyelvének vagy linkjeinek javítása.
+    DeleteChannel: Olyan csatornatulajdonosoknak, akik szeretnék levetetni a csatornájukat a Holodexről.
+  ChannelLabel: YouTube-csatorna
+  ChannelPlaceholder: youtube.com/@handle, vagy egy csatorna neve
+  ChannelHint: Illeszd be a csatorna YouTube-linkjét. Nem tudod, hogy hiányzik-e? Írd be előbb a nevét, és nézd meg.
+  ChannelPickPlaceholder: Keress név alapján, vagy illessz be egy linket
+  ChannelPickHint: Keresd meg a csatornát név alapján, vagy illeszd be a YouTube-linkjét.
+  finder:
+    clear: Törlés
+    checking: Ellenőrzés...
+    searching: Keresés...
+    matchesHeading: Már fenn van a Holodexen?
+    pickHeading: Válaszd ki a csatornát
+    noMatches: 'A Holodexen nincs találat erre: „{query}”.'
+    pasteLink: Nincs a listán? Illeszd be a csatorna YouTube-linkjét a kérelemhez.
+    listed: Már fenn van a Holodexen
+    listedHint: Nem kell kérvényezni. Ha valami nem stimmel a csatornával, inkább javítást kérj.
+    openChannel: Csatorna megnyitása
+    fixInstead: Inkább az adatok javítása
+    change: Módosítás
+    notListed: Még nincs fenn a Holodexen, így kérheted a felvételét.
+    notListedUpdate: Ez a csatorna nincs fenn a Holodexen
+    notListedRemove: Ez a csatorna nincs fenn a Holodexen
+    addVtuberInstead: Kérelem VTuberként
+    addClipperInstead: Kérelem klipperként
+    lookupFailed: Sikertelen lekérdezés, lehet, hogy leállt a Holodex?
+    videoLink: Ez egy videó linkje. Csak csatornalinket adj meg, kérlek.
+    vanityLink: A /c/ vagy /user/ linkek nem ellenőrizhetők. Használd inkább a csatorna @handle linkjét vagy a /channel/UC… linkjét.
   DirectContactDisclaimer: >-
     Nyugodtan hagyj nekünk discord ID-t vagy e-mail címet vagy Twitter ID-t, amennyiben szükséged van visszajelzésre. Kizárólag Holodex adminisztrátorok fogják látni az elérhetőséged.
   DirectContactLabel: Elérési adat (opcionális)
+  DirectContactRequiredLabel: Hogyan érhetünk el?
   TwitterHandle: Ennek a csatornának a Twitter kezelője (opcionális)
   VtuberGroupLabel: VTuber csoport (nem kötelező)
   VtuberGroupHint: Melyik szervezethez vagy csoporthoz tartozik ez a vtuber?
@@ -653,11 +1941,157 @@ channelRequest:
   EnglishNameLabel: Angol csatornanév
   Comments: Hozzászólások
   CommentsHint: Egyéb megjegyzések, melyeket szeretnél nekünk elmondani.
-  VtuberRequirementText: >-
-    Legalább 15k feliratkozó szükséges önálló vtuberként. Azok a Vtuberek, akik egy létező szervezethez tartoznak, ez alól felmentésben részesülnek. <br /><br />Új szervezetek az átlag feliratkozószám alapján kerülnek hozzáadásra.<br /><br />Twitch streamerek esetében egy hivatalos YouTube csatorna szükséges.
-  ClipperRequirementText: >-
-    Klip készítőktől legalább egy két hónapja feltöltött vtuber klip és rendszeres feltöltést vagy 20 klip egy hónap alatt, amit igényelünk. Rövid klippek spammelése naponta, csupán rövid &lt;1 perces klippek vagy félrevezető indexképek (click-bait) használata a csatorna ellen szólnak. A tartalom minősége szintén bírálásra kerülhet. <br /><br />Fontos megjegyezni, hogy a klippereknek meg kell jelölniük az eredeti forrásuk linkekkel, @Youtube csatorna említésekkel és videó linkekkel. Túljelölgetés (pl. MINDENKIT megjelölni a Nijisanjiból) rengeteg munkát csinál a Holodex szerkesztőknek, a megjelölések kihagyása (nincsenek linkek) pedig láthatatlanná teszi a klippeket. <br /><br /> A Holodex alkalmaz olyan algoritmust, ami észleli a túljelölgetést és automatikusan kijavítja, viszont nem működhet mindig tökéletesen. Klipperek akik rendszeresen túl linkelik a klipjeiket, törlésre kerülhetnek a platformról zajcsökkentés végett.
+  UpdateCommentsHint: Írd le, mi a hiba, és mi lenne a helyes.
+  VtuberRequirementText: A független VTubereknek legalább 15 ezer feliratkozó kell. A Holodexen már szereplő szervezetek VTubereit elfogadjuk.<br /><br />Új szervezeteket a tagjaik átlagos feliratkozószáma alapján veszünk fel.<br /><br />A Twitch-streamereknek hivatalos YouTube-csatorna kell a felvételhez.<br /><br /><strong>Az „előző életeket” vagy más személyazonosságokat említő kérelmeket elutasítjuk.</strong>
+  ClipperRequirementText: "A csatorna legyen legalább 2 hónapos, és posztoljon viszonylag rendszeresen, vagy legyen új, és egy hónap alatt tegyen közzé több mint 10 klipet. A rövid klipek napi özöne, a kizárólag egy percnél rövidebb klipek és az előnytelen indexképek mind a csatorna ellen szólnak.<br /><br />A klipeknek csatornalinkekkel, @említésekkel és videólinkekkel kell feltüntetniük a forrásukat. A túlzott hivatkozás (például az egész Nijisanji belinkelése) munkát ad a Holodex szerkesztőinek, a hiányos (link nélküli) pedig elrejti a klipeket.<br /><br />A Holodex automatikusan javítja a túlzott hivatkozásokat, de nem tökéletesen, ezért a túl sokat hivatkozó klippereket a zaj csökkentése érdekében eltávolíthatjuk.<br /><br /> <b style='text-decoration: underline;'>Az MI-ről</b>: <i>A Holodex nem tiltja kifejezetten az MI-fordítások használatát a klipekben</i>, de első alkalommal töröl a listáról minden klippert, aki <b>súlyos következményű félrefordítást</b> készít, különösen gépi fordítással. Nem fogadunk el olyan klippereket, akik nyilvánvalóan MI-vel készült indexképeket használnak."
   DeletionRequirementText: >-
     Csatorna törlést akkor kérhetsz ha te(vagy ti) vagy(tok) a csatorna tulajdonosa(i), kérlek készülj(etek) kilétet igazoló információkkal.
+  errors:
+    channelMissing: Illeszd be a csatorna YouTube-linkjét.
+    channelPick: Válassz egy csatornát, amely fenn van a Holodexen.
+    langMissing: Válaszd ki a csatorna leggyakrabban használt nyelvét.
+    twitterInvalid: Adj meg egy @handle-t vagy egy x.com linket.
+    contactMissing: Hagyj elérhetőséget, hogy megerősíthessük, tiéd a csatorna.
+    nothingToChange: Írd meg, min kellene változtatni.
+    commentsLong: Legfeljebb {max} karakter lehet.
+    duplicate: Ezt a csatornát az elmúlt napokban már kérték, és moderátorra vár, így nem kell újra elküldeni.
+    failed: Nem sikerült elküldeni a kérelmet. Ellenőrizd a kapcsolatot, és próbáld újra.
+  send: Kérelem küldése
+  sent:
+    title: Kérelem elküldve
+    body: Köszönjük! Minden kérelmet moderátor néz át kézzel. Ez eltarthat egy ideig, és nem minden kérelmet fogadunk el.
+    another: Másik kérelem küldése
   PageTitle: Holodex Csatorna Kérés
+  intro: Az elbírálás kézzel történik, ezért ha sürgős, az űrlap elküldése után bökj meg minket Discordon.
   ChannelURLErrorFeedback: Muszáj https://www.youtube.com/channel/UC_____ vagy https://www.youtube.com/@_____
+tlClient:
+  title: TL kliens
+  tagline: Streamfordító rendszer, amely a Holodex felhasználóinak és a YouTube-chatnek közvetíti a TL-t. Külső botok a Discordra is továbbítják a fordításokat.
+  finding: Stream keresése…
+  errors:
+    sendFailed: Egy sort nem sikerült közzétenni
+    editFailed: Nem sikerült szerkeszteni a sort
+    deleteFailed: Nem sikerült törölni a sort
+    editMerged: Nincs mit szerkeszteni. A TLdex összevonta ezt a sort egy másik fordító ugyanabban a pillanatban küldött, azonos sorával.
+    deleteMerged: A TLdex összevonta ezt a sort egy másik fordító ugyanabban a pillanatban küldött, azonos sorával.
+  setup:
+    streamLabel: Stream
+    streamPlaceholder: YouTube- vagy Twitch-link, videóazonosító vagy egyéni szobanév
+    choose: Használat
+    language: Fordítás erre
+    start: Fordítás indítása
+    loginNeeded: A fordítások közzétételéhez jelentkezz be. A munkamenetet előtte is beállíthatod.
+    recent: Legutóbbi munkamenetek
+    liveNow: Élő és közelgő
+    filter: Szűrés cím vagy csatorna szerint
+    noStreams: Nincs egyező élő vagy közelgő stream.
+    customRoom: Ez a stream nincs fenn a Holodexen. A sorok egy pontosan „{0}” nevű egyéni TLdex-szobába kerülnek, ahol más eszközök ezen a néven megtalálják őket.
+    collabs: Collab streamek
+    collabsHint: Minden sor ezeknek a streameknek a TLdex-szobáiba is elmegy, így bármelyik nézőpont nézői megkapják.
+    suggested: A stream más nézőpontjai
+    addCollab: Másik stream hozzáadása linkkel vagy azonosítóval
+    add: Hozzáadás
+    change: Módosítás
+    remove: Eltávolítás
+  layout:
+    resize: Panelek átméretezése
+    player: Streamlejátszó
+    togglePlayer: Lejátszó
+    toggleChat: Chat
+  chat:
+    title: Élő chat
+    noExtension: A sorokat a Holodex+ bővítmény írja be a chatbe, de az nem található. Telepítsd, majd töltsd újra az oldalt, hogy a chatbe írhass.
+  feed:
+    title: Szoba
+    live: Élő
+    connecting: Csatlakozás…
+    roomClosed: A stream előtt 15 perccel nyílik
+    translators: Nincs más fordító | 1 másik fordító | {n} másik fordító
+    loadOlder: Korábbi sorok betöltése
+    empty: Még nincs semmi lefordítva. A soraid itt jelennek meg, ahogy elküldöd őket.
+    newLines: Új sorok
+    you: Te
+    edited: (szerkesztve)
+    tooLongForChat: Túl hosszú a chathez, ezért csak a TLdexre ment el
+    sending: Küldés
+    failed: Nem mindenhová került ki
+    sent: Közzétéve
+    edit: Szerkesztés
+    delete: Törlés
+    confirmDelete: Törlöd?
+  composer:
+    label: Fordítás
+    placeholder: Írj be egy fordítást, majd nyomj Entert
+    placeholderEditing: Módosítsd a sort, majd Enterrel mentsd
+    send: Küldés
+    save: Mentés
+    login: Bejelentkezés a közzétételhez
+    noDestinations: Kapcsolj be legalább egy helyet, ahová küldeni lehet.
+    editing: 'Szerkeszted a sorod innen: {0}'
+    editingHint: Az Enter ment, az Esc megszakít. A javítás frissíti a TLdex archívumát. Az élő TLdex-munkamenetek és a YouTube-chat nem frissülnek (bocsi!)
+    stamp: 'Időzítve: {0}. Kattints az aktuális idő használatához.'
+    keyboardAwayPlayer: A billentyűzet a lejátszónál van.
+    keyboardAwayChat: A billentyűzet a chatnél van.
+    keyboardBack: Vissza a fordításhoz
+    tooLong: '{0} karakterrel túllépi a chat {1} karakteres korlátját. Ez a sor csak a TLdexre megy.'
+    charsLeft: '{0} maradt a chathez'
+  speakers:
+    label: Beszélő
+    none: Nincs beszélő
+    add: Beszélő hozzáadása
+    namePlaceholder: Beszélő neve
+    edit: Beszélők szerkesztése
+    fromStream: Résztvevők hozzáadása
+    fromStreamHint: Egy beszélő a stream minden csatornájához
+    title: Beszélők
+    hint: 'A beszélők automatikusan a saját elő- és utótagjukat használják. A Tab és a Shift+Tab vált a beszélők között. {0}+[1]: nincs beszélő, {0}+[2~9]: gyors váltás'
+    name: Név
+    prefix: Előtag
+    suffix: Utótag
+    moveUp: Mozgatás felfelé
+    moveDown: Mozgatás lefelé
+    empty: Még nincsenek beszélők. Add hozzá azokat, akiket fordítani fogsz, vagy egy címkét, például ♪ a dalszövegekhez.
+    replace: Résztvevők használata
+    full: Legfeljebb 8 beszélő
+  destinations:
+    label: Közzététel itt
+    room: TLdex-szoba
+    customRoom: Egyéni TLdex-szoba
+    youtubeChat: YouTube-chat
+    twitchChat: Twitch-chat
+    connecting: Csatlakozás a chathez
+    off: Új soroknál kikapcsolva
+    chatTagHint: 'A chatbe küldött sorok így kezdődnek: {0}'
+  header:
+    back: Kilépés a TL kliensből
+    streams: Streamek
+    streamsTitle: Streamek ebben a munkamenetben
+    main: Fő
+    makeMain: Legyen ez a fő
+    newSession: Új munkamenet
+    custom: Egyéni szoba
+    live: Élő
+    upcoming: Közelgő
+    ended: Véget ért
+    shortcuts: Gyorsbillentyűk
+    settings: TL kliens beállításai
+  shortcuts:
+    send: Sor elküldése
+    nextSpeaker: Következő beszélő
+    previousSpeaker: Előző beszélő
+    pickSpeaker: Beszélő választása szám szerint
+    noSpeaker: Nincs beszélő
+    editLast: Utolsó sorod szerkesztése üres mezőből
+    walkLines: Lépkedés a soraid között szerkesztés közben
+    cancel: Szerkesztés megszakítása vagy a mező törlése
+    anywhere: Bárhol gépelsz az oldalon, a szöveg a mezőbe kerül
+  settings:
+    postingAs: Közzététel mint
+    chatTag: Chatcímke
+    chatTagHint: A chatbe írt sorok elé kerül, hogy a nézők és a TLdex tudják, hogy fordításról van szó. Hagyd üresen, hogy a nyelvhez igazodjon.
+    stampOnType: Sorok időzítése az első leütéstől
+    stampOnTypeHint: Így az archivált feliratok ahhoz igazodnak, amikor elhangzott, nem ahhoz, amikor befejezted a gépelést. Az egy percnél tovább hagyott piszkozatok a küldéskor kapnak időt.
+    tabCycles: A Tab beszélőt vált
+    tabCyclesHint: Kapcsold ki, ha a Tabbal a vezérlők között szeretnél lépkedni.
+    fontSize: Szoba betűmérete (px)
+    localTime: Pontos idő mutatása a stream ideje helyett

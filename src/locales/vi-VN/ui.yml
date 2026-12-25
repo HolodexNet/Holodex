@@ -1,6 +1,51 @@
+talentHome:
+  overview: Tổng quan
+  startWatching: Bắt đầu xem
+  liveNow: Đang trực tiếp
+  upNext: Stream tiếp theo
+  latestUpload: Video mới nhất
+  recentClip: Clip gần đây
+  recentCollab: Collab gần đây
+  joinStream: Vào xem stream
+  openStream: Mở stream
+  watchVideo: Xem video
+  noVideos: Một thế giới mới để khám phá
+  officialChannel: Đến kênh chính thức
+  noVideosHint: Không có video nào ở đây
+  recentUploads: Mới nhất từ kênh
+  uploadsHint: Video tải lên gần đây
+  clipsTitle: Thêm một chút về thế giới của họ
+  clipsHint: Clip gần đây từ cộng đồng, theo ngôn ngữ bạn đã chọn.
+  collabsTitle: Cùng nhau vui hơn
+  collabsHint: Video gần đây có talent này trên các kênh khác.
+  viewAll: Xem tất cả
+  fullProfile: Đọc toàn bộ hồ sơ
+  exploreHint: Khám phá video, clip cộng đồng và các buổi collab, hoặc ghé thăm kênh chính thức.
+  musicTitle: Âm nhạc
+  recentMusic: Âm nhạc trong video gần đây
+  openMusicdex: Khám phá Musicdex
+  noSchedule: Hiện không có stream nào đang phát hoặc sắp tới. Hãy xem thông báo trên kênh chính thức.
+  directoryTitle: Tìm kênh yêu thích tiếp theo của bạn.
+  directoryHint: Mỗi kênh là một thế giới riêng. Hãy bước vào để xem stream, clip, âm nhạc và tìm điểm bắt đầu.
+  visitProfile: Khám phá kênh
+channelPages:
+  other: Khác
+  independent: Độc lập
+  inactive: Ngừng hoạt động
+  noChannels: Không tìm thấy kênh nào
+  noDescription: Kênh này chưa có phần mô tả.
+  emptyTab: Hãy thử tab khác hoặc tải thêm video. Clip cũng tuân theo cài đặt ngôn ngữ và kênh bạn đã chặn.
+  notFound: Không tìm thấy kênh hoặc trang
+  navigation: Điều hướng kênh
+  videoCount: Video
+  clipCount: Clip
+  totalViews: Tổng lượt xem
 component:
   apiError:
     title: Gomenasorry!
+    generic: Không thể tải nội dung. Hãy kiểm tra kết nối rồi thử lại.
+    rateLimited: Quá nhiều yêu cầu cùng lúc. Hãy đợi một chút rồi thử lại.
+    retry: Thử lại
     textBeforeTwitter: 'Đã xảy ra lỗi khi truy xuất nội dung, vui lòng kiểm tra thông báo tại Twitter '
     textAfterTwitter: ' hoặc báo cáo lỗi qua'
     aboutPage: trang Giới thiệu
@@ -9,6 +54,8 @@ component:
     signInToFavorite: Đăng nhập để thêm vào mục Yêu thích
     unfavoriteAllInGroup: Xoá tất cả khỏi mục Yêu thích
     favoriteAllInGroup: Thêm tất cả vào mục Yêu thích
+    enableGroupDisplay: Hiện các kênh trong nhóm này ở Trang chủ
+    disableGroupDisplay: Ẩn các kênh trong nhóm này khỏi Trang chủ
   channelInfo:
     stats: Thống kê
     videoCount: '{0} Video'
@@ -16,12 +63,28 @@ component:
     subscriberCount: '{n} người đăng kí'
     subscriberNA: Số lượng người đăng kí không khả dụng
     totalViews: Tổng lượt xem
+    inactiveChannel: Kênh này không còn hoạt động.
   channelSocials:
     addToFavorites: Thêm vào mục Yêu thích
     removeFromFavorites: Xoá khỏi mục Yêu thích
     unblock: Bỏ chặn kênh này
     block: Chặn hiển thị nội dung của kênh này trên Holodex
     blocked: Đã chặn
+    blockedNotice: Bạn đã chặn kênh này. Video, clip và stream của kênh bị ẩn trên toàn bộ Holodex.
+    blockedToast: Đã chặn {0}. Video của kênh này hiện đã bị ẩn.
+    unblockedToast: Đã bỏ chặn {0}.
+    undo: Hoàn tác
+  loadMore: Tải thêm
+  orgSelector:
+    search: Tìm tổ chức…
+    loading: Đang tải các tổ chức…
+    manage: Quản lý tổ chức
+    change: Đổi tổ chức (hiện tại là {0})
+    hint: Chọn các tổ chức luôn hiển thị ở thanh bên
+    show: Hiện {0} ở thanh bên
+    moveUp: Chuyển {0} lên
+    moveDown: Chuyển {0} xuống
+    noMatch: Không có tổ chức nào khớp.
   mainNav:
     home: Trang chủ
     favorites: Yêu thích
@@ -37,20 +100,34 @@ component:
     multiview: MultiView
     points: điểm
     playlist: Playlist
+    toggleSidebar: Bật/tắt điều hướng
   videoCard:
+    openOnPlatform: Mở trên {platform}
     clips: '{n} Clip'
     watching: '{0} người đang xem'
     liveNow: Đang trực tiếp
     edit: Chỉnh sửa
+    editVideo: Chỉnh sửa video
+    blockChannel: Chặn kênh
+    unblockChannel: Bỏ chặn kênh
     copiedToClipboard: Đã sao chép liên kết vào clipboard.
     copyLink: Sao chép liên kết Holodex
     premiere: Công chiếu
     googleCalendar: Thêm vào Google Calendar
     totalTLs: Tổng số live chat đã dịch
+    totalSongs: Tổng số bài hát có mốc thời gian
     tlPresence: Những dịch giả hoạt động trong 30 phút gần nhất
-    typeScheduledYT: Stream đã lên lịch
+    uncertainPlaceholder: Giờ bắt đầu chưa được xác nhận chính thức, giờ thực tế có thể thay đổi.
+    typeScheduledYT: Stream nháp
     typeExternalStream: Stream từ trang khác
     typeEventPlaceholder: Sự kiện đã lên lịch
+    openClient: Mở TL Client
+    openScriptEditor: Mở trình chỉnh sửa script
+    popoutChat: Tách khung trò chuyện YouTube
+    uploadScript: Tải lên script TL
+    copyFailed: Không thể sao chép liên kết.
+    moreActions: Thao tác khác
+    viewChannel: Xem kênh
   videoDescription:
     description: Mô tả
   description:
@@ -64,17 +141,33 @@ component:
       all: Tất cả
   search:
     searchLabel: Tìm kiếm
+    searchType: Loại tìm kiếm
+    searchVideos: Tìm video
+    placeholder: Tìm video, kênh, chủ đề
+    removeFilter: Xóa {0}
+    clearAll: Xóa tất cả
+    noMatch: Không có kết quả khớp
+    typeToSearch: Nhập để tìm kiếm
+    searching: Đang tìm…
     type:
       channel: kênh
       topic: chủ đề
       org: tổ chức
       titledesc: tiêu đề/mô tả
       title: tiêu đề
+      description: mô tả
       comments: bình luận
-      videourl: video url
+      videourl: url video
   relatedVideo:
     clipsLabel: clip
     simulcastsLabel: phát sóng cùng thời điểm
+    simulcasts:
+      linkToMultiview:
+        tooltip: Mở tất cả stream đồng thời trong MultiView
+        error:
+          layoutBuildFailure: Đã xảy ra lỗi khi tạo liên kết MultiView. Vui lòng báo lỗi này trên GitHub hoặc qua Discord.
+          noDefaultLayout: MultiView không có bố cục cho {videoCount} video.
+          noSimulcasts: Video này không có stream đồng thời nào.
     refersLabel: đề cập đến
     sourcesLabel: nguồn
     songsLabel: bài hát
@@ -118,14 +211,37 @@ component:
       Kênh này có thể hợp tác với một thành viên {org} hoặc với những người yêu thích của bạn. Bạn có thể tắt tính năng này thông qua cài đặt
     comments: Holodex nên thực hiện những hành động nào?
     success: Đã gửi báo cáo, cảm ơn bạn!
+    consider: Hãy cân nhắc dùng bộ lọc và bỏ báo cáo này.
+    reasonsLabel: Có vấn đề gì?
+    submit: Gửi báo cáo
+    commentsHint: English / 日本語 / 繁體中文 OK
+    commentOptional: Không bắt buộc. Các thay đổi bạn đề xuất đã được đính kèm.
+    commentMissing: Hãy cho người kiểm duyệt biết cần thay đổi điều gì.
+    commentShort: Hãy thêm một chút chi tiết. Báo cáo quá ngắn sẽ bị bỏ qua.
+    commentLong: Không quá {max} ký tự.
+    failed: Không thể gửi báo cáo. Những gì bạn viết vẫn còn, hãy thử lại sau giây lát.
+    notFound: Holodex không còn video này nên không thể báo cáo.
+    blockInstead: Chặn kênh thay vì báo cáo
+    fixedDirectly: Bạn có thể tự sửa mục này và thay đổi sẽ được lưu ngay. Chỉ báo cáo những gì bạn không thể thay đổi.
+    signInToFix: Đăng nhập để tự sửa.
+    topicCurrent: Chủ đề hiện tại
+    topicSuggest: Đề xuất chủ đề
+    topicSuggestNone: Đề xuất gỡ bỏ
+    topicSuggestedNone: Đề xuất không có chủ đề
+    mentionsFlagged: Những mục này do người khác thêm, nên sẽ được đưa vào báo cáo của bạn để gỡ bỏ.
+    mentionsMarkRemove: Đánh dấu {name} là sai
+    mentionsUnmark: Giữ {name}
+    mentionsUnsuggest: Không đề xuất {name}
+    mentionsSuggestAdd: Đề xuất người còn thiếu
+    dispute: Báo cáo dành cho nội dung có hại hoặc gây hiểu lầm, không phải để phản đối phong cách hay cách dịch của một kênh. Với vấn đề nhỏ, hãy để lại bình luận cho người làm video. Nếu không muốn thấy kênh này nữa, bạn có thể chặn kênh.
     reasons:
       - Video bị gắn thẻ sai
       - Chất lượng video quá kém/Nội dung dễ gây hiểu lầm
       - Vi phạm các nguyên tắc thực hiện tác phẩm phái sinh (Derivative Work Guidelines) của tổ chức hoặc nội dung không phù hợp
       - Khác
-      - 
-      - 
-      - 
+      - Sai chủ đề video
+      - Sai kênh được nhắc đến
+      - '{0} này không thuộc {1}'
   thirdpartycookie:
     explanation: >-
       Dựa trên cách trình duyệt hoạt động, một số trình duyệt với khả năng giới hạn/chặn <b>cookies của bên thứ ba</b>, hoặc chặn cookies của <kbd>YouTube</kbd> sẽ gặp một chút khó khăn khi đăng nhập / sử dụng YouTube Chat. <br /><br /> Vấn đề này có thể được giải quyết bằng cách cho phép cookies của <kbd>YouTube</kbd> hoạt động trong trình duyệt, hoặc giảm giới hạn cookies / quyền riêng tư cho <kbd>Holodex.net</kbd>. <br /><br /> Chúng tôi có một số trang web giúp bạn có thêm thông tin và hướng dẫn chi tiết cho vấn đề này.
@@ -151,6 +267,7 @@ component:
     scheduledEvent: Được lên lịch
     editorCredit: Sự kiện được cài đặt bởi Editor {0} của Holodex.
     creditTitleText: 'Nguồn:'
+    enlargeImage: Phóng to hình ảnh
 views:
   channel:
     video: Video
@@ -174,9 +291,24 @@ views:
     favoritesAreEmpty: Bạn chưa yêu thích kênh nào cả!
     blockedAreEmpty: Bạn không có kênh đã chặn nào.
   home:
+    collateCollabs: Gộp collab
+    collateCollabsHint: Giảm lộn xộn bằng cách gộp các stream có vẻ là collab
+    collabPerspectives: '{n} góc nhìn'
+    collabViewers: '{0} trên tất cả các stream'
+    previewPerspective: Xem trước góc nhìn của {0}
+    watchPerspective: Xem góc nhìn của {0}
+    upcomingStreams: Sắp diễn ra
     liveOrUpcomingHeading: Trực tiếp / Sắp tới
     recentVideosHeading: Video gần đây
     noStreams: Không có luồng phát sóng trực tiếp hoặc luồng phát sóng sắp tới vào lúc này
+    noVideos: Không có video để hiển thị
+    filters: Bộ lọc
+    sortStartTime: Giờ bắt đầu
+    sortViewers: Nhiều người xem nhất
+    uploadedBefore: Tải lên trước ngày
+    viewGrid: Lưới
+    viewList: Danh sách
+    viewCompact: Danh sách thu gọn
     recentVideoToggles:
       all: Tất cả
       official: Lưu trữ
@@ -193,7 +325,7 @@ views:
     emptyLibrary: Bạn không có video đã lưu nào!
     exportSelected: Xuất các mục được chọn ({0})
     exportYtPlaylist: YouTube Playlist
-    exportCsv: CSV File
+    exportCsv: Tệp CSV
     selectionSelect50: Chọn 50
     exportYTExplanation: >-
       Playlist Youtube được tạo bởi tính năng này sẽ <b>không công khai</b> (Unlisted) và có thể sẽ bị xoá bởi Youtube. <br /> Vì tính năng này của Youtube chưa được hoàn thiện, bạn cần phải làm những bước sau để lưu playlist Youtube <b>không công khai</b> này vào tài khoản.
@@ -205,6 +337,10 @@ views:
       dateaddedLatestFirst: Ngày được thêm vào Thư viện, mới nhất trên cùng
       dateuploadedLatestFirst: Ngày tải lên, mới nhất trên cùng
       dateuploadedEarliestFirst: Ngày tải lên, cũ nhất trên cùng
+  notReady:
+    title: Trang này đang được làm lại
+    description: Trang này chưa có trong Holodex mới. Bạn vẫn có thể dùng nó trên trang hiện tại.
+    openLegacy: Mở trên holodex.net
   notFound:
     title: Không tìm thấy nội dung
     back: Về trang chủ
@@ -212,6 +348,10 @@ views:
     sort:
       newest: Mới nhất
       oldest: Cũ nhất
+      longest: Dài nhất
+      shortest: Ngắn nhất
+      relevance: Mức độ liên quan
+      views: Xem nhiều nhất
     type:
       all: Tất cả
       official: Chính thức
@@ -220,6 +360,25 @@ views:
       Tìm kiếm clip dựa trên <kbd>Chủ đề</kbd> và <kbd>Tổ chức</kbd> hiện không được hỗ trợ. Sẽ không có <b>clip</b> nào được hiển thị.
     sortByLabel: Sắp xếp theo
     typeDropdownLabel: Thể loại
+    searchIn: Tìm trong
+    inTitles: Tiêu đề và kênh
+    inComments: Bình luận có mốc thời gian
+    dateRange: Khoảng ngày
+    dateFrom: Từ
+    dateTo: Đến
+    songs: Bài hát
+    songsAny: Bất kỳ
+    songsNone: Không có bài hát
+    songsOne: Một bài hát
+    songsMany: Nhiều bài hát
+    clipLanguages: Ngôn ngữ clip
+    clipLanguagesDefault: Đang dùng ngôn ngữ clip trong cài đặt của bạn.
+    resultCount: '{0} kết quả'
+    promptTitle: Tìm trên Holodex
+    promptDescription: Nhập vào thanh tìm kiếm hoặc thu hẹp bằng các bộ lọc phía trên.
+    noResults: Không có kết quả
+    noResultsHint: Hãy thử từ khác hoặc bớt bộ lọc.
+    clearFilters: Xóa bộ lọc
   settings:
     title: Cài đặt
     darkModeLabel: Chế độ Tối
@@ -247,7 +406,16 @@ views:
       Mặc định mở trang này khi truy cập holodex.net hoặc khi nhấn vào biểu tượng ở góc trái trên cùng.
     videoFeedSettings: Cài đặt trang Video
     siteNavigationSettings: Trang/Điều hướng
+    musicSidebarMode: Hiện Musicdex dưới dạng Menu / Danh sách ở thanh bên
+    musicSidebarModeDescription: Chọn để các liên kết Musicdex xuất hiện cùng nhau trong một menu hay riêng lẻ ở thanh bên.
+    musicSidebarMenu: Menu
+    musicSidebarList: Danh sách
+    musicSidebarCollapsed: Gần đây bạn ít mở Musicdex nên chúng tôi đã gom các liên kết của nó vào một menu. Bạn có thể đổi lại trong Cài đặt.
     languageSettings: Ngôn ngữ
+    headerSize: Kích thước đầu trang
+    headerSizeDescription: Điện thoại luôn dùng đầu trang nhỏ.
+    headerSizeTall: Cao
+    headerSizeSmall: Nhỏ hơn
     gridSizeLabel: Kích cỡ của Hình thu nhỏ/Phân bố video
     gridSizeMsg: Thay đổi kích cỡ của hình thu nhỏ/phân bố video trên Trang chủ/Yêu thích
     gridSize:
@@ -257,18 +425,120 @@ views:
     hideCollabStreamsLabel: Ẩn Stream Collab
     hideCollabStreamsMsg: Ẩn những stream collab khỏi trang Yêu thích
     hidePlaceholderStreams: Ẩn các stream đã lên lịch
+    hideMissingStreams: Ẩn stream bị thiếu
     ignoredTopicsLabel: Topic đã bỏ qua
     ignoredTopicsMsg: Ẩn các video có các topic này khỏi Trang chủ và Trang ưa thích
     theme: Giao diện
     moreSettings: Các cài đặt bổ sung
+    interfaceLanguage: Ngôn ngữ giao diện
+    timestampTooltips: Chú thích thời gian
+    timestampTimeZonesLabel: Múi giờ hiển thị
+    timestampTimeZonesDescription: Chọn những múi giờ hiện ra khi rê chuột vào thời gian của video. Nếu không chọn, giờ địa phương sẽ được hiển thị.
+    timeZoneSearch: Tìm múi giờ…
+    localTimeZone: Giờ địa phương ({zone})
+    themeMode: Giao diện
+    themeLight: Sáng
+    themeDark: Tối
+    themeSystem: Theo hệ thống
+    primaryColor: Đổi màu chính
+    resetColor: Đặt lại
+    computedPalette: Màu chủ đề hiện tại
+    colorPicker: Chọn {color}
+    colorHex: 'Mã màu hex: {color}'
+    colorOpacity: 'Độ mờ: {color}'
+    resetNamedColor: Đặt lại {color}
+    colorCustom: Tự đặt
+    colorAutomatic: Tự động tính
+    editingPalette: Đang chỉnh bảng màu {mode}. Màu tùy chỉnh sáng và tối được lưu riêng.
+    resetPalette: Đặt lại bảng màu
+    themeColors: Màu giao diện
+    secondaryColor: Màu phụ
+    secondaryColorMsg: Phủ sắc lên nền và chữ. Cũng dùng cho các điểm nhấn phụ.
+    secondaryAuto: Tự động
+    secondaryTriadA: Bộ ba (+120°)
+    secondaryTriadB: Bộ ba (−120°)
+    secondaryComplementary: Bổ túc (180°)
+    surfaceTint: Sắc nền
+    surfaceTintMsg: Mức độ màu phụ phủ lên nền và chữ. 0% là xám trung tính.
+    contrast: Độ tương phản
+    contrastMsg: Ở mức 100%, chế độ tối là đen tuyền và chế độ sáng là trắng tinh.
+    shareTheme: Chia sẻ giao diện
+    shareThemeMsg: Sao lưu giao diện của bạn hoặc chuyển sang thiết bị khác. Hãy chia sẻ với chúng tôi trên Discord, biết đâu nó sẽ thành mẫu có sẵn!
+    copyTheme: Sao chép giao diện
+    themeCopied: Đã sao chép giao diện vào bộ nhớ tạm.
+    themeCopyFailed: Không thể sao chép giao diện.
+    importTheme: Nhập giao diện
+    importThemeMsg: Dán giao diện đã sao chép. Nó sẽ thay thế màu hiện tại của bạn ở cả chế độ sáng và tối.
+    importThemeApply: Dùng giao diện này
+    importThemeInvalid: Đây không phải giao diện Holodex.
+    themeImported: Đã nhập giao diện.
+    colorGroupsTitle: Cài đặt màu nâng cao
+    individualColors: Từng màu riêng ({count})
+    customCount: '{count} tùy chỉnh'
+    contrastRatio: Tương phản {ratio}:1
+    contrastLow: Tương phản thấp {ratio}:1
+    colorGroups:
+      surfaces: Nền
+      text: Chữ
+      brand: Điểm nhấn chính
+      onPrimary: Chữ trên màu chính
+      secondary: Điểm nhấn phụ
+      borders: Viền
+      status: Màu trạng thái
+    colors:
+      complement: Màu bổ túc
+      background: Nền trang
+      card: Nền thẻ
+      popover: Nền cửa sổ nổi
+      header: Nền đầu trang
+      secondary: Nền phụ
+      muted: Nền dịu
+      accent: Nền khi rê chuột
+      foreground: Chữ trên trang
+      card-foreground: Chữ trên thẻ
+      popover-foreground: Chữ trên cửa sổ nổi
+      primary-foreground: Chữ trên màu chính
+      secondary-foreground: Chữ phụ
+      muted-foreground: Chữ dịu
+      accent-foreground: Chữ khi rê chuột
+      brand: Chữ và biểu tượng thương hiệu
+      complement-soft: Màu bổ túc dịu
+      border: Viền
+      input: Viền ô nhập
+      ring: Vòng tiêu điểm
+      destructive: Thao tác nguy hiểm
+      live: Chỉ báo trực tiếp
+      sidebar: Nền thanh bên
+      sidebar-foreground: Chữ thanh bên
+      sidebar-primary: Màu chính thanh bên
+      sidebar-primary-foreground: Chữ trên màu chính thanh bên
+      sidebar-accent: Nền thanh bên khi rê chuột
+      sidebar-accent-foreground: Chữ thanh bên khi rê chuột
+      sidebar-border: Viền thanh bên
+      sidebar-ring: Vòng tiêu điểm thanh bên
+    palettePrimary: Chính
+    paletteComplement: Bổ túc
+    paletteHeader: Đầu trang
+    paletteSurface: Bề mặt
+    paletteBase: Cơ sở
+    scrollModeDescription: Tự động tải thêm video khi bạn cuộn. Khi tắt, trang tiếp theo được tải bằng nút bấm.
+    hidePlaceholderStreamsMsg: Ẩn các sự kiện và stream trên nền tảng khác mà Holodex không phát được.
+    hideMissingStreamsMsg: Ẩn các stream đã bị xóa hoặc chuyển sang riêng tư.
+    hide247Streams: Ẩn stream 24/7
+    hide247StreamsMsg: Ẩn các stream đã phát trực tiếp hơn 24 giờ.
+    blockedDescription: Video từ các kênh bị chặn sẽ bị ẩn ở mọi nơi trên Holodex.
+    unblock: Bỏ chặn
   app:
     update_available: Đã có bản cập nhật mới
     update_btn: Cập nhật
     close_btn: Đóng
     check_about_page: Truy cập trang Giới thiệu để đọc về các thay đổi mới
+    nowSupportsMultiOrg: 'Mẹo: Bạn có thể đổi tổ chức ở đây!'
+    loginCallToAction: Đăng nhập để đặt các mục yêu thích của riêng bạn
   about:
     add_my_channel: Yêu cầu thêm kênh
   watch:
+    loading: Đang tải video…
     theaterMode: Chế độ Rạp chiếu phim (Alt + T)
     mentionIconLabel: ĐỀ CẬP
     chat:
@@ -297,13 +567,23 @@ views:
         disconnectedToChat: Đã ngắt kết nối
       archiveNeedExtension: >-
         Chat từ các stream đã kết thúc sẽ không hoạt động mà không có tiện ích mở rộng {0} hoặc các tiện ích mở rộng từ nguồn thứ 3 khác.
+      hideSpoiler: Ẩn nội dung tiết lộ trước
     removeFromPlaylist: Xoá video khỏi playlist hiện tại
     saveToPlaylist: Lưu video vào playlist hiện tại
     likeOnYoutube: Thích video này trên Youtube
     uploadPanel:
+      title: Tải lên script
+      usernameText: TL sẽ được tải lên dưới tên người dùng
       usernameChange: Thay đổi
+      tlLang: Ngôn ngữ TL
       headerStart: Bắt đầu
+      headerEnd: Kết thúc
+      headerText: Văn bản
       cancelBtn: Hủy bỏ
+      okBtn: Ok
+      notifTextErr: KHÔNG THỂ ĐỌC TỆP (TỆP BỊ HỎNG?)
+      notifTextParsing: Đang đọc tệp...
+      notifTextErrExt: Phần mở rộng tệp không được nhận dạng.
   favorites:
     promptForAction: >-
       Tạo một danh sách các Vtuber yêu thích để xem các clip và livestream mới nhất của họ tại trang này.
@@ -325,6 +605,7 @@ views:
     apikeyMsg: >-
       Bạn có thể sử dụng khoá API để truy vấn đến API của Holodex một cách tự động. Một tài khoản chỉ được phép có một khoá. Sau khi lấy khoá mới, khoá cũ sẽ hết hạn sử dụng trong vòng 0 - 24 tiếng sau.
     apikeyNew: Lấy khoá API mới
+    failed: Đăng nhập thất bại. Vui lòng thử lại.
     ownedYtChannel: Sở hữu các kênh Youtube
     futureYtcOwnerMessage: >-
       Trong tương lai, chúng tôi có kế hoạch cung cấp nhiều dịch vụ hơn cho chủ sở hữu kênh như chỉnh sửa dữ liệu cho video của riêng họ.
@@ -336,6 +617,7 @@ views:
       - Đăng nhập bằng Google
       - Đăng nhập bằng Discord
       - Đăng nhập bằng Twitter
+    username: Tên người dùng
     usernameBtn:
       - Thay đổi
       - Xác nhận
@@ -348,13 +630,169 @@ views:
     addframe: Thêm ô
     muteAll: Tắt âm tất cả
     unmuteAll: Bật âm tất cả
-    muteOthers: Tắt tiếng các stream khác
-    muteOthersDetail: Tắt tiếng tất cả trừ một stream
+    muteOthers: Tập trung âm thanh
+    muteOthersDetail: Mỗi lúc chỉ một stream có tiếng. Bật tiếng stream khác sẽ chuyển âm thanh sang đó.
+    audioFocus:
+      unmuting: Đang bật tiếng {0}…
+      hearing: Đang nghe {0}
+      paused: '{0} đang giữ âm thanh nhưng đã tạm dừng'
+      silenced: Đã tắt tiếng
+      soundOff: Tắt tiếng
+      soundOn: Bật tiếng
+      volume: '{0}: {1}%'
+    director:
+      mode: Chế độ Đạo diễn
+      swap: Đưa {0} lên màn hình lớn
+      swapMuted: '{0} đang tắt tiếng'
+      noBigScreen: Bố cục này không có màn hình lớn. Chế độ Đạo diễn biến video lớn nhất thành màn hình lớn.
+      layout: Bố cục đạo diễn
+      equalsHint: Các video này đều cùng kích thước. Bố cục đạo diễn có một màn hình lớn và các video còn lại xếp thành hàng bên dưới.
+      noLayout: Bố cục đạo diễn cần ít nhất hai video và đủ chỗ để xếp mọi thứ trên một hàng.
+    control:
+      close: Đóng
+      cell: Điều khiển
+      dock: Đặt vào bố cục
+      float: Thả nổi trong cửa sổ
+    keyboardFocus:
+      tab: Phím tắt tạm dừng · Bấm để tiếp tục
+      advertTitle: Một video đang giữ bàn phím
+      advertDetail: Các phím bạn nhấn lúc này được gửi tới trình phát của video đó, nên phím tắt của MultiView không nhận được. Tab này xuất hiện mỗi khi điều đó xảy ra. Hãy bấm vào để lấy lại.
+    shortcuts:
+      title: Phím tắt
+      detail: Bấm vào một phím để đổi. Phím tắt sẽ không can thiệp khi bạn đang gõ, dùng thanh trượt hoặc menu.
+      hint: Nhấn <b>?</b> để xem và gán lại phím tắt
+      groupPlayback: Phát lại
+      groupAudio: Âm thanh
+      groupLayout: Bố cục
+      groupEditing: Khi đang chỉnh bố cục
+      playPause: Phát hoặc tạm dừng tất cả
+      seekBack: Lùi 10 giây
+      seekForward: Tới 10 giây
+      mute: Tắt tiếng tất cả hoặc bật lại âm thanh
+      hearPrevious: Chuyển âm thanh sang stream trước
+      hearNext: Chuyển âm thanh sang stream sau
+      volumeUp: Tăng âm lượng
+      volumeDown: Giảm âm lượng
+      toolbar: Hiện hoặc ẩn thanh công cụ
+      help: Hiện danh sách này
+      screenNext: Stream sau trên màn hình lớn
+      screenPrevious: Stream trước trên màn hình lớn
+      swapPosition: Đưa video {0} lên màn hình lớn
+      swapRow: Đưa video theo số lên màn hình lớn
+      syncBar: Hiện hoặc ẩn thanh đồng bộ
+      syncPlayPause: Phát hoặc tạm dừng dòng thời gian
+      syncBack: Dòng thời gian lùi 10 giây
+      syncForward: Dòng thời gian tới 10 giây
+      syncSlower: Chậm hơn
+      syncFaster: Nhanh hơn
+      displaced: Phím đó đang dùng cho "{0}", giờ mục này không còn phím nào.
+      reserved: Phím đó cần để di chuyển trong trang, hãy chọn phím khác.
+      characterKeys: Phím tắt một phím
+      characterKeysDetail: Chỉ gồm chữ cái, số và ký hiệu. Hãy tắt nếu chúng xung đột với trình đọc màn hình hoặc điều khiển bằng giọng nói; các phím tắt có Ctrl, Alt hoặc Command vẫn hoạt động.
+      resetAll: Đặt lại tất cả
+      reset: Đặt lại {0}
+      change: Đổi phím cho {0}, hiện là {1}
+      none: Không có
+      pressKey: Nhấn một phím…
+      editMove: Di chuyển ô đang chọn
+      editResize: Đổi kích thước ô đang chọn
+      editDelete: Xóa ô đang chọn
+      editLeave: Hủy kéo hoặc thoát Chỉnh bố cục
     autoLayoutTip: Nhấn vào một kênh để bắt đầu xem bằng chế độ bố cục tự động
     createLayoutTip: Tự tạo bố cục của riêng mình bằng cách thêm các ô hoặc sử dụng mẫu có sẵn
     openToolbarTip: Mở thanh công cụ để bắt đầu sử dụng multiview
     archiveSync: Đồng bộ hoá archive
+    chat: Trò chuyện
+    tl: TL
+    tlEmpty: Chưa có bản dịch nào.
+    addVideo: Thêm video
+    refresh: Làm mới
+    noRoom: Không còn chỗ cho ô khác. Hãy đổi kích thước hoặc xóa bớt một ô trước.
+    noVideos: Hiện không có gì để hiển thị ở đây.
+    playerLoadFailed: Không thể tải trình phát.
+    noVodChat: Twitch không có phát lại trò chuyện cho các buổi phát trước.
+    archiveBefore: Hiện video trước ngày này
+    fillEmptyCells: Lấp ô trống bằng video hiện tại
+    clearAll: Xóa trống tất cả các ô
+    collapseToolbar: Ẩn thanh công cụ
+    expandToolbar: Hiện thanh công cụ
+    tips:
+      siteMenu: Về Holodex
+      siteMenuDetail: Thoát MultiView
+      videoSource: Đổi tổ chức cho Truy cập nhanh
+      videoSourceDetail: Đổi Truy cập nhanh để hiện tổ chức khác hoặc các kênh yêu thích của bạn. Bạn còn có thể thêm video bằng URL.
+      refresh: Bấm để kiểm tra stream mới
+      addVideo: Tìm một stream hoặc dán liên kết, nó sẽ có chỗ riêng trên màn hình.
+      edit: Cho phép bạn kéo video đi, đổi kích thước và kéo để tạo ô mới cho đến khi màn hình đúng ý bạn.
+      presets: Chọn cách sắp xếp có sẵn hoặc chỉnh mặc định cho bố cục tự động.
+      addCell: Thêm một ô trống vào màn hình để bạn đặt video hoặc khung trò chuyện.
+      director: Biến video lớn nhất thành màn hình chính, chỉ cần một cú bấm hoặc phím số để đổi video khác vào đó.
+      mediaControls: Phát, tạm dừng và chỉnh âm lượng mọi video ở một nơi.
+      archiveSync: Xếp các stream đã qua trên cùng một dòng thời gian để chúng phát đồng bộ như đang trực tiếp. Tinh chỉnh độ lệch để khớp hoàn hảo.
+      save: Lưu cách sắp xếp này với tên bạn chọn, sẵn sàng chọn lại trong Mẫu có sẵn.
+      clear: Bỏ hết mọi thứ khỏi màn hình để làm lại từ đầu. Không thể hoàn tác.
+      clearEditing: Bỏ hết mọi thứ khỏi màn hình để làm lại từ đầu. Hoàn tác sẽ đưa chúng trở lại.
+      fullScreen: Đưa MultiView ra toàn màn hình bằng chức năng của trình duyệt.
+      exitFullScreen: Trở về cửa sổ trình duyệt bình thường.
+      shortcuts: Danh sách phím điều khiển MultiView. Bạn có thể gán lại và tùy chỉnh.
+      permalink: Cho bạn liên kết tới đúng bố cục này, kèm cả video, để chia sẻ hoặc quay lại sau.
+      moreActions: Một số công cụ bị ẩn do kích thước màn hình
+      collapseToolbar: Thu gọn thanh truy cập nhanh này. Mũi tên nhỏ ở góc sẽ đưa nó trở lại.
+      expandToolbar: Đưa thanh công cụ trở lại.
+      undo: Hủy thay đổi gần nhất của bạn với bố cục.
+      redo: Khôi phục thay đổi bạn vừa hoàn tác.
+      discard: Đưa bố cục về như lúc bạn bắt đầu chỉnh sửa.
+      done: Kết thúc chỉnh sửa và giữ các thay đổi.
+    editHint: <b>Chỉnh bố cục</b> cho phép bạn kéo ô để di chuyển hoặc hoán đổi, đổi kích thước từ bất kỳ cạnh nào và vẽ ô mới
+    play: Phát
+    pause: Tạm dừng
+    mute: Tắt tiếng
+    unmute: Bật tiếng
+    fastForward: Tốc độ gấp đôi
+    volume: Âm lượng
+    volumeAll: Âm lượng của tất cả stream
+    playAll: Phát tất cả
+    pauseAll: Tạm dừng tất cả
+    reloadAll: Tải lại tất cả
+    syncAll: Bắt kịp stream trực tiếp
+    tlMembersOnly: Video này chỉ dành cho hội viên. Hãy phát video để xem TLdex và bản dịch.
+    tlUnexpectedError: Đã xảy ra lỗi không mong muốn.
+    tlBlockedCount: '{0} tin nhắn bị chặn'
+    tlLoadAll: Tải tất cả
+    tlBlock: Chặn kênh
+    tlUnblock: Bỏ chặn
+    tlEditBlocked: Sửa danh sách chặn
+    tlNothingBlocked: Chưa chặn ai.
+    tlBack: Quay lại
+    edit:
+      enter: Chỉnh bố cục
+      hint: Kéo để di chuyển • Thả lên một ô để hoán đổi • Kéo cạnh để đổi kích thước, đẩy lùi các ô chạm phải • Kéo ở chỗ trống để vẽ ô mới
+      cellLabel: Ô, {0} x {1}. Phím mũi tên để di chuyển, Shift và phím mũi tên để đổi kích thước, Delete để xóa.
+      undo: Hoàn tác
+      redo: Làm lại
+      discard: Bỏ thay đổi
+      bind: Kéo lên một video để gắn khung trò chuyện này với video đó
+      replace: Chọn video khác
+      reload: Tải lại
+      clear: Làm trống ô này
+      delete: Xóa ô này
+    chatTarget:
+      change: Chọn video cho khung trò chuyện này
+      onGrid: Video trong bố cục này
+      offGrid: Không hiển thị
+      offGridHint: '{0} không phải là video trong bố cục này'
+      none: Không có video
+      auto: Tự động
+      autoHint: Theo video chưa có khung trò chuyện
+      other: Stream khác…
+      otherHint: Trò chuyện của stream không có trong bố cục này
+      previous: Video trước
+      next: Video sau
+      waiting: Thêm video để xem trò chuyện ở đây, hoặc chọn một stream từ menu phía trên.
+      pickTitle: Chọn stream cho khung trò chuyện này
     preset:
+      none: Không có
+      noCustom: Các bố cục bạn lưu sẽ xuất hiện ở đây.
       shareOnDiscord: >-
         Muốn chia sẻ bố cục của mình? Hãy sử dụng nút chia sẻ và liên hệ với chúng tôi trên <a href="https://discord.gg/jctkgHBt4b">Discord</a>!
       custom: Bố cục của tôi
@@ -371,6 +809,7 @@ views:
       selectLive: Chọn livestream
       addCustomVideo: Thêm video tuỳ chọn
     fullScreen: Toàn màn hình
+    exitFullScreen: Thoát toàn màn hình
     mediaControls: Điều khiển
     mediaControlsEmpty: Các video đang được phát sẽ xuất hiện ở đây
     editAutoLayout: Chỉnh sửa bố cục tự động
@@ -378,13 +817,17 @@ views:
     done: Hoàn tất
     hints: Gợi ý
     presetsHint: Mở menu mẫu có sẵn để thay đổi bố cục và cài đặt bố cục tự động
-    mediaControlsHint1: Sử dụng Điều khiển để tắt tiếng và đồng bộ hoá (
+    mediaControlsHint1: Dùng <b>Điều khiển</b> để tắt tiếng và đồng bộ các stream trực tiếp
     mediaControlsHint2: ) các stream
     dragDropHint: Kéo và thả các stream từ thanh công cụ đến các ô để sắp xếp
     reorderHint: Sử dụng menu Điều chỉnh bố cục để thay đổi vị trí video và chat
     reorderLayout: Điều chỉnh bố cục
     reorderLayoutDetail: Kéo và thả biểu tượng đến vị trí thích hợp
     sync:
+      playbackRate: Tốc độ phát
+      shareAtTime: Sao chép liên kết tại thời điểm này
+      offset: Độ lệch
+      seconds: giây
       nothingToSync: >-
         Không có gì để đồng bộ hoá, xin hãy mở hai stream archive trùng lặp (ví dụ: collab streams)
       syncSettings: Cài đặt đồng bộ hoá
@@ -410,15 +853,82 @@ views:
       three: Sửa lỗi tràn bộ nhớ từ live chat của Youtube
       four: >-
         Sửa các lỗi của Youtube (ví dụ như không cho phép mở nhiều stream cùng một lúc, ảnh thu nhỏ không hiển thị) và nhiều hơn nữa!
+    raycast:
+      features:
+        - Hiện các stream đang phát trực tiếp
+        - Tìm archive
+        - Tìm clip
+        - Tìm kênh
   tlClient:
+    menu:
+      title: Menu
+      setting: Cài đặt phòng TLDex
+      loadVideo: Hiện video
+      unloadVideo: Ẩn video
+      loadChat: Thêm trò chuyện YT để truyền TL
+      unloadChat: Tách khỏi trò chuyện YT
+    tlControl:
+      enterBtn: Enter
+      prefix: Tiền tố
+      suffix: Hậu tố
+      fontColour: Màu chữ
+      outlineColour: Màu viền
+      localPrefix: Thẻ ngôn ngữ trong trò chuyện
+      addProfile: Thêm hồ sơ
+      removeProfile: Xóa hồ sơ
+      shiftUp: Chuyển hồ sơ lên
+      shiftDown: Chuyển hồ sơ xuống
+      showSetting: Cài đặt
+      hideSetting: Ẩn
+    addProfilePanel:
+      title: Thêm hồ sơ mới
+      inputLabel: Tên hồ sơ
+    settingPanel:
+      title: Cài đặt
+      mainStreamLink: Liên kết stream chính
+      collabLink: Liên kết collab
+    removeProfileTitle: Xác nhận xóa hồ sơ
+    loadChatPanel:
+      title: Tải trò chuyện
+      inputLabel: Liên kết stream
+    unloadChatTitle: Gỡ TẤT CẢ khung trò chuyện đang mở?
+    pangram: Do bạch kim rất quý nên sẽ dùng để lắp vô xương
     cancelBtn: Hủy bỏ
+    okBtn: Ok
   scriptEditor:
     menu:
       save: Lưu
+      continuousEnd: Làm thời gian liên tục (đổi điểm kết thúc)
+      clearAll: Xóa script
+      exportFile: Xuất tệp
+      importFile: Nhập tệp
+      editorMode: Chế độ chỉnh sửa
     table:
       headerStart: Bắt đầu
+      headerEnd: Kết thúc
+      headerProfile: Hồ sơ
+      headerText: Văn bản
+      setAsStart: Đặt làm điểm bắt đầu
+      shiftCurrentTime: Dịch đến thời gian hiện tại
+      deleteEntry: Xóa mục
+    loadVideoPanel:
+      title: Tải video
+      inputLabel: Liên kết stream
+    setStartTitle: Đặt mục đã chọn làm điểm bắt đầu, tất cả các mục trước đó sẽ bị xóa.
+    importFile:
+      overwriteBtn: Ghi đè
+    editorModePanel:
+      activateMode: Bật chế độ chỉnh sửa
+      deactivateMode: Tắt chế độ chỉnh sửa
+      roleWarning: Bạn không có đủ quyền
+      filterTranslator: Lọc dịch giả
   tlManager:
+    title: Quản lý script
+    headerID: ID video
+    headerEntries: Mục
+    download: Tải xuống
     delete: Xoá
+    deleteTitle: Xóa các mục
     langPick: Ngôn ngữ
 time:
   soon: sớm
@@ -514,6 +1024,7 @@ about:
       contents:
         '0': >-
           Máy chủ của chúng tôi là một máy tính 28 lõi 60GB RAM với phí duy trì $60 USD/tháng, và chúng tôi vẫn đang tiếp tục tìm cách phát triển các tính năng của hệ thống nhiều hơn nữa, vì vậy chúng tôi đã mở <a href="https://ko-fi.com/holodex">Ko-fi</a>để trang trải chi phí này. (Chúng tôi cũng có <a href="https://www.patreon.com/holodex">Patreon</a>, nhưng chúng tôi thích Ko-fi hơn.)<br /><br />Bạn cũng có thể hỗ trợ Holodex bằng cách gửi cho chúng tôi phản hồi từ người dùng và các tin nhắn khích lệ trên twitter, cung cấp bản dịch tại <a href="https://crwd.in/holodex">Crowdin</a>, cũng như đóng góp vào kho dữ liệu bài hát của chúng ta. Thậm chí timestamp những khoảnh khắc hài hước và gửi bình luận đó trên stream gốc cũng đã là một sự trợ giúp tuyệt vời rồi!
+  privacyPolicy: Chính sách quyền riêng tư
   gdpr: GDPR và dữ liệu của tôi
   gdprContent: >-
     Google Analytics sẽ được sử dụng cho việc theo dõi lượng truy cập trang nhằm mục đích phân tích của chúng tôi. Danh sách mục Yêu thích của bạn sẽ được liên kết với tên người dùng hoặc ID tài khoản mạng xã hội mà bạn dùng để đăng nhập. Dữ liệu này có thể bao gồm email của bạn (nếu đăng nhập bằng Google), Discord ID, hoặc tên đăng nhập Twitter tuỳ thuộc vào cách thức đăng nhập của bạn.
@@ -533,11 +1044,1044 @@ about:
       - Thỏa thuận cấp phép trên các tác phẩm phái sinh
   changelog:
     title: Các thay đổi
+    heading: Có gì mới
+    full: Toàn bộ nhật ký thay đổi
+    unavailable: Không thể tải nhật ký thay đổi.
   news:
     title: Tin tức
   bookmarklet:
     title: Bookmarklets
     description: >-
       Kéo các bookmarklet bên dưới lên thanh dấu trang của bạn để mở stream từ trang Youtube bằng Holodex một cách dễ dàng:
+    open: Mở trong Holodex
+    openBeta: Mở trong Holodex Beta
+    dragHint: Kéo tôi vào thanh dấu trang của bạn
+    clickHint: Bookmarklet chạy từ thanh dấu trang, nên hãy kéo nút này vào đó thay vì bấm vào nó.
+  nav:
+    label: Trên trang này
+    numbers: Thống kê cơ sở dữ liệu
+    thanks: Cảm ơn
+    pitchIn: Chung tay
+    extras: Tiện ích thêm
+    faq: Câu hỏi thường gặp
+    updates: Cập nhật
+    finePrint: Điều khoản nhỏ
+  hero:
+    title: Do fan làm, dành cho fan.
+    liveNow: '{n} talent của {org} đang phát trực tiếp'
+    liveNowAll: '{n} talent đang phát trực tiếp'
+  general:
+    summary:
+      '1': Holodex sắp xếp clip và các buổi collab theo talent xuất hiện, lập danh mục những bài hát được trình diễn trong video và stream karaoke, phân loại công ty và nhóm theo thế hệ và chi nhánh, cung cấp tính năng cá nhân hóa để lưu mục yêu thích, và nâng cao trải nghiệm xem trực tiếp bằng các công cụ phụ đề cộng đồng.
+      '2': Chúng tôi tuân thủ Thỏa thuận về tác phẩm phái sinh của hololive production và mong muốn dành sự tôn trọng tương tự cho các tổ chức khác. Nền tảng của chúng tôi hoạt động theo Điều khoản dịch vụ của Data API và trình phát nhúng của YouTube. Nếu có thắc mắc về dịch vụ, vui lòng liên hệ qua Discord hoặc tin nhắn riêng trên Twitter.
+    credits:
+      addRequest: (Nếu bạn muốn thêm tên mình vào danh sách này, hãy gọi chúng tôi trên Discord!)
+  stats:
+    title: Bên trong kho lưu trữ
+    vtubers: VTuber
+    subbers: Clipper và subber
+    videos: Video
+    songs: Bài hát đã đánh dấu
+    lastMonth: +{n} trong tháng qua
+    yesterday: +{n} hôm qua
+    updated: Đếm lúc {time}
+    updatedNow: Vừa mới đếm
+    orgs: Trải khắp {n} tổ chức và rất nhiều VTuber độc lập.
+    unavailable: Các con số đang nghỉ ngơi. Hãy thử lại sau ít phút.
+  thanks:
+    title: Siêu cảm ơn
+    description: Holodex là một dự án vì đam mê, máy chủ sống dưới tầng hầm trên một thùng đồ cũ
+    sender: Holodex
+    amount: cảm ơn
+    talents:
+      to: Gửi các talent
+      message: Lý do để tất cả những thứ này tồn tại, cảm ơn vì mọi buổi stream!
+    subbers:
+      to: Gửi các clipper và dịch giả
+    editors:
+      to: Gửi các biên tập viên
+      message: Hơn 100 người trong số các bạn gắn chủ đề, đánh dấu thời gian bài hát karaoke và sửa mọi liên kết collab sai. Không có các bạn thì nơi này sẽ rối tung lên mất.
+    holotools:
+      to: Gửi HoloTools
+    translators:
+      to: Gửi các dịch giả của chúng tôi
+      message: Holodex có {n} ngôn ngữ (vài thứ trong đó rất ngớ ngẩn), tất cả do tình nguyện viên dịch.
+    contributors:
+      to: Gửi mọi người đã đóng góp sửa lỗi
+      message: Hàng trăm báo cáo lỗi, pull request và ý tưởng mà các bạn đã gửi
+    crew: Đội ngũ
+    oshi: Oshi
+    translatorsTitle: Được dịch bởi người hâm mộ
+  roles:
+    creator: Người sáng lập
+    admin: Quản trị viên
+    developer: Lập trình viên
+    designer: Nhà thiết kế
+    twitch: Hỗ trợ Twitch
+    editor: Biên tập viên
+  pitchIn:
+    title: Đến chơi với chúng tôi nhé!
+    discord:
+      title: Tán gẫu trên Discord
+      body: Báo lỗi, đề xuất tính năng hoặc than phiền về một lỗi kỳ quặc nào đó trên trang
+    translate:
+      title: Dịch Holodex
+      body: Sửa một bản dịch hoặc thêm bản còn thiếu trên Crowdin.
+      action: Mở Crowdin
+    edit:
+      title: Đánh dấu bài hát và gắn thẻ stream
+      body: Ai có tài khoản cũng có thể thêm bài hát, chủ đề và người tham gia collab vào bất kỳ video nào.
+      action: Đăng nhập để bắt đầu chỉnh sửa
+      loggedIn: Mở menu của bất kỳ video nào rồi chọn “Chỉnh sửa video”.
+    request:
+      title: Thiếu kênh nào à?
+      body: Yêu cầu thêm kênh VTuber hoặc clipper mà chúng tôi chưa có.
+    github:
+      title: Gửi pull request
+      body: Trang web bạn đang xem là mã nguồn mở.
+    api:
+      title: Dùng API
+      body: Holodex có API công khai cho bot, tiện ích mở rộng và trang của fan. Lấy khóa ở trang tài khoản của bạn.
+    kofi:
+      title: Góp một tay
+      body: Tiền ủng hộ qua Ko-fi giúp chi trả cho máy chủ.
+  quicklink:
+    apiDocs: API
+  extensions:
+    heading: Đưa Holodex đi xa hơn
+    description: Những công cụ nhỏ giúp việc xem dễ chịu hơn một chút.
+    github: Cài đặt từ GitHub
+    raycast: Tiện ích Raycast (macOS)
+    raycastStore: Tải trên Raycast Store
+  faqGroups:
+    watching: Xem và trò chuyện
+    account: Tài khoản và dữ liệu của bạn
+    creators: Dành cho clipper và subber
+    project: Về dự án
+  faqExtra:
+    copyLink: Sao chép liên kết tới câu trả lời này
+    linkCopied: Đã sao chép liên kết.
+    ytchatWhy: Vì Holodex không phải YouTube, trình duyệt của bạn từ chối chia sẻ cookie đăng nhập của YouTube, khiến bạn trông như chưa đăng nhập. Điều này ảnh hưởng đến trò chuyện YouTube, lịch sử xem và các tính năng cá nhân hóa khác.
+    ytchatQuickFix: Cách sửa nhanh
+    ytchatLearnMore: Bấm vào liên kết “Tìm hiểu thêm” xuất hiện trong khung nhúng ngay sau khi làm mới. Việc này cho trình duyệt biết Holodex đáng tin cậy, nhờ đó cookie của YouTube sẽ hoạt động sau một lần làm mới nữa.
+    ytchatFirefox: Firefox
+    ytchatFirefoxSteps:
+      '0': Mở {0} trong thanh địa chỉ.
+      '1': Tìm {0}.
+      '2': Đặt giá trị thành {0}.
+    ytchatOther: Trình duyệt khác
+    autoplayHint: Hầu hết trình duyệt để mục này trong biểu tượng cài đặt trang web ở thanh địa chỉ, với tên Tự động phát hoặc Âm thanh.
+  contact:
+    discord: Tham gia Discord của Holodex
+    twitter: Nhắn tin cho chúng tôi trên Twitter
+    issues: Báo lỗi trên GitHub
+  finePrint:
+    title: Điều khoản nhỏ
+    youtubeTos: Khi sử dụng trang này, bạn đồng ý chịu ràng buộc bởi {0}.
+    youtubeTosLink: Điều khoản dịch vụ của YouTube
+selection:
+  label: Chọn video
+  start: Chọn nhiều video
+  startHere: Chọn video
+  done: Chọn xong
+  count: Đã chọn {count}
+  selectVideo: Chọn {title}
+  deselectVideo: Bỏ chọn {title}
+  selectGroup: Chọn cả {count} góc nhìn
+  selectLoaded: Chọn {count} video
+  copyLinks: Sao chép liên kết
+  review: Video đã chọn
+  clear: Bỏ chọn tất cả
+  close: Đóng
+  remove: Bỏ chọn
+  limit: Bạn có thể chọn tối đa {count} video.
+  actionLimit: Chọn tối đa {count} video cho thao tác này.
+playlists:
+  videos: Không có video | 1 video | {count} video
+  updated: Cập nhật {time}
+  view: Xem
+  play: Phát tất cả
+  playSelected: Phát trong trình phát mini
+  nothingToPlay: Không video nào trong số này phát được ở đây.
+  notPlayable: Đã bỏ qua {count} video không phát được ở đây.
+  upNextCount: 'Tiếp theo: không có video | Tiếp theo: 1 video | Tiếp theo: {count} video'
+  logIn: Đăng nhập để tạo danh sách phát
+  logInHint: Danh sách phát được lưu vào tài khoản Holodex của bạn.
+  added: Đã thêm vào {name} | Đã thêm {count} video vào {name}
+  alreadyIn: Đã có trong {name} | Cả {count} video đều đã có trong {name}
+  placeholdersOnly: Không thể lưu mục giữ chỗ vào danh sách phát.
+  removed: Đã xóa khỏi {name} | Đã xóa {count} video khỏi {name}
+  saveFailed: Không thể lưu thay đổi của bạn với {name}.
+  saving: Đang lưu…
+  empty: Chưa có video nào
+  emptyLibrary: Chưa có danh sách phát nào
+  findVideos: Tìm video
+  filterLists: Lọc danh sách phát
+  noMatches: Không có gì khớp với “{query}”.
+  notFound: Danh sách phát này không tồn tại
+  notFoundHint: Có thể nó đã bị xóa.
+  all: Tất cả danh sách phát
+  copyLink: Sao chép liên kết danh sách phát
+  linkCopied: Đã sao chép liên kết. Ai có liên kết đều xem được danh sách phát này.
+  exportCsv: Xuất ra CSV
+  exportFailed: Không thể tải danh sách phát này.
+  saveCopy: Lưu một bản sao
+  name: Tên
+  withVideos: Có {count} video
+  nameTaken: Bạn đã có danh sách phát với tên này.
+  addInstead: Thêm vào danh sách đó
+  createFailed: Không thể tạo danh sách phát. Hãy thử lại.
+  created: Đã tạo {name}
+  deleteTitle: Xóa {name}?
+  deleteHint: Không thể hoàn tác, và các liên kết tới danh sách này sẽ ngừng hoạt động.
+  deleteFailed: Không thể xóa danh sách phát. Hãy thử lại.
+  deleted: Đã xóa {name}
+  remove: Xóa khỏi danh sách phát
+  unavailable: Không khả dụng
+  removeUnavailable: Xóa {count} video không khả dụng
+  sorted: Đã sắp xếp danh sách phát
+  sortTitle: Tiêu đề
+  sortChannel: Kênh
+  reorder: Di chuyển {title}. Dùng phím mũi tên lên và xuống.
+  moved: Đã chuyển đến vị trí {position} trong {total}
+  moveTop: Chuyển lên đầu
+  moveBottom: Chuyển xuống cuối
+  legacy: Bạn có danh sách phát chưa lưu từ Holodex cũ, {name}, với {count} video.
+  legacySave: Lưu lại
+  legacyDismiss: Bỏ qua
+curation:
+  topics:
+    title: Đặt chủ đề…
+    description: Chọn chủ đề cho các video đã chọn.
+    choose: Chọn một chủ đề…
+    clear: Xóa chủ đề
+    empty: Không có chủ đề nào khớp.
+    loading: Đang tải chủ đề…
+    loadFailed: Không thể tải chủ đề. Hãy thử tải lại danh sách.
+    userHint: Bạn có thể đổi chủ đề do mình thêm, hoặc thêm chủ đề cho video chưa có.
+    summary: Đặt chủ đề “{topic}” cho video này. | Đặt chủ đề “{topic}” cho {count} video.
+    clearSummary: Xóa chủ đề khỏi video này. | Xóa chủ đề khỏi {count} video.
+    running: Đang lưu chủ đề…
+    checking: Đang kiểm tra cập nhật…
+    stop: Dừng
+    stopping: Đang dừng…
+    save: Lưu chủ đề
+    done: Xong
+    tryAgain: Thử lại
+    checkAgain: Kiểm tra lại
+    editRemaining: Chỉnh sửa các video còn lại
+    resultTopic: 'Chủ đề: {topic}'
+    allUpdated: Đã cập nhật chủ đề cho {count} video.
+    allCleared: Đã xóa chủ đề khỏi {count} video.
+    partialUpdated: Đã cập nhật chủ đề cho {count} trên {total} video.
+    partialCleared: Đã xóa chủ đề khỏi {count} trên {total} video.
+    skippedReason: Video này không khả dụng hoặc bạn không có quyền chỉnh sửa.
+    unconfirmedHint: Không thể xác nhận một số cập nhật. Hãy kiểm tra lại xem chúng đã được lưu chưa.
+    cleared: Đã xóa
+    states:
+      confirmed: Đã cập nhật
+      skipped: Chưa cập nhật
+      unverified: Không thể xác nhận
+      failed: Chưa cập nhật
+      notAttempted: Chưa cập nhật
+    errors:
+      stopped: Đã dừng trước khi lưu.
+      sessionChanged: Vui lòng đăng nhập lại để chỉnh sửa chủ đề.
+      forbidden: Bạn không có quyền chỉnh sửa các chủ đề này.
+      rateLimited: Quá nhiều yêu cầu. Hãy đợi một chút trước khi thử lại.
+      rejected: Không thể lưu chủ đề. Hãy kiểm tra lựa chọn của bạn rồi thử lại.
+  editVideos: Chỉnh sửa video
+  addMentions: Thêm lượt nhắc đến…
+  description: Thêm người tham gia vào video này. | Thêm người tham gia vào {count} video.
+  channels: Người tham gia
+  pickChannels: Tìm talent…
+  limits: Tối đa {videos} video, {channels} người tham gia và {requests} lượt nhắc đến mới.
+  previewButton: Xem lại thay đổi
+  preparing: Đang tải người tham gia…
+  previewSummary: Không cần thêm lượt nhắc đến nào. | Thêm 1 lượt nhắc đến. | Thêm {count} lượt nhắc đến.
+  mentionResult: Không có lượt nhắc đến nào được thêm. | Đã thêm 1 lượt nhắc đến. | Đã thêm {count} lượt nhắc đến.
+  runningProgress: Đang thêm lượt nhắc đến…
+  back: Quay lại
+  apply: Lưu thay đổi
+  saveMentions: Thêm lượt nhắc đến
+  stop: Dừng
+  stopping: Đang dừng…
+  done: Xong
+  tryAgain: Thử lại
+  reviewRemaining: Chỉnh sửa các video còn lại
+  preview:
+    add: Thêm người tham gia
+    existing: Đã được nhắc đến
+    uploader: Đã là chủ kênh
+    placeholder: Không thể nhắc đến
+  states:
+    pending: Đang chờ
+    checking: Đang kiểm tra…
+    confirmed: Đã thêm
+    failed: Chưa thêm
+    unknown: Không thể xác nhận
+    notAttempted: Chưa thêm
+  errors:
+    videoLimit: Chọn tối đa {count} video.
+    channelLimit: Chọn từ 1 đến {count} người tham gia.
+    operationLimit: Bạn có thể thêm tối đa {count} lượt nhắc đến cùng lúc. Hãy chọn ít video hoặc người tham gia hơn.
+    readFailed: Không thể tải người tham gia. Hãy thử lại.
+    previewChanged: Người tham gia đã thay đổi. Hãy xem lại video này.
+    forbidden: Bạn không có quyền thêm các lượt nhắc đến này.
+    sessionChanged: Vui lòng mở lại trình chỉnh sửa để tiếp tục với tài khoản hiện tại.
+    rateLimited: Quá nhiều yêu cầu. Hãy đợi một chút trước khi thử lại.
+    rejected: Không thể thêm người tham gia này. Hãy kiểm tra video rồi thử lại.
+    unknown: Không thể xác nhận người tham gia này đã được thêm hay chưa.
+    notApplied: Người tham gia này chưa được thêm.
+  targetVideo: Video đích
+  otherVideo: Video khác…
+  videoIdOrUrl: ID video hoặc URL Holodex / YouTube
+  targetChannel: Người tham gia cần xóa
+  chooseChannel: Chọn người tham gia được nhắc đến…
+  includePageVideo: Đưa video của trang này vào nhóm
+  targetExcluded: Video được chọn sẽ không bị chỉnh sửa.
+  noParticipants: Không tìm thấy talent nào trong các video này.
+  confirmRemoval: Nhập {count} để xác nhận xóa mọi lượt nhắc đến khỏi các video này.
+  smartLimits: Chọn {minimum}–{maximum} video.
+  checkResults: Kiểm tra lại
+  reviewAgain: Chỉnh sửa video lần nữa
+  smartRunning: Đang lưu thay đổi…
+  smartChecking: Đang kiểm tra cập nhật…
+  updatedVideos: Đã cập nhật {count} video.
+  partialUpdatedVideos: Đã cập nhật {done} trên {total} video.
+  smartUnconfirmed: Không thể xác nhận một số cập nhật. Hãy kiểm tra lại xem chúng đã được lưu chưa.
+  smart:
+    merge-participants: Gộp người tham gia
+    make-simulcast: Nhóm thành stream đồng thời
+    make-refer: Thêm tham chiếu
+    dissociate-video: Bỏ liên kết với video…
+    dissociate-channel: Xóa người tham gia…
+    remove-mentions: Xóa mọi lượt nhắc đến
+  smartDescription:
+    merge-participants: Thêm talent và chủ kênh của nhóm vào từng video đã chọn.
+    make-simulcast: Nhóm các stream này thành các góc nhìn của cùng một sự kiện.
+    make-refer: Đánh dấu mỗi video đã chọn là tham chiếu của những video còn lại.
+    dissociate-video: Xóa liên kết nguồn, tham chiếu và stream đồng thời với video đã chọn, kể cả liên kết stream đồng thời từ video đó về nhóm này.
+    dissociate-channel: Xóa một người tham gia khỏi các video đã chọn. Chủ kênh giữ nguyên.
+    remove-mentions: Xóa mọi lượt nhắc đến người tham gia khỏi các video đã chọn. Chủ kênh giữ nguyên.
+  smartSummary:
+    merge-participants: Dùng chung người tham gia cho {count} video.
+    make-simulcast: Nhóm {count} stream thành stream đồng thời.
+    make-refer: Thêm tham chiếu giữa {count} video.
+    dissociate-video: Bỏ liên kết video này với “{target}”. | Bỏ liên kết {count} video với “{target}”.
+    dissociate-channel: Xóa “{target}” khỏi video này. | Xóa “{target}” khỏi {count} video.
+    remove-mentions: Xóa mọi lượt nhắc đến khỏi video này. | Xóa mọi lượt nhắc đến khỏi {count} video.
+  smartStates:
+    confirmed: Đã cập nhật
+    unverified: Không thể xác nhận
+    failed: Chưa cập nhật
+    notAttempted: Chưa cập nhật
+  smartErrors:
+    tooFew: Chọn ít nhất {minimum} video để chỉnh sửa.
+    tooMany: Chọn tối đa {maximum} video cho thao tác này.
+    streamsOnly: Chỉ có thể nhóm các stream thành stream đồng thời.
+    noPlaceholders: Thao tác này không dùng được cho video giữ chỗ.
+    targetRequired: Nhập ID video hoặc liên kết Holodex / YouTube.
+    channelRequired: Chọn người tham gia cần xóa.
+    participantTypeUnknown: Không thể nhận diện talent trong các video này. Hãy thử lại.
+    videoMissing: Không thể tải một trong các video. Hãy kiểm tra lựa chọn rồi thử lại.
+    tooManyChanges: Thao tác này sẽ thêm hơn 500 lượt nhắc đến. Hãy chọn ít video hơn.
+    previewChanged: Các video này đã thay đổi. Hãy xem lại thay đổi trước khi lưu.
+    readFailed: Không thể tải thông tin video. Hãy thử lại.
+    stopped: Đã dừng trước khi lưu.
+    sessionChanged: Vui lòng mở lại trình chỉnh sửa để tiếp tục với tài khoản hiện tại.
+    forbidden: Bạn không có quyền thực hiện các thay đổi này.
+    rateLimited: Quá nhiều yêu cầu. Hãy đợi một chút trước khi thử lại.
+    rejected: Không thể lưu các thay đổi này. Hãy kiểm tra lựa chọn rồi thử lại.
+    unknown: Không thể xác nhận các thay đổi đã được lưu hay chưa.
+videoEdit:
+  undo: Hoàn tác
+  saved: Đã lưu
+  logIn: Đăng nhập
+  quick:
+    menu: Chỉnh sửa nhanh…
+    openEditor: Mở trình chỉnh sửa đầy đủ
+  tabs:
+    label: Chỉnh sửa mục nào
+    details: Chủ đề và người tham gia
+    music: Bài hát
+  player:
+    failed: Video này không phát được ở đây. Bạn vẫn có thể nhập thời gian.
+    keyboardLost: Phím tắt tạm dừng · Bấm để tiếp tục
+  queue:
+    start: Chỉnh sửa video này | Chỉnh sửa từng video ({count})
+    position: '{index} / {total}'
+    previous: Video trước
+    next: Tiếp
+    finish: Hoàn tất
+  topic:
+    title: Chủ đề
+    none: Chưa có chủ đề
+    cleared: Đã xóa chủ đề
+    loadFailed: Không thể tải chủ đề của video này.
+    locked: Chủ đề này do người đóng góp khác đặt. Chỉ họ hoặc biên tập viên mới đổi được.
+    ownHint: Bạn đã đặt chủ đề này nên có thể đổi. Chỉ biên tập viên mới gỡ được chủ đề.
+  mentions:
+    title: Người tham gia
+    host: Chủ kênh
+    add: Thêm {name}
+    remove: Xóa {name}
+    removed: Đã xóa {name}
+    removeFailed: Không thể xóa người tham gia này. Hãy thử lại.
+    notYours: Người tham gia này do người khác thêm. Chỉ họ hoặc biên tập viên mới xóa được.
+  songs:
+    count: Chưa có bài hát | 1 bài hát | {count} bài hát
+    none: Chưa có bài hát nào được thêm vào video này.
+    add: Thêm bài hát
+    addOne: Thêm {name}
+    addAll: Thêm {count} bài hát
+    addedMany: Đã thêm {count} bài hát
+    writtenAs: Ghi là “{text}”
+    useWritten: Dùng như đã ghi
+    untitled: Bài hát không tên
+    namePlaceholder: Tìm bài nhạc hoặc nhập tên
+    artistPlaceholder: Bài hát của ai
+    endLabel: Kết thúc
+    usePlayhead: Dùng vị trí hiện tại ({time})
+    hearStart: Nghe đoạn đầu
+    hearEnd: Nghe đoạn cuối
+    onHolodex: Có trên Holodex
+    searchPartial: Không thể kết nối tới mọi nguồn nhạc. Hãy thử lại sau giây lát.
+    noTracks: Không có bài nào khớp. Dùng tên bạn đã nhập cũng được.
+    markedForRemoval: Bài hát này sẽ bị xóa khi bạn lưu.
+    restore: Giữ bài hát
+    remove: Xóa
+    locked: Bài hát này do người đóng góp khác thêm. Chỉ họ hoặc biên tập viên mới sửa được.
+    didYouMean: Có phải một trong số này không?
+    commentsSay: 'Bình luận quanh {time}:'
+    useThis: Dùng bài này
+    endIsGuess: Điểm kết thúc chỉ là ước đoán. Hãy nghe để kiểm tra.
+    useTrackLength: Dùng độ dài bài nhạc ({time})
+    openTrack: Mở bài nhạc trong Apple Music
+    unlink: Bỏ liên kết thông tin
+    unlinkHint: Giữ tên nhưng xóa ảnh bìa của bài nhạc này
+    lengthLabel: Độ dài
+    done: Xong
+    searchTracks: Tìm bài nhạc
+    enterKeeps: giữ nội dung bạn đã nhập
+    enterTakes: chọn kết quả đầu tiên
+    swap: Hoán đổi
+    swapHint: Hoán đổi tên bài và nghệ sĩ khi chúng bị ngược.
+    playingNow: Video đang ở bài hát này
+    removedOne: Đã xóa “{name}”
+    goToOther: Đến đó
+    fixes:
+      length: Đặt độ dài {time}
+      videoEnd: Kết thúc cùng video ({time})
+      beforeNext: Kết thúc khi bài sau bắt đầu ({time})
+      afterPrevious: Bắt đầu khi bài trước kết thúc ({time})
+    needsAttention: Cần chú ý
+    loadFailed: Không thể tải các bài hát của video này.
+    restored: Đã khôi phục {count} thay đổi chưa lưu trước đó.
+    discard: Bỏ
+    states:
+      new: Mới
+      edited: Đã sửa
+      removed: Sẽ xóa
+      checked: Đã kiểm tra
+    issues:
+      name: Cần có tên.
+      order: Điểm kết thúc phải sau điểm bắt đầu.
+      short: Quá ngắn để là một bài hát. Cần ít nhất 13 giây.
+      pastEnd: Kết thúc sau khi video đã hết.
+      overlap: Trùng với “{name}” {time}.
+    saveResults:
+      refused: Bạn không có quyền sửa bài hát này.
+      failed: Không thể lưu bài hát này.
+      unknown: Không thể xác nhận đã lưu. Hãy lưu lại cho chắc.
+    save:
+      action: Lưu {count} thay đổi
+      saving: Đang lưu…
+      allSaved: Đã lưu tất cả
+      done: Đã lưu {count} thay đổi.
+      partial: Đã lưu {saved} trên {total} thay đổi.
+      blocked: Cần sửa {count} bài hát trước khi lưu.
+      show: Hiện
+      stopped:
+        session: Vui lòng đăng nhập lại để lưu.
+        rateLimited: Quá nhiều yêu cầu. Hãy đợi một chút rồi lưu lại.
+        connection: Mất kết nối. Các thay đổi của bạn vẫn còn, hãy lưu lại.
+  setlist:
+    tab: Bình luận có setlist
+    commentsTab: Tất cả bình luận ({count})
+    fromComment: Chuyển sang bình luận khác để lấy setlist
+    fromDescription: Từ phần mô tả
+    fromPaste: Đã dán
+    sourcePosition: '{label} ({index} / {total})'
+    previousSource: Setlist trước
+    nextSource: Setlist sau
+    allAdded: Đã thêm tất cả
+    added: Đã thêm rồi
+    playFrom: Phát từ đây
+    noText: Không có mô tả
+    noneFound: Chưa có setlist nào trong bình luận.
+    renew: Kiểm tra bình luận mới
+    renewLimited: Bình luận vừa được kiểm tra gần đây. Hãy thử lại sau vài phút.
+    renewFailed: Không thể kiểm tra bình luận mới.
+    commentsFound: Không tìm thấy bình luận nào có mốc thời gian. | Tìm thấy 1 bình luận có mốc thời gian. | Tìm thấy {count} bình luận có mốc thời gian.
+    pasteTitle: Dán setlist
+    pasteDescription: Mỗi dòng một bài hát, dòng nào cũng có thời gian.
+    pasteFound: Chưa tìm thấy bài hát nào | Tìm thấy 1 bài hát | Tìm thấy {count} bài hát
+    pasteUnread: '{count} dòng không có thời gian nên đã bị bỏ qua.'
+    pasteUse: Dùng setlist này
+    confirmNext: Đúng rồi, tiếp
+    checkedProgress: Đã kiểm tra {checked} / {total}
+    emptyList: Thêm setlist từ bình luận, hoặc nhấn S khi một bài hát bắt đầu.
+  time:
+    notATime: Không phải thời gian
+    clamped: Video kết thúc lúc {time}
+    formats: 1:02:03, 3m20s hoặc +30. Dùng ↑ ↓ hoặc cuộn để chỉnh.
+    help:
+      title: Cách nhập thời gian
+      clock: Giờ, phút, giây
+      words: Bằng chữ, theo bất kỳ ngôn ngữ nào (1時間2分3秒)
+      relative: Muộn hơn hoặc sớm hơn hiện tại
+      step: Dịch 1 giây
+      stepMore: Mỗi bước 5 giây
+      scroll: Lăn chuột để đổi giá trị
+  keys:
+    title: Phím tắt
+    description: Các phím để thêm và kiểm tra bài hát.
+    groups:
+      playback: Phát lại
+      marking: Đánh dấu bài hát
+      list: Danh sách
+    toggle: Phát hoặc tạm dừng
+    back5: Lùi 5 giây
+    forward5: Tới 5 giây
+    back1: Lùi 1 giây
+    forward1: Tới 1 giây
+    back10: Lùi 10 giây
+    forward10: Tới 10 giây
+    nextHint: Nhảy đến bài hát tiếp theo trong bình luận
+    markStart: Bài hát bắt đầu ở đây
+    markEnd: Bài hát kết thúc ở đây
+    hearStart: Nghe đoạn đầu
+    hearEnd: Nghe đoạn cuối
+    startEarlier: Bắt đầu sớm hơn 1 giây
+    startLater: Bắt đầu muộn hơn 1 giây
+    endEarlier: Kết thúc sớm hơn 1 giây
+    endLater: Kết thúc muộn hơn 1 giây
+    previous: Bài hát trước
+    next: Bài hát sau
+    confirm: Xác nhận và tiếp tục
+    cancel: Đóng
+    remove: Xóa bài hát
+    search: Tìm bài nhạc
+    undo: Hoàn tác
+    redo: Làm lại
+    save: Lưu
+    help: Hiện danh sách này
+musicdex:
+  common:
+    bestOf: Hay nhất của
+    loadingMusic: Đang tải nhạc
+    keepListening: Nghe tiếp
+    playLabel: Phát {title}
+    pauseLabel: Tạm dừng {title}
+    noPlayableSongs: Bộ sưu tập này chưa có bài hát nào phát được.
+    couldNotStart: Không thể phát bộ sưu tập này.
+    loadingPlaylist: Đang tải danh sách phát
+    loadingRadio: Đang tải radio
+    loadingLikedSongs: Đang tải bài hát đã thích
+    loadingPopularSongs: Đang tải bài hát phổ biến
+    loadingArtistCollections: Đang tải bộ sưu tập nghệ sĩ
+    playAll: Phát tất cả
+    addToQueue: Thêm vào hàng chờ
+    addedToQueue: Đã thêm {count} bài hát vào hàng chờ
+  format:
+    title:
+      artistRadio: Radio nghệ sĩ
+      trending: Bài hát thịnh hành
+      dailyMix: Mix hằng ngày
+      dailyMixFor: 'Mix hằng ngày: {name}'
+      weeklyMix: Mix hằng tuần
+      orgWeeklyMix: Mix hằng tuần {org}
+      myWeeklyMix: Mix hằng tuần của tôi
+      history: Đã phát gần đây
+      latest: Bài hát mới nhất
+      orgLatest: Cập nhật cùng {org}
+      coversAndOriginals: Cover và bài gốc
+      orgBestOf: Hay nhất của {org}
+      orgRecentCovers: Cover và bài gốc gần đây của {org}
+      singingStream: Stream hát
+      untitled: Danh sách phát không tên
+    kind:
+      artistRadio: Radio nghệ sĩ
+      singingSession: Buổi hát
+      dailyMix: Mix hằng ngày
+      weeklyMix: Mix hằng tuần
+      coversAndOriginals: Cover và bài gốc
+      newDiscoveries: Khám phá mới
+      community: Danh sách phát cộng đồng
+      musicdexMix: Mix Musicdex
+    cover:
+      dailyMix: MIX HẰNG NGÀY
+      weeklyMix: MIX HẰNG TUẦN
+    description:
+      radio: Một đài xoay quanh {title}.
+      radioFallback: Một đài xoay quanh thứ âm nhạc bạn yêu thích.
+      video: Các bài hát theo đúng thứ tự trình diễn.
+      mix: Những bản cover, bài gốc và màn trình diễn đáng nghe lại.
+  search:
+    formLabel: Tìm kiếm Musicdex
+    inputLabel: Tìm bài hát và nghệ sĩ trên Musicdex
+    placeholder: Tìm bài hát và nghệ sĩ
+    submitLabel: Tìm nhạc
+    documentTitle: Tìm kiếm âm nhạc
+    sourceTitle: Tìm kiếm âm nhạc
+    queryLabel: Tìm nhạc
+    queryPlaceholder: Tìm bài hát hoặc nghệ sĩ
+    songName: Tên bài hát
+    songPlaceholder: Tựa đề của bài hát
+    songChip: 'Bài hát: {value}'
+    originalArtist: Nghệ sĩ gốc
+    artistPlaceholder: Người sáng tác hoặc hát đầu tiên
+    artistChip: 'Nghệ sĩ: {value}'
+    channels: Kênh
+    channelPlaceholder: Nhập tên talent
+    organization: Tổ chức
+    allOrganizations: Tất cả tổ chức
+    subOrganizations: Tổ chức con
+    anySubOrganization: Bất kỳ tổ chức con nào
+    fromDate: Từ ngày
+    toDate: Đến ngày
+    fromChip: Từ {date}
+    toChip: Đến {date}
+    typeStream: Stream
+    sortBy: Sắp xếp theo
+    sort: Sắp xếp
+    sortLatest: Mới nhất
+    clearAll: Xóa tất cả
+    searching: Đang tìm nhạc…
+    found: Không tìm thấy bài hát | Tìm thấy 1 bài hát | Tìm thấy {total} bài hát
+    noResults: Không tìm thấy bài hát
+    noResultsHint: Hãy thử tìm kiếm khác hoặc thay đổi bộ lọc.
+    resultCap: Đang hiện {limit} kết quả đầu tiên. Hãy thu hẹp tìm kiếm hoặc bộ lọc để tìm thêm bài hát.
+  playlists:
+    addToPlaylist: Thêm vào danh sách phát
+    addMenuLabel: Thêm vào danh sách phát Musicdex
+    signInToAdd: Đăng nhập để thêm bài hát
+    loadingPlaylists: Đang tải danh sách phát…
+    loadPlaylistsFailed: Không thể tải danh sách phát
+    noPlaylists: Chưa có danh sách phát nào
+    songAdded: Đã thêm vào danh sách phát
+    addFailed: Không thể xác nhận bài hát đã được thêm. Hãy làm mới danh sách phát trước khi thử lại.
+  sidebar:
+    loading: Đang tải…
+    loadFailed: Không thể tải các mục
+    noItems: Chưa có mục nào
+    openLibrary: Mở thư viện nhạc
+    searchMusic: Tìm nhạc
+    likedSongs: Bài hát đã thích
+    radios: Radio
+    playlists: Danh sách phát Musicdex
+  hero:
+    title: Music<span class="text-brand">dex</span> là tất cả về <span class="text-brand">{subject}</span>
+    yourOshis: các oshi của bạn
+    description: Nghe và tạo danh sách phát từ các stream hát và video YouTube của họ, nhờ phần gắn thẻ do cộng đồng đóng góp.
+    favoritesDescription: Vào thẳng các màn trình diễn đã đánh dấu, stream karaoke đã lưu và những bài hát VTuber yêu thích.
+    queueSavedTracks: Xếp hàng các bài đã lưu
+    launchTalentRadio: Mở radio của talent
+    playSpotlightMix: Phát mix nổi bật
+    indexingTracks: Đang lập chỉ mục bài hát...
+    searchVtubersOrMvs: Tìm VTuber hoặc MV
+    manageLibrary: Quản lý thư viện
+    exploreRadios: Khám phá radio
+    featuredCollection: 'Bộ sưu tập nổi bật: {title}'
+    yourNextFavorite: Mục yêu thích tiếp theo của bạn
+    inTheSpotlight: TÂM ĐIỂM
+  songList:
+    signInToLike: Đăng nhập để thích bài hát
+    likeFailed: Không thể cập nhật bài hát đã thích
+    likeSong: Thích bài hát
+    unlikeSong: Bỏ thích bài hát
+    addedToQueue: Đã thêm vào hàng chờ
+    nowPlaying: Đang phát
+    musicVideo: Video âm nhạc
+    singingStream: Stream hát
+    openOnYoutube: Mở màn trình diễn này trên YouTube
+    loadingSongs: Đang tải bài hát
+    noSongsFound: Không tìm thấy bài hát nào.
+    trackArtist: Bài hát / Nghệ sĩ
+    performed: Trình diễn
+    time: Thời lượng
+    showMore: Hiện thêm bài hát ({shown} / {total})
+  discovery:
+    seeAll: Xem tất cả
+    explore: Khám phá {title}
+    scrollLeft: Cuộn {title} sang trái
+    scrollRight: Cuộn {title} sang phải
+    oshiMixes: Mix oshi
+    orgMixes: Mix {name}
+    oshiRadios: Radio oshi
+    orgRadios: Radio {name}
+    freshFromStage: Mới từ sân khấu
+    freshFromStageDescription: Bài hát mới nhất
+    loading: Đang tải gợi ý âm nhạc
+    performances: '{count} màn trình diễn'
+    community: Từ cộng đồng
+    communityDescription: Bộ sưu tập do fan tuyển chọn.
+    nextFavoriteVoice: Gặp gỡ giọng hát yêu thích tiếp theo của bạn
+  channel:
+    popular: Phổ biến
+    queueCount: Hàng chờ ({count})
+    addedToQueue: Đã thêm {count} bài hát vào hàng chờ
+    showMore: Hiện thêm
+    showLess: Thu gọn
+    noMusicTitle: Chưa có nhạc nào được lập chỉ mục
+    noMusicDescription: Các màn trình diễn đã lập chỉ mục của {name} sẽ xuất hiện ở đây.
+    latestStreams: Stream mới nhất
+    songCount: '{count} bài hát'
+    performedOn: Trình diễn {date}
+    featuring: Có {name}
+    discoverMoreFrom: Khám phá thêm từ {org}
+    discoverMoreArtists: Khám phá thêm nghệ sĩ
+    backToOverview: Về trang tổng quan âm nhạc
+    allSongs: Tất cả bài hát
+    searchSongs: Tìm bài hát
+    seeAllSongs: Xem tất cả bài hát
+    indexedPerformances: 1 màn trình diễn đã lập chỉ mục của {name}. | {total} màn trình diễn đã lập chỉ mục của {name}.
+    songPages: Các trang bài hát
+    previous: Trước
+    next: Tiếp
+    page: Trang {page}
+    pageOf: Trang {page} / {pages}
+  player:
+    videoFrame: Trình phát video âm nhạc
+    musicPlayer: Trình phát nhạc
+    unknownArtist: Nghệ sĩ không rõ
+    from: Từ {title}
+    skipping: Không phát được ở đây. Đang bỏ qua…
+    cannotPlay: Video này không phát được ở đây.
+    autoplayBlocked: Việc phát đã bị chặn. Nhấn phát để thử lại.
+    youtubeLoadFailed: Không thể tải trình phát YouTube.
+    tooManyFailures: Nhiều mục liên tiếp không phát được.
+    radioEmpty: Radio không còn bài hát nào.
+    radioFailed: Không thể tải thêm bài hát cho radio.
+    retryRadio: Thử lại radio
+    skip: Bỏ qua
+    shuffle: Phát ngẫu nhiên
+    repeatLabel: 'Lặp lại: {mode}'
+    repeatNone: không
+    repeatAll: tất cả
+    repeatOne: một bài
+    seek: Tua
+    upNext: Tiếp theo
+    upNextCount: 'Tiếp theo: không có bài hát | Tiếp theo: 1 bài hát | Tiếp theo: {count} bài hát'
+    enterFullscreen: Vào toàn màn hình
+    expandPlayer: Mở rộng trình phát
+    collapsePlayer: Thu gọn trình phát
+    openListeningView: Mở chế độ nghe
+    backToBrowsing: Quay lại duyệt
+    closePlayer: Đóng trình phát
+    onAirRadio: ĐANG PHÁT SÓNG / RADIO NGHỆ SĨ
+    nowPlayingEyebrow: ĐANG PHÁT
+    clearQueue: Xóa hết
+    removeFromQueue: Xóa {name} khỏi hàng chờ
+    emptyQueue: Ở đây hơi yên ắng.
+    emptyQueueHint: Hãy thêm bài hát từ bất kỳ bộ sưu tập nào.
+  library:
+    bannerTitle: Lưu giữ những thứ bạn yêu thích
+    bannerDescription: Tạo mix cho lúc đi đường, gom bài hát của một nghệ sĩ hoặc lưu một radio.
+    bannerAction: Đăng nhập để bắt đầu sưu tầm
+    artworkTitle: Bộ sưu tập của bạn
+    playlistName: Tên danh sách phát
+    description: Mô tả
+    create: Tạo
+    creating: Đang tạo…
+    cancel: Hủy
+    newPlaylist: Danh sách phát mới
+    playlistCreated: Đã tạo danh sách phát
+    createFailed: Không thể xác nhận danh sách phát đã được tạo. Hãy kiểm tra thư viện trước khi thử lại.
+    yourPlaylists: Danh sách phát của bạn
+    playlistCount: '{count} danh sách phát Musicdex trong bộ sưu tập của bạn.'
+    blankPage: Hiện vẫn là trang giấy trắng, hãy tạo một danh sách đi!
+    loadMineFailed: Không thể tải danh sách phát của bạn.
+    loadingStarred: Đang tải các mục gắn sao…
+    loadStarredFailed: Không thể tải các mục gắn sao.
+    noPlaylists: Bạn chưa tạo danh sách phát nào.
+    savedPlaylists: Danh sách phát và radio đã lưu
+    noStarred: Gắn sao danh sách phát hoặc radio để tìm thấy nó ở đây.
+  radio:
+    documentTitle: Radio âm nhạc
+    couldNotLoad: Không thể tải radio
+    startRadio: Bật radio
+    moreSongs: Thêm bài hát trong lúc bạn nghe
+    songCount: '{count} bài hát để bắt đầu'
+  playlist:
+    documentTitle: Danh sách phát nhạc
+    couldNotLoad: Không thể tải danh sách phát
+    unavailableOrPrivate: Có thể nó không khả dụng hoặc ở chế độ riêng tư.
+    playCollection: Phát bộ sưu tập
+    saveToLibrary: Lưu vào thư viện
+    saved: Đã lưu
+    edit: Chỉnh sửa danh sách phát
+    deleteTitle: Xóa danh sách phát?
+    deleteDescription: Thao tác này sẽ xóa vĩnh viễn {title}.
+    deleteConfirm: Xóa danh sách phát
+    deleting: Đang xóa...
+    deleted: Đã xóa danh sách phát
+    deleteFailed: Không thể xóa danh sách phát
+    starFailed: Không thể cập nhật dấu sao
+    starStatusFailed: Không thể tải trạng thái dấu sao.
+    refreshFailed: Không thể làm mới danh sách phát này; đang hiện dữ liệu đã tải trước đó.
+    noSongs: Chưa có bài hát nào.
+    publicPlaylist: Danh sách phát công khai
+    onlyYou: Chỉ mình bạn
+    durationHours: '{hours} giờ'
+    durationMinutes: '{minutes} phút'
+    songs: Bài hát
+    noSongsEditor: Danh sách phát này chưa có bài hát. Hãy thêm từ một danh sách bài hát.
+    moveUp: Chuyển {name} lên
+    moveDown: Chuyển {name} xuống
+    removeSong: Xóa {name}
+    playlistSaved: Đã lưu danh sách phát
+    saveFailed: Không thể lưu danh sách phát. Bản nháp của bạn vẫn được giữ.
+    sessionChanged: Phiên của bạn đã thay đổi. Bản nháp của bạn vẫn được giữ.
+    changedSinceEdit: Danh sách phát này đã thay đổi từ khi bạn bắt đầu chỉnh sửa. Bản nháp của bạn vẫn được giữ; hãy hủy rồi mở lại để xem phiên bản mới nhất.
+    notOwner: Bạn không còn sở hữu danh sách phát này. Bản nháp của bạn vẫn được giữ.
+    saveUnconfirmed: Yêu cầu lưu đã được gửi nhưng không thể xác nhận. Bản nháp của bạn vẫn được giữ; hãy kiểm tra danh sách phát trước khi thử lại.
+    serverMismatch: Máy chủ trả về nội dung danh sách phát khác. Bản nháp của bạn vẫn được giữ; hãy làm mới danh sách phát để xem lại.
+  home:
+    popularSongs: Bài hát phổ biến
+    popularSongsDescription: Bài hát thịnh hành theo người nghe trên Musicdex.
+    trendingSongs: Bài hát {org} thịnh hành
+    noTrendingSongs: Không tìm thấy bài hát thịnh hành nào.
+    loadMoreFavorites: Tải thêm kênh yêu thích
+    loadingFavoriteMusic: Đang tải nhạc từ các kênh yêu thích…
+    loadingFavorites: Đang tải các kênh yêu thích…
+    favoritesEmptyMusic: Thêm kênh vào mục yêu thích để xem nhạc của họ ở đây.
+    favoritesEmptyRadios: Thêm kênh vào mục yêu thích để xem radio của họ ở đây.
+    signInTitle: Cứ tự nhiên như ở nhà.
+    signInDescription: Đăng nhập bằng tài khoản Holodex để đưa các kênh yêu thích của bạn vào phòng nghe nhạc.
+    signInAction: Đăng nhập Holodex
+    signIn: Đăng nhập
+    signInToSeeLiked: Đăng nhập để xem bài hát bạn đã thích
+    favoritesArtworkTitle: Mục yêu thích của bạn
+    loadingLikedSongs: Đang tải bài hát đã thích…
+    noLikedSongs: Chưa có bài hát nào được thích.
+    noLikedSongsTitle: Chưa có bài hát nào được thích
+    likedDocumentTitle: Bài hát đã thích
+    playSongsOnPage: Phát các bài hát trên trang
+    addPageToQueue: Thêm trang vào hàng chờ
+    loadingSavedRadios: Đang tải radio đã lưu…
+    savedRadios: Radio đã lưu
+    noSavedRadios: Bạn chưa lưu radio nào.
+    loadingRadios: Đang tải radio
+    loadingFavoriteChannels: Đang tải các kênh yêu thích
+    noRadiosForOrg: Không tìm thấy radio nào cho {org}
+    noRadiosForFavorites: Không tìm thấy radio nào cho các kênh yêu thích của bạn
+    tuneIn: Nghe đài
+    communityPlaylists: Danh sách phát cộng đồng
+    playlists: Danh sách phát
+    browseDocumentTitle: '{title} {org}'
+    loadingPlaylists: Đang tải danh sách phát
+    noPlaylistsForOrg: Không tìm thấy danh sách phát nào cho {org}
 channelRequest:
+  PageTitle: Yêu cầu thêm kênh
+  intro: Việc duyệt được làm thủ công, nên nếu cần gấp, hãy nhắn chúng tôi trên Discord sau khi gửi biểu mẫu.
+  RequestType: Chúng tôi có thể giúp gì?
+  Types:
+    AddVtuber: Thêm VTuber
+    AddClipper: Thêm clipper hoặc subber
+    ModifyExistingInfo: Sửa thông tin của một kênh
+    DeleteChannel: Gỡ kênh của tôi
+  typeHints:
+    AddVtuber: Theo dõi các stream của họ và những clip về họ.
+    AddClipper: Đưa vào danh sách một kênh làm clip hoặc dịch stream của VTuber.
+    ModifyExistingInfo: Sửa tên, nhóm, ngôn ngữ hoặc liên kết của kênh đã có trong danh sách.
+    DeleteChannel: Dành cho chủ kênh muốn gỡ kênh của mình khỏi Holodex.
+  ChannelLabel: Kênh YouTube
+  ChannelPlaceholder: youtube.com/@handle, hoặc tên kênh
+  ChannelHint: Dán liên kết YouTube của kênh. Không chắc kênh đã có hay chưa? Hãy nhập tên để kiểm tra trước.
+  ChannelPickPlaceholder: Tìm theo tên hoặc dán liên kết
+  ChannelPickHint: Tìm kênh theo tên hoặc dán liên kết YouTube của kênh.
+  finder:
+    clear: Xóa hết
+    checking: Đang kiểm tra...
+    searching: Đang tìm...
+    matchesHeading: Đã có trên Holodex?
+    pickHeading: Chọn kênh
+    noMatches: Không có gì trên Holodex khớp với “{query}”.
+    pasteLink: Không có trong danh sách? Dán liên kết YouTube của kênh để yêu cầu.
+    listed: Đã có trên Holodex
+    listedHint: Không cần yêu cầu. Nếu thông tin kênh có gì sai, hãy yêu cầu sửa.
+    openChannel: Mở kênh
+    fixInstead: Sửa thông tin kênh
+    change: Thay đổi
+    notListed: Chưa có trên Holodex, bạn có thể yêu cầu thêm.
+    notListedUpdate: Kênh này không có trên Holodex
+    notListedRemove: Kênh này không có trên Holodex
+    addVtuberInstead: Yêu cầu dưới dạng VTuber
+    addClipperInstead: Yêu cầu dưới dạng clipper
+    lookupFailed: Tra cứu thất bại, có phải Holodex đang sập không?
+    videoLink: Đó là liên kết video. Vui lòng chỉ dùng liên kết kênh.
+    vanityLink: Không thể kiểm tra liên kết có /c/ hoặc /user/. Hãy dùng liên kết @handle hoặc /channel/UC… của kênh.
+  ChannelURLErrorFeedback: Dùng liên kết dạng https://www.youtube.com/@handle hoặc https://www.youtube.com/channel/UC…
+  EnglishNameLabel: Tên tiếng Anh (không bắt buộc)
+  EnglishNameHint: Hãy cung cấp tên tiếng Anh nếu tên kênh không phải tiếng Anh. Theo thứ tự tên trong ngôn ngữ gốc của VTuber (Natsuiro Matsuri), hoặc tên tiếng Anh chính thức (Elu the Elf, Emma★August).
+  VtuberGroupLabel: Nhóm của VTuber (không bắt buộc)
+  VtuberGroupHint: Họ thuộc tổ chức hoặc nhóm nào?
+  ChannelLanguageLabel: Ngôn ngữ chính của kênh
+  TwitterHandle: X / Twitter của kênh (không bắt buộc)
+  DirectContactLabel: Liên hệ (không bắt buộc)
+  DirectContactRequiredLabel: Chúng tôi liên hệ với bạn bằng cách nào?
+  DirectContactDisclaimer: Discord, email hoặc X. Chỉ quản trị viên Holodex thấy thông tin này, và chỉ để theo dõi yêu cầu của bạn.
   Comments: Bình luận
+  CommentsHint: Những điều khác mà người kiểm duyệt nên biết.
+  UpdateCommentsHint: Hãy mô tả điều gì sai và đáng ra phải thế nào.
+  VtuberRequirementText: VTuber độc lập cần ít nhất 15 nghìn người đăng ký. VTuber thuộc tổ chức đã có trên Holodex đều được chấp nhận.<br /><br />Tổ chức mới được thêm dựa trên số người đăng ký trung bình của các thành viên.<br /><br />Streamer trên Twitch cần có kênh YouTube chính thức để được đưa vào danh sách.<br /><br /><strong>Các yêu cầu nhắc đến “tiền kiếp” hoặc danh tính khác sẽ bị từ chối.</strong>
+  ClipperRequirementText: "Kênh phải hoạt động ít nhất 2 tháng và đăng bài tương đối đều đặn, hoặc là kênh mới nhưng đã đăng hơn 10 clip trong một tháng. Đăng dồn dập clip ngắn mỗi ngày, chỉ đăng clip dưới một phút và dùng ảnh thu nhỏ phản cảm đều là điểm trừ.<br /><br />Clip nên ghi nguồn bằng liên kết kênh, @nhắc đến và liên kết video. Ghi nguồn quá mức (chẳng hạn liên kết đến toàn bộ Nijisanji) gây thêm việc cho biên tập viên Holodex, còn ghi thiếu (không có liên kết) sẽ khiến clip bị ẩn.<br /><br />Holodex tự động sửa việc ghi nguồn quá mức, nhưng không hoàn hảo, nên clipper ghi nguồn quá mức có thể bị gỡ để giảm nhiễu.<br /><br /> <b style='text-decoration: underline;'>Về AI</b>: <i>Holodex không cấm rõ ràng việc dùng bản dịch AI trong clip</i>, nhưng sẽ gỡ ngay từ lần đầu bất kỳ clipper nào tạo ra <b>lỗi dịch gây ảnh hưởng nghiêm trọng</b>, nhất là khi dùng dịch máy. Chúng tôi không chấp nhận clipper dùng ảnh thu nhỏ rõ ràng do AI tạo ra."
+  DeletionRequirementText: Chỉ chủ kênh mới có thể yêu cầu gỡ bỏ. Hãy để lại cách liên hệ để chúng tôi xác nhận đó là kênh của bạn.
+  errors:
+    channelMissing: Hãy dán liên kết YouTube của kênh.
+    channelPick: Hãy chọn một kênh có trên Holodex.
+    langMissing: Hãy chọn ngôn ngữ kênh này dùng nhiều nhất.
+    twitterInvalid: Hãy nhập @handle hoặc liên kết x.com.
+    contactMissing: Hãy để lại cách liên hệ để chúng tôi xác nhận bạn là chủ kênh.
+    nothingToChange: Hãy cho chúng tôi biết cần thay đổi điều gì.
+    commentsLong: Không quá {max} ký tự.
+    duplicate: Kênh này đã được yêu cầu trong vài ngày qua và đang chờ người kiểm duyệt, nên không cần gửi lại.
+    failed: Không thể gửi yêu cầu. Hãy kiểm tra kết nối rồi thử lại.
+  send: Gửi yêu cầu
+  sent:
+    title: Đã gửi yêu cầu
+    body: Cảm ơn bạn! Người kiểm duyệt xem xét từng yêu cầu bằng tay. Việc này có thể mất một thời gian, và không phải yêu cầu nào cũng được chấp nhận.
+    another: Gửi yêu cầu khác
+tlClient:
+  title: TL Client
+  tagline: Hệ thống dịch stream để truyền TL tới người dùng Holodex và trò chuyện YouTube. Bot của bên thứ ba cũng chuyển bản dịch sang Discord.
+  finding: Đang tìm stream…
+  errors:
+    sendFailed: Có một dòng không gửi được
+    editFailed: Không thể sửa dòng này
+    deleteFailed: Không thể xóa dòng này
+    editMerged: Không có gì để sửa. TLdex đã gộp dòng này với dòng giống hệt mà một dịch giả khác gửi cùng lúc.
+    deleteMerged: TLdex đã gộp dòng này với dòng giống hệt mà một dịch giả khác gửi cùng lúc.
+  setup:
+    streamLabel: Stream
+    streamPlaceholder: Liên kết YouTube hoặc Twitch, ID video, hoặc tên phòng tùy chỉnh
+    choose: Dùng
+    language: Dịch sang
+    start: Bắt đầu dịch
+    loginNeeded: Đăng nhập để gửi bản dịch. Bạn vẫn có thể thiết lập phiên trước.
+    recent: Phiên gần đây
+    liveNow: Đang trực tiếp và sắp tới
+    filter: Lọc theo tiêu đề hoặc kênh
+    noStreams: Không có stream trực tiếp hay sắp tới nào khớp.
+    customRoom: Holodex không có stream này. Các dòng sẽ được gửi đến phòng TLdex tùy chỉnh có tên chính xác là "{0}", nơi các công cụ khác có thể tìm thấy chúng theo tên đó.
+    collabs: Các stream collab
+    collabsHint: Mỗi dòng cũng được gửi đến phòng TLdex của các stream này, để người xem ở góc nhìn nào cũng nhận được.
+    suggested: Góc nhìn khác của stream này
+    addCollab: Thêm stream khác bằng liên kết hoặc ID
+    add: Thêm
+    change: Thay đổi
+    remove: Xóa
+  layout:
+    resize: Đổi kích thước các khung
+    player: Trình phát stream
+    togglePlayer: Trình phát
+    toggleChat: Trò chuyện
+  chat:
+    title: Trò chuyện trực tiếp
+    noExtension: Các dòng được gõ vào trò chuyện bởi tiện ích Holodex+, nhưng không tìm thấy tiện ích này. Hãy cài đặt rồi tải lại trang để gửi vào trò chuyện.
+  feed:
+    title: Phòng
+    live: Trực tiếp
+    connecting: Đang kết nối…
+    roomClosed: Mở 15 phút trước khi stream
+    translators: Không có dịch giả nào khác | 1 dịch giả khác | {n} dịch giả khác
+    loadOlder: Tải các dòng trước đó
+    empty: Chưa có gì được dịch. Các dòng của bạn sẽ xuất hiện ở đây khi bạn gửi.
+    newLines: Dòng mới
+    you: Bạn
+    edited: (đã sửa)
+    tooLongForChat: Quá dài so với trò chuyện nên chỉ gửi tới TLdex
+    sending: Đang gửi
+    failed: Chưa gửi được đến mọi nơi
+    sent: Đã gửi
+    edit: Sửa
+    delete: Xóa
+    confirmDelete: Xóa?
+  composer:
+    label: Bản dịch
+    placeholder: Nhập bản dịch rồi nhấn Enter
+    placeholderEditing: Sửa dòng rồi nhấn Enter để lưu
+    send: Gửi
+    save: Lưu
+    login: Đăng nhập để gửi
+    noDestinations: Hãy bật ít nhất một nơi để gửi.
+    editing: Đang sửa dòng của bạn lúc {0}
+    editingHint: Enter để lưu, Esc để hủy. Bản sửa của bạn sẽ cập nhật kho lưu trữ TLdex. Các phiên TLdex đang trực tiếp và trò chuyện YouTube sẽ không được cập nhật (xin lỗi nhé!)
+    stamp: Gắn thời gian {0}. Bấm để dùng thời gian hiện tại.
+    keyboardAwayPlayer: Bàn phím đang ở trình phát.
+    keyboardAwayChat: Bàn phím đang ở khung trò chuyện.
+    keyboardBack: Quay lại dịch
+    tooLong: Vượt giới hạn {1} của trò chuyện {0} ký tự. Dòng này sẽ chỉ gửi tới TLdex.
+    charsLeft: Còn {0} cho trò chuyện
+  speakers:
+    label: Người nói
+    none: Không có người nói
+    add: Thêm người nói
+    namePlaceholder: Tên người nói
+    edit: Sửa người nói
+    fromStream: Thêm người tham gia
+    fromStreamHint: Một người nói cho mỗi kênh trong stream này
+    title: Người nói
+    hint: Mỗi người nói tự động áp dụng tiền tố và hậu tố riêng. Tab và Shift+Tab để chuyển giữa các người nói. {0}+[1] là không có người nói, và {0}+[2~9] để chuyển nhanh
+    name: Tên
+    prefix: Tiền tố
+    suffix: Hậu tố
+    moveUp: Chuyển lên
+    moveDown: Chuyển xuống
+    empty: Chưa có người nói nào. Hãy thêm những người bạn sẽ dịch, hoặc một thẻ như ♪ cho lời bài hát.
+    replace: Dùng người tham gia
+    full: Tối đa 8 người nói
+  destinations:
+    label: Gửi đến
+    room: Phòng TLdex
+    customRoom: Phòng TLdex tùy chỉnh
+    youtubeChat: Trò chuyện YouTube
+    twitchChat: Trò chuyện Twitch
+    connecting: Đang kết nối tới trò chuyện
+    off: Tắt với các dòng mới
+    chatTagHint: Bản gửi vào trò chuyện bắt đầu bằng {0}
+  header:
+    back: Rời TL Client
+    streams: Stream
+    streamsTitle: Các stream trong phiên này
+    main: Chính
+    makeMain: Đặt làm chính
+    newSession: Phiên mới
+    custom: Phòng tùy chỉnh
+    live: Trực tiếp
+    upcoming: Sắp tới
+    ended: Đã kết thúc
+    shortcuts: Phím tắt
+    settings: Cài đặt TL Client
+  shortcuts:
+    send: Gửi dòng
+    nextSpeaker: Người nói sau
+    previousSpeaker: Người nói trước
+    pickSpeaker: Chọn người nói theo số
+    noSpeaker: Không có người nói
+    editLast: Sửa dòng cuối của bạn khi ô nhập trống
+    walkLines: Di chuyển qua các dòng của bạn khi đang sửa
+    cancel: Hủy sửa hoặc xóa ô nhập
+    anywhere: Gõ ở bất kỳ đâu trên trang đều vào ô nhập
+  settings:
+    postingAs: Gửi với tên
+    chatTag: Thẻ trò chuyện
+    chatTagHint: Đặt trước các dòng gõ vào trò chuyện, để người xem và TLdex biết đó là bản dịch. Để trống để theo ngôn ngữ.
+    stampOnType: Tính thời gian dòng từ phím gõ đầu tiên
+    stampOnTypeHint: Nhờ đó phụ đề lưu trữ khớp với lúc câu được nói, không phải lúc bạn gõ xong. Bản nháp để quá một phút sẽ lấy thời gian khi gửi.
+    tabCycles: Tab chuyển người nói
+    tabCyclesHint: Tắt để dùng Tab di chuyển giữa các nút điều khiển.
+    fontSize: Cỡ chữ trong phòng (px)
+    localTime: Hiện giờ đồng hồ thay vì thời gian stream

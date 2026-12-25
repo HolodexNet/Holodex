@@ -1,6 +1,51 @@
+talentHome:
+  overview: 개요
+  startWatching: 시청 시작하기
+  liveNow: 방송 중
+  upNext: 다음 방송
+  latestUpload: 최신 동영상
+  recentClip: 최근 키리누키
+  recentCollab: 최근 콜라보
+  joinStream: 방송 보러 가기
+  openStream: 방송 열기
+  watchVideo: 동영상 보기
+  noVideos: 탐험할 새로운 세계
+  officialChannel: 공식 채널 방문
+  noVideosHint: 여기에는 동영상이 없습니다
+  recentUploads: 채널의 새 소식
+  uploadsHint: 최근 업로드
+  clipsTitle: 조금 더 알아보기
+  clipsHint: 선택한 언어로 된 커뮤니티의 최근 키리누키입니다.
+  collabsTitle: 함께라서 더 좋은
+  collabsHint: 이 탤런트가 출연한 다른 채널의 최근 동영상입니다.
+  viewAll: 모두 보기
+  fullProfile: 전체 프로필 읽기
+  exploreHint: 업로드와 커뮤니티 키리누키, 콜라보를 둘러보거나 공식 채널을 방문해보세요.
+  musicTitle: 음악
+  recentMusic: 최근 업로드 속 음악
+  openMusicdex: Musicdex 둘러보기
+  noSchedule: 현재 실시간이거나 예정된 방송이 없습니다. 공지는 공식 채널에서 확인하세요.
+  directoryTitle: 다음 최애를 찾아보세요.
+  directoryHint: 채널마다 저마다의 세계가 있습니다. 방송, 키리누키, 음악부터 시작해보세요.
+  visitProfile: 채널 둘러보기
+channelPages:
+  other: 기타
+  independent: 개인세
+  inactive: 활동 종료
+  noChannels: 채널을 찾을 수 없습니다
+  noDescription: 이 채널에는 아직 설명이 없습니다.
+  emptyTab: 다른 탭을 보거나 동영상을 더 불러오세요. 키리누키에는 언어 설정과 차단한 채널 설정도 적용됩니다.
+  notFound: 채널 또는 페이지를 찾을 수 없습니다
+  navigation: 채널 탐색
+  videoCount: 동영상
+  clipCount: 키리누키
+  totalViews: 총 조회수
 component:
   apiError:
     title: 고멘나소리!
+    generic: 콘텐츠를 불러올 수 없습니다. 연결을 확인하고 다시 시도하세요.
+    rateLimited: 요청이 너무 많습니다. 잠시 후 다시 시도하세요.
+    retry: 다시 시도
     textBeforeTwitter: '콘텐츠를 불러오던 중 오류가 발생했습니다. 트위터 계정 '
     textAfterTwitter: ' 을 확인하거나'
     aboutPage: 정보 페이지
@@ -25,6 +70,21 @@ component:
     unblock: 채널 차단 해제
     block: 이 채널의 콘텐츠를 Holodex 전체에서 차단하기
     blocked: 차단됨
+    blockedNotice: 차단한 채널입니다. 이 채널의 동영상, 키리누키, 방송은 Holodex 전체에서 숨겨집니다.
+    blockedToast: '{0} 채널을 차단했습니다. 이제 동영상이 표시되지 않습니다.'
+    unblockedToast: '{0} 채널의 차단을 해제했습니다.'
+    undo: 실행 취소
+  loadMore: 더 불러오기
+  orgSelector:
+    search: 소속 검색…
+    loading: 소속 불러오는 중…
+    manage: 소속 관리
+    change: 소속 변경 (현재 {0})
+    hint: 사이드바에 항상 표시할 소속을 선택하세요
+    show: 사이드바에 {0} 표시
+    moveUp: '{0} 위로 이동'
+    moveDown: '{0} 아래로 이동'
+    noMatch: 일치하는 소속이 없습니다.
   mainNav:
     home: 홈
     favorites: 즐겨찾기
@@ -40,11 +100,16 @@ component:
     multiview: 멀티뷰
     points: 포인트
     playlist: 재생목록
+    toggleSidebar: 탐색 메뉴 열기/닫기
   videoCard:
+    openOnPlatform: '{platform}에서 열기'
     clips: '클립 {n}개'
     watching: '{0}명 시청 중'
     liveNow: 실시간 방송 중
     edit: 편집
+    editVideo: 동영상 편집
+    blockChannel: 채널 차단
+    unblockChannel: 채널 차단 해제
     copiedToClipboard: 링크를 클립보드에 복사했습니다.
     copyLink: Holodex 링크 복사
     premiere: 최초 공개
@@ -53,17 +118,20 @@ component:
     totalSongs: 타임스탬프가 있는 노래
     tlPresence: 최근 30분간 활동 중인 번역가
     uncertainPlaceholder: 시작 시간은 아직 공식적으로 확인되지 않았으며, 실제로는 다를 수 있습니다.
-    typeScheduledYT: 예정된 방송
+    typeScheduledYT: 임시 방송
     typeExternalStream: 외부 방송
     typeEventPlaceholder: 예정된 이벤트
     openClient: 번역 클라이언트 열기
     openScriptEditor: 스크립트 편집기 열기
     popoutChat: YouTube 채팅 팝업
     uploadScript: 번역 스크립트 열기
+    copyFailed: 링크를 복사할 수 없습니다.
+    moreActions: 추가 작업
+    viewChannel: 채널 보기
   videoDescription:
     description: 설명
   video:
-    comment: { }
+    comment: {}
   description:
     showLess: 간략히
     showMore: 더보기
@@ -75,6 +143,14 @@ component:
       all: 모두
   search:
     searchLabel: 검색
+    searchType: 검색 유형
+    searchVideos: 동영상 검색
+    placeholder: 동영상, 채널, 주제 검색
+    removeFilter: '{0} 제거'
+    clearAll: 모두 지우기
+    noMatch: 일치하는 항목 없음
+    typeToSearch: 입력하여 검색
+    searching: 검색 중…
     type:
       channel: 채널
       topic: 주제
@@ -87,6 +163,13 @@ component:
   relatedVideo:
     clipsLabel: 클립
     simulcastsLabel: 동시 방송
+    simulcasts:
+      linkToMultiview:
+        tooltip: 모든 동시 방송을 멀티뷰로 열기
+        error:
+          layoutBuildFailure: 멀티뷰 링크를 만드는 중 오류가 발생했습니다. GitHub 또는 Discord에 버그를 제보해주세요.
+          noDefaultLayout: 멀티뷰에 동영상 {videoCount}개용 레이아웃이 없습니다.
+          noSimulcasts: 이 동영상에는 동시 방송이 없습니다.
     refersLabel: 관련 영상
     sourcesLabel: 출처
     songsLabel: 노래
@@ -131,6 +214,28 @@ component:
     comments: Holodex가 취해야 할 행동은 무엇인가요?
     success: 신고되었습니다. 감사합니다!
     consider: 필터를 사용하고 이 보고서를 삭제하는 것도 좋습니다.
+    reasonsLabel: 무엇이 문제인가요?
+    submit: 신고 보내기
+    commentsHint: English / 日本語 / 繁體中文 OK
+    commentOptional: 선택 사항입니다. 제안한 변경 사항도 함께 전송됩니다.
+    commentMissing: 무엇을 바꿔야 하는지 관리자에게 알려주세요.
+    commentShort: 조금 더 자세히 적어주세요. 너무 짧은 신고는 폐기됩니다.
+    commentLong: '{max}자 이내로 작성하세요.'
+    failed: 신고를 보내지 못했습니다. 작성한 내용은 그대로 있으니 잠시 후 다시 시도하세요.
+    notFound: Holodex에 더 이상 없는 동영상이라 신고할 수 없습니다.
+    blockInstead: 대신 채널 차단하기
+    fixedDirectly: 직접 수정할 수 있으며 변경 사항은 바로 저장됩니다. 직접 바꿀 수 없는 것만 신고하세요.
+    signInToFix: 로그인하면 직접 수정할 수 있습니다.
+    topicCurrent: 현재 주제
+    topicSuggest: 주제 제안
+    topicSuggestNone: 주제 제거 제안
+    topicSuggestedNone: 주제 없음으로 제안 중
+    mentionsFlagged: 다른 사람이 추가한 항목이라 제거 요청으로 신고에 포함됩니다.
+    mentionsMarkRemove: '{name} 잘못됨으로 표시'
+    mentionsUnmark: '{name} 유지'
+    mentionsUnsuggest: '{name} 제안 취소'
+    mentionsSuggestAdd: 빠진 사람 제안
+    dispute: 신고는 유해하거나 오해를 부르는 콘텐츠를 위한 것이며, 채널의 스타일이나 번역 방식에 동의하지 않을 때 쓰는 기능이 아닙니다. 사소한 문제는 제작자에게 댓글로 알려주세요. 이 채널을 아예 보고 싶지 않다면 차단할 수 있습니다.
     reasons:
       - 잘못된 동영상 태그
       - 매우 낮은 화질/오해의 소지가 있는 콘텐츠
@@ -164,6 +269,7 @@ component:
     scheduledEvent: 예정
     editorCredit: Holodex 에디터 {0}님이 설정한 이벤트입니다.
     creditTitleText: '크레딧:'
+    enlargeImage: 이미지 확대
 views:
   channel:
     video: 동영상
@@ -187,9 +293,24 @@ views:
     favoritesAreEmpty: 즐겨찾기가 없습니다!
     blockedAreEmpty: 차단한 채널이 없습니다.
   home:
+    collateCollabs: 콜라보 묶기
+    collateCollabsHint: 콜라보로 보이는 방송을 묶어 목록을 깔끔하게 정리합니다
+    collabPerspectives: 시점 {n}개
+    collabViewers: 전체 방송 합계 {0}
+    previewPerspective: '{0} 시점 미리보기'
+    watchPerspective: '{0} 시점으로 보기'
+    upcomingStreams: 곧 시작
     liveOrUpcomingHeading: 실시간 / 예정
     recentVideosHeading: 최근 동영상
     noStreams: 현재 실시간이거나 예정된 방송 없음
+    noVideos: 표시할 동영상이 없습니다
+    filters: 필터
+    sortStartTime: 시작 시간
+    sortViewers: 시청자 많은 순
+    uploadedBefore: 업로드 기준일 이전
+    viewGrid: 그리드
+    viewList: 목록
+    viewCompact: 간단한 목록
     recentVideoToggles:
       all: 모두
       official: 아카이브
@@ -218,6 +339,10 @@ views:
       dateaddedLatestFirst: 보관함에 추가된 날짜, 오래된순
       dateuploadedLatestFirst: 업로드 날짜, 최신순
       dateuploadedEarliestFirst: 업로드 날짜, 오래된순
+  notReady:
+    title: 이 페이지는 다시 만드는 중입니다
+    description: 아직 새 Holodex에 포함되지 않았습니다. 현재 사이트에서는 계속 사용할 수 있습니다.
+    openLegacy: holodex.net에서 열기
   notFound:
     title: 컨텐츠를 찾을 수 없음
     back: 홈으로 돌아가기
@@ -226,6 +351,9 @@ views:
       newest: 최신순
       oldest: 오래된순
       longest: 길이
+      shortest: 짧은 순
+      relevance: 관련성
+      views: 조회수 순
     type:
       all: 모두
       official: 공식
@@ -234,6 +362,25 @@ views:
       아직 <kbd>주제</kbd>와 <kbd>소속</kbd>으로 클립을 검색할 수 없습니다. <b>클립</b>이 표시되지 않습니다.
     sortByLabel: 정렬 기준
     typeDropdownLabel: 유형
+    searchIn: 검색 대상
+    inTitles: 제목 및 채널
+    inComments: 타임스탬프 댓글
+    dateRange: 기간
+    dateFrom: 시작일
+    dateTo: 종료일
+    songs: 노래
+    songsAny: 전체
+    songsNone: 노래 없음
+    songsOne: 한 곡
+    songsMany: 여러 곡
+    clipLanguages: 키리누키 언어
+    clipLanguagesDefault: 설정의 키리누키 언어를 사용합니다.
+    resultCount: 결과 {0}개
+    promptTitle: Holodex 검색
+    promptDescription: 검색창에 입력하거나 위의 필터로 범위를 좁혀보세요.
+    noResults: 결과 없음
+    noResultsHint: 다른 단어를 쓰거나 필터를 줄여보세요.
+    clearFilters: 필터 지우기
   settings:
     title: 설정
     darkModeLabel: 다크 모드
@@ -261,7 +408,16 @@ views:
       holodex.net에 처음 접속할 때와 좌측 상단 로고를 클릭할 때 이 페이지를 엽니다.
     videoFeedSettings: 동영상 피드 설정
     siteNavigationSettings: 사이트/메뉴
+    musicSidebarMode: 사이드바에 Musicdex를 메뉴/목록으로 표시
+    musicSidebarModeDescription: Musicdex 링크를 메뉴 하나로 묶을지, 사이드바에 따로 표시할지 선택하세요.
+    musicSidebarMenu: 메뉴
+    musicSidebarList: 목록
+    musicSidebarCollapsed: 최근 Musicdex를 자주 열지 않으셔서 사이드바 링크를 메뉴 하나로 옮겼습니다. 설정에서 변경할 수 있습니다.
     languageSettings: 언어
+    headerSize: 헤더 크기
+    headerSizeDescription: 휴대전화에서는 항상 작은 헤더를 사용합니다.
+    headerSizeTall: 크게
+    headerSizeSmall: 작게
     gridSizeLabel: 미리보기/그리드 크기
     gridSizeMsg: 홈/즐겨찾기 페이지에 있는 미리보기/동영상 그리드 크기를 변경합니다
     gridSize:
@@ -276,6 +432,104 @@ views:
     ignoredTopicsMsg: 홈과 즐겨찾기 페이지에서 해당 주제의 동영상을 숨깁니다
     theme: 테마
     moreSettings: 추가 설정
+    interfaceLanguage: 인터페이스 언어
+    timestampTooltips: 타임스탬프 툴팁
+    timestampTimeZonesLabel: 표시할 시간대
+    timestampTimeZonesDescription: 동영상 타임스탬프에 마우스를 올렸을 때 표시할 시간대를 선택하세요. 아무것도 선택하지 않으면 현지 시간이 표시됩니다.
+    timeZoneSearch: 시간대 검색…
+    localTimeZone: 현지 시간 ({zone})
+    themeMode: 화면 모드
+    themeLight: 라이트
+    themeDark: 다크
+    themeSystem: 시스템
+    primaryColor: 기본 색상 변경
+    resetColor: 초기화
+    computedPalette: 현재 테마 색상
+    colorPicker: '{color} 선택'
+    colorHex: '{color} 16진수 색상'
+    colorOpacity: '{color} 불투명도'
+    resetNamedColor: '{color} 초기화'
+    colorCustom: 직접 설정
+    colorAutomatic: 자동 계산
+    editingPalette: '{mode} 팔레트를 편집 중입니다. 라이트와 다크의 사용자 색상은 따로 저장됩니다.'
+    resetPalette: 팔레트 초기화
+    themeColors: 테마 색상
+    secondaryColor: 보조 색상
+    secondaryColorMsg: 배경과 글자에 색조를 더하며, 보조 강조색으로도 쓰입니다.
+    secondaryAuto: 자동
+    secondaryTriadA: 삼색 조화 (+120°)
+    secondaryTriadB: 삼색 조화 (−120°)
+    secondaryComplementary: 보색 (180°)
+    surfaceTint: 표면 색조
+    surfaceTintMsg: 보조 색상이 배경과 글자에 얼마나 강하게 적용되는지 정합니다. 0%는 무채색 회색입니다.
+    contrast: 대비
+    contrastMsg: 100%에서는 다크 모드가 완전한 검은색, 라이트 모드가 완전한 흰색이 됩니다.
+    shareTheme: 테마 공유
+    shareThemeMsg: 테마를 백업하거나 다른 기기로 옮기세요. Discord에서 공유해주시면 프리셋이 될지도 모릅니다!
+    copyTheme: 테마 복사
+    themeCopied: 테마를 클립보드에 복사했습니다.
+    themeCopyFailed: 테마를 복사할 수 없습니다.
+    importTheme: 테마 가져오기
+    importThemeMsg: 복사한 테마를 붙여넣으세요. 라이트와 다크 모드의 현재 테마 색상이 모두 바뀝니다.
+    importThemeApply: 이 테마 사용
+    importThemeInvalid: Holodex 테마가 아닙니다.
+    themeImported: 테마를 가져왔습니다.
+    colorGroupsTitle: 고급 색상 설정
+    individualColors: 개별 색상 ({count})
+    customCount: 사용자 지정 {count}개
+    contrastRatio: 대비 {ratio}:1
+    contrastLow: 낮은 대비 {ratio}:1
+    colorGroups:
+      surfaces: 배경
+      text: 글자
+      brand: 기본 강조색
+      onPrimary: 기본 색상 위의 글자
+      secondary: 보조 강조색
+      borders: 테두리
+      status: 상태 색상
+    colors:
+      complement: 보색
+      background: 페이지 배경
+      card: 카드 배경
+      popover: 팝오버 배경
+      header: 헤더 배경
+      secondary: 보조 배경
+      muted: 흐린 배경
+      accent: 호버 배경
+      foreground: 페이지 글자
+      card-foreground: 카드 글자
+      popover-foreground: 팝오버 글자
+      primary-foreground: 기본 색상 위의 글자
+      secondary-foreground: 보조 글자
+      muted-foreground: 흐린 글자
+      accent-foreground: 호버 글자
+      brand: 브랜드 글자 및 아이콘
+      complement-soft: 연한 보색
+      border: 테두리
+      input: 입력란 테두리
+      ring: 포커스 링
+      destructive: 되돌릴 수 없는 작업
+      live: 실시간 표시
+      sidebar: 사이드바 배경
+      sidebar-foreground: 사이드바 글자
+      sidebar-primary: 사이드바 기본 색상
+      sidebar-primary-foreground: 사이드바 기본 색상 위의 글자
+      sidebar-accent: 사이드바 호버 배경
+      sidebar-accent-foreground: 사이드바 호버 글자
+      sidebar-border: 사이드바 테두리
+      sidebar-ring: 사이드바 포커스 링
+    palettePrimary: 기본
+    paletteComplement: 보색
+    paletteHeader: 헤더
+    paletteSurface: 표면
+    paletteBase: 바탕
+    scrollModeDescription: 스크롤하면 동영상을 자동으로 더 불러옵니다. 끄면 버튼을 눌러 다음 페이지를 불러옵니다.
+    hidePlaceholderStreamsMsg: Holodex에서 재생할 수 없는 다른 플랫폼의 이벤트와 방송을 숨깁니다.
+    hideMissingStreamsMsg: 삭제되었거나 비공개로 전환된 방송을 숨깁니다.
+    hide247Streams: 24시간 방송 숨기기
+    hide247StreamsMsg: 24시간 넘게 계속되고 있는 방송을 숨깁니다.
+    blockedDescription: 차단한 채널의 동영상은 Holodex 어디에도 표시되지 않습니다.
+    unblock: 차단 해제
   app:
     update_available: 업데이트 가능
     update_btn: 업데이트
@@ -287,6 +541,7 @@ views:
   about:
     add_my_channel: 채널 요청
   watch:
+    loading: 동영상 불러오는 중…
     theaterMode: 영화관 모드 (alt + t)
     mentionIconLabel: 언급
     chat:
@@ -353,6 +608,7 @@ views:
     apikeyMsg: >-
       API 키를 사용해서 Holodex API를 프로그래머블하게 쿼리할 수 있습니다. 계정 하나 당 하나의 키만 허용됩니다. 새 키를 생성하면 이전 키는 24시간 이내에 만료됩니다.
     apikeyNew: 새 API 키 얻기
+    failed: 로그인에 실패했습니다. 다시 시도하세요.
     ownedYtChannel: 소유하고 있는 YouTube 채널
     futureYtcOwnerMessage: >-
       앞으로는 채널 소유자에게 자신의 동영상에 대한 메타데이터를 편집하는 등의 더 많은 서비스를 제공할 계획입니다.
@@ -381,13 +637,169 @@ views:
     addframe: 셀 추가
     muteAll: 모두 음소거
     unmuteAll: 모두 음소거 해제
-    muteOthers: 다른 사람을 음소거
-    muteOthersDetail: 한 방송을 제외하고 모두 음소거
+    muteOthers: 오디오 포커스
+    muteOthersDetail: 한 번에 한 방송만 소리가 납니다. 다른 방송의 음소거를 해제하면 소리가 그쪽으로 옮겨갑니다.
+    audioFocus:
+      unmuting: '{0} 음소거 해제 중…'
+      hearing: '{0} 소리 듣는 중'
+      paused: 소리는 {0}에 있지만 일시정지 상태입니다
+      silenced: 음소거됨
+      soundOff: 소리 꺼짐
+      soundOn: 소리 켜짐
+      volume: '{0}: {1}%'
+    director:
+      mode: 디렉터 모드
+      swap: '{0} 큰 화면에 표시'
+      swapMuted: '{0} 음소거됨'
+      noBigScreen: 이 레이아웃에는 큰 화면이 없습니다. 디렉터 모드에서는 가장 큰 동영상이 큰 화면이 됩니다.
+      layout: 디렉터 레이아웃
+      equalsHint: 동영상이 모두 같은 크기입니다. 디렉터 레이아웃은 큰 화면 하나와 그 아래 한 줄로 놓인 나머지 동영상으로 구성됩니다.
+      noLayout: 디렉터 레이아웃에는 동영상이 두 개 이상 필요하고, 모두 한 줄에 놓일 공간이 있어야 합니다.
+    control:
+      close: 닫기
+      cell: 컨트롤
+      dock: 레이아웃에 넣기
+      float: 창으로 띄우기
+    keyboardFocus:
+      tab: 단축키 일시 중지됨 · 클릭하여 다시 사용
+      advertTitle: 동영상이 키보드를 사용 중입니다
+      advertDetail: 지금 누르는 키는 해당 동영상의 플레이어로 전달되어 멀티뷰 단축키가 작동하지 않습니다. 이럴 때마다 이 탭이 나타납니다. 클릭하면 다시 돌아옵니다.
+    shortcuts:
+      title: 키보드 단축키
+      detail: 키를 클릭하면 변경할 수 있습니다. 글자를 입력하거나 슬라이더, 메뉴를 사용할 때는 단축키가 작동하지 않습니다.
+      hint: <b>?</b> 키를 눌러 단축키를 확인하고 다시 지정하세요
+      groupPlayback: 재생
+      groupAudio: 오디오
+      groupLayout: 레이아웃
+      groupEditing: 레이아웃 편집 중
+      playPause: 모두 재생 또는 일시정지
+      seekBack: 10초 뒤로
+      seekForward: 10초 앞으로
+      mute: 모두 음소거 또는 소리 되돌리기
+      hearPrevious: 이전 방송으로 소리 옮기기
+      hearNext: 다음 방송으로 소리 옮기기
+      volumeUp: 음량 높이기
+      volumeDown: 음량 낮추기
+      toolbar: 툴바 표시 또는 숨기기
+      help: 이 목록 표시
+      screenNext: 다음 방송을 큰 화면으로
+      screenPrevious: 이전 방송을 큰 화면으로
+      swapPosition: 동영상 {0}번을 큰 화면에 표시
+      swapRow: 번호로 동영상을 큰 화면에 표시
+      syncBar: 싱크 바 표시 또는 숨기기
+      syncPlayPause: 타임라인 재생 또는 일시정지
+      syncBack: 타임라인 10초 뒤로
+      syncForward: 타임라인 10초 앞으로
+      syncSlower: 느리게
+      syncFaster: 빠르게
+      displaced: 이 키는 "{0}"에 쓰이고 있었습니다. 이제 "{0}"에는 지정된 키가 없습니다.
+      reserved: 페이지를 이동하는 데 필요한 키입니다. 다른 키를 선택하세요.
+      characterKeys: 단일 키 단축키
+      characterKeysDetail: 글자, 숫자, 기호 하나만 쓰는 단축키입니다. 스크린 리더나 음성 제어와 충돌하면 끄세요. Ctrl, Alt, Command를 쓰는 단축키는 계속 작동합니다.
+      resetAll: 모두 초기화
+      reset: '{0} 초기화'
+      change: '{0} 키 변경, 현재 {1}'
+      none: 없음
+      pressKey: 키를 누르세요…
+      editMove: 선택한 셀 이동
+      editResize: 선택한 셀 크기 조절
+      editDelete: 선택한 셀 삭제
+      editLeave: 드래그 취소 또는 레이아웃 편집 종료
     autoLayoutTip: 채널을 클릭해서 자동 레이아웃 모드로 감상하기
     createLayoutTip: 셀 또는 프리셋을 활용해서 자신만의 레이아웃을 만들어보세요
     openToolbarTip: 멀티뷰를 시작하려면 툴바를 여세요
     archiveSync: 아카이브 싱크
+    chat: 채팅
+    tl: 번역
+    tlEmpty: 아직 번역이 없습니다.
+    addVideo: 동영상 추가
+    refresh: 새로고침
+    noRoom: 셀을 더 놓을 공간이 없습니다. 먼저 크기를 줄이거나 하나를 제거하세요.
+    noVideos: 지금은 표시할 것이 없습니다.
+    playerLoadFailed: 플레이어를 불러올 수 없습니다.
+    noVodChat: Twitch는 지난 방송의 채팅 다시보기를 제공하지 않습니다.
+    archiveBefore: 이 날짜 이전의 동영상 표시
+    fillEmptyCells: 빈 셀을 현재 동영상으로 채우기
+    clearAll: 모든 셀 비우기
+    collapseToolbar: 툴바 숨기기
+    expandToolbar: 툴바 표시
+    tips:
+      siteMenu: Holodex로 돌아가기
+      siteMenuDetail: 멀티뷰 나가기
+      videoSource: 빠른 실행의 소속 변경
+      videoSourceDetail: 빠른 실행에 다른 소속이나 즐겨찾기한 채널을 표시하도록 바꿉니다. URL로 동영상을 추가할 수도 있습니다.
+      refresh: 클릭하여 새 방송 확인
+      addVideo: 방송을 찾거나 링크를 붙여넣으면 화면에 자리가 생깁니다.
+      edit: 동영상을 드래그해 옮기고, 크기를 조절하고, 드래그로 새 셀을 만들며 원하는 화면을 구성할 수 있습니다.
+      presets: 미리 만들어진 배치를 고르거나 자동 레이아웃 기본값을 설정하세요.
+      addCell: 화면에 빈 셀을 추가합니다. 동영상이나 채팅을 넣을 수 있습니다.
+      director: 가장 큰 동영상을 메인 화면으로 삼아, 클릭 한 번이나 숫자 키로 다른 동영상과 바꿀 수 있게 합니다.
+      mediaControls: 모든 동영상의 재생, 일시정지, 음량을 한곳에서 조절합니다.
+      archiveSync: 지난 방송들을 하나의 타임라인에 맞춰 실시간처럼 동시에 재생합니다. 오프셋을 미세 조정해 완벽하게 맞춰보세요.
+      save: 현재 레이아웃 배치를 원하는 이름으로 저장해 프리셋에서 다시 고를 수 있게 합니다.
+      clear: 화면을 모두 비우고 처음부터 시작합니다. 되돌릴 수 없습니다.
+      clearEditing: 화면을 모두 비우고 처음부터 시작합니다. 실행 취소로 되돌릴 수 있습니다.
+      fullScreen: 브라우저의 전체화면 기능으로 멀티뷰를 전체화면으로 만듭니다.
+      exitFullScreen: 일반 브라우저 창으로 돌아갑니다.
+      shortcuts: 멀티뷰를 조작하는 키 목록입니다. 원하는 대로 다시 지정할 수 있습니다.
+      permalink: 동영상을 포함한 현재 레이아웃 그대로의 링크를 만듭니다. 공유하거나 나중에 다시 열 수 있습니다.
+      moreActions: 화면 크기 때문에 일부 도구가 숨겨졌습니다
+      collapseToolbar: 빠른 실행 툴바를 접습니다. 구석의 작은 화살표로 다시 펼칠 수 있습니다.
+      expandToolbar: 툴바를 다시 표시합니다.
+      undo: 레이아웃의 마지막 변경을 취소합니다.
+      redo: 방금 취소한 변경을 다시 적용합니다.
+      discard: 레이아웃을 편집 시작 전 상태로 되돌립니다.
+      done: 편집을 마치고 변경 사항을 유지합니다.
+    editHint: <b>레이아웃 편집</b>에서는 셀을 드래그해 옮기거나 서로 바꾸고, 가장자리에서 크기를 조절하고, 새 셀을 그릴 수 있습니다
+    play: 재생
+    pause: 일시정지
+    mute: 음소거
+    unmute: 음소거 해제
+    fastForward: 2배속
+    volume: 음량
+    volumeAll: 모든 방송 음량
+    playAll: 모두 재생
+    pauseAll: 모두 일시정지
+    reloadAll: 모두 새로고침
+    syncAll: 실시간 방송 따라잡기
+    tlMembersOnly: 멤버십 전용 동영상입니다. TLdex와 번역을 보려면 동영상을 재생하세요.
+    tlUnexpectedError: 예기치 않은 오류가 발생했습니다.
+    tlBlockedCount: 차단된 메시지 {0}개
+    tlLoadAll: 모두 불러오기
+    tlBlock: 채널 차단
+    tlUnblock: 차단 해제
+    tlEditBlocked: 차단 목록 편집
+    tlNothingBlocked: 차단한 사람이 없습니다.
+    tlBack: 뒤로
+    edit:
+      enter: 레이아웃 편집
+      hint: 드래그하여 이동 • 셀 위에 놓아 서로 바꾸기 • 가장자리를 드래그하여 크기 조절 (맞닿은 셀은 밀려납니다) • 빈 공간을 드래그하여 셀 그리기
+      cellLabel: 셀, {0}×{1}. 방향키로 이동, Shift와 방향키로 크기 조절, Delete로 제거합니다.
+      undo: 실행 취소
+      redo: 다시 실행
+      discard: 변경 사항 취소
+      bind: 동영상 위로 드래그하면 이 채팅과 연결됩니다
+      replace: 다른 동영상 선택
+      reload: 새로고침
+      clear: 이 셀 비우기
+      delete: 이 셀 삭제
+    chatTarget:
+      change: 이 채팅에 연결할 동영상 선택
+      onGrid: 이 레이아웃의 동영상
+      offGrid: 표시되지 않음
+      offGridHint: '{0} - 이 레이아웃에 없는 동영상입니다'
+      none: 동영상 없음
+      auto: 자동
+      autoHint: 아직 채팅이 없는 동영상을 따라갑니다
+      other: 다른 방송…
+      otherHint: 이 레이아웃에 없는 방송의 채팅
+      previous: 이전 동영상
+      next: 다음 동영상
+      waiting: 동영상을 추가하면 여기에 채팅이 표시됩니다. 위 메뉴에서 방송을 선택할 수도 있습니다.
+      pickTitle: 이 채팅의 방송 선택
     preset:
+      none: 없음
+      noCustom: 저장한 레이아웃이 여기에 표시됩니다.
       shareOnDiscord: >-
         공유할 만한 멋있는 레이아웃이 있나요? 공유 버튼을 누른 후 우리의 <a href="https://discord.gg/jctkgHBt4b">Discord 서버</a>에 공유해주세요!
       custom: 내 레이아웃
@@ -404,6 +816,7 @@ views:
       selectLive: 방송 선택
       addCustomVideo: 사용자 지정 동영상 추가
     fullScreen: 전체 화면
+    exitFullScreen: 전체화면 종료
     mediaControls: 미디어 제어
     mediaControlsEmpty: 재생되는 동영상이 여기에 표시됩니다
     editAutoLayout: 자동 레이아웃 편집
@@ -411,13 +824,17 @@ views:
     done: 완료
     hints: 도움말
     presetsHint: 프리셋 메뉴를 열어서 레이아웃을 바꾸고 자동 레이아웃을 설정하세요
-    mediaControlsHint1: 미디어 컨트롤을 사용하여 음소거와 라이브를 싱크 (
+    mediaControlsHint1: <b>미디어 제어</b>로 실시간 방송을 음소거하고 싱크를 맞추세요
     mediaControlsHint2: ) 하세요
     dragDropHint: 툴바에서 셀로 방송을 드래그 앤 드롭하여 방송을 정리하세요
     reorderHint: 레이아웃 재정렬 기능을 사용하여 영상 및 채팅창의 위치를 바꿀 수 있습니다
     reorderLayout: 레이아웃 재정렬
     reorderLayoutDetail: 아이콘을 원하는 위치로 끌어다 놓아주세요
     sync:
+      playbackRate: 재생 속도
+      shareAtTime: 현재 시점의 링크 복사
+      offset: 오프셋
+      seconds: 초
       nothingToSync: >-
         싱크할 대상이 없습니다. 방송 시간이 겹치는 두 개의 아카이브 영상을 열어주세요 (예: 콜라보 방송)
       syncSettings: 싱크 설정
@@ -443,6 +860,12 @@ views:
       three: Youtube 라이브 채팅에서의 메모리 누수 방지
       four: >-
         YouTube 플레이어의 실험적인 플래그 (예: 다중 방송 차단, 방송 대기 썸네일이 미표시되는 문제)등을 수정했으며 몇 가지 추가적인 기능들도 있습니다!
+    raycast:
+      features:
+        - 진행 중인 실시간 방송 보기
+        - 아카이브 검색
+        - 키리누키 검색
+        - 채널 검색
   tlClient:
     menu:
       title: 메뉴
@@ -628,22 +1051,887 @@ about:
       - 확인하기
   changelog:
     title: 변경 사항
+    heading: 새로운 소식
+    full: 전체 변경 기록
+    unavailable: 변경 기록을 불러올 수 없습니다.
   news:
     title: 소식
   bookmarklet:
     title: 북마클릿
     description: >-
       이 북마클릿을 북마크바에 드래그해서 YouTube 동영상 페이지에서 쉽게 Holodex를 여세요:
+    open: Holodex에서 열기
+    openBeta: Holodex Beta에서 열기
+    dragHint: 북마크바로 드래그하세요
+    clickHint: 북마클릿은 북마크바에서 실행됩니다. 클릭하지 말고 이 버튼을 북마크바로 드래그하세요.
+  nav:
+    label: 이 페이지의 내용
+    numbers: 데이터베이스 통계
+    thanks: 감사합니다
+    pitchIn: 참여하기
+    extras: 기타 기능
+    faq: 자주 묻는 질문
+    updates: 업데이트
+    finePrint: 세부 사항
+  hero:
+    title: 팬이 만든, 팬을 위한 사이트.
+    liveNow: 지금 {org}에서 탤런트 {n}명 방송 중
+    liveNowAll: 지금 탤런트 {n}명 방송 중
+  general:
+    summary:
+      '1': Holodex는 출연 탤런트별로 키리누키와 콜라보를 정리하고, 동영상과 노래 방송에서 부른 노래를 기록하며, 소속사와 그룹을 기수와 지부별로 분류합니다. 즐겨찾기 저장 같은 개인화 기능과 실시간 방송 시청을 돕는 커뮤니티 자막 도구도 제공합니다.
+      '2': 저희는 홀로라이브 프로덕션의 2차 창작 가이드라인을 준수하며 다른 소속사에도 같은 존중을 보이고자 합니다. 이 플랫폼은 YouTube Data API 및 임베드 플레이어 서비스 약관의 범위 안에서 운영됩니다. 서비스 관련 문의는 Discord 또는 Twitter DM으로 연락해주세요.
+    credits:
+      addRequest: (이 목록에 이름을 올리고 싶다면 Discord에서 콕 찔러주세요!)
+  stats:
+    title: 아카이브 들여다보기
+    vtubers: 버튜버
+    subbers: 키리누키 및 번역자
+    videos: 동영상
+    songs: 기록된 노래
+    lastMonth: 지난 한 달간 +{n}
+    yesterday: 어제 +{n}
+    updated: '{time} 집계'
+    updatedNow: 방금 집계됨
+    orgs: 소속 {n}곳과 수많은 개인세를 아우릅니다.
+    unavailable: 숫자들이 잠시 쉬고 있습니다. 조금 후 다시 시도하세요.
+  thanks:
+    title: 슈퍼 땡스
+    description: Holodex는 취미 프로젝트이고, 서버는 지하실의 고철 상자 위에서 살고 있습니다
+    sender: Holodex
+    amount: 감사
+    talents:
+      to: 탤런트 여러분께
+      message: 이 모든 것이 존재하는 이유입니다. 멋진 방송 감사합니다!
+    subbers:
+      to: 키리누키 제작자와 번역자 여러분께
+    editors:
+      to: 편집자 여러분께
+      message: 100명이 넘는 여러분이 주제를 달고, 노래 방송의 시간을 기록하고, 잘못된 콜라보 링크를 고쳐주고 있습니다. 여러분이 없었다면 엉망진창이었을 거예요.
+    holotools:
+      to: HoloTools에게
+    translators:
+      to: 번역자 여러분께
+      message: Holodex는 {n}개 언어를 지원하며(그중 몇 개는 아주 장난스럽습니다), 모두 자원봉사자가 번역했습니다.
+    contributors:
+      to: 수정 사항을 보내주신 모든 분께
+      message: 보내주신 수백 건의 버그 제보, 풀 리퀘스트, 아이디어
+    crew: 팀원들
+    oshi: 오시
+    translatorsTitle: 팬들이 번역했습니다
+  roles:
+    creator: 제작자
+    admin: 관리자
+    developer: 개발자
+    designer: 디자이너
+    twitch: Twitch 지원
+    editor: 편집자
+  pitchIn:
+    title: 저희와 함께 놀아요!
+    discord:
+      title: Discord에서 놀기
+      body: 버그를 제보하거나, 기능을 제안하거나, 사이트의 이상한 버그에 대해 투덜거려보세요
+    translate:
+      title: Holodex 번역하기
+      body: Crowdin에서 번역을 고치거나 빠진 번역을 추가하세요.
+      action: Crowdin 열기
+    edit:
+      title: 노래 시간 기록 및 방송 태그
+      body: 계정만 있으면 누구나 동영상에 노래, 주제, 콜라보 멘션을 추가할 수 있습니다.
+      action: 로그인하고 편집 시작
+      loggedIn: 아무 동영상의 메뉴를 열고 “동영상 편집”을 선택하세요.
+    request:
+      title: 빠진 채널이 있나요?
+      body: 아직 등록되지 않은 버튜버나 키리누키 채널을 신청하세요.
+    github:
+      title: 풀 리퀘스트 보내기
+      body: 지금 보고 있는 이 사이트는 오픈 소스입니다.
+    api:
+      title: API 사용하기
+      body: Holodex는 봇, 확장 프로그램, 팬 사이트를 위한 공개 API를 제공합니다. 키는 계정 페이지에서 받을 수 있습니다.
+    kofi:
+      title: 후원하기
+      body: Ko-fi 후원금은 서버 비용에 쓰입니다.
+  quicklink:
+    apiDocs: API
+  extensions:
+    heading: Holodex를 더 알차게
+    description: 시청을 조금 더 즐겁게 해주는 작은 도구들입니다.
+    github: GitHub에서 설치
+    raycast: Raycast 확장 프로그램 (macOS)
+    raycastStore: Raycast Store에서 받기
+  faqGroups:
+    watching: 시청 및 채팅
+    account: 계정 및 데이터
+    creators: 키리누키 제작자와 번역자용
+    project: 프로젝트 소개
+  faqExtra:
+    copyLink: 이 답변 링크 복사
+    linkCopied: 링크를 복사했습니다.
+    ytchatWhy: Holodex는 YouTube가 아니기 때문에 브라우저가 YouTube 로그인 쿠키를 공유하지 않아 로그아웃된 것처럼 보입니다. YouTube 채팅, 시청 기록 및 기타 개인화 기능에 영향을 줍니다.
+    ytchatQuickFix: 빠른 해결 방법
+    ytchatLearnMore: 새로고침 직후 임베드 화면에 나타나는 “자세히 알아보기” 링크를 클릭하세요. 브라우저가 Holodex를 신뢰하게 되어, 한 번 더 새로고침하면 YouTube 쿠키가 작동합니다.
+    ytchatFirefox: Firefox
+    ytchatFirefoxSteps:
+      '0': 주소창에서 {0} 페이지를 엽니다.
+      '1': '{0} 항목을 검색합니다.'
+      '2': 값을 {0}(으)로 설정합니다.
+    ytchatOther: 다른 브라우저
+    autoplayHint: 대부분의 브라우저에서는 주소창의 사이트 설정 아이콘 아래에 자동 재생 또는 소리라는 항목으로 있습니다.
+  contact:
+    discord: Holodex Discord 참여하기
+    twitter: Twitter로 DM 보내기
+    issues: GitHub에 버그 제보하기
+  finePrint:
+    title: 세부 사항
+    youtubeTos: 이 사이트를 이용하면 {0}에 동의하는 것으로 간주됩니다.
+    youtubeTosLink: YouTube 서비스 약관
+selection:
+  label: 동영상 선택
+  start: 동영상 선택
+  startHere: 동영상 선택
+  done: 선택 완료
+  count: '{count}개 선택됨'
+  selectVideo: '{title} 선택'
+  deselectVideo: '{title} 선택 해제'
+  selectGroup: 시점 {count}개 모두 선택
+  selectLoaded: 동영상 {count}개 선택
+  copyLinks: 링크 복사
+  review: 선택한 동영상
+  clear: 모두 선택 해제
+  close: 닫기
+  remove: 선택 해제
+  limit: 동영상은 최대 {count}개까지 선택할 수 있습니다.
+  actionLimit: 이 작업은 동영상을 최대 {count}개까지 선택할 수 있습니다.
+playlists:
+  videos: 동영상 없음 | 동영상 1개 | 동영상 {count}개
+  updated: '{time} 업데이트됨'
+  view: 보기
+  play: 모두 재생
+  playSelected: 미니 플레이어로 재생
+  nothingToPlay: 여기서 재생할 수 있는 동영상이 없습니다.
+  notPlayable: 여기서 재생할 수 없는 동영상 {count}개를 건너뛰었습니다.
+  upNextCount: '다음 재생: 동영상 없음 | 다음 재생: 동영상 1개 | 다음 재생: 동영상 {count}개'
+  logIn: 로그인하고 재생목록 만들기
+  logInHint: 재생목록은 Holodex 계정에 저장됩니다.
+  added: '{name}에 추가했습니다 | 동영상 {count}개를 {name}에 추가했습니다'
+  alreadyIn: 이미 {name}에 있습니다 | 동영상 {count}개가 모두 이미 {name}에 있습니다
+  placeholdersOnly: 임시 항목은 재생목록에 저장할 수 없습니다.
+  removed: '{name}에서 제거했습니다 | {name}에서 동영상 {count}개를 제거했습니다'
+  saveFailed: '{name}의 변경 사항을 저장하지 못했습니다.'
+  saving: 저장 중…
+  empty: 아직 동영상이 없습니다
+  emptyLibrary: 아직 재생목록이 없습니다
+  findVideos: 동영상 찾기
+  filterLists: 재생목록 필터
+  noMatches: “{query}”와(과) 일치하는 항목이 없습니다.
+  notFound: 존재하지 않는 재생목록입니다
+  notFoundHint: 삭제되었을 수 있습니다.
+  all: 모든 재생목록
+  copyLink: 재생목록 링크 복사
+  linkCopied: 링크를 복사했습니다. 링크가 있는 사람은 누구나 이 재생목록을 볼 수 있습니다.
+  exportCsv: CSV로 내보내기
+  exportFailed: 이 재생목록을 불러오지 못했습니다.
+  saveCopy: 사본 저장
+  name: 이름
+  withVideos: 동영상 {count}개 포함
+  nameTaken: 같은 이름의 재생목록이 이미 있습니다.
+  addInstead: 대신 그 목록에 추가
+  createFailed: 재생목록을 만들지 못했습니다. 다시 시도하세요.
+  created: '{name} 만들었습니다'
+  deleteTitle: '{name} 삭제할까요?'
+  deleteHint: 되돌릴 수 없으며, 이 재생목록으로 연결된 링크도 작동하지 않게 됩니다.
+  deleteFailed: 재생목록을 삭제하지 못했습니다. 다시 시도하세요.
+  deleted: '{name} 삭제했습니다'
+  remove: 재생목록에서 제거
+  unavailable: 사용할 수 없음
+  removeUnavailable: 사용할 수 없는 동영상 {count}개 제거
+  sorted: 재생목록을 정렬했습니다
+  sortTitle: 제목
+  sortChannel: 채널
+  reorder: '{title} 이동. 위아래 방향키를 사용하세요.'
+  moved: '{total}개 중 {position}번째로 이동했습니다'
+  moveTop: 맨 위로 이동
+  moveBottom: 맨 아래로 이동
+  legacy: 이전 Holodex에서 저장하지 않은 재생목록 {name}이(가) 있습니다. 동영상 {count}개가 들어 있습니다.
+  legacySave: 저장하기
+  legacyDismiss: 닫기
+curation:
+  topics:
+    title: 주제 설정…
+    description: 선택한 동영상의 주제를 고르세요.
+    choose: 주제 선택…
+    clear: 주제 지우기
+    empty: 일치하는 주제가 없습니다.
+    loading: 주제 불러오는 중…
+    loadFailed: 주제를 불러올 수 없습니다. 목록을 다시 불러와 보세요.
+    userHint: 직접 추가한 주제를 바꾸거나, 아직 주제가 없는 동영상에 추가할 수 있습니다.
+    summary: 이 동영상의 주제를 “{topic}”(으)로 설정합니다. | 동영상 {count}개의 주제를 “{topic}”(으)로 설정합니다.
+    clearSummary: 이 동영상의 주제를 지웁니다. | 동영상 {count}개의 주제를 지웁니다.
+    running: 주제 저장 중…
+    checking: 업데이트 확인 중…
+    stop: 중지
+    stopping: 중지하는 중…
+    save: 주제 저장
+    done: 완료
+    tryAgain: 다시 시도
+    checkAgain: 다시 확인
+    editRemaining: 나머지 동영상 편집
+    resultTopic: '주제: {topic}'
+    allUpdated: 동영상 {count}개의 주제를 업데이트했습니다.
+    allCleared: 동영상 {count}개의 주제를 지웠습니다.
+    partialUpdated: 동영상 {total}개 중 {count}개의 주제를 업데이트했습니다.
+    partialCleared: 동영상 {total}개 중 {count}개의 주제를 지웠습니다.
+    skippedReason: 이 동영상을 사용할 수 없거나 편집할 권한이 없습니다.
+    unconfirmedHint: 일부 업데이트를 확인하지 못했습니다. 다시 확인하여 저장되었는지 살펴보세요.
+    cleared: 지움
+    states:
+      confirmed: 업데이트됨
+      skipped: 업데이트되지 않음
+      unverified: 확인할 수 없음
+      failed: 업데이트되지 않음
+      notAttempted: 업데이트되지 않음
+    errors:
+      stopped: 저장하기 전에 중지되었습니다.
+      sessionChanged: 주제를 편집하려면 다시 로그인하세요.
+      forbidden: 이 주제들을 편집할 권한이 없습니다.
+      rateLimited: 요청이 너무 많습니다. 잠시 후 다시 시도하세요.
+      rejected: 주제를 저장하지 못했습니다. 선택을 확인하고 다시 시도하세요.
+  editVideos: 동영상 편집
+  addMentions: 멘션 추가…
+  description: 이 동영상에 참여자를 추가합니다. | 동영상 {count}개에 참여자를 추가합니다.
+  channels: 참여자
+  pickChannels: 탤런트 찾기…
+  limits: 동영상 최대 {videos}개, 참여자 최대 {channels}명, 새 멘션 최대 {requests}개.
+  previewButton: 변경 사항 검토
+  preparing: 참여자 불러오는 중…
+  previewSummary: 새 멘션이 필요하지 않습니다. | 멘션 1개를 추가합니다. | 멘션 {count}개를 추가합니다.
+  mentionResult: 추가된 멘션이 없습니다. | 멘션 1개를 추가했습니다. | 멘션 {count}개를 추가했습니다.
+  runningProgress: 멘션 추가 중…
+  back: 뒤로
+  apply: 변경 사항 저장
+  saveMentions: 멘션 추가
+  stop: 중지
+  stopping: 중지하는 중…
+  done: 완료
+  tryAgain: 다시 시도
+  reviewRemaining: 나머지 동영상 편집
+  preview:
+    add: 참여자 추가
+    existing: 이미 멘션됨
+    uploader: 이미 호스트임
+    placeholder: 멘션을 사용할 수 없음
+  states:
+    pending: 대기 중
+    checking: 확인 중…
+    confirmed: 추가됨
+    failed: 추가되지 않음
+    unknown: 확인할 수 없음
+    notAttempted: 추가되지 않음
+  errors:
+    videoLimit: 동영상은 최대 {count}개까지 선택하세요.
+    channelLimit: 참여자를 1~{count}명 선택하세요.
+    operationLimit: 멘션은 한 번에 최대 {count}개까지 추가할 수 있습니다. 동영상이나 참여자를 줄여주세요.
+    readFailed: 참여자를 불러오지 못했습니다. 다시 시도하세요.
+    previewChanged: 참여자가 변경되었습니다. 이 동영상을 다시 검토하세요.
+    forbidden: 이 멘션들을 추가할 권한이 없습니다.
+    sessionChanged: 현재 계정으로 계속하려면 편집기를 다시 여세요.
+    rateLimited: 요청이 너무 많습니다. 잠시 후 다시 시도하세요.
+    rejected: 이 참여자를 추가하지 못했습니다. 동영상을 확인하고 다시 시도하세요.
+    unknown: 이 참여자가 추가되었는지 확인하지 못했습니다.
+    notApplied: 이 참여자는 추가되지 않았습니다.
+  targetVideo: 대상 동영상
+  otherVideo: 다른 동영상…
+  videoIdOrUrl: 동영상 ID 또는 Holodex / YouTube URL
+  targetChannel: 제거할 참여자
+  chooseChannel: 멘션된 참여자 선택…
+  includePageVideo: 이 페이지의 동영상도 그룹에 포함
+  targetExcluded: 선택한 대상 동영상은 편집되지 않습니다.
+  noParticipants: 이 동영상들에서 탤런트를 찾지 못했습니다.
+  confirmRemoval: 이 동영상들의 모든 멘션을 제거하려면 {count}을(를) 입력하세요.
+  smartLimits: 동영상을 {minimum}~{maximum}개 선택하세요.
+  checkResults: 다시 확인
+  reviewAgain: 동영상 다시 편집
+  smartRunning: 변경 사항 저장 중…
+  smartChecking: 업데이트 확인 중…
+  updatedVideos: 동영상 {count}개를 업데이트했습니다.
+  partialUpdatedVideos: 동영상 {total}개 중 {done}개를 업데이트했습니다.
+  smartUnconfirmed: 일부 업데이트를 확인하지 못했습니다. 다시 확인하여 저장되었는지 살펴보세요.
+  smart:
+    merge-participants: 참여자 병합
+    make-simulcast: 동시 방송으로 묶기
+    make-refer: 참조 추가
+    dissociate-video: 동영상 연결 해제…
+    dissociate-channel: 참여자 제거…
+    remove-mentions: 모든 멘션 제거
+  smartDescription:
+    merge-participants: 그룹의 탤런트와 호스트를 선택한 모든 동영상에 추가합니다.
+    make-simulcast: 이 방송들을 같은 이벤트의 여러 시점으로 묶습니다.
+    make-refer: 선택한 동영상들을 서로의 참조로 표시합니다.
+    dissociate-video: 선택한 대상 동영상과의 원본, 참조, 동시 방송 연결을 제거합니다. 대상 동영상에서 이 그룹으로 이어지는 동시 방송 연결도 포함됩니다.
+    dissociate-channel: 선택한 동영상에서 참여자 한 명을 제거합니다. 호스트는 그대로 유지됩니다.
+    remove-mentions: 선택한 동영상에서 모든 참여자 멘션을 제거합니다. 호스트는 그대로 유지됩니다.
+  smartSummary:
+    merge-participants: 동영상 {count}개의 참여자를 공유합니다.
+    make-simulcast: 방송 {count}개를 동시 방송으로 묶습니다.
+    make-refer: 동영상 {count}개를 서로 참조로 추가합니다.
+    dissociate-video: 이 동영상과 “{target}”의 연결을 해제합니다. | 동영상 {count}개와 “{target}”의 연결을 해제합니다.
+    dissociate-channel: 이 동영상에서 “{target}”을(를) 제거합니다. | 동영상 {count}개에서 “{target}”을(를) 제거합니다.
+    remove-mentions: 이 동영상의 모든 멘션을 제거합니다. | 동영상 {count}개의 모든 멘션을 제거합니다.
+  smartStates:
+    confirmed: 업데이트됨
+    unverified: 확인할 수 없음
+    failed: 업데이트되지 않음
+    notAttempted: 업데이트되지 않음
+  smartErrors:
+    tooFew: 편집하려면 동영상을 {minimum}개 이상 선택하세요.
+    tooMany: 이 작업은 동영상을 최대 {maximum}개까지 선택할 수 있습니다.
+    streamsOnly: 동시 방송으로는 방송만 묶을 수 있습니다.
+    noPlaceholders: 임시 항목 동영상에는 이 편집을 사용할 수 없습니다.
+    targetRequired: 동영상 ID나 Holodex / YouTube 링크를 입력하세요.
+    channelRequired: 제거할 참여자를 선택하세요.
+    participantTypeUnknown: 이 동영상들의 탤런트를 확인하지 못했습니다. 다시 시도하세요.
+    videoMissing: 동영상 하나를 불러오지 못했습니다. 선택을 확인하고 다시 시도하세요.
+    tooManyChanges: 멘션이 500개 넘게 추가됩니다. 동영상을 줄여주세요.
+    previewChanged: 이 동영상들이 변경되었습니다. 저장하기 전에 변경 사항을 다시 검토하세요.
+    readFailed: 동영상 정보를 불러오지 못했습니다. 다시 시도하세요.
+    stopped: 저장하기 전에 중지되었습니다.
+    sessionChanged: 현재 계정으로 계속하려면 편집기를 다시 여세요.
+    forbidden: 이 변경을 할 권한이 없습니다.
+    rateLimited: 요청이 너무 많습니다. 잠시 후 다시 시도하세요.
+    rejected: 변경 사항을 저장하지 못했습니다. 선택을 확인하고 다시 시도하세요.
+    unknown: 변경 사항이 저장되었는지 확인하지 못했습니다.
+videoEdit:
+  undo: 실행 취소
+  saved: 저장됨
+  logIn: 로그인
+  quick:
+    menu: 빠른 편집…
+    openEditor: 전체 편집기 열기
+  tabs:
+    label: 편집할 내용
+    details: 주제 및 참여자
+    music: 노래
+  player:
+    failed: 이 동영상은 여기서 재생할 수 없습니다. 시간은 직접 입력할 수 있습니다.
+    keyboardLost: 단축키 일시 중지됨 · 클릭하여 다시 사용
+  queue:
+    start: 이 동영상 편집 | 하나씩 편집 ({count})
+    position: '{index} / {total}'
+    previous: 이전 동영상
+    next: 다음
+    finish: 마치기
+  topic:
+    title: 주제
+    none: 아직 주제가 없습니다
+    cleared: 주제를 지웠습니다
+    loadFailed: 이 동영상의 주제를 불러오지 못했습니다.
+    locked: 다른 기여자가 설정한 주제입니다. 본인이나 편집자만 바꿀 수 있습니다.
+    ownHint: 직접 설정한 주제라서 바꿀 수 있습니다. 제거는 편집자만 할 수 있습니다.
+  mentions:
+    title: 참여자
+    host: 호스트
+    add: '{name} 추가'
+    remove: '{name} 제거'
+    removed: '{name} 제거됨'
+    removeFailed: 이 참여자를 제거하지 못했습니다. 다시 시도하세요.
+    notYours: 다른 사람이 추가한 참여자입니다. 본인이나 편집자만 제거할 수 있습니다.
+  songs:
+    count: 아직 노래 없음 | 노래 1곡 | 노래 {count}곡
+    none: 이 동영상에는 아직 추가된 노래가 없습니다.
+    add: 노래 추가
+    addOne: '{name} 추가'
+    addAll: 노래 {count}곡 추가
+    addedMany: 노래 {count}곡을 추가했습니다
+    writtenAs: “{text}”(으)로 적혀 있음
+    useWritten: 적힌 그대로 사용
+    untitled: 제목 없는 노래
+    namePlaceholder: 트랙을 찾거나 이름을 입력하세요
+    artistPlaceholder: 노래의 아티스트
+    endLabel: 끝
+    usePlayhead: 현재 위치 사용 ({time})
+    hearStart: 시작 듣기
+    hearEnd: 끝부분 듣기
+    onHolodex: Holodex에 등록됨
+    searchPartial: 일부 음악 소스에 연결하지 못했습니다. 잠시 후 다시 시도하세요.
+    noTracks: 일치하는 트랙이 없습니다. 입력한 이름을 그대로 써도 됩니다.
+    markedForRemoval: 저장하면 이 노래가 제거됩니다.
+    restore: 노래 유지
+    remove: 제거
+    locked: 다른 기여자가 추가한 노래입니다. 본인이나 편집자만 바꿀 수 있습니다.
+    didYouMean: 이 중에 있나요?
+    commentsSay: '{time} 무렵의 댓글:'
+    useThis: 이것 사용
+    endIsGuess: 끝나는 시간은 추정치입니다. 들어보고 확인하세요.
+    useTrackLength: 트랙 길이 사용 ({time})
+    openTrack: Apple Music에서 트랙 열기
+    unlink: 정보 연결 해제
+    unlinkHint: 이름은 유지하고 이 트랙의 커버 이미지를 제거합니다
+    lengthLabel: 길이
+    done: 완료
+    searchTracks: 트랙 검색
+    enterKeeps: 입력한 내용 유지
+    enterTakes: 첫 번째 결과 선택
+    swap: 서로 바꾸기
+    swapHint: 노래 이름과 아티스트가 뒤바뀌었을 때 서로 바꿉니다.
+    playingNow: 동영상이 지금 이 노래를 재생 중입니다
+    removedOne: “{name}” 제거함
+    goToOther: 이동하기
+    fixes:
+      length: 길이를 {time}(으)로 설정
+      videoEnd: 동영상과 함께 끝내기 ({time})
+      beforeNext: 다음 곡이 시작할 때 끝내기 ({time})
+      afterPrevious: 이전 곡이 끝날 때 시작 ({time})
+    needsAttention: 확인 필요
+    loadFailed: 이 동영상의 노래를 불러오지 못했습니다.
+    restored: 이전에 저장하지 않은 변경 사항 {count}개를 불러왔습니다.
+    discard: 버리기
+    states:
+      new: 새 항목
+      edited: 편집됨
+      removed: 제거 예정
+      checked: 확인됨
+    issues:
+      name: 이름이 필요합니다.
+      order: 끝은 시작보다 뒤여야 합니다.
+      short: 노래로 보기에는 너무 짧습니다. 최소 13초가 필요합니다.
+      pastEnd: 동영상이 끝난 뒤에 끝납니다.
+      overlap: “{name}”와(과) {time} 겹칩니다.
+    saveResults:
+      refused: 이 노래를 바꿀 권한이 없습니다.
+      failed: 이 노래를 저장하지 못했습니다.
+      unknown: 저장되었는지 확인하지 못했습니다. 확실히 하려면 다시 저장하세요.
+    save:
+      action: 변경 사항 {count}개 저장
+      saving: 저장 중…
+      allSaved: 모두 저장됨
+      done: 변경 사항 {count}개를 저장했습니다.
+      partial: 변경 사항 {total}개 중 {saved}개를 저장했습니다.
+      blocked: 저장하려면 노래 {count}곡을 먼저 고쳐야 합니다.
+      show: 표시
+      stopped:
+        session: 저장하려면 다시 로그인하세요.
+        rateLimited: 요청이 너무 많습니다. 잠시 기다렸다가 다시 저장하세요.
+        connection: 연결이 끊겼습니다. 변경 사항은 그대로 있으니 다시 저장하세요.
+  setlist:
+    tab: 세트리스트 댓글
+    commentsTab: 모든 댓글 ({count})
+    fromComment: 다른 댓글에서 세트리스트 가져오기
+    fromDescription: 동영상 설명에서
+    fromPaste: 붙여넣음
+    sourcePosition: '{label} ({index} / {total})'
+    previousSource: 이전 세트리스트
+    nextSource: 다음 세트리스트
+    allAdded: 모두 추가됨
+    added: 이미 추가됨
+    playFrom: 여기부터 재생
+    noText: 설명 없음
+    noneFound: 아직 댓글에 세트리스트가 없습니다.
+    renew: 새 댓글 확인
+    renewLimited: 최근에 댓글을 확인했습니다. 몇 분 후 다시 시도하세요.
+    renewFailed: 새 댓글을 확인하지 못했습니다.
+    commentsFound: 타임스탬프가 있는 댓글을 찾지 못했습니다. | 타임스탬프가 있는 댓글 1개를 찾았습니다. | 타임스탬프가 있는 댓글 {count}개를 찾았습니다.
+    pasteTitle: 세트리스트 붙여넣기
+    pasteDescription: 한 줄에 한 곡씩, 줄마다 시간을 적어주세요.
+    pasteFound: 아직 찾은 노래 없음 | 노래 1곡 찾음 | 노래 {count}곡 찾음
+    pasteUnread: 시간이 없는 {count}줄은 제외했습니다.
+    pasteUse: 이 세트리스트 사용
+    confirmNext: 좋아요, 다음
+    checkedProgress: '{total}개 중 {checked}개 확인함'
+    emptyList: 댓글의 세트리스트를 추가하거나, 노래가 시작될 때 S를 누르세요.
+  time:
+    notATime: 시간이 아닙니다
+    clamped: 동영상은 {time}에 끝납니다
+    formats: 1:02:03, 3m20s 또는 +30. ↑ ↓ 또는 스크롤로 조절합니다.
+    help:
+      title: 시간 입력하기
+      clock: 시, 분, 초
+      words: 어떤 언어의 단어로든 (1時間2分3秒)
+      relative: 지금 값보다 뒤 또는 앞
+      step: 1초씩 이동
+      stepMore: 5초씩 이동
+      scroll: 마우스 휠로 값 변경
+  keys:
+    title: 키보드 단축키
+    description: 노래를 추가하고 확인할 때 쓰는 키입니다.
+    groups:
+      playback: 재생
+      marking: 노래 표시
+      list: 목록
+    toggle: 재생 또는 일시정지
+    back5: 5초 뒤로
+    forward5: 5초 앞으로
+    back1: 1초 뒤로
+    forward1: 1초 앞으로
+    back10: 10초 뒤로
+    forward10: 10초 앞으로
+    nextHint: 댓글의 다음 노래로 건너뛰기
+    markStart: 여기서 노래 시작
+    markEnd: 여기서 노래 끝
+    hearStart: 시작 부분 듣기
+    hearEnd: 끝부분 듣기
+    startEarlier: 시작을 1초 앞당기기
+    startLater: 시작을 1초 늦추기
+    endEarlier: 끝을 1초 앞당기기
+    endLater: 끝을 1초 늦추기
+    previous: 이전 노래
+    next: 다음 노래
+    confirm: 확인하고 계속
+    cancel: 닫기
+    remove: 노래 제거
+    search: 트랙 찾기
+    undo: 실행 취소
+    redo: 다시 실행
+    save: 저장
+    help: 이 목록 표시
+musicdex:
+  common:
+    bestOf: 베스트
+    loadingMusic: 음악 불러오는 중
+    keepListening: 이어서 듣기
+    playLabel: '{title} 재생'
+    pauseLabel: '{title} 일시정지'
+    noPlayableSongs: 이 컬렉션에는 아직 재생할 수 있는 노래가 없습니다.
+    couldNotStart: 이 컬렉션을 재생할 수 없습니다.
+    loadingPlaylist: 재생목록 불러오는 중
+    loadingRadio: 라디오 불러오는 중
+    loadingLikedSongs: 좋아요 표시한 노래 불러오는 중
+    loadingPopularSongs: 인기곡 불러오는 중
+    loadingArtistCollections: 아티스트 컬렉션 불러오는 중
+    playAll: 모두 재생
+    addToQueue: 대기열에 추가
+    addedToQueue: 노래 {count}곡을 대기열에 추가했습니다
+  format:
+    title:
+      artistRadio: 아티스트 라디오
+      trending: 인기 급상승 노래
+      dailyMix: 데일리 믹스
+      dailyMixFor: '데일리 믹스: {name}'
+      weeklyMix: 위클리 믹스
+      orgWeeklyMix: '{org} 위클리 믹스'
+      myWeeklyMix: 나의 위클리 믹스
+      history: 최근 재생
+      latest: 최신 노래
+      orgLatest: '{org} 최신 노래 따라잡기'
+      coversAndOriginals: 커버 및 오리지널
+      orgBestOf: '{org} 베스트'
+      orgRecentCovers: 최근 {org} 커버 및 오리지널
+      singingStream: 노래 방송
+      untitled: 제목 없는 재생목록
+    kind:
+      artistRadio: 아티스트 라디오
+      singingSession: 노래 방송
+      dailyMix: 데일리 믹스
+      weeklyMix: 위클리 믹스
+      coversAndOriginals: 커버 및 오리지널
+      newDiscoveries: 새로운 발견
+      community: 커뮤니티 재생목록
+      musicdexMix: Musicdex 믹스
+    cover:
+      dailyMix: 데일리 믹스
+      weeklyMix: 위클리 믹스
+    description:
+      radio: '{title} 중심으로 구성한 스테이션입니다.'
+      radioFallback: 좋아하는 음악으로 구성한 스테이션입니다.
+      video: 부른 순서 그대로의 노래들입니다.
+      mix: 다시 듣고 싶어지는 커버, 오리지널, 공연들.
+  search:
+    formLabel: Musicdex 검색
+    inputLabel: Musicdex 노래 및 아티스트 검색
+    placeholder: 노래 및 아티스트 검색
+    submitLabel: 음악 검색
+    documentTitle: 음악 검색
+    sourceTitle: 음악 검색
+    queryLabel: 음악 검색
+    queryPlaceholder: 노래 또는 아티스트 검색
+    songName: 노래 이름
+    songPlaceholder: 노래 제목
+    songChip: '노래: {value}'
+    originalArtist: 원곡 가수
+    artistPlaceholder: 처음 만들거나 부른 사람
+    artistChip: '아티스트: {value}'
+    channels: 채널
+    channelPlaceholder: 탤런트 이름 입력
+    organization: 소속
+    allOrganizations: 모든 소속
+    subOrganizations: 하위 소속
+    anySubOrganization: 모든 하위 소속
+    fromDate: 시작 날짜
+    toDate: 종료 날짜
+    fromChip: '{date}부터'
+    toChip: '{date}까지'
+    typeStream: 방송
+    sortBy: 정렬 기준
+    sort: 정렬
+    sortLatest: 최신순
+    clearAll: 모두 지우기
+    searching: 음악 검색 중…
+    found: 노래를 찾을 수 없음 | 노래 1곡 찾음 | 노래 {total}곡 찾음
+    noResults: 노래를 찾을 수 없음
+    noResultsHint: 다르게 검색하거나 필터를 바꿔보세요.
+    resultCap: 처음 {limit}개 결과만 표시합니다. 검색이나 필터를 좁히면 더 많은 노래를 찾을 수 있습니다.
+  playlists:
+    addToPlaylist: 재생목록에 추가
+    addMenuLabel: Musicdex 재생목록에 추가
+    signInToAdd: 로그인하고 노래 추가
+    loadingPlaylists: 재생목록 불러오는 중…
+    loadPlaylistsFailed: 재생목록을 불러올 수 없습니다
+    noPlaylists: 아직 재생목록이 없습니다
+    songAdded: 재생목록에 추가했습니다
+    addFailed: 노래가 추가되었는지 확인하지 못했습니다. 재생목록을 새로고침한 뒤 다시 시도하세요.
+  sidebar:
+    loading: 불러오는 중…
+    loadFailed: 항목을 불러올 수 없습니다
+    noItems: 아직 항목이 없습니다
+    openLibrary: 음악 보관함 열기
+    searchMusic: 음악 검색
+    likedSongs: 좋아요 표시한 노래
+    radios: 라디오
+    playlists: Musicdex 재생목록
+  hero:
+    title: Music<span class="text-brand">dex</span>의 주인공은 <span class="text-brand">{subject}</span>
+    yourOshis: 당신의 오시
+    description: 커뮤니티가 직접 등록한 태그 덕분에 노래 방송과 YouTube 업로드를 듣고 재생목록을 만들 수 있습니다.
+    favoritesDescription: 북마크한 공연, 저장한 노래 방송, 좋아하는 버튜버의 트랙으로 바로 가보세요.
+    queueSavedTracks: 저장한 트랙을 대기열에 추가
+    launchTalentRadio: 탤런트 라디오 시작
+    playSpotlightMix: 스포트라이트 믹스 재생
+    indexingTracks: 트랙 등록 중...
+    searchVtubersOrMvs: 버튜버 또는 MV 검색
+    manageLibrary: 보관함 관리
+    exploreRadios: 라디오 둘러보기
+    featuredCollection: '추천 컬렉션: {title}'
+    yourNextFavorite: 당신의 다음 최애
+    inTheSpotlight: 스포트라이트
+  songList:
+    signInToLike: 로그인하고 노래에 좋아요 표시
+    likeFailed: 좋아요를 변경할 수 없습니다
+    likeSong: 노래 좋아요
+    unlikeSong: 노래 좋아요 취소
+    addedToQueue: 대기열에 추가했습니다
+    nowPlaying: 지금 재생 중
+    musicVideo: 뮤직비디오
+    singingStream: 노래 방송
+    openOnYoutube: YouTube에서 이 공연 열기
+    loadingSongs: 노래 불러오는 중
+    noSongsFound: 노래를 찾을 수 없습니다.
+    trackArtist: 트랙 / 아티스트
+    performed: 부른 날짜
+    time: 시간
+    showMore: 노래 더 보기 ({shown} / {total})
+  discovery:
+    seeAll: 모두 보기
+    explore: '{title} 둘러보기'
+    scrollLeft: '{title} 왼쪽으로 스크롤'
+    scrollRight: '{title} 오른쪽으로 스크롤'
+    oshiMixes: 오시 믹스
+    orgMixes: '{name} 믹스'
+    oshiRadios: 오시 라디오
+    orgRadios: '{name} 라디오'
+    freshFromStage: 무대에서 갓 도착한 노래
+    freshFromStageDescription: 최신 노래
+    loading: 추천 음악 불러오는 중
+    performances: 공연 {count}회
+    community: 커뮤니티에서
+    communityDescription: 팬이 직접 고른 컬렉션.
+    nextFavoriteVoice: 다음으로 좋아하게 될 목소리를 만나보세요
+  channel:
+    popular: 인기
+    queueCount: 대기열 ({count})
+    addedToQueue: 노래 {count}곡을 대기열에 추가했습니다
+    showMore: 더 보기
+    showLess: 간단히 보기
+    noMusicTitle: 아직 등록된 음악이 없습니다
+    noMusicDescription: '{name}의 등록된 공연이 여기에 표시됩니다.'
+    latestStreams: 최신 방송
+    songCount: 노래 {count}곡
+    performedOn: '{date} 공연'
+    featuring: '{name} 참여'
+    discoverMoreFrom: '{org} 더 알아보기'
+    discoverMoreArtists: 다른 아티스트 알아보기
+    backToOverview: 음악 개요로 돌아가기
+    allSongs: 모든 노래
+    searchSongs: 노래 검색
+    seeAllSongs: 모든 노래 보기
+    indexedPerformances: '{name}의 등록된 공연 1개. | {name}의 등록된 공연 {total}개.'
+    songPages: 노래 페이지
+    previous: 이전
+    next: 다음
+    page: '{page}페이지'
+    pageOf: '{pages}페이지 중 {page}페이지'
+  player:
+    videoFrame: 뮤직비디오 플레이어
+    musicPlayer: 음악 플레이어
+    unknownArtist: 알 수 없는 아티스트
+    from: '{title}에서'
+    skipping: 여기서 재생할 수 없습니다. 건너뛰는 중…
+    cannotPlay: 이 동영상은 여기서 재생할 수 없습니다.
+    autoplayBlocked: 재생이 차단되었습니다. 재생 버튼을 눌러 다시 시도하세요.
+    youtubeLoadFailed: YouTube 플레이어를 불러올 수 없습니다.
+    tooManyFailures: 연속으로 여러 개를 재생하지 못했습니다.
+    radioEmpty: 라디오에 더 이상 노래가 없습니다.
+    radioFailed: 라디오 노래를 더 불러올 수 없습니다.
+    retryRadio: 라디오 다시 시도
+    skip: 건너뛰기
+    shuffle: 셔플
+    repeatLabel: '반복: {mode}'
+    repeatNone: 없음
+    repeatAll: 전체
+    repeatOne: 한 곡
+    seek: 탐색
+    upNext: 다음 재생
+    upNextCount: '다음 재생: 노래 없음 | 다음 재생: 노래 1곡 | 다음 재생: 노래 {count}곡'
+    enterFullscreen: 전체화면으로 보기
+    expandPlayer: 플레이어 펼치기
+    collapsePlayer: 플레이어 접기
+    openListeningView: 감상 화면 열기
+    backToBrowsing: 둘러보기로 돌아가기
+    closePlayer: 플레이어 닫기
+    onAirRadio: 온에어 / 아티스트 라디오
+    nowPlayingEyebrow: 지금 재생 중
+    clearQueue: 지우기
+    removeFromQueue: 대기열에서 {name} 제거
+    emptyQueue: 여긴 조금 조용하네요.
+    emptyQueueHint: 아무 컬렉션에서나 노래를 추가해보세요.
+  library:
+    bannerTitle: 좋아하는 것들을 모아두세요
+    bannerDescription: 출퇴근용 믹스를 만들거나, 한 아티스트의 노래를 모으거나, 라디오를 저장해보세요.
+    bannerAction: 로그인하고 모으기 시작
+    artworkTitle: 내 컬렉션
+    playlistName: 재생목록 이름
+    description: 설명
+    create: 만들기
+    creating: 만드는 중…
+    cancel: 취소
+    newPlaylist: 새 재생목록
+    playlistCreated: 재생목록을 만들었습니다
+    createFailed: 재생목록이 만들어졌는지 확인하지 못했습니다. 보관함을 확인한 뒤 다시 시도하세요.
+    yourPlaylists: 내 재생목록
+    playlistCount: 컬렉션에 Musicdex 재생목록이 {count}개 있습니다.
+    blankPage: 지금은 텅 비어 있네요. 하나 만들어보세요!
+    loadMineFailed: 내 재생목록을 불러올 수 없습니다.
+    loadingStarred: 별표 표시한 항목 불러오는 중…
+    loadStarredFailed: 별표 표시한 항목을 불러올 수 없습니다.
+    noPlaylists: 아직 만든 재생목록이 없습니다.
+    savedPlaylists: 저장한 재생목록 및 라디오
+    noStarred: 재생목록이나 라디오에 별표를 표시하면 여기에서 찾을 수 있습니다.
+  radio:
+    documentTitle: 음악 라디오
+    couldNotLoad: 라디오를 불러올 수 없습니다
+    startRadio: 라디오 시작
+    moreSongs: 듣는 동안 노래가 더 추가됩니다
+    songCount: 노래 {count}곡으로 시작합니다
+  playlist:
+    documentTitle: 음악 재생목록
+    couldNotLoad: 재생목록을 불러올 수 없습니다
+    unavailableOrPrivate: 사용할 수 없거나 비공개일 수 있습니다.
+    playCollection: 컬렉션 재생
+    saveToLibrary: 보관함에 저장
+    saved: 저장됨
+    edit: 재생목록 편집
+    deleteTitle: 재생목록을 삭제할까요?
+    deleteDescription: '{title}이(가) 영구적으로 삭제됩니다.'
+    deleteConfirm: 재생목록 삭제
+    deleting: 삭제하는 중...
+    deleted: 재생목록을 삭제했습니다
+    deleteFailed: 재생목록을 삭제할 수 없습니다
+    starFailed: 별표를 변경할 수 없습니다
+    starStatusFailed: 별표 상태를 불러올 수 없습니다.
+    refreshFailed: 이 재생목록을 새로고침할 수 없어 이전에 불러온 데이터를 표시합니다.
+    noSongs: 아직 노래가 없습니다.
+    publicPlaylist: 공개 재생목록
+    onlyYou: 나만 보기
+    durationHours: '{hours}시간'
+    durationMinutes: '{minutes}분'
+    songs: 노래
+    noSongsEditor: 이 재생목록에는 아직 노래가 없습니다. 노래 목록에서 추가하세요.
+    moveUp: '{name} 위로 이동'
+    moveDown: '{name} 아래로 이동'
+    removeSong: '{name} 제거'
+    playlistSaved: 재생목록을 저장했습니다
+    saveFailed: 재생목록을 저장할 수 없습니다. 초안은 보관되어 있습니다.
+    sessionChanged: 로그인 상태가 바뀌었습니다. 초안은 보관되어 있습니다.
+    changedSinceEdit: 편집을 시작한 뒤 이 재생목록이 변경되었습니다. 초안은 보관되어 있습니다. 최신 버전을 보려면 취소하고 다시 여세요.
+    notOwner: 더 이상 이 재생목록의 소유자가 아닙니다. 초안은 보관되어 있습니다.
+    saveUnconfirmed: 저장 요청을 보냈지만 확인하지 못했습니다. 초안은 보관되어 있습니다. 다시 시도하기 전에 재생목록을 확인하세요.
+    serverMismatch: 서버가 다른 재생목록 내용을 보냈습니다. 초안은 보관되어 있습니다. 재생목록을 새로고침해 확인하세요.
+  home:
+    popularSongs: 인기곡
+    popularSongsDescription: Musicdex 청취자들이 많이 듣는 노래입니다.
+    trendingSongs: '{org} 인기 급상승 노래'
+    noTrendingSongs: 인기 급상승 노래가 없습니다.
+    loadMoreFavorites: 즐겨찾기 채널 더 불러오기
+    loadingFavoriteMusic: 즐겨찾기 채널의 음악 불러오는 중…
+    loadingFavorites: 즐겨찾기 채널 불러오는 중…
+    favoritesEmptyMusic: 채널을 즐겨찾기에 추가하면 여기에 음악이 표시됩니다.
+    favoritesEmptyRadios: 채널을 즐겨찾기에 추가하면 여기에 라디오가 표시됩니다.
+    signInTitle: 편하게 즐기세요.
+    signInDescription: Holodex 계정으로 로그인하면 즐겨찾기한 채널을 감상실로 데려올 수 있습니다.
+    signInAction: Holodex에 로그인
+    signIn: 로그인
+    signInToSeeLiked: 로그인하고 좋아요 표시한 노래 보기
+    favoritesArtworkTitle: 내 즐겨찾기
+    loadingLikedSongs: 좋아요 표시한 노래 불러오는 중…
+    noLikedSongs: 아직 좋아요 표시한 노래가 없습니다.
+    noLikedSongsTitle: 아직 좋아요 표시한 노래가 없습니다
+    likedDocumentTitle: 좋아요 표시한 노래
+    playSongsOnPage: 이 페이지의 노래 재생
+    addPageToQueue: 이 페이지를 대기열에 추가
+    loadingSavedRadios: 저장한 라디오 불러오는 중…
+    savedRadios: 저장한 라디오
+    noSavedRadios: 아직 저장한 라디오가 없습니다.
+    loadingRadios: 라디오 불러오는 중
+    loadingFavoriteChannels: 즐겨찾기 채널 불러오는 중
+    noRadiosForOrg: '{org} 라디오를 찾을 수 없습니다'
+    noRadiosForFavorites: 즐겨찾기 채널의 라디오를 찾을 수 없습니다
+    tuneIn: 듣기
+    communityPlaylists: 커뮤니티 재생목록
+    playlists: 재생목록
+    browseDocumentTitle: '{org} {title}'
+    loadingPlaylists: 재생목록 불러오는 중
+    noPlaylistsForOrg: '{org} 재생목록을 찾을 수 없습니다'
 channelRequest:
   RequestType: '요청 유형:'
   Types:
-    AddVtuber: Holodex에서 채널과 키리누키를 추적하기 위해서 버튜버를 추가 ▶️ 해주세요.
+    AddVtuber: 버튜버 추가
     AddClipper: Holodex에 키리누키/자막 채널을 추가해주세요
     ModifyExistingInfo: 현재 있는 채널의 정보를 수정하고 싶어요
     DeleteChannel: 내 채널 삭제
+  typeHints:
+    AddVtuber: 방송과 관련 키리누키를 추적합니다.
+    AddClipper: 버튜버 방송을 키리누키하거나 번역하는 채널을 등록합니다.
+    ModifyExistingInfo: 등록된 채널의 이름, 그룹, 언어, 링크를 바로잡습니다.
+    DeleteChannel: 자신의 채널을 Holodex에서 내리고 싶은 채널 소유자용입니다.
+  ChannelLabel: YouTube 채널
+  ChannelPlaceholder: youtube.com/@handle 또는 채널 이름
+  ChannelHint: 채널의 YouTube 링크를 붙여넣으세요. 이미 있는지 모르겠다면 이름을 입력해 먼저 확인하세요.
+  ChannelPickPlaceholder: 이름으로 검색하거나 링크 붙여넣기
+  ChannelPickHint: 이름으로 채널을 찾거나 YouTube 링크를 붙여넣으세요.
+  finder:
+    clear: 지우기
+    checking: 확인 중...
+    searching: 검색 중...
+    matchesHeading: 이미 Holodex에 있나요?
+    pickHeading: 채널 선택
+    noMatches: Holodex에 “{query}”와(과) 일치하는 항목이 없습니다.
+    pasteLink: 목록에 없나요? 채널의 YouTube 링크를 붙여넣어 신청하세요.
+    listed: 이미 Holodex에 있음
+    listedHint: 신청할 필요가 없습니다. 채널 정보가 잘못되었다면 대신 수정을 요청하세요.
+    openChannel: 채널 열기
+    fixInstead: 대신 정보 수정하기
+    change: 변경
+    notListed: 아직 Holodex에 없으므로 신청할 수 있습니다.
+    notListedUpdate: 이 채널은 Holodex에 없습니다
+    notListedRemove: 이 채널은 Holodex에 없습니다
+    addVtuberInstead: 버튜버로 신청
+    addClipperInstead: 키리누키 채널로 신청
+    lookupFailed: 조회에 실패했습니다. Holodex가 다운된 걸까요?
+    videoLink: 동영상 링크입니다. 채널 링크만 입력해주세요.
+    vanityLink: /c/ 또는 /user/ 링크는 확인할 수 없습니다. 대신 채널의 @handle 링크나 /channel/UC… 링크를 사용하세요.
   DirectContactDisclaimer: >-
     Discord 아이디, 이메일, Twitter 아이디를 자유롭게 남겨주세요. 연락이 필요한 경우 (이 정보는 비공개로 유지됨) 피드백을 제공할 수 있습니다. Holodex 관리자들만 이 정보를 볼 수 있습니다.
   DirectContactLabel: 연락 수단 (선택)
+  DirectContactRequiredLabel: 어떻게 연락드리면 될까요?
   TwitterHandle: 이 채널의 트위터 아이디 (선택)
   VtuberGroupLabel: 버튜버 소속 (선택)
   VtuberGroupHint: 이 버튜버는 어떤 곳에 소속되어 있나요?
@@ -653,11 +1941,157 @@ channelRequest:
   EnglishNameLabel: 영문 채널명
   Comments: 설명
   CommentsHint: 저희에게 추가적으로 말하고 싶은 점이 있다면 알려주세요.
-  VtuberRequirementText: >-
-    소속이 없는 경우 최소 1.5만명의 구독자가 필요합니다. 이미 존재하는 소속의 버튜버는 수락됩니다. <br /><br />새 소속은 평균 구독자 수에 따라서 생성됩니다.
-  ClipperRequirementText: >-
-    키리누키의 경우 최소 2개월 이상이면서 정기적으로 올리거나, 한 달에 20개 이상의 클립을 게시해야 합니다. 짧은 클립을 매일 도배하거나, 1분 미만의 짧은 클립만 올리거나, 악의적인 썸네일을 사용하는 경우 채널 검토 시에 영향을 미칠 수 있습니다. 콘텐츠 품질도 평가될 수 있습니다. <br /><br />키리누키는 채널 링크, @YouTube 채널 멘션 및 원본 영상 링크를 통해 출처를 표시해야 합니다. 과잉 출처 (예: 모든 Nijisanji 멤버 링크 넣기) Holodex 편집자에게 작업이 생성되고, 출처가 없으면 (링크 없음) 클립이 숨겨집니다. <br /><br /> Holodex에는 과잉 출처를 감지하여 자동으로 수정하는 알고리즘이 포함되어 있지만, 항상 완벽하게 작동하는 것은 아닙니다. 너무 자주 과잉 출처를 다는 키리누키의 경우 혼란을 방지하기 위해서 플랫폼에서 제거될 수 있습니다.
+  UpdateCommentsHint: 무엇이 잘못되었고 어떻게 되어야 하는지 설명해주세요.
+  VtuberRequirementText: 개인세 버튜버는 구독자가 최소 15,000명 이상이어야 합니다. Holodex에 이미 등록된 소속의 버튜버는 모두 받습니다.<br /><br />새 소속은 구성원의 평균 구독자 수를 기준으로 추가됩니다.<br /><br />Twitch 스트리머는 공식 YouTube 채널이 있어야 등록할 수 있습니다.<br /><br /><strong>“전생”이나 다른 신원을 언급하는 신청은 거절됩니다.</strong>
+  ClipperRequirementText: "채널은 만들어진 지 2개월 이상이고 어느 정도 꾸준히 업로드해야 합니다. 새 채널이라면 한 달에 키리누키를 10개 넘게 올렸어야 합니다. 매일 짧은 키리누키를 쏟아내거나, 1분 미만의 키리누키만 올리거나, 보기 좋지 않은 섬네일을 쓰면 모두 감점 요인이 됩니다.<br /><br />키리누키에는 채널 링크, @멘션, 동영상 링크로 출처를 밝혀야 합니다. 과도한 출처 표기(예: 니지산지 전원 링크)는 Holodex 편집자의 일을 늘리고, 부족한 표기(링크 없음)는 키리누키가 숨겨지게 합니다.<br /><br />Holodex가 과도한 표기를 자동으로 수정하지만 완벽하지는 않으므로, 과도하게 표기하는 채널은 혼란을 줄이기 위해 제거될 수 있습니다.<br /><br /> <b style='text-decoration: underline;'>AI 관련</b>: <i>Holodex는 키리누키에 AI 번역을 쓰는 것을 명시적으로 금지하지 않습니다</i>. 다만 특히 기계 번역으로 <b>영향이 큰 오역</b>을 낸 채널은 단 한 번만으로도 목록에서 제외합니다. 누가 봐도 AI로 생성한 섬네일을 쓰는 채널은 받지 않습니다."
   DeletionRequirementText: >-
     채널 소유자 측에서만 삭제를 요청할 수 있습니다. 이를 확인할 수 있도록 연락처 정보를 제공해 주세요.
+  errors:
+    channelMissing: 채널의 YouTube 링크를 붙여넣으세요.
+    channelPick: Holodex에 있는 채널을 선택하세요.
+    langMissing: 이 채널에서 주로 사용하는 언어를 선택하세요.
+    twitterInvalid: '@handle 또는 x.com 링크를 입력하세요.'
+    contactMissing: 채널 소유자인지 확인할 수 있도록 연락처를 남겨주세요.
+    nothingToChange: 무엇을 바꿔야 하는지 알려주세요.
+    commentsLong: '{max}자 이내로 작성하세요.'
+    duplicate: 최근 며칠 사이에 이미 신청되어 관리자의 검토를 기다리고 있는 채널입니다. 다시 보내실 필요가 없습니다.
+    failed: 신청을 보내지 못했습니다. 연결을 확인하고 다시 시도하세요.
+  send: 신청 보내기
+  sent:
+    title: 신청을 보냈습니다
+    body: 감사합니다! 모든 신청은 관리자가 직접 검토합니다. 시간이 걸릴 수 있으며 모든 신청이 승인되지는 않습니다.
+    another: 다른 신청 보내기
   PageTitle: Holodex 채널 요청
+  intro: 검토는 수작업으로 이루어집니다. 급하다면 양식을 제출한 뒤 Discord에서 콕 찔러주세요.
   ChannelURLErrorFeedback: 반드시 https://www.youtube.com/channel/UC_____ 또는 https://www.youtube.com/@_____ 형식이여야 함
+tlClient:
+  title: 번역 클라이언트
+  tagline: Holodex 사용자와 YouTube 채팅에 번역을 전달하는 방송 번역 시스템입니다. 서드파티 봇을 통해 Discord에도 번역이 전달됩니다.
+  finding: 방송 찾는 중…
+  errors:
+    sendFailed: 게시하지 못한 줄이 있습니다
+    editFailed: 줄을 편집할 수 없습니다
+    deleteFailed: 줄을 삭제할 수 없습니다
+    editMerged: 편집할 내용이 없습니다. 같은 순간에 다른 번역자가 올린 동일한 줄과 TLdex가 합쳤습니다.
+    deleteMerged: 같은 순간에 다른 번역자가 올린 동일한 줄과 TLdex가 이 줄을 합쳤습니다.
+  setup:
+    streamLabel: 방송
+    streamPlaceholder: YouTube 또는 Twitch 링크, 동영상 ID, 사용자 지정 방 이름
+    choose: 사용
+    language: 번역할 언어
+    start: 번역 시작
+    loginNeeded: 번역을 게시하려면 로그인하세요. 세션은 먼저 설정해둘 수 있습니다.
+    recent: 최근 세션
+    liveNow: 실시간 및 예정
+    filter: 제목 또는 채널로 필터
+    noStreams: 일치하는 실시간 또는 예정 방송이 없습니다.
+    customRoom: Holodex에 등록되지 않은 방송입니다. 번역은 "{0}"라는 이름의 사용자 지정 TLdex 방으로 전송되며, 다른 도구에서도 그 이름으로 찾을 수 있습니다.
+    collabs: 콜라보 방송
+    collabsHint: 모든 줄이 이 방송들의 TLdex 방에도 전송되어 어떤 시점의 시청자든 볼 수 있습니다.
+    suggested: 이 방송의 다른 시점
+    addCollab: 링크나 ID로 다른 방송 추가
+    add: 추가
+    change: 변경
+    remove: 제거
+  layout:
+    resize: 패널 크기 조절
+    player: 방송 플레이어
+    togglePlayer: 플레이어
+    toggleChat: 채팅
+  chat:
+    title: 실시간 채팅
+    noExtension: 채팅 입력은 Holodex+ 확장 프로그램이 담당하지만 찾을 수 없습니다. 채팅에 게시하려면 설치한 뒤 이 페이지를 새로고침하세요.
+  feed:
+    title: 방
+    live: 실시간
+    connecting: 연결 중…
+    roomClosed: 방송 15분 전에 열립니다
+    translators: 다른 번역자 없음 | 다른 번역자 1명 | 다른 번역자 {n}명
+    loadOlder: 이전 줄 불러오기
+    empty: 아직 번역이 없습니다. 보낸 줄이 여기에 표시됩니다.
+    newLines: 새 줄
+    you: 나
+    edited: (편집됨)
+    tooLongForChat: 채팅에는 너무 길어 TLdex에만 전송했습니다
+    sending: 보내는 중
+    failed: 일부에는 게시되지 않음
+    sent: 게시됨
+    edit: 편집
+    delete: 삭제
+    confirmDelete: 삭제할까요?
+  composer:
+    label: 번역
+    placeholder: 번역을 입력하고 Enter
+    placeholderEditing: 줄을 고친 뒤 Enter로 저장
+    send: 보내기
+    save: 저장
+    login: 로그인하고 게시
+    noDestinations: 게시할 곳을 하나 이상 켜세요.
+    editing: '{0}의 내 줄 편집 중'
+    editingHint: Enter로 저장, Esc로 취소합니다. 수정 내용은 TLdex 아카이브에 반영됩니다. 진행 중인 TLdex 세션과 YouTube 채팅은 업데이트되지 않습니다 (죄송합니다!)
+    stamp: 시간이 {0}(으)로 지정됨. 클릭하면 현재 시간을 사용합니다.
+    keyboardAwayPlayer: 키보드가 플레이어에 있습니다.
+    keyboardAwayChat: 키보드가 채팅에 있습니다.
+    keyboardBack: 번역으로 돌아가기
+    tooLong: 채팅 제한 {1}자를 {0}자 초과했습니다. 이 줄은 TLdex에만 전송됩니다.
+    charsLeft: 채팅까지 {0}자 남음
+  speakers:
+    label: 화자
+    none: 화자 없음
+    add: 화자 추가
+    namePlaceholder: 화자 이름
+    edit: 화자 편집
+    fromStream: 참여자 추가
+    fromStreamHint: 이 방송의 채널마다 화자를 하나씩 추가합니다
+    title: 화자
+    hint: 화자마다 접두사와 접미사가 자동으로 붙습니다. Tab과 Shift+Tab으로 화자를 전환합니다. {0}+[1]은 화자 없음, {0}+[2~9]는 빠른 전환
+    name: 이름
+    prefix: 접두사
+    suffix: 접미사
+    moveUp: 위로 이동
+    moveDown: 아래로 이동
+    empty: 아직 화자가 없습니다. 번역할 사람이나 가사용 ♪ 같은 태그를 추가하세요.
+    replace: 참여자 사용
+    full: 화자는 최대 8명
+  destinations:
+    label: 게시 위치
+    room: TLdex 방
+    customRoom: 사용자 지정 TLdex 방
+    youtubeChat: YouTube 채팅
+    twitchChat: Twitch 채팅
+    connecting: 채팅에 연결 중
+    off: 새 줄은 보내지 않음
+    chatTagHint: 채팅 사본은 {0}(으)로 시작합니다
+  header:
+    back: 번역 클라이언트 나가기
+    streams: 방송
+    streamsTitle: 이 세션의 방송
+    main: 메인
+    makeMain: 메인으로 지정
+    newSession: 새 세션
+    custom: 사용자 지정 방
+    live: 실시간
+    upcoming: 예정
+    ended: 종료됨
+    shortcuts: 키보드 단축키
+    settings: 번역 클라이언트 설정
+  shortcuts:
+    send: 줄 보내기
+    nextSpeaker: 다음 화자
+    previousSpeaker: 이전 화자
+    pickSpeaker: 번호로 화자 선택
+    noSpeaker: 화자 없음
+    editLast: 입력란이 비어 있을 때 마지막 줄 편집
+    walkLines: 편집 중 내 줄 사이를 이동
+    cancel: 편집 취소 또는 입력란 비우기
+    anywhere: 페이지 어디서든 입력하면 입력란에 들어갑니다
+  settings:
+    postingAs: 게시 이름
+    chatTag: 채팅 태그
+    chatTagHint: 채팅에 입력되는 줄 앞에 붙어 시청자와 TLdex가 번역임을 알 수 있게 합니다. 비워두면 언어에 맞춰집니다.
+    stampOnType: 첫 키 입력 시점으로 시간 기록
+    stampOnTypeHint: 보관된 자막이 입력을 끝낸 때가 아니라 말한 시점에 맞춰집니다. 1분 넘게 둔 초안은 보낸 시점으로 기록됩니다.
+    tabCycles: Tab으로 화자 전환
+    tabCyclesHint: 끄면 Tab을 컨트롤 간 이동에 사용합니다.
+    fontSize: 방 글자 크기 (px)
+    localTime: 방송 시간 대신 시계 시간 표시

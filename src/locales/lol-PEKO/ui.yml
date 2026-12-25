@@ -1,20 +1,86 @@
+talentHome:
+  overview: Zentai peko
+  startWatching: Miru start
+  liveNow: Raibu now
+  upNext: Next raibu
+  latestUpload: Saishin appurodo
+  recentClip: Saikin no kirinuki
+  recentCollab: Saikin no corabo
+  joinStream: Raibu ni go
+  openStream: Raibu open
+  watchVideo: Video miru
+  noVideos: New warudo peko
+  officialChannel: Ofisharu channeru go
+  noVideosHint: Video nai peko
+  recentUploads: Channeru kara fresh
+  uploadsHint: Saikin no appurodo
+  clipsTitle: Motto shiritai peko
+  clipsHint: Saikin no kirinuki from minna, omae no ranguige de peko.
+  collabsTitle: Together is saikou
+  collabsHint: Kono tarento ga deteru other channeru no video peko.
+  viewAll: Zenbu miru
+  fullProfile: Purofairu zenbu yomu
+  exploreHint: Video, kirinuki, corabo miru peko. Or ofisharu channeru go.
+  musicTitle: Musikku
+  recentMusic: Saikin no video no musikku
+  openMusicdex: Musicdex miru
+  noSchedule: Ima raibu nai, yotei mo nai peko. Ofisharu channeru de chekku shite.
+  directoryTitle: Next no oshi sagasu peko.
+  directoryHint: Every channeru has own warudo peko. Raibu, kirinuki, musikku, come in come in.
+  visitProfile: Channeru miru
+channelPages:
+  other: Ader
+  independent: Kojinzei
+  inactive: Mou inai
+  noChannels: Channeru nai peko
+  noDescription: Kono channeru setumei mada nai peko.
+  emptyTab: Other tab try, or motto video roodo peko. Kirinuki wa ranguige and brokku settei mo miru.
+  notFound: Channeru or peeji nai peko
+  navigation: Channeru nabi
+  videoCount: Video
+  clipCount: Kirinuki
+  totalViews: Zenbu no saisei count
 component:
   apiError:
     title: Very very sorry!
+    generic: Roodo dame datta peko. Internetto chekku and try agen.
+    rateLimited: Too many rikuesto peko! Chotto matte, try agen.
+    retry: Try agen
   channelList:
+    signInToFavorite: Rogu inn shite feibaritto
     unfavoriteAllInGroup: Not suki everybody
     favoriteAllInGroup: Everybody suki peko
+    enableGroupDisplay: Hoomu ni kono guruppu show
+    disableGroupDisplay: Hoomu ni kono guruppu no show
   channelInfo:
     stats: Stattz
     videoCount: '{0} Video'
     clipCount: '{n} Kirinuki'
     subscriberCount: '{n} Sabusukuraiba-'
+    subscriberNA: Sabusukuraiba- wakaranai
     totalViews: Saisei count
+    inactiveChannel: Kono channeru mou ugoitenai peko.
   channelSocials:
     addToFavorites: Feibaritto
     removeFromFavorites: No Feibaritto
     unblock: No block this
+    block: Kono channeru Holodex zenbu de brokku
     blocked: brokku ok
+    blockedNotice: Omae brokku this channeru. Video, kirinuki, raibu zenbu kakushita peko.
+    blockedToast: '{0} brokku ok. Video mou mienai peko.'
+    unblockedToast: '{0} no more brokku.'
+    undo: Yappa nashi
+  loadMore: Motto roodo
+  orgSelector:
+    search: Soshiki saach…
+    loading: Soshiki roodo now…
+    manage: Soshiki manegi
+    change: Soshiki change (ima {0})
+    hint: Saidobaa ni itsumo show no soshiki erabu peko
+    show: '{0} saidobaa ni show'
+    moveUp: '{0} ue ni go'
+    moveDown: '{0} shita ni go'
+    noMatch: Sonna soshiki nai peko.
   mainNav:
     home: Ho-mu
     favorites: Feibaritto
@@ -24,24 +90,44 @@ component:
     settings: Settei
     login: Rogu inn
     logout: Rogu auto
+    MugenClips: MugenKirinuki<sup>beta</sup>
     accountSettings: Accounto settei
     music: Musikku
     multiview: MaruchiView
     points: pointo
     playlist: Purei list
+    toggleSidebar: Nabi open close
   videoCard:
+    openOnPlatform: '{platform} de open'
     clips: '{n} Kirinuki'
     watching: '{0} nin miteru'
     liveNow: Raibu Now
     edit: Editto
+    editVideo: Video editto
+    blockChannel: Channeru brokku
+    unblockChannel: Channeru no more brokku
+    copiedToClipboard: Rinku kopii ok peko.
+    copyLink: Holodex rinku kopii
     premiere: Premiar
     googleCalendar: google calendar ni tuika
-    typeScheduledYT: yoyaku raibu
+    totalTLs: Raibu chatto TL zenbu no kazu
+    totalSongs: Jikan tsuki songu zenbu no kazu
+    tlPresence: 30 pun inai ni TL man ita
+    uncertainPlaceholder: Staato jikan wa mada ofisharu janai, kawaru kamo peko.
+    typeScheduledYT: Shitagaki raibu
     typeExternalStream: gaibu raibu
     typeEventPlaceholder: evento
+    openClient: TL kuraianto open
+    openScriptEditor: Sukuriputo editaa open
+    popoutChat: YouTube chatto poppu auto
+    uploadScript: TL sukuriputo appurodo
+    copyFailed: Rinku kopii dame datta peko.
+    moreActions: Motto action
+    viewChannel: Channeru miru
   videoDescription:
     description: setumei
   description:
+    showLess: Chiisaku
     showMore: MOTTO
   watch:
     streamingFor: Raibu for {0}
@@ -51,30 +137,56 @@ component:
       all: ALL
   search:
     searchLabel: Saach
+    searchType: Saach type
+    searchVideos: Video saach
+    placeholder: Video, channeru, topic saach
+    removeFilter: '{0} rimubu'
+    clearAll: Zenbu cliar
+    noMatch: Nai peko
+    typeToSearch: Type shite saach
+    searching: Saach now…
     type:
       channel: channeru
       topic: topic
       org: soshiki
       titledesc: titoru/setumei
       title: taitoru
+      description: setumei
       comments: komments
       videourl: video url
   relatedVideo:
     clipsLabel: kirinuki
+    simulcastsLabel: doji raibu
+    simulcasts:
+      linkToMultiview:
+        tooltip: Doji raibu zenbu MaruchiView de open
+        error:
+          layoutBuildFailure: MaruchiView rinku tsukuru toki eraa deta peko. GitHub or Discord ni bug riport onegai.
+          noDefaultLayout: MaruchiView ni {videoCount} video no reiouto nai peko.
+          noSimulcasts: Kono video ni doji raibu nai peko.
+    refersLabel: kanren
     sourcesLabel: soosu
     songsLabel: song
     recommendationsLabel: rikomendo
+    sameSourceClips: Onaji raibu kara
   paginateLoad:
+    newer: Motto new
     older: more old
   music:
     clearPlaylist: cliar
     trendingForOrg: Torendingu fowa {0}
   channelMusic:
     recentSongsHeader: New Songu
+    weeklyTopPlaysHeader: Konshuu Toppu Purei
     trending: Torendingu
   songList:
     songTitle: Taitoru
+    songCoveredBy: Utatta hito
     songDuration: Dureision
+    sangOnTime: Utatta hi
+  orgMusic:
+    monthlyTopForOrg: '{0} Kongetsu Toppu Purei'
+    weeklyTopForOrg: '{0} Konshuu Toppu Purei'
   installPrompt:
     notNowBtn: NO NOW!!!
     installBtn: Instol
@@ -88,16 +200,40 @@ component:
     readMore: read moar
   reportDialog:
     title: riport
+    collabing: Kono channeru wa {org} menbaa or omae no feibaritto to corabo now kamo peko. Kono kinou wa settei de off dekiru
     comments: What do next?
     success: Send repolt thanks you!!!
+    consider: Firutaa use shite, kono riport yameru no wa dou peko?
+    reasonsLabel: Nani ga dame?
+    submit: Riport send
+    commentsHint: English / 日本語 / 繁體中文 OK
+    commentOptional: Nakutemo ok. Omae no change mo hairu peko.
+    commentMissing: Nani change suru ka modereetaa ni oshiete peko.
+    commentShort: Motto kuwashiku peko. Mijikai riport wa poi suru.
+    commentLong: '{max} moji made peko.'
+    failed: Riport send dame datta. Kaita yatsu wa daijoubu, ato de try agen peko.
+    notFound: Holodex ni kono video mou nai, dakara riport dekinai peko.
+    blockInstead: Kawari ni channeru brokku
+    fixedDirectly: Omae jibun de naoseru peko, sugu hozon. Dekinakatta yatsu dake riport shite.
+    signInToFix: Rogu inn shite jibun de naosu peko.
+    topicCurrent: Ima no topic
+    topicSuggest: Topic teian
+    topicSuggestNone: Rimubu teian
+    topicSuggestedNone: Topic nashi teian now
+    mentionsFlagged: Ader hito ga add shita, dakara rimubu onegai toshite riport ni hairu peko.
+    mentionsMarkRemove: '{name} wa chigau peko'
+    mentionsUnmark: '{name} keep'
+    mentionsUnsuggest: '{name} teian yameru'
+    mentionsSuggestAdd: Inai hito teian
+    dispute: Riport wa abunai or uso content no tame peko. Sutairu or TL ga suki janai dake wa dame. Chiisai koto wa komments de tsutaete. Mou mitakunai nara brokku dekiru peko.
     reasons:
-      - 
-      - 
-      - 
+      - Video no tagu ga chigau
+      - Yabai hodo hikui kuoriti / uso content
+      - Soshiki no nijisousaku gaidorain dame or futekisetsu
       - ader
-      - 
-      - 
-      - 
+      - Video topic chigau
+      - Channeru mension chigau
+      - Kono {0} wa {1} no janai peko
   thirdpartycookie:
     dialogTitle: holodex in youtube chatto
   playlist:
@@ -108,9 +244,17 @@ component:
       reset-unsaved: risett this
       delete-playlist: pleylisto sakuzyo
       clear-playlist: Pleylisto clear
+    save-error-not-logged-in: Pleylisto hozon wa rogu inn hitsuyou peko
   placeholderVideo:
+    discordCredit: 'Evento deeta wa {0} kara: {1}'
+    datasourceCredit: Evento deeta wa {0} kara totta.
+    botCredit: Evento deeta wa {0} kara, tsukutta hito {1}.
     streamPageBtn: Stream Pej
+    eventPageBtn: Evento Peeji
+    scheduledEvent: Yotei
+    editorCredit: Holodex editaa {0} ga tsukutta evento.
     creditTitleText: 'CREJITTZ:'
+    enlargeImage: Gazou big
 views:
   channel:
     video: video
@@ -122,6 +266,7 @@ views:
     sortOptions:
       subscribers: Doroku
       group: guruppu
+      recentUpload: Saikin no Appurodo
       videoCount: video caunt
       clipCount: kirinuki caunt
       org: soshiki
@@ -133,61 +278,264 @@ views:
     favoritesAreEmpty: NO FEIBARITTU!
     blockedAreEmpty: No brokku.
   home:
+    collateCollabs: Corabo matomeru
+    collateCollabsHint: Corabo ppoi raibu matomete sukkiri peko
+    collabPerspectives: '{n} shiten'
+    collabViewers: Zenbu no raibu de {0}
+    previewPerspective: '{0} shiten chotto miru'
+    watchPerspective: '{0} shiten de miru'
+    upcomingStreams: Mousugu peko
     liveOrUpcomingHeading: Live / Future
     recentVideosHeading: saikin no video
+    noStreams: Ima raibu nai, yotei mo nai peko
+    noVideos: Video nai peko
+    filters: Firutaa
+    sortStartTime: Staato jikan
+    sortViewers: Hito ooi jun
+    uploadedBefore: Kono hi yori mae
+    viewGrid: Guriddo
+    viewList: Risuto
+    viewCompact: Chiisai risuto
     recentVideoToggles:
       all: all
       official: Arcaib
       subber: kirinuki
   library:
+    savedVideosTitle: Hozon Video
+    createYtPlaylistButton: YT pleylisto tsukuru ({0})
+    deleteFromLibraryButton: Deret ({0})
     deleteConfirmation: Delete {0} video is ok?
     deleteConfirmationOK: Yes delete
     deleteConfirmationCancel: No no no
     selectionReset: risett
     selectionSelectAll: all select
     emptyLibrary: VIDEO NO!
+    exportSelected: Eranda yatsu eksport ({0})
     exportYtPlaylist: Youtube playlist
     exportCsv: csv
     selectionSelect50: 50 select
+    sort:
+      dateaddedEarliestFirst: Raiburari add hi, furui jun
+      dateaddedLatestFirst: Raiburari add hi, new jun
+      dateuploadedLatestFirst: Appurodo hi, new jun
+      dateuploadedEarliestFirst: Appurodo hi, furui jun
+  notReady:
+    title: Kono peeji tsukurinaoshi now peko
+    description: New Holodex ni mada nai peko. Ima no saito de tsukaeru yo.
+    openLegacy: holodex.net de open
   notFound:
+    title: Nai peko
     back: home go
   search:
     sort:
       newest: motto new
+      oldest: motto old
+      longest: motto nagai
+      shortest: Motto mijikai
+      relevance: Kanren
+      views: Motto mirareta
     type:
       all: all
       official: Oficial
+      clip: Kirinuki
+    unsupportedQuery: Ima kirinuki wa <kbd>Topic</kbd> and <kbd>Soshiki</kbd> de saach dekinai peko. <b>Kirinuki</b> wa denai yo.
+    sortByLabel: Narabi
+    typeDropdownLabel: Type
+    searchIn: Doko saach
+    inTitles: Taitoru and channeru
+    inComments: Taimusutanpu komments
+    dateRange: Hizuke
+    dateFrom: Kara
+    dateTo: Made
+    songs: Songu
+    songsAny: Nandemo
+    songsNone: Songu nashi
+    songsOne: Songu hitotsu
+    songsMany: Songu ippai
+    clipLanguages: Kirinuki ranguige
+    clipLanguagesDefault: Settei no kirinuki ranguige use now peko.
+    resultCount: '{0} ken'
+    promptTitle: Holodex saach
+    promptDescription: Saachbaa ni type, or ue no firutaa use peko.
+    noResults: Nai peko
+    noResultsHint: Other kotoba try or firutaa herasu peko.
+    clearFilters: Firutaa cliar
   settings:
     title: Settei
     darkModeLabel: Yami modo
     darkModeMsg: Raito mode or Yami modo
+    redirectModeLabel: Yuchubu de open
+    redirectModeMsg: Samune kurikku de Yuchubu, taitoru kurikku de Holodex open peko
     useEnglishNameLabel: Engish nemu use
     useEnglishNameMsg: VTuber chaneru use Engish nemu
     hideVideoThumbnailsLabel: Samune no show
     hideVideoThumbnailsMsg: >-
       Video samune no show, so smartphone load time short, no long scroll
+    pushNotificationLabel: Pusshu tsuuchi (Mousugu peko)
+    pushNotificationMsg: Feibaritto channeru no pusshu tsuuchi on
     autoplayVideoLabel: Video play auto
+    autoplayVideoMsg: Video oto de purei suru
+    scrollModeLabel: Sukurooru modo
+    scrollModeMsg: Sukurooru/tappu de peeji mekuru
+    resetAllSettings: Settei/deeta zenbu risett
+    resetAllSettingsWarning: Deeta zenbu kieru peko. Ii no?
+    clipLanguageSelection: 'Kirinuki miru ranguige:'
+    tlLanguageSelection: Raibu chatto TL miru ranguige
+    defaultPage: Saisho no peeji
+    defaultPageMsg: holodex.net kita toki or hidari ue no rogo kurikku de deru peeji peko.
+    videoFeedSettings: Video fiido settei
+    siteNavigationSettings: Saito/Nabi
+    musicSidebarMode: Musicdex wa menyuu / risuto de saidobaa ni show
+    musicSidebarModeDescription: Musicdex rinku, hitotsu no menyuu ni matomeru or betsubetsu, erabu peko.
+    musicSidebarMenu: Menyuu
+    musicSidebarList: Risuto
+    musicSidebarCollapsed: Omae saikin Musicdex amari open shinai, dakara rinku hitotsu no menyuu ni matometa peko. Settei de change ok.
     languageSettings: Ranguige
+    headerSize: Heddaa saizu
+    headerSizeDescription: Sumaho wa itsumo chiisai heddaa peko.
+    headerSizeTall: Takai
+    headerSizeSmall: Chiisai
+    gridSizeLabel: Samune/Guriddo saizu
+    gridSizeMsg: Hoomu/Feibaritto no video guriddo saizu change
     gridSize:
       - Big
       - Not big, not small
       - Small
     hideCollabStreamsLabel: Corabo stream no show
+    hideCollabStreamsMsg: Feibaritto kara corabo raibu kakusu
+    hidePlaceholderStreams: Yotei waku raibu no show
+    hideMissingStreams: Kieta raibu no show
     ignoredTopicsLabel: No see
+    ignoredTopicsMsg: Kono topic no video wa Hoomu and Feibaritto de kakusu
     theme: Tema
+    moreSettings: Motto settei
+    interfaceLanguage: Gamen no ranguige
+    timestampTooltips: Jikan no hinto
+    timestampTimeZonesLabel: Show suru taimuzoon
+    timestampTimeZonesDescription: Video no jikan ni mausu noseru toki deru taimuzoon erabu peko. Nashi nara omae no jikan.
+    timeZoneSearch: Taimuzoon saach…
+    localTimeZone: Omae no jikan ({zone})
+    themeMode: Mitame
+    themeLight: Raito
+    themeDark: Yami
+    themeSystem: Shisutemu
+    primaryColor: Mein karaa change
+    resetColor: Risett
+    computedPalette: Ima no tema karaa
+    colorPicker: '{color} erabu'
+    colorHex: '{color} no hex karaa'
+    colorOpacity: '{color} no suke suke'
+    resetNamedColor: '{color} risett'
+    colorCustom: Jibun de kimeta
+    colorAutomatic: Oto keisan
+    editingPalette: '{mode} no paretto editto now peko. Raito and yami no karaa wa betsubetsu ni hozon.'
+    resetPalette: Paretto risett
+    themeColors: Tema karaa
+    secondaryColor: Sabu karaa
+    secondaryColorMsg: Haikei and moji ni iro tsukeru peko. Sabu akusento ni mo use.
+    secondaryAuto: Oto
+    secondaryTriadA: Toraiado (+120°)
+    secondaryTriadB: Toraiado (−120°)
+    secondaryComplementary: Hantai iro (180°)
+    surfaceTint: Haikei no iro
+    surfaceTintMsg: Sabu karaa no tsuyosa peko. 0% wa tada no guree.
+    contrast: Kontorasuto
+    contrastMsg: 100% de yami modo makkuro, raito modo masshiro peko.
+    shareTheme: Tema shea
+    shareThemeMsg: Tema bakkuappu or other divaisu ni hikkoshi peko. Discord de shea shitara purisett ni naru kamo!
+    copyTheme: Tema kopii
+    themeCopied: Tema kopii ok peko.
+    themeCopyFailed: Tema kopii dame datta.
+    importTheme: Tema inpooto
+    importThemeMsg: Kopii shita tema haru peko. Raito and yami, ryouhou no karaa kawaru.
+    importThemeApply: Kono tema use
+    importThemeInvalid: Kore Holodex tema janai peko.
+    themeImported: Tema inpooto ok.
+    colorGroupsTitle: Muzukashii karaa settei
+    individualColors: Hitotsu zutsu karaa ({count})
+    customCount: '{count} kasutamu'
+    contrastRatio: Kontorasuto {ratio}:1
+    contrastLow: Kontorasuto hikui {ratio}:1
+    colorGroups:
+      surfaces: Haikei
+      text: Moji
+      brand: Mein akusento
+      onPrimary: Mein karaa no ue no moji
+      secondary: Sabu akusento
+      borders: Waku sen
+      status: Joutai karaa
+    colors:
+      complement: Hantai iro
+      background: Peeji haikei
+      card: Kaado haikei
+      popover: Poppu haikei
+      header: Heddaa haikei
+      secondary: Sabu haikei
+      muted: Usui haikei
+      accent: Hobaa haikei
+      foreground: Peeji moji
+      card-foreground: Kaado moji
+      popover-foreground: Poppu moji
+      primary-foreground: Mein karaa no ue no moji
+      secondary-foreground: Sabu moji
+      muted-foreground: Usui moji
+      accent-foreground: Hobaa moji
+      brand: Burando moji and aikon
+      complement-soft: Usui hantai iro
+      border: Waku sen
+      input: Nyuuryoku waku sen
+      ring: Fookasu wakka
+      destructive: Yabai action
+      live: Raibu maaku
+      sidebar: Saidobaa haikei
+      sidebar-foreground: Saidobaa moji
+      sidebar-primary: Saidobaa mein
+      sidebar-primary-foreground: Saidobaa mein no ue no moji
+      sidebar-accent: Saidobaa hobaa haikei
+      sidebar-accent-foreground: Saidobaa hobaa moji
+      sidebar-border: Saidobaa waku sen
+      sidebar-ring: Saidobaa fookasu wakka
+    palettePrimary: Mein
+    paletteComplement: Hantai iro
+    paletteHeader: Heddaa
+    paletteSurface: Hyoumen
+    paletteBase: Beesu
+    scrollModeDescription: Sukurooru shitara video oto roodo peko. Off nara botan de next peeji.
+    hidePlaceholderStreamsMsg: Holodex de purei dekinai gaibu no evento and raibu kakusu peko.
+    hideMissingStreamsMsg: Kesareta or himitsu no raibu kakusu peko.
+    hide247Streams: 24/7 raibu no show
+    hide247StreamsMsg: 24 jikan ijou no raibu kakusu peko.
+    blockedDescription: Brokku channeru no video wa doko ni mo denai peko.
+    unblock: No block
   app:
     update_available: UPDATE OK
     update_btn: Update
     close_btn: Peklose
+    check_about_page: New change wa About peeji de miru peko
+    nowSupportsMultiOrg: 'Hinto peko: koko de soshiki change dekiru!'
+    loginCallToAction: Rogu inn shite jibun no feibaritto kimeru
+  about:
+    add_my_channel: Channeru rikuesto
   watch:
+    loading: Video roodo now…
+    theaterMode: Eigakan modo (alt + t)
+    mentionIconLabel: MENSION
     chat:
       loading: CHATTO ROODO NOW...
       hideTLBtn: NO TL
       showTLBtn: TL OK
       TLSettingsTitle: TL settei
+      showSubtitle: Jimaku show
+      expandTL: TLdex big
+      tlStart: Messeeji no staato
+      StickBottomSettingLabel: Shita ni kuttsuku
+      StickBottomSettingsDesc: TL bokkusu wa Yuchubu chatto no shita
       showVerifiedMessages: nice peopl show ok
       showModeratorMessages: supana show ok
+      showVtuberMessages: Vtuber messeeji show
+      showLocalTime: Omae no jikan show
       tlFontSize: Font size
+      tlWindowSize: TL bokkusu saizu (%), 0% wa oto
       retryBtn: Try agen
       status:
         reconnecting: Conectting agen...
@@ -196,40 +544,229 @@ views:
           Strim still not start. Can comment 15 miniut befor stream start
         connectedToChat: Is conect
         disconnectedToChat: connect down
+      archiveNeedExtension: Arcaib chatto wa {0} kakuchou nai to ugokanai peko
+      hideSpoiler: Netabare no show
+    removeFromPlaylist: Video ima no pleylisto kara rimubu
+    saveToPlaylist: Video ima no pleylisto ni hozon
     likeOnYoutube: Like bideo oan Yuchubu
     uploadPanel:
+      title: Sukuriputo appurodo
+      usernameText: TL wa kono name de appurodo peko
+      usernameChange: Change
+      tlLang: TL ranguige
       headerStart: Staato
+      headerEnd: Owari
+      headerText: Moji
       cancelBtn: No no no
+      okBtn: Ogey
+      notifTextErr: FAIRU YOMENAI PEKO (KOWARETERU?)
+      notifTextParsing: Fairu yomu now...
+      notifTextErrExt: Nazo no fairu kakuchoushi peko.
   favorites:
+    promptForAction: Suki na vtuber risuto tsukutte, saishin kirinuki and raibu kono peeji de miru peko.
     manageFavorites: feibaritt manegi
     close: Peklose
     showall: all show
   editor:
+    needlogin: Holodex no video and songu deeta editto wa rogu inn hitsuyou peko.
     changeTopic:
       title: topikku change
+      info: Topic wa dare demo add dekiru, demo rimubu and change wa editaa and admin dake peko.
       button: Se-bu (5-bun matte)
     channelMentions:
       title: channel mension
+    sources:
+      title: Soosu/Kirinuki (tsukuru now)
   login:
     apikeyNew: NEW API GIVE ME!!!!!!!
+    failed: Rogu inn fail. Try agen peko.
+    ownedYtChannel: Omae no Yuchubu channeru
+    futureYtcOwnerMessage: Itsuka channeru oonaa ni motto saabisu, jibun no video deeta editto toka, yotei peko.
     linkAcc: anoder accaunt link
+    apikeyResetConfirm1: API kii risett hontou ni ii peko?
+    apikeyResetConfirm2: Old API kii wa 0-24 jikan de shinu. Hontou ni risett?
     apikeyResetNvm: Something happund?
     with:
       - Googooru de login peko
       - Disucodo de login peko
       - Twitter de login peko
+    username: Yuuzaa nemu
     usernameBtn:
-      - 
+      - Change
       - "Yes"
-      - 
+      - Hozon
   multiview:
+    confirmOverwrite: Ima no reiouto uwagaki?
     confirmOverwriteYes: "Yes"
     permalink: paamarink
     presets: purisettz
     addframe: waku add
     muteAll: Urusai ne
     unmuteAll: No Urusai
+    muteOthers: Oto fookasu
+    muteOthersDetail: Oto ga deru raibu wa hitotsu dake peko. Other wo un-myuuto shitara oto socchi ni iku.
+    audioFocus:
+      unmuting: '{0} no oto on now…'
+      hearing: Ima {0} kiiteru
+      paused: Oto wa {0}, demo tomatteru peko
+      silenced: Myuuto chuu
+      soundOff: Oto off
+      soundOn: Oto on
+      volume: '{0}: {1}%'
+    director:
+      mode: Kantoku modo
+      swap: '{0} big gamen ni'
+      swapMuted: '{0} wa myuuto chuu'
+      noBigScreen: Kono reiouto ni big gamen nai peko. Kantoku modo wa ichiban big video ga big gamen ni naru.
+      layout: Kantoku reiouto
+      equalsHint: Video zenbu onaji saizu peko. Kantoku reiouto wa big gamen hitotsu, nokori wa shita ni narabu.
+      noLayout: Kantoku reiouto wa video futatsu ijou and hitotsu no retsu ni hairu basho ga iru peko.
+    control:
+      close: Peklose
+      cell: Contororu
+      dock: Reiouto ni ireru
+      float: Uindou de ukasu
+    keyboardFocus:
+      tab: Shootokatto yasumi now · Kurikku de modoru
+      advertTitle: Video ga kiiboodo totta peko
+      advertDetail: Ima osu kii wa zenbu ano video ni iku, dakara MaruchiView no shootokatto kikoenai peko. Sono toki kono tab deru. Kurikku shite torikaesu.
+    shortcuts:
+      title: Kiiboodo Shootokatto
+      detail: Kii kurikku shite change peko. Type now, suraidaa, menyuu no toki wa ugokanai.
+      hint: <b>?</b> oshite shootokatto chekku and change peko
+      groupPlayback: Saisei
+      groupAudio: Oto
+      groupLayout: Reiouto
+      groupEditing: Reiouto editto now
+      playPause: Zenbu purei or poozu
+      seekBack: 10 byou modoru
+      seekForward: 10 byou susumu
+      mute: Zenbu myuuto, or oto modosu
+      hearPrevious: Oto mae no raibu ni
+      hearNext: Oto next raibu ni
+      volumeUp: Oto big
+      volumeDown: Oto small
+      toolbar: Tsuurubaa show or kakusu
+      help: Kono risuto show
+      screenNext: Big gamen next raibu
+      screenPrevious: Big gamen mae no raibu
+      swapPosition: Video {0} big gamen ni
+      swapRow: Bangou no video big gamen ni
+      syncBar: Shinkubaa show or kakusu
+      syncPlayPause: Taimurain purei or poozu
+      syncBack: Taimurain 10 byou modoru
+      syncForward: Taimurain 10 byou susumu
+      syncSlower: Osoku
+      syncFaster: Hayaku
+      displaced: Sono kii wa "{0}" no datta, ima kii nashi ni natta peko.
+      reserved: Sono kii wa peeji ni hitsuyou peko, other kii erabu.
+      characterKeys: Kii hitotsu no shootokatto
+      characterKeysDetail: Moji, bangou, kigou dake no yatsu peko. Sukuriin riidaa or koe contororu to kenka suru nara off. Ctrl, Alt, Command no yatsu wa mada ugoku.
+      resetAll: Zenbu risett
+      reset: '{0} risett'
+      change: '{0} no kii change, ima {1}'
+      none: Nashi
+      pressKey: Kii osu peko…
+      editMove: Eranda waku ugokasu
+      editResize: Eranda waku no saizu change
+      editDelete: Eranda waku deret
+      editLeave: Doraggu yameru, or Reiouto Editto owari
+    autoLayoutTip: Channeru kurikku shite oto reiouto de miru staato
+    createLayoutTip: Waku add or purisett use shite jibun no reiouto tsukuru peko
+    openToolbarTip: Tsuurubaa open shite MaruchiView staato
+    archiveSync: Arcaib Shinku
+    chat: Chatto
+    tl: TL
+    tlEmpty: TL mada nai peko.
+    addVideo: Video add
+    refresh: Rifuresshu
+    noRoom: Waku no basho mou nai peko. Saki ni saizu change or hitotsu rimubu.
+    noVideos: Ima nani mo nai peko.
+    playerLoadFailed: Pureiyaa roodo dame datta.
+    noVodChat: Twitch wa mae no raibu no chatto nai peko.
+    archiveBefore: Kono hi yori mae no video show
+    fillEmptyCells: Kara no waku ima no video de umeru
+    clearAll: Waku zenbu cliar
+    collapseToolbar: Tsuurubaa no show
+    expandToolbar: Tsuurubaa show
+    tips:
+      siteMenu: Holodex ni kaeru
+      siteMenuDetail: MaruchiView owari
+      videoSource: Kuikku no soshiki change
+      videoSourceDetail: Kuikku ni other soshiki or feibaritto channeru show peko. URL de video add mo dekiru.
+      refresh: Kurikku shite new raibu chekku
+      addVideo: Raibu sagasu or rinku haru, gamen ni jibun no basho dekiru peko.
+      edit: Video doraggu, saizu change, doraggu de new waku. Suki na gamen ni naru made peko.
+      presets: Dekita reiouto erabu or oto reiouto settei peko.
+      addCell: Kara no waku add. Video or chatto ireru peko.
+      director: Ichiban big video ga mein gamen ni naru. Kurikku or bangou kii de irekae peko.
+      mediaControls: Video zenbu no purei, poozu, oto wa koko peko.
+      archiveSync: Mae no raibu hitotsu no taimurain ni narabete raibu mitai ni shinku peko. Zure wa komakaku naoseru.
+      save: Kono reiouto ni name tsukete hozon, Purisettz de mata erabu peko.
+      clear: Gamen zenbu kara ni suru peko. Modoranai yo!
+      clearEditing: Gamen zenbu kara ni suru peko. Yappa nashi de modoru.
+      fullScreen: Burauza no furu gamen de MaruchiView big ni suru peko.
+      exitFullScreen: Futsuu no uindou ni modoru.
+      shortcuts: MaruchiView no kii risuto. Change dekiru peko.
+      permalink: Kono reiouto sono mama no rinku, video mo hairu. Shea or ato de miru peko.
+      moreActions: Gamen chiisai kara tsuuru chotto kakushita peko
+      collapseToolbar: Kono kuikku baa tatamu. Kado no chiisai yajirushi de modoru peko.
+      expandToolbar: Tsuurubaa modosu.
+      undo: Saigo no reiouto change modosu.
+      redo: Modoshita change mata yaru.
+      discard: Editto staato no toki ni modosu.
+      done: Editto owari, change hozon.
+    editHint: <b>Reiouto Editto</b> de waku doraggu shite ugokasu or irekae, hashi de saizu change, new waku mo kakeru peko
+    play: Purei
+    pause: Poozu
+    mute: Myuuto
+    unmute: Oto on
+    fastForward: Nibai soku
+    volume: Boryuumu
+    volumeAll: Raibu zenbu no boryuumu
+    playAll: Zenbu purei
+    pauseAll: Zenbu poozu
+    reloadAll: Zenbu riroodo
+    syncAll: Raibu ni oitsuku
+    tlMembersOnly: Kono video menbaa dake peko. TLdex and TL miru tame ni video purei shite.
+    tlUnexpectedError: Nazo no eraa deta peko.
+    tlBlockedCount: '{0} messeeji brokku chuu'
+    tlLoadAll: Zenbu roodo
+    tlBlock: Channeru brokku
+    tlUnblock: No block
+    tlEditBlocked: Brokku risuto editto
+    tlNothingBlocked: Dare mo brokku shitenai peko.
+    tlBack: Modoru
+    edit:
+      enter: Reiouto Editto
+      hint: Doraggu de ugokasu • Waku ni dorroppu de irekae • Hashi doraggu de saizu change, tonari osu • Kara no basho doraggu de new waku
+      cellLabel: Waku, {0} kakeru {1}. Yajirushi de ugoku, Shift and yajirushi de saizu, Delete de rimubu.
+      undo: Yappa nashi
+      redo: Mou ikkai
+      discard: Change poi
+      bind: Video ni doraggu shite kono chatto tsunagu
+      replace: Other video erabu
+      reload: Riroodo
+      clear: Kono waku kara ni suru
+      delete: Kono waku deret
+    chatTarget:
+      change: Kono chatto dono video no?
+      onGrid: Kono reiouto no video
+      offGrid: Mietenai
+      offGridHint: '{0} wa kono reiouto ni inai peko'
+      none: Video nashi
+      auto: Oto
+      autoHint: Chatto mada nai video ni tsuite iku
+      other: Other raibu…
+      otherHint: Kono reiouto ni nai raibu no chatto
+      previous: Mae no video
+      next: Next video
+      waiting: Video add shitara koko ni chatto deru peko. Ue no menyuu de raibu erabu mo ok.
+      pickTitle: Kono chatto no raibu erabu
     preset:
+      none: Nashi
+      noCustom: Hozon shita reiouto koko ni deru peko.
+      shareOnDiscord: Kakkoii reiouto aru? Shea botan use shite <a href="https://discord.gg/jctkgHBt4b">Discord saabaa</a> de oshiete peko!
       custom: my laiauto
       remove: Deret
       desktop: Pasokon
@@ -238,53 +775,1261 @@ views:
     presetEditor:
       title: Leiauto hozon
       name: Nemu
+      autoLayout: Oto modo de kono reiouto use
     video:
       selectLive: See raibu
+      addCustomVideo: Kasutamu video add
+    fullScreen: Furu gamen
+    exitFullScreen: Furu gamen owari
+    mediaControls: Media Contororu
+    mediaControlsEmpty: Purei now no video koko ni deru peko
     editAutoLayout: Oto reiouto ejito
     changeLayout: Reiouto change
     done: Ogey
     hints: Hint peko
-    mediaControlsHint1: Media Contororu use streaming mute and sync (
+    presetsHint: Reiouto change and oto reiouto settei
+    mediaControlsHint1: <b>Media Contororu</b> de raibu mute and sync peko
+    dragDropHint: Tsuurubaa kara raibu wo waku ni doraggu peko
+    reorderHint: Narabikae menyuu de video/chatto no basho change
+    reorderLayout: Reiouto Narabikae
+    reorderLayoutDetail: Aikon doraggu shite suki na basho ni
+    sync:
+      playbackRate: Saisei supiido
+      shareAtTime: Ima no jikan no rinku kopii
+      offset: Zure
+      seconds: byou
+      nothingToSync: Shinku suru mono nai peko, jikan kasanaru arcaib futatsu open shite
+      syncSettings: Shinku Settei
+      syncSettingsDetail: Video wa raibu staato jikan de shinku, demo toraburu or kesareta bubun de zureru peko. Zure use shite te de awaseru
     mediaControlsHint2: ) peko
+  mugen:
+    welcome: MugenKirinuki e youkoso peko! Kono peeji no minna wa onaji randamu no English Hololive kirinuki miteru. Issho ni mite sekai no Hololive fan to chatto. Saki ni susunde mata minna to awasetai nara peeji rifuresshu.
   playlist:
     playlist-is-modified: NO SAVE
+    item-last-updated: 'Saigo no appudeeto:'
+    login-prompt: Rogu inn shite pleylisto hozon, futatsu ijou mo ok
     new-playlist-btn-label: Motto new pleylisto
     page-heading: 'Omae no pleylisto:'
+    page-instruction: Pleylisto kurikku shite akutibu ni suru peko.
+    change-loss-warning: Hozon shitenai change kieru peko. Ii no?
   extension:
     title: Holodeksu Purasu Eksutenshon
     features: Ficha
+    featureset:
+      one: Watch and MaruchiView de arcaib chatto on
+      two: Holodex kara video ni suki dekiru
+      three: Yuchubu chatto no memori moreru yatsu naosu
+      four: Yuchubu pureiyaa no jikken furagu naosu (raibu ippai dame toka, machi heya samune denai toka) and motto!
+    raycast:
+      features:
+        - Ima no raibu show
+        - Arcaib saach
+        - Kirinuki saach
+        - Channeru saach
   tlClient:
+    menu:
+      title: Menyuu
+      setting: TLDex heya settei
+      loadVideo: Video show
+      unloadVideo: Video no show
+      loadChat: YT chatto add shite TL nagasu
+      unloadChat: YT chatto kara hazusu
+    tlControl:
+      enterBtn: Enter
+      prefix: Mae moji
+      suffix: Ato moji
+      fontColour: Moji karaa
+      outlineColour: Fuchi karaa
+      localPrefix: Chatto no ranguige tagu
+      addProfile: Purofairu add
+      removeProfile: Purofairu rimubu
+      shiftUp: Purofairu ue ni
+      shiftDown: Purofairu shita ni
+      showSetting: Settei
+      hideSetting: No show
+    addProfilePanel:
+      title: New purofairu add
+      inputLabel: Purofairu nemu
+    settingPanel:
+      title: Settei
+      mainStreamLink: Mein raibu rinku
+      collabLink: Corabo rinku
+    removeProfileTitle: Purofairu rimubu ii peko?
+    loadChatPanel:
+      title: Chatto roodo
+      inputLabel: Raibu rinku
+    unloadChatTitle: Chatto ZENBU hazusu?
+    pangram: Hayai chairo no usagi ga namakemono no inu wo jumpu peko
     cancelBtn: No no no
+    okBtn: Ogey
   scriptEditor:
+    menu:
+      save: Hozon
+      continuousEnd: Jikan tsunageru (owari change)
+      clearAll: Sukuriputo deret
+      exportFile: Fairu eksport
+      importFile: Fairu inpooto
+      editorMode: Editaa modo
     table:
       headerStart: Staato
+      headerEnd: Owari
+      headerProfile: Purofairu
+      headerText: Moji
+      setAsStart: Koko staato ni suru
+      shiftCurrentTime: Ima no jikan ni ugokasu
+      deleteEntry: Kore deret
+    loadVideoPanel:
+      title: Video roodo
+      inputLabel: Raibu rinku
+    setStartTitle: Eranda yatsu ga staato, mae no yatsu wa zenbu deret peko.
+    importFile:
+      overwriteBtn: Uwagaki
+    editorModePanel:
+      activateMode: Editaa modo on
+      deactivateMode: Editaa modo off
+      roleWarning: Omae kengen tarinai peko
+      filterTranslator: TL man firutaa
   tlManager:
+    title: Sukuriputo manejaa
+    headerID: Video ID
+    headerEntries: Kazu
+    download: Daunroodo
     delete: Deret
+    deleteTitle: Zenbu deret
     langPick: Ranguige
 time:
   soon: will start
+  diff_future_date: '{0} ni staato ({1})'
+  distance_past_date: '{0}'
 editor:
   music:
     add: Put song
     update: Update
+    permission: Songu appudeeto or deret wa 'Editaa' ijou hitsuyou peko. Mondai riport or editaa ni naritai nara <a class='white--text' href='/about'>discord</a> de renraku shite.
     titles:
+      addSong: 'Songu deeta: New songu add'
+      songList: 'Songu risuto : {0}'
       help: HERUPU
+    itunesLookupPlaceholder: (Nakutemo ok) iTunes de sagasu
+    moveRight2s: Migi ni 2 byou
+    testEnd: Owari no 3 byou mae kara kiku tesuto.
+    setToCurrentTime: Ima no jikan ni suru ({0})
+    moveLeft2s: Hidari ni 2 byou
     trackNameInput: Music namae
     originalArtistInput: Originaru Artist
+    testStart: Staato tesuto
     startInput: Staato
+    endInput: 'Nagasa (byou): (owari @ {0})'
+    inheritItunesMusic: 'iTunes de nagasa kimeru: {0}'
+  exitMode: Editto modo owari
+  enterMode: Video editto
 about:
+  quicklinks: Kuikku rinku
+  discordBtn: Holodex Discord
   faq:
     title: F●Q!!!
+    ytchatHeader: Yuchubu chatto rogu inn shitenai peko!
+    ytchatContent: Burauza no 3rd Party Cookies brokku kinou off ni shite, or kono saito and youtube.com ni 3rd Party Cookies ok shite peko.
+    ytchatFirefox: Firefox no yarikata peko, other burauza mo niteru.
     autoplayHeader: AutoPlay not wolk!
+    autoplayContent: Omae no burauza no oto purei on no yarikata, googuru shite peko.
+    musicPlayer: Sumaho de musikku pureiyaa ga umaku ugokanai peko!
+    musicPlayerContent: Hotondo no iOS wa, Holodex no musikku purei now ni gamen off or Safari peklose dekinai peko. Android wa kishu ni yoru. Motto ii houhou shitteru nara discord de oshiete.
+    videoLinkage: Video wo chanto vtuber ni rinku suru wa dou suru?
+    videoLinkageContent: Jouhou wa zenbu video no setumei kara toru peko. Raibu no kirinuki nara, ofisharu raibu no rinku kaite. Fan content (bilibili toka) nara, kankei aru vtuber no ofisharu Yuchubu channeru rinku kaite. Vtuber channeru rinku nashi no kirinuki wa holodex ni denai peko, zenbu no kirinuki wa holodex no shitteru vtuber to rinku hitsuyou.
+    quitHolodex: Kirinuki man desu, Holodex kara channeru rimubu shite hoshii
+    quitHolodexContent: Sayonara kanashii peko! Nanka mondai aru nara oshiete, tetsudau yo. Sore demo rimubu shitai nara, rimubu rikuesto send or Discord de messeeji shite.
     favorite:
       title: Favolite is what?
+      Contents:
+        - Feibaritto wa suki na vtuber oikakeru houhou peko, haato aikon kurikku shite feibaritto add dekiru, basho wa kono
+        - peeji. Ima kirinuki man wa feibaritto dekinai, demo channeru touroku and ouen shite agete peko!
+      disappear:
+        title: Feibaritto risuto kieta / feibaritto dekinai
+      contents:
+        - Rogu inn shiteru ka chekku, and channeru no feibaritto tab ni itte rifuresshu shite peko.
+    mobile:
+      title: Holodex no Android/iOS apuri aru?
+      content:
+        summary: Tsukutteru peko! Sore made burauza no "Add to Home" use shite. Apuri mitai ni ugoku you ganbatta
+        android:
+          - 'Android Chrome: saito ni itte, ten mittsu tappu'
+          - migi ue no yatsu, and "Add to Home Screen" sagasu peko.
+        ios:
+          - 'iOS Safari: sumaho de saito ni itte, ue yajirushi no shikaku tappu'
+          - safari no shita no yatsu, and "Add to Home Screen" tappu peko
     MugenClips:
       title: MogenClips is what?
+      contents:
+        - MugenKirinuki wa minna de issho ni miru paatii peko, iroiro na honyaku channeru no kirinuki ga eien ni mawaru
+    subber:
+      title: Kirinuki man desu, Holodex ni channeru or kirinuki nai
+      contents:
+        - Channeru rikuesto peeji de aru ka sugu wakaru peko. Nai nara,
+        - channeru rikuesto
+        - shite, modereetaa ga te de add suru peko. Mou aru nara, video no setumei ni moto no YouTube raibu and channeru no rinku aru ka chekku shite.
+    feedback:
+      title: Iitai koto aru / tetsudaitai
+      contents:
+        - Tetsudai and aidea zenbu ureshii peko! UI and bakkuendo ryouhou tetsudaeru, demo ima oopun soosu wa UI dake. Bakkuendo no soosu mitai or aidea hanashitai nara discord de renraku shite.
+    support:
+      title: Holodex dou yatte ouen suru?
+      contents:
+        '0': Saabaa wa 28 koa 60GB RAM, maitsuki $60 USD kurai kakaru peko. Motto kinou fuyashitai kara saabaa dai no tame <a href="https://ko-fi.com/holodex">Ko-fi</a> hajimeta. (<a href="https://www.patreon.com/holodex">Patreon</a> mo aru, demo Ko-fi no hou ga suki.)<br /><br />Twitter de kansou and ouen messeeji, <a href="https://crwd.in/holodex">Crowdin</a> de honyaku, songu deeta add mo ouen ni naru peko. Raibu no omoshiroi jikan wo moto no raibu ni komments suru dake demo chou tasukaru!
+  privacyPolicy: Puraibashii porishii
+  gdpr: GDPR and omae no deeta
   gdprContent: >-
     A Googuru Anareeticu cookie isu used to track pageveeyoos for our anareeticaru purposes. After rogin, we assoseatu your sociaru media account usernemu and ID wiz your favorites. Dis data may incurude your Emairu (for Googuru), Discordu ID, or Tweetah handeru respecturuvury.
+  gdprDeletion: Yuuzaa deeta deret shitai nara discord de renraku peko!
+  feedback: Kansou/Bug riport
+  feedbackHtml: '<a href="https://github.com/RiceCakess/Holodex/issues"> Github Issue Tracker </a> de issue tsukuru, or Discord de Holodex chiimu sagasu peko <br /> <br /> Reddit: <a href="https://www.reddit.com/user/Rice_Cakess/"> u/Rice_cakess </a>'
   credits:
     title: CREJITTZ
+    contents:
+      - Chou arigato peko
+      - no chiimu, tsukutte kureta mono wa
+      - And kaigai niki tasuketeru kirinuki man zenin ni mo arigato! Mite agete peko!
+      - Kore wa fan ga tsukutta saito, content wa Cover corp and paatonaa no mono peko. Saito wa Cover corp no ruuru mamoru, sore wa
+      - Nijisousaku Raisensu Keiyaku
+  changelog:
+    title: Change rogu
+    heading: New wa nani
+    full: Change rogu zenbu
+    unavailable: Change rogu roodo dame datta peko.
   news:
     title: New
+  bookmarklet:
+    title: Bukkumaakuretto
+    description: 'Kono bukkumaakuretto wo bukkumaaku baa ni doraggu shitara, YouTube no peeji ga Holodex de kantan ni open peko:'
+    open: Holodex de open
+    openBeta: Holodex Beta de open
+    dragHint: Bukkumaaku baa ni doraggu shite peko
+    clickHint: Bukkumaakuretto wa bukkumaaku baa de ugoku peko. Kurikku janakute doraggu shite.
+  nav:
+    label: Kono peeji ni
+    numbers: Deetabeesu Stattz
+    thanks: Arigato peko
+    pitchIn: Tetsudau
+    extras: Omake
+    faq: F●Q
+    updates: Appudeeto
+    finePrint: Chiisai moji
+  hero:
+    title: Fan ga tsukutta, fan no tame peko.
+    liveNow: Ima {org} de {n} nin raibu now
+    liveNowAll: Ima {n} nin raibu now
+  general:
+    summary:
+      '1': Holodex wa tarento goto ni kirinuki and corabo seiri, video and utawaku no songu kiroku, soshiki and guruppu wa sedai and buranchi de wakeru, feibaritto hozon, minna no jimaku tsuuru de raibu motto tanoshii peko.
+      '2': Hololive production no nijisousaku gaidorain mamoru peko, other soshiki ni mo onaji risupekuto. YouTube no Data API and Embed Player no kiyaku no naka de ugoiteru. Shitsumon wa Discord or Twitter DM onegai.
+    credits:
+      addRequest: (Kono risuto ni name iretai nara Discord de tsuntsun shite peko!)
+  stats:
+    title: Arcaib no naka
+    vtubers: VTuber
+    subbers: Kirinuki man and TL man
+    videos: Video
+    songs: Jikan tsuki songu
+    lastMonth: +{n} kono ikkagetsu
+    yesterday: +{n} kinou
+    updated: '{time} ni kazoeta'
+    updatedNow: Tatta ima kazoeta
+    orgs: '{n} soshiki, and kojinzei ippai peko.'
+    unavailable: Suuji wa kyuukei now. Ato de try agen peko.
+  thanks:
+    title: Suupaa arigato
+    description: Holodex wa shumi purojekuto, saabaa wa chika no garakuta bako no ue ni sunderu peko
+    sender: Holodex
+    amount: arigato
+    talents:
+      to: Tarento no minna e
+      message: Kore zenbu omaera no okage. Raibu ippai arigato peko!
+    subbers:
+      to: Kirinuki man and TL man e
+    editors:
+      to: Editaa no minna e
+      message: 100 nin ijou ga topic tagu, utawaku no jikan, machigai corabo rinku naoshiteru. Omaera inai to guchagucha peko.
+    holotools:
+      to: HoloTools e
+    translators:
+      to: Honyaku no minna e
+      message: Holodex wa {n} ranguige peko (ikutsuka wa chou baka, kore toka), zenbu borantia.
+    contributors:
+      to: Naoshi okutta minna e
+      message: Nanbyaku no bug riport, pull request, aidea arigato peko
+    crew: Kuruu
+    oshi: Oshi
+    translatorsTitle: Fan ga honyaku
+  roles:
+    creator: Tsukutta hito
+    admin: Admin
+    developer: Kaihatsu
+    designer: Dezainaa
+    twitch: Twitch sapooto
+    editor: Editaa
+  pitchIn:
+    title: Issho ni asobu peko!
+    discord:
+      title: Discord de asobu
+      body: Bug riport, new kinou teian, or hen na bug no monku peko
+    translate:
+      title: Holodex honyaku
+      body: Crowdin de honyaku naosu or tarinai yatsu add peko.
+      action: Crowdin open
+    edit:
+      title: Songu no jikan and raibu tagu
+      body: Accounto aru nara dare demo songu, topic, corabo add dekiru peko.
+      action: Rogu inn shite editto start
+      loggedIn: Video no menyuu open shite “Video editto” erabu peko.
+    request:
+      title: Channeru tarinai?
+      body: Mada nai VTuber or kirinuki channeru rikuesto peko.
+    github:
+      title: Pull request send
+      body: Omae ga miteru kono saito wa oopun soosu peko.
+    api:
+      title: API use
+      body: Holodex wa bot, kakuchou, fan saito no tame no API aru peko. Kii wa accounto peeji de geto.
+    kofi:
+      title: Okane peko
+      body: Ko-fi no okane wa saabaa dai ni naru peko.
+  quicklink:
+    apiDocs: API
+  extensions:
+    heading: Holodex motto tsuyoku
+    description: Miru no ga chotto tanoshiku naru chiisai tsuuru peko.
+    github: GitHub kara instol
+    raycast: Raycast kakuchou (macOS)
+    raycastStore: Raycast Store de geto
+  faqGroups:
+    watching: Miru and chatto
+    account: Omae no accounto and deeta
+    creators: Kirinuki man and TL man e
+    project: Purojekuto ni tsuite
+  faqExtra:
+    copyLink: Kono kotae no rinku kopii
+    linkCopied: Rinku kopii ok.
+    ytchatWhy: Holodex wa YouTube janai, dakara burauza ga YouTube no rogu inn kukkii shea shinai peko. Omae wa rogu auto ni mieru. YouTube chatto, rireki, other kinou mo eikyou.
+    ytchatQuickFix: Hayaku naosu
+    ytchatLearnMore: Rifuresshu no ato sugu deru “Learn more” rinku kurikku peko. Burauza ga Holodex shinjiru, mou ikkai rifuresshu de YouTube no kukkii ugoku.
+    ytchatFirefox: Firefox
+    ytchatFirefoxSteps:
+      '0': Adoresu baa de {0} open.
+      '1': '{0} saach.'
+      '2': Value wa {0} ni suru.
+    ytchatOther: Other burauza
+    autoplayHint: Hotondo no burauza wa adoresu baa no saito settei aikon ni aru peko. Name wa Autoplay or Sound.
+  contact:
+    discord: Holodex Discord ni hairu
+    twitter: Twitter de DM
+    issues: GitHub de bug riport
+  finePrint:
+    title: Chiisai moji
+    youtubeTos: Kono saito use suru wa {0} ni ok shita koto peko.
+    youtubeTosLink: YouTube no kiyaku
+selection:
+  label: Video erabu
+  start: Video erabu
+  startHere: Kono video erabu
+  done: Erabu owari
+  count: '{count} eranda'
+  selectVideo: '{title} erabu'
+  deselectVideo: '{title} erabu yameru'
+  selectGroup: '{count} shiten zenbu erabu'
+  selectLoaded: '{count} video erabu'
+  copyLinks: Rinku kopii
+  review: Eranda video
+  clear: Zenbu yameru
+  close: Peklose
+  remove: Yameru
+  limit: '{count} video made eraberu peko.'
+  actionLimit: Kono action wa {count} video made peko.
+playlists:
+  videos: Video nashi | 1 video | {count} video
+  updated: Appudeeto {time}
+  view: Miru
+  play: Zenbu purei
+  playSelected: Mini pureiyaa de purei
+  nothingToPlay: Dore mo koko de purei dekinai peko.
+  notPlayable: Koko de purei dekinai {count} video sukippu peko.
+  upNextCount: 'Next: video nashi | Next: 1 video | Next: {count} video'
+  logIn: Rogu inn shite pleylisto tsukuru
+  logInHint: Pleylisto wa Holodex accounto ni hozon peko.
+  added: '{name} ni add ok | {count} video {name} ni add ok'
+  alreadyIn: Mou {name} ni aru | {count} video zenbu mou {name} ni aru
+  placeholdersOnly: Yotei waku wa pleylisto ni hozon dekinai peko.
+  removed: '{name} kara rimubu ok | {count} video {name} kara rimubu ok'
+  saveFailed: '{name} no change hozon dame datta.'
+  saving: Hozon now…
+  empty: Video mada nai peko
+  emptyLibrary: Pleylisto mada nai peko
+  findVideos: Video sagasu
+  filterLists: Pleylisto firutaa
+  noMatches: “{query}” nai peko.
+  notFound: Kono pleylisto nai peko
+  notFoundHint: Kesareta kamo.
+  all: Pleylisto zenbu
+  copyLink: Pleylisto rinku kopii
+  linkCopied: Rinku kopii ok. Motteru hito wa minna mireru peko.
+  exportCsv: CSV de eksport
+  exportFailed: Kono pleylisto roodo dame datta.
+  saveCopy: Kopii hozon
+  name: Nemu
+  withVideos: '{count} video iri'
+  nameTaken: Onaji name no pleylisto mou aru peko.
+  addInstead: Socchi ni add
+  createFailed: Pleylisto tsukuru dame datta. Try agen.
+  created: '{name} dekita peko'
+  deleteTitle: '{name} deret?'
+  deleteHint: Modoranai peko, rinku mo shinu.
+  deleteFailed: Pleylisto deret dame datta. Try agen.
+  deleted: '{name} deret ok'
+  remove: Pleylisto kara rimubu
+  unavailable: Mou nai
+  removeUnavailable: Mou nai {count} video rimubu
+  sorted: Pleylisto narabeta peko
+  sortTitle: Taitoru
+  sortChannel: Channeru
+  reorder: '{title} ugokasu. Ue shita yajirushi use peko.'
+  moved: '{total} no naka no {position} ni ugoita'
+  moveTop: Ichiban ue
+  moveBottom: Ichiban shita
+  legacy: 'Old Holodex kara hozon shitenai pleylisto aru peko: {name}, {count} video.'
+  legacySave: Hozon
+  legacyDismiss: Iranai
+curation:
+  topics:
+    title: Topic settei…
+    description: Eranda video no topic erabu peko.
+    choose: Topic erabu…
+    clear: Topic cliar
+    empty: Sonna topic nai peko.
+    loading: Topic roodo now…
+    loadFailed: Topic roodo dame datta. Risuto mou ikkai roodo shite.
+    userHint: Omae ga add shita topic change ok. Topic nai video ni add mo ok peko.
+    summary: Kono video no topic “{topic}” ni suru. | {count} video no topic “{topic}” ni suru.
+    clearSummary: Kono video no topic cliar. | {count} video no topic cliar.
+    running: Topic hozon now…
+    checking: Appudeeto chekku now…
+    stop: Sutoppu
+    stopping: Sutoppu now…
+    save: Topic hozon
+    done: Ogey
+    tryAgain: Try agen
+    checkAgain: Mou ikkai chekku
+    editRemaining: Nokori no video editto
+    resultTopic: 'Topic: {topic}'
+    allUpdated: '{count} video no topic appudeeto ok.'
+    allCleared: '{count} video no topic cliar ok.'
+    partialUpdated: '{total} video no {count} topic appudeeto ok.'
+    partialCleared: '{total} video no {count} topic cliar ok.'
+    skippedReason: Kono video nai or omae editto dame peko.
+    unconfirmedHint: Chotto wakaranai appudeeto aru peko. Hozon shita ka mou ikkai chekku.
+    cleared: Cliar ok
+    states:
+      confirmed: Appudeeto ok
+      skipped: Appudeeto shitenai
+      unverified: Wakaranai peko
+      failed: Appudeeto shitenai
+      notAttempted: Appudeeto shitenai
+    errors:
+      stopped: Hozon no mae ni sutoppu.
+      sessionChanged: Topic editto wa mou ikkai rogu inn peko.
+      forbidden: Omae kono topic editto dame peko.
+      rateLimited: Rikuesto too many. Chotto matte try agen.
+      rejected: Topic hozon dame datta. Chekku shite try agen.
+  editVideos: Video editto
+  addMentions: Mension add…
+  description: Kono video ni sankasha add. | {count} video ni sankasha add.
+  channels: Sankasha
+  pickChannels: Tarento sagasu…
+  limits: '{videos} video, {channels} sankasha, {requests} new mension made peko.'
+  previewButton: Change chekku
+  preparing: Sankasha roodo now…
+  previewSummary: New mension iranai peko. | 1 mension add. | {count} mension add.
+  mentionResult: Mension add nashi. | 1 mension add ok. | {count} mension add ok.
+  runningProgress: Mension add now…
+  back: Modoru
+  apply: Change hozon
+  saveMentions: Mension add
+  stop: Sutoppu
+  stopping: Sutoppu now…
+  done: Ogey
+  tryAgain: Try agen
+  reviewRemaining: Nokori no video editto
+  preview:
+    add: Sankasha add
+    existing: Mou mension aru
+    uploader: Mou hosuto da peko
+    placeholder: Mension dekinai
+  states:
+    pending: Matteru
+    checking: Chekku now…
+    confirmed: Add ok
+    failed: Add shitenai
+    unknown: Wakaranai peko
+    notAttempted: Add shitenai
+  errors:
+    videoLimit: '{count} video made peko.'
+    channelLimit: Sankasha 1 kara {count} erabu peko.
+    operationLimit: Ikkai de {count} mension made. Video or sankasha herasu peko.
+    readFailed: Sankasha roodo dame datta. Try agen.
+    previewChanged: Sankasha kawatta peko. Kono video mou ikkai chekku.
+    forbidden: Omae kono mension add dame peko.
+    sessionChanged: Ima no accounto de tsuzukeru nara editaa mou ikkai open.
+    rateLimited: Rikuesto too many. Chotto matte try agen.
+    rejected: Kono sankasha add dame datta. Video chekku shite try agen.
+    unknown: Kono sankasha add shita ka wakaranai peko.
+    notApplied: Kono sankasha add shitenai.
+  targetVideo: Taagetto video
+  otherVideo: Other video…
+  videoIdOrUrl: Video ID or Holodex / YouTube URL
+  targetChannel: Rimubu suru sankasha
+  chooseChannel: Mension no sankasha erabu…
+  includePageVideo: Kono peeji no video mo guruppu ni ireru
+  targetExcluded: Eranda taagetto video wa editto shinai peko.
+  noParticipants: Kono video ni tarento inai peko.
+  confirmRemoval: Mension zenbu rimubu nara {count} to type peko.
+  smartLimits: '{minimum}–{maximum} video erabu peko.'
+  checkResults: Mou ikkai chekku
+  reviewAgain: Video mata editto
+  smartRunning: Change hozon now…
+  smartChecking: Appudeeto chekku now…
+  updatedVideos: '{count} video appudeeto ok.'
+  partialUpdatedVideos: '{total} video no {done} appudeeto ok.'
+  smartUnconfirmed: Chotto wakaranai appudeeto aru peko. Hozon shita ka mou ikkai chekku.
+  smart:
+    merge-participants: Sankasha gattai
+    make-simulcast: Doji raibu ni matomeru
+    make-refer: Kanren add
+    dissociate-video: Video kara rinku hazusu…
+    dissociate-channel: Sankasha rimubu…
+    remove-mentions: Mension zenbu rimubu
+  smartDescription:
+    merge-participants: Guruppu no tarento and hosuto wo eranda video zenbu ni add.
+    make-simulcast: Kono raibu wo onaji evento no shiten ni matomeru.
+    make-refer: Eranda video wo otagai no kanren ni suru.
+    dissociate-video: Taagetto video to no moto, kanren, doji raibu rinku rimubu. Taagetto kara kono guruppu e no doji raibu rinku mo rimubu peko.
+    dissociate-channel: Eranda video kara sankasha hitori rimubu. Hosuto wa sono mama.
+    remove-mentions: Eranda video kara sankasha mension zenbu rimubu. Hosuto wa sono mama.
+  smartSummary:
+    merge-participants: '{count} video de sankasha shea.'
+    make-simulcast: '{count} raibu wo doji raibu ni matomeru.'
+    make-refer: '{count} video no aida ni kanren add.'
+    dissociate-video: Kono video “{target}” kara hazusu. | {count} video “{target}” kara hazusu.
+    dissociate-channel: “{target}” kono video kara rimubu. | “{target}” {count} video kara rimubu.
+    remove-mentions: Kono video no mension zenbu rimubu. | {count} video no mension zenbu rimubu.
+  smartStates:
+    confirmed: Appudeeto ok
+    unverified: Wakaranai peko
+    failed: Appudeeto shitenai
+    notAttempted: Appudeeto shitenai
+  smartErrors:
+    tooFew: Editto wa {minimum} video ijou erabu peko.
+    tooMany: Kono action wa {maximum} video made peko.
+    streamsOnly: Doji raibu ni dekiru no wa raibu dake peko.
+    noPlaceholders: Yotei waku video wa kono editto dame peko.
+    targetRequired: Video ID or Holodex / YouTube rinku ireru peko.
+    channelRequired: Rimubu suru sankasha erabu peko.
+    participantTypeUnknown: Kono video no tarento wakaranai peko. Try agen.
+    videoMissing: Video hitotsu roodo dame datta. Chekku shite try agen.
+    tooManyChanges: 500 ijou no mension ni naru peko! Video herasu.
+    previewChanged: Video kawatta peko. Hozon no mae ni mou ikkai chekku.
+    readFailed: Video jouhou roodo dame datta. Try agen.
+    stopped: Hozon no mae ni sutoppu.
+    sessionChanged: Ima no accounto de tsuzukeru nara editaa mou ikkai open.
+    forbidden: Omae kono change dame peko.
+    rateLimited: Rikuesto too many. Chotto matte try agen.
+    rejected: Change hozon dame datta. Chekku shite try agen.
+    unknown: Change hozon shita ka wakaranai peko.
+videoEdit:
+  undo: Yappa nashi
+  saved: Hozon ok
+  logIn: Rogu inn
+  quick:
+    menu: Kuikku editto…
+    openEditor: Furu editaa open
+  tabs:
+    label: Nani editto
+    details: Topic and sankasha
+    music: Songu
+  player:
+    failed: Kono video koko de purei dekinai peko. Jikan wa type dekiru.
+    keyboardLost: Shootokatto yasumi now · Kurikku de modoru
+  queue:
+    start: Kono video editto | Hitotsu zutsu editto ({count})
+    position: '{index} / {total}'
+    previous: Mae no video
+    next: Next
+    finish: Owari
+  topic:
+    title: Topic
+    none: Topic mada nai
+    cleared: Topic cliar ok
+    loadFailed: Kono video no topic roodo dame datta.
+    locked: Ader hito ga settei shita topic peko. Sono hito or editaa dake change ok.
+    ownHint: Omae ga settei shita kara change ok. Rimubu wa editaa dake peko.
+  mentions:
+    title: Sankasha
+    host: Hosuto
+    add: '{name} add'
+    remove: '{name} rimubu'
+    removed: '{name} rimubu ok'
+    removeFailed: Kono sankasha rimubu dame datta. Try agen.
+    notYours: Ader hito ga add shita sankasha peko. Sono hito or editaa dake rimubu ok.
+  songs:
+    count: Songu mada nai | 1 songu | {count} songu
+    none: Kono video ni songu mada nai peko.
+    add: Songu add
+    addOne: '{name} add'
+    addAll: '{count} songu add'
+    addedMany: '{count} songu add ok'
+    writtenAs: “{text}” to kaiteru
+    useWritten: Kaita mama use
+    untitled: Name nai songu
+    namePlaceholder: Torakku sagasu or name type
+    artistPlaceholder: Dare no songu
+    endLabel: Owari
+    usePlayhead: Ima no basho use ({time})
+    hearStart: Staato kiku
+    hearEnd: Owari kiku
+    onHolodex: Holodex ni aru
+    searchPartial: Musikku soosu zenbu wa todokanakatta peko. Ato de try agen.
+    noTracks: Sonna torakku nai peko. Type shita name demo ok.
+    markedForRemoval: Hozon shitara kono songu rimubu peko.
+    restore: Songu keep
+    remove: Rimubu
+    locked: Ader hito ga add shita songu peko. Sono hito or editaa dake change ok.
+    didYouMean: Kono naka ni aru?
+    commentsSay: '{time} atari no komments:'
+    useThis: Kore use
+    endIsGuess: Owari wa yosou peko. Kiite chekku shite.
+    useTrackLength: Torakku no nagasa use ({time})
+    openTrack: Apple Music de torakku open
+    unlink: Jouhou hazusu
+    unlinkHint: Name wa keep, torakku no gazou wa rimubu
+    lengthLabel: Nagasa
+    done: Ogey
+    searchTracks: Torakku saach
+    enterKeeps: type shita mama
+    enterTakes: ichiban ue erabu
+    swap: Irekae
+    swapHint: Name and artist gyaku no toki irekae peko.
+    playingNow: Video wa ima kono songu
+    removedOne: “{name}” rimubu ok
+    goToOther: Soko ni go
+    fixes:
+      length: '{time} no nagasa ni suru'
+      videoEnd: Video to issho ni owari ({time})
+      beforeNext: Next staato de owari ({time})
+      afterPrevious: Mae no owari de staato ({time})
+    needsAttention: Chekku iru peko
+    loadFailed: Kono video no songu roodo dame datta.
+    restored: Mae no hozon shitenai {count} change modoshita peko.
+    discard: Poi
+    states:
+      new: New
+      edited: Editto ok
+      removed: Rimubu suru
+      checked: Chekku ok
+    issues:
+      name: Name iru peko.
+      order: Owari wa staato no ato ni shite peko.
+      short: Songu ni wa mijikai peko! 13 byou ijou hitsuyou.
+      pastEnd: Video no owari yori ato ni owaru peko.
+      overlap: “{name}” to {time} kasanatteru.
+    saveResults:
+      refused: Omae kono songu change dame peko.
+      failed: Kono songu hozon dame datta.
+      unknown: Hozon shita ka wakaranai peko. Nen no tame mou ikkai hozon.
+    save:
+      action: '{count} change hozon'
+      saving: Hozon now…
+      allSaved: Zenbu hozon ok
+      done: '{count} change hozon ok.'
+      partial: '{total} change no {saved} hozon ok.'
+      blocked: Hozon no mae ni {count} songu naosu hitsuyou peko.
+      show: Show
+      stopped:
+        session: Hozon wa mou ikkai rogu inn peko.
+        rateLimited: Rikuesto too many. Chotto matte mata hozon.
+        connection: Konekushon kireta peko. Change wa mada aru, mou ikkai hozon.
+  setlist:
+    tab: Setorisuto komments
+    commentsTab: Komments zenbu ({count})
+    fromComment: Other komments kara setorisuto toru
+    fromDescription: Setumei kara
+    fromPaste: Hatta
+    sourcePosition: '{label} ({index} / {total})'
+    previousSource: Mae no setorisuto
+    nextSource: Next setorisuto
+    allAdded: Zenbu add ok
+    added: Mou add shita
+    playFrom: Koko kara purei
+    noText: Setumei nai
+    noneFound: Komments ni setorisuto mada nai peko.
+    renew: New komments chekku
+    renewLimited: Komments wa sakki chekku shita peko. Suufun matte try agen.
+    renewFailed: New komments chekku dame datta.
+    commentsFound: Jikan tsuki komments nai peko. | Jikan tsuki komments 1 mitsuketa. | Jikan tsuki komments {count} mitsuketa.
+    pasteTitle: Setorisuto haru
+    pasteDescription: Ichi gyou ni songu hitotsu, zenbu ni jikan iru peko.
+    pasteFound: Songu mada nai | 1 songu mitsuketa | {count} songu mitsuketa
+    pasteUnread: '{count} gyou wa jikan nai kara sukippu shita peko.'
+    pasteUse: Kono setorisuto use
+    confirmNext: Ogey, next
+    checkedProgress: '{total} no {checked} chekku ok'
+    emptyList: Komments no setorisuto add, or songu staato de S osu peko.
+  time:
+    notATime: Jikan janai peko
+    clamped: Video wa {time} de owari
+    formats: 1:02:03, 3m20s, or +30. ↑ ↓ or sukurooru de change.
+    help:
+      title: Jikan no type
+      clock: Jikan, fun, byou
+      words: Kotoba demo ok, nani go demo (1時間2分3秒)
+      relative: Ima yori ato or mae
+      step: 1 byou ugoku
+      stepMore: 5 byou ugoku
+      scroll: Mausu hoiiru de change
+  keys:
+    title: Kiiboodo shootokatto
+    description: Songu add and chekku no kii peko.
+    groups:
+      playback: Saisei
+      marking: Songu maaku
+      list: Risuto
+    toggle: Purei or poozu
+    back5: 5 byou modoru
+    forward5: 5 byou susumu
+    back1: 1 byou modoru
+    forward1: 1 byou susumu
+    back10: 10 byou modoru
+    forward10: 10 byou susumu
+    nextHint: Komments no next songu ni sukippu
+    markStart: Songu koko de staato
+    markEnd: Songu koko de owari
+    hearStart: Staato kiku
+    hearEnd: Owari kiku
+    startEarlier: Staato 1 byou hayaku
+    startLater: Staato 1 byou osoku
+    endEarlier: Owari 1 byou hayaku
+    endLater: Owari 1 byou osoku
+    previous: Mae no songu
+    next: Next songu
+    confirm: Ok shite next
+    cancel: Peklose
+    remove: Songu rimubu
+    search: Torakku sagasu
+    undo: Yappa nashi
+    redo: Mou ikkai
+    save: Hozon
+    help: Kono risuto show
+musicdex:
+  common:
+    bestOf: Besuto
+    loadingMusic: Musikku roodo now
+    keepListening: Motto kiku
+    playLabel: '{title} purei'
+    pauseLabel: '{title} poozu'
+    noPlayableSongs: Purei dekiru songu mada nai peko.
+    couldNotStart: Kono korekushon staato dame datta.
+    loadingPlaylist: Pleylisto roodo now
+    loadingRadio: Rajio roodo now
+    loadingLikedSongs: Suki na songu roodo now
+    loadingPopularSongs: Ninki songu roodo now
+    loadingArtistCollections: Artist korekushon roodo now
+    playAll: Zenbu purei
+    addToQueue: Kyuu ni add
+    addedToQueue: '{count} songu kyuu ni add ok'
+  format:
+    title:
+      artistRadio: Artist rajio
+      trending: Torendingu songu
+      dailyMix: Deirii Mikkusu
+      dailyMixFor: 'Deirii Mikkusu: {name}'
+      weeklyMix: Uiikurii Mikkusu
+      orgWeeklyMix: '{org} Uiikurii Mikkusu'
+      myWeeklyMix: Ore no Uiikurii Mikkusu
+      history: Saikin kiita
+      latest: Saishin songu
+      orgLatest: '{org} no new chekku'
+      coversAndOriginals: Cover and orijinaru
+      orgBestOf: '{org} besuto'
+      orgRecentCovers: '{org} saikin no cover and orijinaru'
+      singingStream: Utawaku
+      untitled: Name nai pleylisto
+    kind:
+      artistRadio: Artist rajio
+      singingSession: Utawaku
+      dailyMix: Deirii mikkusu
+      weeklyMix: Uiikurii mikkusu
+      coversAndOriginals: Cover and orijinaru
+      newDiscoveries: New hakken
+      community: Minna no pleylisto
+      musicdexMix: Musicdex mikkusu
+    cover:
+      dailyMix: DEIRII MIKKUSU
+      weeklyMix: UIIKURII MIKKUSU
+    description:
+      radio: '{title} no rajio peko.'
+      radioFallback: Omae no suki na musikku no rajio peko.
+      video: Utatta jun no songu.
+      mix: Nankai mo kikitai cover, orijinaru, utawaku peko.
+  search:
+    formLabel: Musicdex saach
+    inputLabel: Musicdex no songu and artist saach
+    placeholder: Songu and artist saach
+    submitLabel: Musikku saach
+    documentTitle: Musikku Saach
+    sourceTitle: Musikku saach
+    queryLabel: Musikku saach
+    queryPlaceholder: Songu or artist saach
+    songName: Songu name
+    songPlaceholder: Songu no taitoru
+    songChip: 'Songu: {value}'
+    originalArtist: Originaru artist
+    artistPlaceholder: Tsukutta or saisho ni utatta hito
+    artistChip: 'Artist: {value}'
+    channels: Channeru
+    channelPlaceholder: Tarento no name type
+    organization: Soshiki
+    allOrganizations: Soshiki zenbu
+    subOrganizations: Chiisai soshiki
+    anySubOrganization: Chiisai soshiki nandemo
+    fromDate: Staato hizuke
+    toDate: Owari hizuke
+    fromChip: '{date} kara'
+    toChip: '{date} made'
+    typeStream: Raibu
+    sortBy: Narabi
+    sort: Narabi
+    sortLatest: New jun
+    clearAll: Zenbu cliar
+    searching: Musikku saach now…
+    found: Songu nai peko | 1 songu mitsuketa | {total} songu mitsuketa
+    noResults: Songu nai peko
+    noResultsHint: Other saach or firutaa change peko.
+    resultCap: Saisho no {limit} dake show. Motto sagasu nara saach or firutaa komakaku peko.
+  playlists:
+    addToPlaylist: Pleylisto ni add
+    addMenuLabel: Musicdex pleylisto ni add
+    signInToAdd: Rogu inn shite songu add
+    loadingPlaylists: Pleylisto roodo now…
+    loadPlaylistsFailed: Pleylisto roodo dame datta
+    noPlaylists: Pleylisto mada nai peko
+    songAdded: Pleylisto ni add ok
+    addFailed: Songu add shita ka wakaranai peko. Pleylisto rifuresshu shite kara try agen.
+  sidebar:
+    loading: Roodo now…
+    loadFailed: Roodo dame datta
+    noItems: Mada nai peko
+    openLibrary: Musikku raiburari open
+    searchMusic: Musikku saach
+    likedSongs: Suki na songu
+    radios: Rajio
+    playlists: Musicdex pleylisto
+  hero:
+    title: Music<span class="text-brand">dex</span> wa zenbu <span class="text-brand">{subject}</span> no tame peko
+    yourOshis: omae no oshi
+    description: Oshi no utawaku and YouTube video kiite pleylisto tsukuru peko, minna no tagu no okage.
+    favoritesDescription: Hozon shita utawaku, suki na VTuber no songu ni sugu go peko.
+    queueSavedTracks: Hozon Torakku Kyuu ni Ireru
+    launchTalentRadio: Tarento Rajio Staato
+    playSpotlightMix: Supottoraito Mikkusu Purei
+    indexingTracks: Torakku touroku now...
+    searchVtubersOrMvs: VTuber or MV saach
+    manageLibrary: Raiburari Manegi
+    exploreRadios: Rajio Miru
+    featuredCollection: 'Osusume korekushon: {title}'
+    yourNextFavorite: Omae no next feibaritto
+    inTheSpotlight: SUPOTTORAITO
+  songList:
+    signInToLike: Rogu inn shite songu suki
+    likeFailed: Suki no appudeeto dame datta
+    likeSong: Kono songu suki
+    unlikeSong: Suki yameru
+    addedToQueue: Kyuu ni add ok
+    nowPlaying: Ima purei now
+    musicVideo: Musikku video
+    singingStream: Utawaku
+    openOnYoutube: Kore YouTube de open
+    loadingSongs: Songu roodo now
+    noSongsFound: Songu nai peko.
+    trackArtist: Torakku / Artist
+    performed: Utatta hi
+    time: Jikan
+    showMore: Motto songu show ({shown} / {total})
+  discovery:
+    seeAll: Zenbu miru
+    explore: '{title} miru'
+    scrollLeft: '{title} hidari ni sukurooru'
+    scrollRight: '{title} migi ni sukurooru'
+    oshiMixes: Oshi Mikkusu
+    orgMixes: '{name} Mikkusu'
+    oshiRadios: Oshi Rajio
+    orgRadios: '{name} Rajio'
+    freshFromStage: Suteeji kara fresh
+    freshFromStageDescription: Saishin songu
+    loading: Osusume musikku roodo now
+    performances: '{count} kai utatta'
+    community: Minna kara
+    communityDescription: Fan ga eranda korekushon peko.
+    nextFavoriteVoice: Next no suki na koe ni au peko
+  channel:
+    popular: Ninki
+    queueCount: Kyuu ({count})
+    addedToQueue: '{count} songu kyuu ni add ok'
+    showMore: MOTTO
+    showLess: Chiisaku
+    noMusicTitle: Musikku mada nai peko
+    noMusicDescription: '{name} no utawaku koko ni deru peko.'
+    latestStreams: Saishin raibu
+    songCount: '{count} songu'
+    performedOn: '{date} ni utatta'
+    featuring: '{name} mo iru'
+    discoverMoreFrom: '{org} motto miru'
+    discoverMoreArtists: Motto artist miru
+    backToOverview: Musikku zentai ni modoru
+    allSongs: Songu zenbu
+    searchSongs: Songu saach
+    seeAllSongs: Songu zenbu miru
+    indexedPerformances: '{name} no utatta songu 1 ken. | {name} no utatta songu {total} ken.'
+    songPages: Songu peeji
+    previous: Mae
+    next: Next
+    page: Peeji {page}
+    pageOf: Peeji {page} / {pages}
+  player:
+    videoFrame: Musikku video pureiyaa
+    musicPlayer: Musikku pureiyaa
+    unknownArtist: Nazo no artist
+    from: '{title} kara'
+    skipping: Koko de purei dekinai. Sukippu now…
+    cannotPlay: Kono video koko de purei dekinai peko.
+    autoplayBlocked: Purei brokku sareta peko. Purei oshite try agen.
+    youtubeLoadFailed: YouTube pureiyaa roodo dame datta.
+    tooManyFailures: Renzoku de purei dame datta peko.
+    radioEmpty: Rajio no songu mou nai peko.
+    radioFailed: Rajio no songu motto roodo dame datta.
+    retryRadio: Rajio try agen
+    skip: Sukippu
+    shuffle: Shaffuru
+    repeatLabel: 'Ripiito: {mode}'
+    repeatNone: nashi
+    repeatAll: zenbu
+    repeatOne: hitotsu
+    seek: Shiiku
+    upNext: Next
+    upNextCount: 'Next: songu nashi | Next: 1 songu | Next: {count} songu'
+    enterFullscreen: Furu gamen
+    expandPlayer: Pureiyaa big
+    collapsePlayer: Pureiyaa small
+    openListeningView: Kiku gamen open
+    backToBrowsing: Saach ni modoru
+    closePlayer: Pureiyaa peklose
+    onAirRadio: ON EA / ARTIST RAJIO
+    nowPlayingEyebrow: IMA PUREI NOW
+    clearQueue: Cliar
+    removeFromQueue: '{name} kyuu kara rimubu'
+    emptyQueue: Chotto shizuka peko.
+    emptyQueueHint: Korekushon kara songu add peko.
+  library:
+    bannerTitle: Suki na mono atsumeru peko
+    bannerDescription: Tsuukin mikkusu tsukuru, artist no songu atsumeru, or rajio hozon peko.
+    bannerAction: Rogu inn shite korekushon staato
+    artworkTitle: Omae no korekushon
+    playlistName: Pleylisto name
+    description: Setumei
+    create: Tsukuru
+    creating: Tsukuru now…
+    cancel: No no no
+    newPlaylist: New pleylisto
+    playlistCreated: Pleylisto dekita peko
+    createFailed: Pleylisto dekita ka wakaranai peko. Raiburari chekku shite kara try agen.
+    yourPlaylists: Omae no Pleylisto
+    playlistCount: Omae no korekushon ni Musicdex pleylisto {count} ko.
+    blankPage: Ima masshiro peko, hayaku tsukure!
+    loadMineFailed: Omae no pleylisto roodo dame datta.
+    loadingStarred: Hoshi tsuki roodo now…
+    loadStarredFailed: Hoshi tsuki roodo dame datta.
+    noPlaylists: Pleylisto mada tsukuttenai peko.
+    savedPlaylists: Hozon Pleylisto and Rajio
+    noStarred: Pleylisto or rajio ni hoshi tsuketara koko ni deru peko.
+  radio:
+    documentTitle: Musikku Rajio
+    couldNotLoad: Rajio roodo dame datta
+    startRadio: Rajio staato
+    moreSongs: Kiiteru aida ni songu fueru peko
+    songCount: Mazu wa {count} songu
+  playlist:
+    documentTitle: Musikku Pleylisto
+    couldNotLoad: Pleylisto roodo dame datta
+    unavailableOrPrivate: Mou nai or himitsu kamo.
+    playCollection: Korekushon purei
+    saveToLibrary: Raiburari ni hozon
+    saved: Hozon ok
+    edit: Pleylisto editto
+    deleteTitle: Pleylisto deret?
+    deleteDescription: '{title} eien ni bai bai peko.'
+    deleteConfirm: Pleylisto deret
+    deleting: Deret now...
+    deleted: Pleylisto deret ok
+    deleteFailed: Pleylisto deret dame datta
+    starFailed: Hoshi appudeeto dame datta
+    starStatusFailed: Hoshi joutai roodo dame datta.
+    refreshFailed: Rifuresshu dame datta peko, mae no deeta show now.
+    noSongs: Songu mada nai peko.
+    publicPlaylist: Minna no pleylisto
+    onlyYou: Omae dake
+    durationHours: '{hours} jikan'
+    durationMinutes: '{minutes} fun'
+    songs: Songu
+    noSongsEditor: Kono pleylisto songu mada nai peko. Songu risuto kara add shite.
+    moveUp: '{name} ue ni go'
+    moveDown: '{name} shita ni go'
+    removeSong: '{name} rimubu'
+    playlistSaved: Pleylisto hozon ok
+    saveFailed: Pleylisto hozon dame datta. Shitagaki wa aru peko.
+    sessionChanged: Omae no sesshon kawatta. Shitagaki wa aru peko.
+    changedSinceEdit: Editto no aida ni pleylisto kawatta peko. Shitagaki wa aru; yamete mou ikkai open de saishin miru.
+    notOwner: Kono pleylisto mou omae no janai. Shitagaki wa aru peko.
+    saveUnconfirmed: Hozon okutta kedo wakaranai peko. Shitagaki wa aru; try agen no mae ni pleylisto chekku.
+    serverMismatch: Saabaa ga chigau pleylisto kaeshita peko. Shitagaki wa aru; rifuresshu shite chekku.
+  home:
+    popularSongs: Ninki songu
+    popularSongsDescription: Musicdex no minna ga kiiteru torendingu songu peko.
+    trendingSongs: '{org} torendingu songu'
+    noTrendingSongs: Torendingu songu nai peko.
+    loadMoreFavorites: Motto feibaritto channeru roodo
+    loadingFavoriteMusic: Feibaritto channeru no musikku roodo now…
+    loadingFavorites: Feibaritto channeru roodo now…
+    favoritesEmptyMusic: Channeru feibaritto shitara koko ni musikku deru peko.
+    favoritesEmptyRadios: Channeru feibaritto shitara koko ni rajio deru peko.
+    signInTitle: Yukkuri shite itte peko.
+    signInDescription: Holodex accounto de rogu inn, feibaritto channeru wo kiku heya ni tsurete kuru peko.
+    signInAction: Holodex ni rogu inn
+    signIn: Rogu inn
+    signInToSeeLiked: Rogu inn shite suki na songu miru
+    favoritesArtworkTitle: Omae no feibaritto
+    loadingLikedSongs: Suki na songu roodo now…
+    noLikedSongs: Suki na songu mada nai peko.
+    noLikedSongsTitle: Suki na songu mada nai peko
+    likedDocumentTitle: Suki na Songu
+    playSongsOnPage: Kono peeji no songu purei
+    addPageToQueue: Kono peeji kyuu ni add
+    loadingSavedRadios: Hozon rajio roodo now…
+    savedRadios: Hozon rajio
+    noSavedRadios: Hozon rajio mada nai peko.
+    loadingRadios: Rajio roodo now
+    loadingFavoriteChannels: Feibaritto channeru roodo now
+    noRadiosForOrg: '{org} no rajio nai peko'
+    noRadiosForFavorites: Feibaritto channeru no rajio nai peko
+    tuneIn: Kiku
+    communityPlaylists: Minna no pleylisto
+    playlists: Pleylisto
+    browseDocumentTitle: '{org} {title}'
+    loadingPlaylists: Pleylisto roodo now
+    noPlaylistsForOrg: '{org} no pleylisto nai peko'
 channelRequest:
+  PageTitle: Channeru rikuesto
+  intro: Hito ga te de chekku shiteru, isogu nara foomu send no ato Discord de tsuntsun shite peko.
+  RequestType: Nani tetsudau peko?
+  Types:
+    AddVtuber: VTuber add
+    AddClipper: Kirinuki man or TL man add
+    ModifyExistingInfo: Channeru no jouhou naosu
+    DeleteChannel: Ore no channeru rimubu
+  typeHints:
+    AddVtuber: Raibu and kirinuki oikakeru peko.
+    AddClipper: VTuber no raibu kirinuki or TL suru channeru add.
+    ModifyExistingInfo: Aru channeru no name, guruppu, ranguige, rinku naosu.
+    DeleteChannel: Jibun no channeru Holodex kara hazushitai oonaa no tame peko.
+  ChannelLabel: YouTube channeru
+  ChannelPlaceholder: youtube.com/@handle, or channeru name
+  ChannelHint: Channeru no YouTube rinku haru peko. Aru ka wakaranai? Saki ni name type shite chekku.
+  ChannelPickPlaceholder: Name de saach, or rinku haru
+  ChannelPickHint: Name de channeru sagasu, or YouTube rinku haru peko.
+  finder:
+    clear: Cliar
+    checking: Chekku now...
+    searching: Saach now...
+    matchesHeading: Mou Holodex ni aru?
+    pickHeading: Channeru erabu
+    noMatches: Holodex ni “{query}” nai peko.
+    pasteLink: Nai? YouTube rinku hatte rikuesto peko.
+    listed: Mou Holodex ni aru
+    listedHint: Rikuesto iranai peko. Channeru ga nanka chigau nara, naoshi tanomu.
+    openChannel: Channeru open
+    fixInstead: Kawari ni jouhou naosu
+    change: Change
+    notListed: Holodex ni mada nai, rikuesto ok peko.
+    notListedUpdate: Kono channeru Holodex ni nai peko
+    notListedRemove: Kono channeru Holodex ni nai peko
+    addVtuberInstead: VTuber de rikuesto
+    addClipperInstead: Kirinuki man de rikuesto
+    lookupFailed: Shippai peko, Holodex shinda?
+    videoLink: Sore video rinku peko. Channeru rinku dake ne.
+    vanityLink: /c/ or /user/ rinku wa chekku dekinai peko. @handle rinku or /channel/UC… rinku use shite.
+  ChannelURLErrorFeedback: 'Konna rinku use peko: https://www.youtube.com/@handle or https://www.youtube.com/channel/UC…'
+  EnglishNameLabel: Engish nemu (nakutemo ok)
+  EnglishNameHint: Channeru nemu ga Engish janai nara, Engish nemu kaite peko. Vtuber no kuni no name jun (Natsuiro Matsuri), or ofisharu EN nemu (Elu the Elf, Emma★August).
+  VtuberGroupLabel: VTuber guruppu (nakutemo ok)
+  VtuberGroupHint: Dono soshiki or guruppu?
+  ChannelLanguageLabel: Channeru no mein ranguige
+  TwitterHandle: Channeru no X / Twitter (nakutemo ok)
+  DirectContactLabel: Renraku saki (nakutemo ok)
+  DirectContactRequiredLabel: Doko ni renraku?
+  DirectContactDisclaimer: Discord, email or X. Miru no wa Holodex admin dake, rikuesto no renraku ni dake use peko.
   Comments: komments
+  CommentsHint: Modereetaa ni iitai koto, hoka ni aru?
+  UpdateCommentsHint: Nani ga chigau, hontou wa nani, kaite peko.
+  VtuberRequirementText: Kojinzei VTuber wa 15K sabusukuraiba ijou hitsuyou peko. Holodex ni mou aru soshiki no VTuber wa ok.<br /><br />New soshiki wa menbaa no heikin sabusukuraiba de kimeru.<br /><br />Twitch no hito wa ofisharu YouTube channeru hitsuyou.<br /><br /><strong>“Zense” or other shoutai no hanashi suru rikuesto wa zenbu dame peko.</strong>
+  ClipperRequirementText: "Channeru wa 2 kagetsu ijou and chanto post, or new demo ikkagetsu de 10 ijou no kirinuki hitsuyou peko. Mainichi mijikai kirinuki no ame, 1 pun ika no kirinuki dake, hidoi samune, zenbu mainasu.<br /><br />Kirinuki wa channeru rinku, @mension, video rinku de moto wo kaku peko. Kakisugi (Nijisanji zenin toka) wa Holodex no editaa ga taihen, rinku nashi wa kirinuki ga kakureru.<br /><br />Holodex wa kakisugi wo oto de naosu kedo perfect janai, dakara kakisugi no hito wa rimubu sareru kamo.<br /><br /> <b style='text-decoration: underline;'>AI ni tsuite</b>: <i>Holodex wa kirinuki no AI TL wo hakkiri kinshi shitenai</i> peko, demo tokuni kikai honyaku de <b>yabai gohon'yaku</b> dashita kirinuki man wa ikkai de risuto kara rimubu. AI tte barebare no samune use suru hito wa dame peko."
+  DeletionRequirementText: Rimubu rikuesto wa channeru oonaa dake peko. Omae no channeru ka chekku suru kara, renraku saki kaite.
+  errors:
+    channelMissing: Channeru no YouTube rinku haru peko.
+    channelPick: Holodex ni aru channeru erabu peko.
+    langMissing: Kono channeru no mein ranguige erabu peko.
+    twitterInvalid: '@handle or x.com rinku ireru peko.'
+    contactMissing: Renraku saki kaite peko, omae no channeru ka chekku suru kara.
+    nothingToChange: Nani change suru ka oshiete peko.
+    commentsLong: '{max} moji made peko.'
+    duplicate: Kono channeru wa saikin mou rikuesto sareta, modereetaa machi now. Mou ikkai send iranai peko.
+    failed: Rikuesto send dame datta. Internetto chekku shite try agen.
+  send: Rikuesto send
+  sent:
+    title: Rikuesto send ok
+    body: Arigato peko! Modereetaa ga hitotsu zutsu te de chekku. Jikan kakaru kamo, zenbu ga ok ni naru wake janai.
+    another: Mou hitotsu rikuesto
+tlClient:
+  title: TL kuraianto
+  tagline: Holodex no minna and YouTube chatto ni TL todokeru shisutemu peko. Other bot ga Discord ni mo todokeru.
+  finding: Raibu sagashiteru…
+  errors:
+    sendFailed: Send dekinai gyou atta peko
+    editFailed: Gyou editto dame datta
+    deleteFailed: Gyou deret dame datta
+    editMerged: Editto suru mono nai peko. Onaji toki ni ader TL man ga onaji gyou send shita kara, TLdex ga gattai shita.
+    deleteMerged: Onaji toki ni ader TL man ga onaji gyou send shita kara, TLdex ga gattai shita peko.
+  setup:
+    streamLabel: Raibu
+    streamPlaceholder: YouTube or Twitch rinku, video ID, or kasutamu heya name
+    choose: Use
+    language: Nani go ni TL
+    start: TL staato
+    loginNeeded: TL send wa rogu inn hitsuyou peko. Sesshon junbi wa saki ni dekiru.
+    recent: Saikin no sesshon
+    liveNow: Raibu and mousugu
+    filter: Taitoru or channeru de firutaa
+    noStreams: Sonna raibu nai peko.
+    customRoom: Kono raibu Holodex ni nai peko. Gyou wa "{0}" to iu kasutamu TLdex heya ni iku, other tsuuru mo sono name de mitsukerareru.
+    collabs: Corabo raibu
+    collabsHint: Gyou zenbu kono raibu no TLdex heya ni mo iku, dono POV demo mireru peko.
+    suggested: Kono raibu no other POV
+    addCollab: Rinku or ID de other raibu add
+    add: Add
+    change: Change
+    remove: Rimubu
+  layout:
+    resize: Paneru saizu change
+    player: Raibu pureiyaa
+    togglePlayer: Pureiyaa
+    toggleChat: Chatto
+  chat:
+    title: Raibu chatto
+    noExtension: Chatto ni type suru no wa Holodex+ kakuchou, demo inai peko. Instol shite kono peeji riroodo.
+  feed:
+    title: Heya
+    live: Raibu
+    connecting: Tsunagu now…
+    roomClosed: Raibu no 15 fun mae ni open
+    translators: Ader TL man inai | Ader TL man 1 nin | Ader TL man {n} nin
+    loadOlder: Mae no gyou roodo
+    empty: TL mada nai peko. Send shitara koko ni deru.
+    newLines: New gyou
+    you: Omae
+    edited: (editto ok)
+    tooLongForChat: Chatto ni wa nagai peko, TLdex dake ni send shita
+    sending: Send now
+    failed: Zenbu ni wa todokanakatta
+    sent: Send ok
+    edit: Editto
+    delete: Deret
+    confirmDelete: Deret?
+  composer:
+    label: TL
+    placeholder: TL type shite Enter
+    placeholderEditing: Gyou change, Enter de hozon
+    send: Send
+    save: Hozon
+    login: Rogu inn shite send
+    noDestinations: Send saki hitotsu wa on ni shite peko.
+    editing: '{0} no gyou editto now'
+    editingHint: Enter de hozon, Esc de yameru. Naoshi wa TLdex arcaib ni hairu. Raibu now no TLdex and YouTube chatto wa kawaranai (gomen peko!)
+    stamp: Jikan wa {0}. Kurikku de ima no jikan.
+    keyboardAwayPlayer: Kiiboodo wa pureiyaa ni iru peko.
+    keyboardAwayChat: Kiiboodo wa chatto ni iru peko.
+    keyboardBack: TL ni modoru
+    tooLong: Chatto wa {1} moji made, {0} moji oobaa peko. Kono gyou wa TLdex dake.
+    charsLeft: Chatto ato {0}
+  speakers:
+    label: Shaberu hito
+    none: Shaberu hito nashi
+    add: Shaberu hito add
+    namePlaceholder: Shaberu hito no name
+    edit: Shaberu hito editto
+    fromStream: Sankasha add
+    fromStreamHint: Kono raibu no channeru goto ni hitori
+    title: Shaberu hito
+    hint: Shaberu hito wa jibun no mae moji and ato moji oto de tsuku. Tab and Shift+Tab de kirikae. {0}+[1] wa nashi, {0}+[2~9] wa hayai kirikae peko
+    name: Nemu
+    prefix: Mae moji
+    suffix: Ato moji
+    moveUp: Ue ni go
+    moveDown: Shita ni go
+    empty: Shaberu hito mada inai peko. TL suru hito add, or uta no toki wa ♪ toka.
+    replace: Sankasha use
+    full: 8 nin made
+  destinations:
+    label: Send saki
+    room: TLdex heya
+    customRoom: Kasutamu TLdex heya
+    youtubeChat: YouTube chatto
+    twitchChat: Twitch chatto
+    connecting: Chatto ni tsunagu now
+    off: New gyou wa off
+    chatTagHint: Chatto no kopii wa {0} de staato
+  header:
+    back: TL kuraianto owari
+    streams: Raibu
+    streamsTitle: Kono sesshon no raibu
+    main: Mein
+    makeMain: Mein ni suru
+    newSession: New sesshon
+    custom: Kasutamu heya
+    live: Raibu
+    upcoming: Mousugu
+    ended: Owatta
+    shortcuts: Kiiboodo shootokatto
+    settings: TL kuraianto settei
+  shortcuts:
+    send: Gyou send
+    nextSpeaker: Next shaberu hito
+    previousSpeaker: Mae no shaberu hito
+    pickSpeaker: Bangou de shaberu hito erabu
+    noSpeaker: Shaberu hito nashi
+    editLast: Hako kara no toki, saigo no gyou editto
+    walkLines: Editto now ni jibun no gyou idou
+    cancel: Editto yameru, or hako cliar
+    anywhere: Peeji no doko de type shitemo hako ni hairu peko
+  settings:
+    postingAs: Send suru name
+    chatTag: Chatto tagu
+    chatTagHint: Chatto no gyou no mae ni tsuku, minna and TLdex ga TL tte wakaru peko. Kara nara ranguige ni awaseru.
+    stampOnType: Saisho no kii de jikan kimeru
+    stampOnTypeHint: Arcaib no jimaku ga itta toki ni au peko, type owari janakute. 1 pun ijou no shitagaki wa send no jikan ni naru.
+    tabCycles: Tab de shaberu hito kirikae
+    tabCyclesHint: Off nara Tab wa futsuu no idou peko.
+    fontSize: Heya no moji saizu (px)
+    localTime: Raibu jikan janakute tokei no jikan show

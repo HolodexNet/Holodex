@@ -70,7 +70,7 @@ export function BottomNav() {
         },
         {
           label: t("component.mainNav.playlist"),
-          to: "/playlists",
+          to: "/playlist",
           icon: <PlaylistIcon />,
           activeIcon: <PlaylistIcon />,
         },

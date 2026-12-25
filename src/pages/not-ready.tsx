@@ -16,7 +16,7 @@ import { editPath } from "@/lib/video-edit/routes"
 import { useAuth } from "@/stores/auth"
 
 /**
- * Stand-in for routes the rewrite has not reached yet (watch, playlists, ...).
+ * Stand-in for routes the rewrite has not reached yet (watch, script editor, ...).
  * It keeps links working by pointing at the same path on the current production
  * site instead of dead-ending.
  */

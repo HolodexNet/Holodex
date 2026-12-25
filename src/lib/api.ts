@@ -461,8 +461,56 @@ export const api = {
       signal,
     }),
 
-  savedPlaylist: (id: number, signal?: AbortSignal) =>
-    request<SavedPlaylist>(`${API}/v2/playlist/${id}`, { signal }),
+  savedPlaylist: async (
+    id: number,
+    signal?: AbortSignal
+  ): Promise<SavedPlaylist> => {
+    const playlist = await request<
+      Omit<SavedPlaylist, "videos"> & Partial<SavedPlaylist>
+    >(`${API}/v2/playlist/${id}`, { signal })
+    return { ...playlist, videos: playlist.videos ?? [] }
+  },
+
+  /**
+   * Creates a playlist, or replaces the one named by `id`, and answers with its
+   * id. Videos the catalog does not know are silently left out.
+   */
+  savePlaylist: async (body: {
+    id?: number
+    user_id: string | number
+    name: string
+    video_ids: string[]
+  }) => {
+    const id = Number(
+      await request<unknown>(`${API}/v2/playlist`, {
+        method: "POST",
+        body,
+        auth: "required",
+      })
+    )
+    if (!id) throw new ApiError(502, "The playlist was not saved")
+    return id
+  },
+
+  deletePlaylist: (id: number) =>
+    request<unknown>(`${API}/v2/playlist/${id}`, {
+      method: "DELETE",
+      auth: "required",
+    }),
+
+  /** Every playlist of the account, and whether this video is in it. */
+  playlistMembership: (videoId: string, signal?: AbortSignal) =>
+    request<{ id: number; name: string; contains: boolean }[]>(
+      `${API}/v2/video-playlist/${encodeURIComponent(videoId)}`,
+      { auth: "required", signal }
+    ),
+
+  /** Adds to the end. Fails if the video is already in the playlist. */
+  appendToPlaylist: (id: number, videoId: string) =>
+    request<unknown>(
+      `${API}/v2/video-playlist/${id}/${encodeURIComponent(videoId)}`,
+      { method: "PUT", auth: "required" }
+    ),
 
   // -- Search ----------------------------------------------------------------
   autocomplete: (q: string, signal?: AbortSignal) =>

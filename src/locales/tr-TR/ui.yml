@@ -1,6 +1,51 @@
+talentHome:
+  overview: Genel bakış
+  startWatching: İzlemeye başla
+  liveNow: Şu an canlı
+  upNext: Sıradaki yayın
+  latestUpload: Son yükleme
+  recentClip: Son klip
+  recentCollab: Son collab
+  joinStream: Yayına katıl
+  openStream: Yayını aç
+  watchVideo: Videoyu izle
+  noVideos: Keşfedilecek yeni bir dünya
+  officialChannel: Resmî kanala git
+  noVideosHint: Burada video yok
+  recentUploads: Kanaldan taze taze
+  uploadsHint: Son yüklemeler
+  clipsTitle: Dünyasından biraz daha
+  clipsHint: Topluluğun seçtiğiniz dillerdeki son klipleri.
+  collabsTitle: Birlikte daha güzel
+  collabsHint: Bu yeteneğin başka kanallarda yer aldığı son videolar.
+  viewAll: Tümünü gör
+  fullProfile: Profilin tamamını oku
+  exploreHint: Yüklemelerini, topluluk kliplerini ve collablarını keşfedin ya da resmî kanalını ziyaret edin.
+  musicTitle: Müzik
+  recentMusic: Son yüklemelerdeki müzikler
+  openMusicdex: Musicdex'i keşfet
+  noSchedule: Şu anda listelenen canlı ya da yaklaşan yayın yok. Duyurular için resmî kanala bakın.
+  directoryTitle: Sıradaki favorinizi bulun.
+  directoryHint: Her kanalın kendine ait bir dünyası var. Yayınlar, klipler, müzikler ve güzel bir başlangıç için içeri girin.
+  visitProfile: Kanalı keşfet
+channelPages:
+  other: Diğer
+  independent: Bağımsız
+  inactive: Etkin değil
+  noChannels: Kanal bulunamadı
+  noDescription: Bu kanal henüz bir açıklama eklememiş.
+  emptyTab: Başka bir sekme deneyin ya da daha fazla video yükleyin. Klipler, dil ve engellenen kanal ayarlarınıza da uyar.
+  notFound: Kanal ya da sayfa bulunamadı
+  navigation: Kanal gezintisi
+  videoCount: Videolar
+  clipCount: Klipler
+  totalViews: Toplam görüntülenme
 component:
   apiError:
     title: Gomennüzgünüz!
+    generic: İçerik yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.
+    rateLimited: Bir anda çok fazla istek gönderildi. Biraz bekleyip tekrar deneyin.
+    retry: Tekrar dene
     textBeforeTwitter: 'İçerik alınırken bir sorun oluştu, lütfen Twitter''ı kontrol edin '
     textAfterTwitter: 'veya hatayı '
     aboutPage: Hakkında Sayfası
@@ -9,6 +54,8 @@ component:
     signInToFavorite: Favorilere eklemek için giriş yapın
     unfavoriteAllInGroup: Tüm grubu favorilerden çıkar
     favoriteAllInGroup: Tüm grubu favorilere ekle
+    enableGroupDisplay: Bu gruptaki kanalları Ana Sayfa'da göster
+    disableGroupDisplay: Bu gruptaki kanalları Ana Sayfa'da gizle
   channelInfo:
     stats: İstatistikler
     videoCount: '{0} Video'
@@ -23,6 +70,21 @@ component:
     unblock: Kanal engelini kaldır
     block: Kanal içeriğini Holodex genelinde engelle
     blocked: Engellenenler
+    blockedNotice: Bu kanalı engellediniz. Videoları, klipleri ve yayınları Holodex'in tamamında gizlenir.
+    blockedToast: '{0} engellendi. Videoları artık gizli.'
+    unblockedToast: '{0} için engel kaldırıldı.'
+    undo: Geri al
+  loadMore: Daha fazla yükle
+  orgSelector:
+    search: Organizasyon ara…
+    loading: Organizasyonlar yükleniyor…
+    manage: Organizasyonları yönet
+    change: Organizasyonu değiştir (şu an {0})
+    hint: Kenar çubuğunda her zaman görünecek organizasyonları seçin
+    show: 'Kenar çubuğunda göster: {0}'
+    moveUp: 'Yukarı taşı: {0}'
+    moveDown: 'Aşağı taşı: {0}'
+    noMatch: Eşleşen organizasyon yok.
   mainNav:
     home: Ana Sayfa
     favorites: Favoriler
@@ -38,25 +100,34 @@ component:
     multiview: Çoklu İzleme
     points: puan
     playlist: Listeler
+    toggleSidebar: Gezinmeyi aç/kapat
   videoCard:
+    openOnPlatform: '{platform} üzerinde aç'
     clips: '{n} Klip'
     watching: '{0} İzleyici'
     liveNow: Şu an canlı
     edit: Düzenle
+    editVideo: Videoyu düzenle
+    blockChannel: Kanalı engelle
+    unblockChannel: Kanalın engelini kaldır
     copiedToClipboard: Bağlantı panoya kopyalandı.
     copyLink: Holodex Bağlantısını Kopyala
     premiere: İLK GÖSTERİM
     googleCalendar: Google Takvim'e Ekle
     totalTLs: Toplam canlı sohbet çevirileri
+    totalSongs: Zaman damgalı toplam şarkı
     tlPresence: Son 30 dakikada aktif çevirmen
     uncertainPlaceholder: Başlangıç zamanı resmi değildir, asıl başlangıç zamanı değişebilir.
-    typeScheduledYT: Planlı Yayın
+    typeScheduledYT: Taslak Yayın
     typeExternalStream: Harici Yayın
     typeEventPlaceholder: Planlı Etkinlik
     openClient: Çeviri İstrmcisini Aç
     openScriptEditor: Senaryo Editörünü Aç
     popoutChat: YouTube Sohbetini Ayrı Pencerede Aç
     uploadScript: Çeviri Senaryosu Yükle
+    copyFailed: Bağlantı kopyalanamadı.
+    moreActions: Diğer işlemler
+    viewChannel: Kanalı görüntüle
   videoDescription:
     description: Açıklama
   description:
@@ -70,6 +141,14 @@ component:
       all: Tümü
   search:
     searchLabel: Arama
+    searchType: Arama türü
+    searchVideos: Video ara
+    placeholder: Video, kanal, konu ara
+    removeFilter: 'Kaldır: {0}'
+    clearAll: Tümünü temizle
+    noMatch: Eşleşme yok
+    typeToSearch: Aramak için yazın
+    searching: Aranıyor…
     type:
       channel: kanal
       topic: konu
@@ -82,6 +161,13 @@ component:
   relatedVideo:
     clipsLabel: klipler
     simulcastsLabel: eş zamanlı yayınlar
+    simulcasts:
+      linkToMultiview:
+        tooltip: Tüm eş zamanlı yayınları Çoklu İzleme'de aç
+        error:
+          layoutBuildFailure: Çoklu İzleme bağlantısı oluşturulurken bir hata oluştu. Lütfen GitHub'da ya da Discord üzerinden hata bildirin.
+          noDefaultLayout: Çoklu İzleme'de {videoCount} video için bir düzen yok.
+          noSimulcasts: Bu video için eş zamanlı yayın yok.
     refersLabel: ilgili
     sourcesLabel: kaynaklar
     songsLabel: şarkılar
@@ -126,6 +212,28 @@ component:
     comments: Holodex nasıl bir eylemde bulunmalı?
     success: Şikayer gönderildi, teşekkürler!
     consider: Filtreyi kullanıp bu şikayeti bırakmayı göz önünde bulundurun.
+    reasonsLabel: Sorun nedir?
+    submit: Bildirimi gönder
+    commentsHint: English / 日本語 / 繁體中文 OK
+    commentOptional: İsteğe bağlı. Önerdiğiniz değişiklikler dahil edilir.
+    commentMissing: Moderatörlere neyin değişmesi gerektiğini anlatın.
+    commentShort: Biraz daha ayrıntı ekleyin. Çok kısa bildirimler dikkate alınmaz.
+    commentLong: En fazla {max} karakter yazın.
+    failed: Bildirim gönderilemedi. Yazdıklarınız kaybolmadı, birazdan tekrar deneyin.
+    notFound: Bu video artık Holodex'te olmadığı için bildirilemez.
+    blockInstead: Bunun yerine kanalı engelle
+    fixedDirectly: Bunu kendiniz düzeltebilirsiniz, değişiklikler hemen kaydedilir. Yalnızca değiştiremediğiniz şeyleri bildirin.
+    signInToFix: Bunu kendiniz düzeltmek için giriş yapın.
+    topicCurrent: Geçerli konu
+    topicSuggest: Konu öner
+    topicSuggestNone: Kaldırılmasını öner
+    topicSuggestedNone: 'Öneri: konu olmasın'
+    mentionsFlagged: Bunları başka biri ekledi, bu yüzden kaldırılmaları için bildiriminize eklenecek.
+    mentionsMarkRemove: 'Yanlış olarak işaretle: {name}'
+    mentionsUnmark: 'Kalsın: {name}'
+    mentionsUnsuggest: 'Önerme: {name}'
+    mentionsSuggestAdd: Eksik olan birini öner
+    dispute: Bildirimler zararlı ya da yanıltıcı içerikler içindir; bir kanalın tarzını veya çeviri tercihlerini beğenmediğinizde kullanılmaz. Küçük sorunlar için içerik üreticisine yorum bırakın. Bu kanalı hiç görmek istemiyorsanız engelleyebilirsiniz.
     reasons:
       - Video yanlış işaretlendi
       - Tehlikeli derecede Düşük Kaliteli/Yanıltıcı İçerik
@@ -159,6 +267,7 @@ component:
     scheduledEvent: Programlı
     editorCredit: Etkinlik {0} Holodex editörü tarafından kuruldu.
     creditTitleText: 'Teşekkürler:'
+    enlargeImage: Resmi büyüt
 views:
   channel:
     video: Videolar
@@ -182,9 +291,24 @@ views:
     favoritesAreEmpty: Hiç favoriniz yok!
     blockedAreEmpty: Engellediğiz kanal yok.
   home:
+    collateCollabs: Collabları grupla
+    collateCollabsHint: Collab gibi görünen yayınları gruplayarak kalabalığı azaltır
+    collabPerspectives: '{n} bakış açısı'
+    collabViewers: Tüm yayınlarda {0}
+    previewPerspective: '{0} bakış açısını önizle'
+    watchPerspective: '{0} bakış açısından izle'
+    upcomingStreams: Yakında
     liveOrUpcomingHeading: Canlı / Yakında
     recentVideosHeading: Son Videolar
     noStreams: Şu an Canlı veya Yakında olan yayın yok
+    noVideos: Gösterilecek video yok
+    filters: Filtreler
+    sortStartTime: Başlangıç saati
+    sortViewers: En çok izleyici
+    uploadedBefore: Şu tarihten önce yüklenen
+    viewGrid: Izgara
+    viewList: Liste
+    viewCompact: Sıkışık liste
     recentVideoToggles:
       all: Tümü
       official: Arşiv
@@ -213,6 +337,10 @@ views:
       dateaddedLatestFirst: Kütüphaneye ekleme tarihi, önce en yeni
       dateuploadedLatestFirst: Yükleme tarihi, önce en yeni
       dateuploadedEarliestFirst: Yükleme tarihi, önce en eski
+  notReady:
+    title: Bu sayfa yeniden yapılıyor
+    description: Henüz yeni Holodex'te yer almıyor. Şimdilik mevcut sitede kullanabilirsiniz.
+    openLegacy: holodex.net'te aç
   notFound:
     title: İçerik bulunamadı
     back: Ana sayfaya dön
@@ -221,6 +349,9 @@ views:
       newest: En yeni
       oldest: En eski
       longest: En uzun
+      shortest: En kısa
+      relevance: Alaka düzeyi
+      views: En çok izlenen
     type:
       all: Tümü
       official: Resmi
@@ -229,6 +360,25 @@ views:
       <kbd>Konu</kbd> ve <kbd>Organizasyon</kbd> ile arama şu an desteklenmemektedir. Hiçbir <b>clip</b> gösterilmeyecek.
     sortByLabel: Sıralama türü
     typeDropdownLabel: İçerik türü
+    searchIn: Arama yeri
+    inTitles: Başlıklar ve kanallar
+    inComments: Zaman damgalı yorumlar
+    dateRange: Tarih aralığı
+    dateFrom: Başlangıç
+    dateTo: Bitiş
+    songs: Şarkılar
+    songsAny: Farketmez
+    songsNone: Şarkı yok
+    songsOne: Bir şarkı
+    songsMany: Birden çok şarkı
+    clipLanguages: Klip dilleri
+    clipLanguagesDefault: Ayarlarınızdaki klip dilleri kullanılıyor.
+    resultCount: '{0} sonuç'
+    promptTitle: Holodex'te ara
+    promptDescription: Arama çubuğuna yazın ya da yukarıdaki filtrelerle daraltın.
+    noResults: Sonuç yok
+    noResultsHint: Başka kelimeler ya da daha az filtre deneyin.
+    clearFilters: Filtreleri temizle
   settings:
     title: Tercihler
     darkModeLabel: Koyu tema
@@ -256,7 +406,16 @@ views:
       Holodex.net'i ziyaret ederken veya sol-üst köşedeki Logoya tıklarken açılacak olan site
     videoFeedSettings: Video Akışı Ayaraları
     siteNavigationSettings: Site/Navigasyon
+    musicSidebarMode: Musicdex'i kenar çubuğunda Menü / Liste olarak göster
+    musicSidebarModeDescription: Musicdex bağlantılarının tek bir menüde mi yoksa kenar çubuğunda ayrı ayrı mı görüneceğini seçin.
+    musicSidebarMenu: Menü
+    musicSidebarList: Liste
+    musicSidebarCollapsed: Son zamanlarda Musicdex'i pek açmadınız, bu yüzden bağlantılarını tek bir menüde topladık. Bunu Ayarlar'dan değiştirebilirsiniz.
     languageSettings: Dil
+    headerSize: Üst çubuk boyutu
+    headerSizeDescription: Telefonlarda her zaman küçük üst çubuk kullanılır.
+    headerSizeTall: Yüksek
+    headerSizeSmall: Daha küçük
     gridSizeLabel: Küçük Resim/Izgara Büyüklüğü
     gridSizeMsg: Ana sayfa/favoriler sayfasında küçük resim/video ızgarası büyüklüğünü değiştir.
     gridSize:
@@ -271,6 +430,104 @@ views:
     ignoredTopicsMsg: Ana Sayfadan ve Favorilerden seçili konulara sahip videolar kaldırılır
     theme: Tema
     moreSettings: Daha Fazla Ayar
+    interfaceLanguage: Arayüz dili
+    timestampTooltips: Zaman ipuçları
+    timestampTimeZonesLabel: Gösterilen saat dilimleri
+    timestampTimeZonesDescription: Fareyle video zamanlarının üzerine geldiğinizde hangi saat dilimlerinin görüneceğini seçin. Hiçbiri seçilmezse yerel saat gösterilir.
+    timeZoneSearch: Saat dilimi ara…
+    localTimeZone: Yerel saat ({zone})
+    themeMode: Görünüm
+    themeLight: Açık
+    themeDark: Koyu
+    themeSystem: Sistem
+    primaryColor: Ana Rengi Değiştir
+    resetColor: Sıfırla
+    computedPalette: Geçerli Tema Renkleri
+    colorPicker: 'Seç: {color}'
+    colorHex: 'Onaltılık renk: {color}'
+    colorOpacity: 'Opaklık: {color}'
+    resetNamedColor: 'Sıfırla: {color}'
+    colorCustom: Elle ayarlandı
+    colorAutomatic: Otomatik hesaplandı
+    editingPalette: '{mode} modunun paletini düzenliyorsunuz. Açık ve koyu özel renkler ayrı ayrı kaydedilir.'
+    resetPalette: Paleti sıfırla
+    themeColors: Tema renkleri
+    secondaryColor: İkincil renk
+    secondaryColorMsg: Arka planlara ve metne ton katar. İkincil vurgularda da kullanılır.
+    secondaryAuto: Otomatik
+    secondaryTriadA: Üçlü (+120°)
+    secondaryTriadB: Üçlü (−120°)
+    secondaryComplementary: Tamamlayıcı (180°)
+    surfaceTint: Yüzey tonu
+    surfaceTintMsg: İkincil rengin arka planları ve metni ne kadar güçlü renklendireceği. %0 nötr gridir.
+    contrast: Kontrast
+    contrastMsg: "%100'de koyu mod tam siyah, açık mod tam beyaz olur."
+    shareTheme: Temayı paylaş
+    shareThemeMsg: Temanızı yedekleyin ya da başka bir cihaza taşıyın. Discord'da bizimle paylaşın, belki hazır bir temaya dönüşür!
+    copyTheme: Temayı kopyala
+    themeCopied: Tema panoya kopyalandı.
+    themeCopyFailed: Tema kopyalanamadı.
+    importTheme: Tema içe aktar
+    importThemeMsg: Kopyaladığınız temayı yapıştırın. Hem açık hem koyu moddaki geçerli tema renklerinizin yerini alır.
+    importThemeApply: Bu temayı kullan
+    importThemeInvalid: Bu bir Holodex teması değil.
+    themeImported: Tema içe aktarıldı.
+    colorGroupsTitle: Gelişmiş Renk Ayarları
+    individualColors: Tek tek renkler ({count})
+    customCount: '{count} özel'
+    contrastRatio: Kontrast {ratio}:1
+    contrastLow: Düşük kontrast {ratio}:1
+    colorGroups:
+      surfaces: Arka planlar
+      text: Metin
+      brand: Ana vurgular
+      onPrimary: Ana renk üzerindeki metin
+      secondary: İkincil vurgular
+      borders: Kenarlıklar
+      status: Durum renkleri
+    colors:
+      complement: Tamamlayıcı renk
+      background: Sayfa arka planı
+      card: Kart arka planı
+      popover: Açılır pencere arka planı
+      header: Üst çubuk arka planı
+      secondary: İkincil arka plan
+      muted: Soluk arka plan
+      accent: Üzerine gelince arka plan
+      foreground: Sayfa metni
+      card-foreground: Kart metni
+      popover-foreground: Açılır pencere metni
+      primary-foreground: Ana renk üzerindeki metin
+      secondary-foreground: İkincil metin
+      muted-foreground: Soluk metin
+      accent-foreground: Üzerine gelince metin
+      brand: Marka metni ve simgeleri
+      complement-soft: Yumuşak tamamlayıcı
+      border: Kenarlıklar
+      input: Giriş alanı kenarlıkları
+      ring: Odak halkaları
+      destructive: Geri alınamaz işlemler
+      live: Canlı göstergeleri
+      sidebar: Kenar çubuğu arka planı
+      sidebar-foreground: Kenar çubuğu metni
+      sidebar-primary: Kenar çubuğu ana rengi
+      sidebar-primary-foreground: Kenar çubuğu ana rengi üzerindeki metin
+      sidebar-accent: Üzerine gelince kenar çubuğu arka planı
+      sidebar-accent-foreground: Üzerine gelince kenar çubuğu metni
+      sidebar-border: Kenar çubuğu kenarlıkları
+      sidebar-ring: Kenar çubuğu odak halkaları
+    palettePrimary: Ana
+    paletteComplement: Tamamlayıcı
+    paletteHeader: Üst çubuk
+    paletteSurface: Yüzey
+    paletteBase: Taban
+    scrollModeDescription: Siz kaydırdıkça daha fazla videoyu otomatik yükler. Kapalıyken sonraki sayfa bir düğmeyle yüklenir.
+    hidePlaceholderStreamsMsg: Holodex'in oynatamadığı diğer platformlardaki etkinlik ve yayınları gizler.
+    hideMissingStreamsMsg: Silinen ya da gizliye alınan yayınları gizler.
+    hide247Streams: 7/24 Yayınları Gizle
+    hide247StreamsMsg: 24 saatten uzun süredir canlı olan yayınları gizler.
+    blockedDescription: Engellenen kanalların videoları Holodex'in her yerinde gizlenir.
+    unblock: Engeli kaldır
   app:
     update_available: Bir güncelleme mevcut
     update_btn: Güncelle
@@ -282,6 +539,7 @@ views:
   about:
     add_my_channel: Kanal Talebi
   watch:
+    loading: Video yükleniyor…
     theaterMode: Tiyatro Modu (alt + t)
     mentionIconLabel: Söz edilenler
     chat:
@@ -348,6 +606,7 @@ views:
     apikeyMsg: >-
       API anahtarını Holodex API'ını programsal olarak sorgulamak için kullanabilirsiniz. Her hesap sadece bir anahtara sahip olabilir. Yeni bir anahtar alındıktan sonra, eski anahtar 0-24 saat içinde geçersiz olacaktır.
     apikeyNew: Yeni API anahtarı al
+    failed: Giriş başarısız. Lütfen tekrar deneyin.
     ownedYtChannel: Sahip olunan Youtube kanalı
     futureYtcOwnerMessage: >-
       Gelecekte, kanal sahiplerine kendi videolarının üst verilerini düzenleme gibi daha fazla hizmet eklemeyi planlıyoruz.
@@ -376,13 +635,169 @@ views:
     addframe: Hücre Ekle
     muteAll: Tümünün Sesini Kapat
     unmuteAll: Tümünün Sesini Aç
-    muteOthers: Diğerlerini Sustur
-    muteOthersDetail: Bir yayın dışındaki yayınları sustur
+    muteOthers: Ses Odağı
+    muteOthersDetail: Aynı anda tek bir yayının sesi açık olur. Başka birinin sesini açınca ses ona geçer.
+    audioFocus:
+      unmuting: 'Sesi açılıyor: {0}…'
+      hearing: 'Şu an dinlenen: {0}'
+      paused: Ses {0} yayınında ama duraklatılmış
+      silenced: Sessiz
+      soundOff: Ses kapalı
+      soundOn: Ses açık
+      volume: '{0}: %{1}'
+    director:
+      mode: Yönetmen Modu
+      swap: 'Büyük ekrana al: {0}'
+      swapMuted: '{0} sessizde'
+      noBigScreen: Bu düzende büyük ekran yok. Yönetmen Modu en büyük videoyu büyük ekran yapar.
+      layout: Yönetmen düzeni
+      equalsHint: Bu videoların hepsi aynı boyutta. Yönetmen düzeninde bir büyük ekran ve altında bir sıra hâlinde diğerleri bulunur.
+      noLayout: Yönetmen düzeni için en az iki video ve hepsinin tek sıraya sığacağı kadar yer gerekir.
+    control:
+      close: Kapat
+      cell: Kontroller
+      dock: Düzene yerleştir
+      float: Ayrı pencerede göster
+    keyboardFocus:
+      tab: Kısayollar duraklatıldı · Devam etmek için tıklayın
+      advertTitle: Klavye bir videoda
+      advertDetail: Şu anda bastığınız tuşlar o videonun oynatıcısına gidiyor, bu yüzden Çoklu İzleme kısayolları onları algılayamıyor. Bu olduğunda her seferinde bu sekme görünür. Geri almak için tıklayın.
+    shortcuts:
+      title: Klavye Kısayolları
+      detail: Değiştirmek için bir tuşa tıklayın. Yazı yazarken ya da kaydırıcı veya menü kullanırken kısayollar devreye girmez.
+      hint: Klavye kısayollarını görmek ve yeniden atamak için <b>?</b> tuşuna basın
+      groupPlayback: Oynatma
+      groupAudio: Ses
+      groupLayout: Düzen
+      groupEditing: Düzeni düzenlerken
+      playPause: Hepsini oynat ya da duraklat
+      seekBack: 10 saniye geri
+      seekForward: 10 saniye ileri
+      mute: Hepsini sessize al ya da sesi geri getir
+      hearPrevious: Sesi önceki yayına geçir
+      hearNext: Sesi sonraki yayına geçir
+      volumeUp: Sesi yükselt
+      volumeDown: Sesi azalt
+      toolbar: Araç çubuğunu göster ya da gizle
+      help: Bu listeyi göster
+      screenNext: Büyük ekranda sonraki yayın
+      screenPrevious: Büyük ekranda önceki yayın
+      swapPosition: '{0} numaralı videoyu büyük ekrana al'
+      swapRow: Numaralı bir videoyu büyük ekrana al
+      syncBar: Senkron çubuğunu göster ya da gizle
+      syncPlayPause: Zaman çizelgesini oynat ya da duraklat
+      syncBack: Zaman çizelgesini 10 saniye geri al
+      syncForward: Zaman çizelgesini 10 saniye ileri al
+      syncSlower: Daha yavaş
+      syncFaster: Daha hızlı
+      displaced: Bu tuş "{0}" içindi, artık onun bir tuşu yok.
+      reserved: Bu tuş sayfada gezinmek için gerekli, başka bir tuş seçin.
+      characterKeys: Tek tuşlu kısayollar
+      characterKeysDetail: Tek başına harfler, rakamlar ve simgeler. Ekran okuyucu ya da ses kontrolüyle çakışırsa bunları kapatın; Ctrl, Alt ya da Command içeren kısayollar çalışmaya devam eder.
+      resetAll: Tümünü sıfırla
+      reset: 'Sıfırla: {0}'
+      change: 'Tuşu değiştir: {0}, şu an {1}'
+      none: Yok
+      pressKey: Bir tuşa basın…
+      editMove: Seçili hücreyi taşı
+      editResize: Seçili hücreyi yeniden boyutlandır
+      editDelete: Seçili hücreyi sil
+      editLeave: Sürüklemeyi iptal et ya da Düzeni Düzenle'den çık
     autoLayoutTip: Oto düzen modunu kullanmak için bir kanala tıklayın
     createLayoutTip: Hücre ekleyerek veya önceden ayarlanmış düzen kullanarak kendi düzeninizi oluşturun
     openToolbarTip: Çoklu izlemeye başlamak için araç çubuğunu açın
     archiveSync: Arşiv senkronizasyonu
+    chat: Sohbet
+    tl: TL
+    tlEmpty: Henüz çeviri yok.
+    addVideo: Video ekle
+    refresh: Yenile
+    noRoom: Başka bir hücre için yer yok. Önce birini yeniden boyutlandırın ya da kaldırın.
+    noVideos: Şu anda burada gösterilecek bir şey yok.
+    playerLoadFailed: Oynatıcı yüklenemedi.
+    noVodChat: Twitch geçmiş yayınlar için sohbet tekrarı sunmuyor.
+    archiveBefore: Bu tarihten önceki videoları göster
+    fillEmptyCells: Boş hücreleri güncel videolarla doldur
+    clearAll: Tüm hücreleri temizle
+    collapseToolbar: Araç çubuğunu gizle
+    expandToolbar: Araç çubuğunu göster
+    tips:
+      siteMenu: Holodex'e dön
+      siteMenuDetail: Çoklu İzleme'den çık
+      videoSource: Hızlı Erişim organizasyonunu değiştir
+      videoSourceDetail: Hızlı Erişim'de başka bir organizasyonu ya da favori kanallarınızı gösterin. URL ile de video ekleyebilirsiniz.
+      refresh: Yeni yayınları kontrol etmek için tıklayın
+      addVideo: Bir yayın bulun ya da bağlantı yapıştırın, ekranda kendine ait bir yer alsın.
+      edit: Ekran istediğiniz gibi olana kadar videoları sürüklemenizi, yeniden boyutlandırmanızı ve sürükleyerek yeni hücreler oluşturmanızı sağlar.
+      presets: Hazır bir yerleşim seçin ya da otomatik düzen varsayılanlarını ayarlayın.
+      addCell: Ekrana, video ya da sohbetle doldurabileceğiniz boş bir hücre ekler.
+      director: En büyük videoyu ana ekranınız yapar; tek tıklama ya da rakam tuşuyla başka bir videoyu oraya alırsınız.
+      mediaControls: Tüm videoları tek yerden oynatın, duraklatın ve ses düzeylerini ayarlayın.
+      archiveSync: Geçmiş yayınları tek bir zaman çizelgesinde hizalar, böylece canlıymış gibi eş zamanlı oynarlar. Kusursuz olması için farkları ince ayarlayın.
+      save: Bu yerleşimi seçtiğiniz adla saklar, Düzenler'den tekrar seçebilirsiniz.
+      clear: Baştan başlamak için ekrandaki her şeyi kaldırır. Geri alınamaz.
+      clearEditing: Baştan başlamak için ekrandaki her şeyi kaldırır. Geri al ile geri gelir.
+      fullScreen: Tarayıcınızın tam ekran özelliğiyle Çoklu İzleme'yi tam ekran yapar.
+      exitFullScreen: Normal tarayıcı penceresine dönün.
+      shortcuts: Çoklu İzleme'yi kontrol eden tuşların listesi. Yeniden atayabilir ve özelleştirebilirsiniz.
+      permalink: Videolar dahil tam olarak bu düzenin bağlantısını verir; paylaşın ya da sonra geri dönün.
+      moreActions: Ekran boyutu nedeniyle bazı araçlar gizlendi
+      collapseToolbar: Bu hızlı erişim çubuğunu daraltır. Köşedeki küçük ok çubuğu geri getirir.
+      expandToolbar: Araç çubuğunu geri getirir.
+      undo: Düzende yaptığınız son değişikliği geri alır.
+      redo: Az önce geri aldığınız değişikliği geri getirir.
+      discard: Düzeni, düzenlemeye başladığınız andaki hâline döndürür.
+      done: Düzenlemeyi bitirir ve değişiklikleri korur.
+    editHint: <b>Düzeni Düzenle</b> ile hücreleri sürükleyip taşıyabilir ya da yer değiştirebilir, herhangi bir kenarından boyutlandırabilir ve yenilerini çizebilirsiniz
+    play: Oynat
+    pause: Duraklat
+    mute: Sessize al
+    unmute: Sesi aç
+    fastForward: İki kat hız
+    volume: Ses düzeyi
+    volumeAll: Tüm yayınların ses düzeyi
+    playAll: Tümünü oynat
+    pauseAll: Tümünü duraklat
+    reloadAll: Tümünü yeniden yükle
+    syncAll: Canlı yayınları yakala
+    tlMembersOnly: Bu video yalnızca üyelere özel. TLdex'i ve çevirileri görmek için videoyu oynatın.
+    tlUnexpectedError: Beklenmeyen bir hata oluştu.
+    tlBlockedCount: '{0} engellenen mesaj'
+    tlLoadAll: Tümünü yükle
+    tlBlock: Kanalı engelle
+    tlUnblock: Engeli kaldır
+    tlEditBlocked: Engel listesini düzenle
+    tlNothingBlocked: Kimse engellenmemiş.
+    tlBack: Geri
+    edit:
+      enter: Düzeni Düzenle
+      hint: Taşımak için sürükleyin • Yer değiştirmek için bir hücrenin üzerine bırakın • Boyutlandırmak için kenarından sürükleyin, değdiği hücreleri iter • Hücre çizmek için boş alanda sürükleyin
+      cellLabel: Hücre, {0}×{1}. Ok tuşları taşır, Shift ve ok tuşları boyutlandırır, Delete kaldırır.
+      undo: Geri al
+      redo: Yinele
+      discard: Değişiklikleri at
+      bind: Bu sohbeti bir videoya bağlamak için üzerine sürükleyin
+      replace: Başka bir video seç
+      reload: Yeniden yükle
+      clear: Bu hücreyi boşalt
+      delete: Bu hücreyi sil
+    chatTarget:
+      change: Bu sohbetin hangi videoya ait olduğunu seç
+      onGrid: Bu düzendeki videolar
+      offGrid: Gösterilmeyenler
+      offGridHint: '{0} bu düzendeki videolardan biri değil'
+      none: Video yok
+      auto: Otomatik
+      autoHint: Henüz sohbeti olmayan videoyu takip et
+      other: Başka bir yayın…
+      otherHint: Bu düzende olmayan bir yayının sohbeti
+      previous: Önceki video
+      next: Sonraki video
+      waiting: Sohbetini burada görmek için video ekleyin ya da yukarıdaki menüden bir yayın seçin.
+      pickTitle: Bu sohbet için bir yayın seç
     preset:
+      none: Yok
+      noCustom: Kaydettiğiniz düzenler burada görünecek.
       shareOnDiscord: >-
         Paylaşmak istediğin harika bir düzenin mi var? Paylaş butonunu kullanıp <a href="https://discord.gg/jctkgHBt4b">Discord sunucumuzda</a> bizimle paylaş!
       custom: Düzenlerim
@@ -399,6 +814,7 @@ views:
       selectLive: Yayın seç
       addCustomVideo: Özel Video Ekle
     fullScreen: Tam Ekran
+    exitFullScreen: Tam ekrandan çık
     mediaControls: Medya Kontrolleri
     mediaControlsEmpty: Oynatılan videolar burada gözükür
     editAutoLayout: Oto-düzeni değiştir
@@ -406,13 +822,17 @@ views:
     done: Bitti
     hints: İpuçları
     presetsHint: Ön ayarlar menüsünü açarak seçili düzeni değiştirin veya otomatik kullanılacak düzenleri seçin
-    mediaControlsHint1: Medya kontrollerini kullanarak yayınların seslerini kapatın veya yayınları senkronize (
+    mediaControlsHint1: Canlı yayınları sessize almak ve senkronlamak için <b>Medya Kontrolleri</b>'ni kullanın
     mediaControlsHint2: ) edin
     dragDropHint: Hücreleri organize etmek için yayınları araç çubuğundan sürükleyip bırakın
     reorderHint: Video/sohbet pozisyonlarını değiştirmek için Düzeni Sırala menüsünü kullanabilirsiniz
     reorderLayout: Düzeni Sırala
     reorderLayoutDetail: Simgeleri istenilen pozisyonlara sürükleyip bırakın
     sync:
+      playbackRate: Oynatma hızı
+      shareAtTime: Bu andaki bağlantıyı kopyala
+      offset: Fark
+      seconds: sn
       nothingToSync: >-
         Senkronize edilecek bir şey yok. Lütfen örtüşen iki tane arşiv açın (ör. collab yayınları)
       syncSettings: Senkronizasyon Ayarları
@@ -438,6 +858,12 @@ views:
       three: Youtube'un yayın sohbetindeki bellek sızıntısını düzeltir
       four: >-
         Youtube oynatıcısının deneysel özelliklerini düzeltir (Çoklu yayınları devre dışı kalması, bekleme odası küçük resminin görünmemesi) ve daha fazlası!
+    raycast:
+      features:
+        - Devam eden canlı yayınları göster
+        - Arşivlerde ara
+        - Kliplerde ara
+        - Kanallarda ara
   tlClient:
     menu:
       title: Menü
@@ -452,17 +878,21 @@ views:
       suffix: Sonek
       fontColour: Yazı Rengi
       outlineColour: Anahat Rengi
+      localPrefix: Sohbetteki Dil Etiketi
       addProfile: Profil Ekle
       removeProfile: Profili Kaldır
       shiftUp: Profili Yukarı Kayır
       shiftDown: Profili Aşağı Kayır
+      showSetting: Ayar
       hideSetting: Gizle
     addProfilePanel:
       title: Yeni Profil Ekle
       inputLabel: Profil Adı
     settingPanel:
+      title: Ayar
       mainStreamLink: Ana Yayın Bağlantısı
       collabLink: Collab Bağlantıları
+    removeProfileTitle: Profilin kaldırılmasını onayla
     loadChatPanel:
       title: Sohbeti Yükle
       inputLabel: Akış Bağlantısı
@@ -473,6 +903,7 @@ views:
   scriptEditor:
     menu:
       save: Kaydet
+      continuousEnd: Zamanı Kesintisiz Yap (bitişi değiştirir)
       clearAll: Senaryoyu Sil
       exportFile: Dosyayı Dışa Aktar
       importFile: Dosyayı İçe Aktar
@@ -488,6 +919,7 @@ views:
     loadVideoPanel:
       title: Videoyu Yükle
       inputLabel: Akış Bağlantısı
+    setStartTitle: Seçilen girişi başlangıç yap; önceki tüm girişler silinecek.
     importFile:
       overwriteBtn: Üzerine Yaz
     editorModePanel:
@@ -586,7 +1018,7 @@ about:
           Lütfen Kanallar sayfasında kanalınızın altyazıcı olarak listelendiğini kontrol edin, eğer değilse lütfen
         - bu formu doldurun
         - >-
-           ki sizi manuel olarak ekleyelim. Eğer zaten listede varsanız, lütfen video açıklamalarınızın doğru video/kanal linklerine sahip olduğundan emin olun.
+          ki sizi manuel olarak ekleyelim. Eğer zaten listede varsanız, lütfen video açıklamalarınızın doğru video/kanal linklerine sahip olduğundan emin olun.
     feedback:
       title: Bu projeye geri bildirimde/katkıda bulunmak istiyorum.
       contents:
@@ -617,22 +1049,888 @@ about:
       - Türetilmiş Çalışma Lisans Sözleşmesi
   changelog:
     title: Değişiklikler
+    heading: Yenilikler
+    full: Tam değişiklik günlüğü
+    unavailable: Değişiklik günlüğü yüklenemedi.
   news:
     title: Haberler
   bookmarklet:
     title: Yer imcikleri
     description: >-
       Bir YouTube izleme sayfasını Holodex'te kolayca açabilmek için bu yer imciklerini yer imi çubuğunuza sürükleyin:
+    open: Holodex'te aç
+    openBeta: Holodex Beta'da aç
+    dragHint: Beni yer imleri çubuğunuza sürükleyin
+    clickHint: Bookmarklet'ler yer imleri çubuğundan çalışır; bu düğmeye tıklamak yerine onu oraya sürükleyin.
+  nav:
+    label: Bu sayfada
+    numbers: Veritabanı İstatistikleri
+    thanks: Teşekkürler
+    pitchIn: Katkıda bulun
+    extras: Ekstralar
+    faq: SSS
+    updates: Güncellemeler
+    finePrint: İnce yazılar
+  hero:
+    title: Hayranlardan hayranlara.
+    liveNow: '{org} bünyesinde şu an {n} yetenek canlı yayında'
+    liveNowAll: Şu an {n} yetenek canlı yayında
+  general:
+    summary:
+      '1': Holodex, klipleri ve collabları yer alan yeteneklere göre düzenler, videolarda ve karaoke yayınlarında söylenen şarkıları kataloglar, ajansları ve grupları nesil ve şubelere göre sınıflandırır, favorileri kaydetmek için kişisel özellikler sunar ve topluluğun altyazı araçlarıyla canlı yayın izleme deneyimini geliştirir.
+      '2': hololive production'ın Türev Eser Sözleşmesi'ne uyuyor ve diğer organizasyonlara da aynı saygıyı göstermeyi amaçlıyoruz. Platformumuz, YouTube Veri API'si ve Yerleşik Oynatıcı Hizmet Şartları çerçevesinde çalışır. Hizmetimizle ilgili sorularınız için Discord ya da Twitter DM üzerinden bize ulaşın.
+    credits:
+      addRequest: (Adınızı bu listeye eklemek isterseniz Discord'da bizi dürtün!)
+  stats:
+    title: Arşivin içinden
+    vtubers: VTuber'lar
+    subbers: Klipçiler ve altyazıcılar
+    videos: Videolar
+    songs: Zamanı işaretlenen şarkılar
+    lastMonth: son bir ayda +{n}
+    yesterday: dün +{n}
+    updated: 'Sayım: {time}'
+    updatedNow: Az önce sayıldı
+    orgs: '{n} organizasyon ve bir sürü bağımsız.'
+    unavailable: Sayılar mola verdi. Birazdan tekrar deneyin.
+  thanks:
+    title: Süper teşekkürler
+    description: Holodex bir hobi projesi, sunucusu bir bodrumda hurda dolu bir kutunun üstünde yaşıyor
+    sender: Holodex
+    amount: teşekkürler
+    talents:
+      to: Yeteneklere
+      message: Tüm bunların var olma sebebi sizsiniz, bütün yayınlar için teşekkürler!
+    subbers:
+      to: Klipçilere ve çevirmenlere
+    editors:
+      to: Editörlerimize
+      message: 100'den fazla kişi konuları etiketliyor, karaoke şarkılarının zamanlarını işaretliyor ve yanlış collab bağlantılarını düzeltiyor. Siz olmasanız ortalık karman çorman olurdu.
+    holotools:
+      to: HoloTools'a
+    translators:
+      to: Çevirmenlerimize
+      message: Holodex {n} dilde (birkaçı epey şapşal) ve hepsi gönüllüler tarafından çevrildi.
+    contributors:
+      to: Düzeltme gönderen herkese
+      message: Gönderdiğiniz yüzlerce hata bildirimi, pull request ve fikir
+    crew: Ekip
+    oshi: Oshi
+    translatorsTitle: Hayranlar çevirdi
+  roles:
+    creator: Kurucu
+    admin: Yönetici
+    developer: Geliştirici
+    designer: Tasarımcı
+    twitch: Twitch desteği
+    editor: Editör
+  pitchIn:
+    title: Gelin bizimle takılın!
+    discord:
+      title: Discord'da takılın
+      body: Hata bildirin, özellik önerin ya da sitedeki tuhaf bir hatadan şikâyet edin
+    translate:
+      title: Holodex'i çevirin
+      body: Crowdin'de bir çeviriyi düzeltin ya da eksik olanı ekleyin.
+      action: Crowdin'i aç
+    edit:
+      title: Şarkıların zamanını işaretleyin, yayınları etiketleyin
+      body: Hesabı olan herkes her videoya şarkı, konu ve collab bahsi ekleyebilir.
+      action: Düzenlemeye başlamak için giriş yapın
+      loggedIn: Herhangi bir videonun menüsünü açıp “Videoyu düzenle”yi seçin.
+    request:
+      title: Eksik bir kanal mı var?
+      body: Henüz listelemediğimiz bir VTuber ya da klip kanalı isteyin.
+    github:
+      title: Pull request gönderin
+      body: Şu an baktığınız site açık kaynaklıdır.
+    api:
+      title: API'yi kullanın
+      body: Holodex'in botlar, eklentiler ve hayran siteleri için herkese açık bir API'si var. Anahtarınızı hesap sayfanızdan alın.
+    kofi:
+      title: Destek olun
+      body: Ko-fi bağışları sunucu masraflarına gider.
+  quicklink:
+    apiDocs: API
+  extensions:
+    heading: Holodex'i bir adım ileri taşıyın
+    description: İzlemeyi biraz daha keyifli kılan küçük araçlar.
+    github: GitHub'dan yükle
+    raycast: Raycast Eklentisi (macOS)
+    raycastStore: Raycast Store'dan edinin
+  faqGroups:
+    watching: İzleme ve sohbet
+    account: Hesabınız ve verileriniz
+    creators: Klipçiler ve altyazıcılar için
+    project: Proje hakkında
+  faqExtra:
+    copyLink: Bu yanıtın bağlantısını kopyala
+    linkCopied: Bağlantı kopyalandı.
+    ytchatWhy: Holodex YouTube olmadığı için tarayıcınız YouTube'un oturum çerezini paylaşmayı reddeder ve oturumunuz kapalı görünür. Bu; YouTube sohbetini, izleme geçmişini ve diğer kişisel özellikleri etkiler.
+    ytchatQuickFix: Hızlı çözüm
+    ytchatLearnMore: Yeniledikten hemen sonra gömülü oynatıcıda çıkan “Daha fazla bilgi” bağlantısına tıklayın. Tarayıcınız böylece Holodex'i güvenilir sayar ve bir kez daha yenilediğinizde YouTube çerezleri çalışır.
+    ytchatFirefox: Firefox
+    ytchatFirefoxSteps:
+      '0': Adres çubuğunda {0} sayfasını açın.
+      '1': '{0} araması yapın.'
+      '2': Değeri {0} olarak ayarlayın.
+    ytchatOther: Diğer tarayıcılar
+    autoplayHint: Çoğu tarayıcıda bu, adres çubuğundaki site ayarları simgesinin altında, Otomatik oynatma ya da Ses adlı ayardadır.
+  contact:
+    discord: Holodex Discord'una katılın
+    twitter: Twitter'dan bize DM atın
+    issues: GitHub'da hata bildirin
+  finePrint:
+    title: İnce yazılar
+    youtubeTos: Bu siteyi kullanarak {0} hükümlerine uymayı kabul etmiş olursunuz.
+    youtubeTosLink: YouTube Hizmet Şartları
+selection:
+  label: Video seçimi
+  start: Video seç
+  startHere: Videoyu seç
+  done: Seçimi bitir
+  count: '{count} seçildi'
+  selectVideo: 'Seç: {title}'
+  deselectVideo: 'Seçimi kaldır: {title}'
+  selectGroup: '{count} bakış açısının tümünü seç'
+  selectLoaded: '{count} video seç'
+  copyLinks: Bağlantıları kopyala
+  review: Seçilen videolar
+  clear: Tüm seçimi kaldır
+  close: Kapat
+  remove: Seçimi kaldır
+  limit: En fazla {count} video seçebilirsiniz.
+  actionLimit: Bu işlem için en fazla {count} video seçin.
+playlists:
+  videos: Video yok | 1 video | {count} video
+  updated: 'Güncellendi: {time}'
+  view: Görüntüle
+  play: Tümünü oynat
+  playSelected: Mini oynatıcıda oynat
+  nothingToPlay: Bunların hiçbiri burada oynatılamıyor.
+  notPlayable: Burada oynatılamayan {count} video atlandı.
+  upNextCount: 'Sırada: video yok | Sırada: 1 video | Sırada: {count} video'
+  logIn: Oynatma listesi oluşturmak için giriş yapın
+  logInHint: Oynatma listeleri Holodex hesabınıza kaydedilir.
+  added: 'Eklendi: {name} | {count} video eklendi: {name}'
+  alreadyIn: 'Zaten şurada: {name} | {count} videonun tümü zaten şurada: {name}'
+  placeholdersOnly: Yer tutucular oynatma listelerine kaydedilemez.
+  removed: 'Listeden kaldırıldı: {name} | {count} video listeden kaldırıldı: {name}'
+  saveFailed: '{name} için yaptığınız değişiklikler kaydedilemedi.'
+  saving: Kaydediliyor…
+  empty: Henüz video yok
+  emptyLibrary: Henüz oynatma listesi yok
+  findVideos: Video bul
+  filterLists: Oynatma listelerini filtrele
+  noMatches: “{query}” ile eşleşen bir şey yok.
+  notFound: Böyle bir oynatma listesi yok
+  notFoundHint: Silinmiş olabilir.
+  all: Tüm oynatma listeleri
+  copyLink: Oynatma listesi bağlantısını kopyala
+  linkCopied: Bağlantı kopyalandı. Bağlantıya sahip herkes bu oynatma listesini görebilir.
+  exportCsv: CSV olarak dışa aktar
+  exportFailed: Bu oynatma listesi yüklenemedi.
+  saveCopy: Kopyasını kaydet
+  name: Ad
+  withVideos: '{count} video ile'
+  nameTaken: Bu adda bir oynatma listeniz zaten var.
+  addInstead: Onun yerine ona ekle
+  createFailed: Oynatma listesi oluşturulamadı. Tekrar deneyin.
+  created: '{name} oluşturuldu'
+  deleteTitle: '{name} silinsin mi?'
+  deleteHint: Bu geri alınamaz ve listeye giden bağlantılar çalışmaz olur.
+  deleteFailed: Oynatma listesi silinemedi. Tekrar deneyin.
+  deleted: '{name} silindi'
+  remove: Oynatma listesinden kaldır
+  unavailable: Kullanılamıyor
+  removeUnavailable: Kullanılamayan {count} videoyu kaldır
+  sorted: Oynatma listesi sıralandı
+  sortTitle: Başlık
+  sortChannel: Kanal
+  reorder: 'Taşı: {title}. Yukarı ve aşağı ok tuşlarını kullanın.'
+  moved: '{total} içinde {position}. sıraya taşındı'
+  moveTop: En üste taşı
+  moveBottom: En alta taşı
+  legacy: "Eski Holodex'ten kalma, kaydedilmemiş bir oynatma listeniz var: {name}, {count} video."
+  legacySave: Kaydet
+  legacyDismiss: Kapat
+curation:
+  topics:
+    title: Konu belirle…
+    description: Seçilen videolar için bir konu seçin.
+    choose: Bir konu seçin…
+    clear: Konuyu kaldır
+    empty: Eşleşen konu yok.
+    loading: Konular yükleniyor…
+    loadFailed: Konular yüklenemedi. Listeyi yeniden yüklemeyi deneyin.
+    userHint: Kendi eklediğiniz konuları değiştirebilir ya da henüz konusu olmayanlara ekleyebilirsiniz.
+    summary: Bu videonun konusunu “{topic}” yap. | {count} videonun konusunu “{topic}” yap.
+    clearSummary: Bu videonun konusunu kaldır. | {count} videonun konusunu kaldır.
+    running: Konular kaydediliyor…
+    checking: Güncellemeler kontrol ediliyor…
+    stop: Durdur
+    stopping: Durduruluyor…
+    save: Konuyu kaydet
+    done: Bitti
+    tryAgain: Tekrar dene
+    checkAgain: Tekrar kontrol et
+    editRemaining: Kalan videoları düzenle
+    resultTopic: 'Konu: {topic}'
+    allUpdated: '{count} videonun konusu güncellendi.'
+    allCleared: '{count} videonun konusu kaldırıldı.'
+    partialUpdated: '{total} videodan {count} tanesinin konusu güncellendi.'
+    partialCleared: '{total} videodan {count} tanesinin konusu kaldırıldı.'
+    skippedReason: Bu video kullanılamıyor ya da düzenleme izniniz yok.
+    unconfirmedHint: Bazı güncellemeler doğrulanamadı. Kaydedilip kaydedilmediklerini görmek için tekrar kontrol edin.
+    cleared: Kaldırıldı
+    states:
+      confirmed: Güncellendi
+      skipped: Güncellenmedi
+      unverified: Doğrulanamadı
+      failed: Güncellenmedi
+      notAttempted: Güncellenmedi
+    errors:
+      stopped: Kaydetmeden önce durduruldu.
+      sessionChanged: Konuları düzenlemek için lütfen tekrar giriş yapın.
+      forbidden: Bu konuları düzenleme izniniz yok.
+      rateLimited: Çok fazla istek. Tekrar denemeden önce biraz bekleyin.
+      rejected: Konu kaydedilemedi. Seçiminizi kontrol edip tekrar deneyin.
+  editVideos: Videoları düzenle
+  addMentions: Bahis ekle…
+  description: Bu videoya katılımcı ekleyin. | {count} videoya katılımcı ekleyin.
+  channels: Katılımcılar
+  pickChannels: Yetenek bul…
+  limits: En fazla {videos} video, {channels} katılımcı ve {requests} yeni bahis.
+  previewButton: Değişiklikleri gözden geçir
+  preparing: Katılımcılar yükleniyor…
+  previewSummary: Yeni bahis gerekmiyor. | 1 bahis ekle. | {count} bahis ekle.
+  mentionResult: Bahis eklenmedi. | 1 bahis eklendi. | {count} bahis eklendi.
+  runningProgress: Bahisler ekleniyor…
+  back: Geri
+  apply: Değişiklikleri kaydet
+  saveMentions: Bahis ekle
+  stop: Durdur
+  stopping: Durduruluyor…
+  done: Bitti
+  tryAgain: Tekrar dene
+  reviewRemaining: Kalan videoları düzenle
+  preview:
+    add: Katılımcı ekle
+    existing: Zaten bahsedilmiş
+    uploader: Zaten ev sahibi
+    placeholder: Bahisler kullanılamıyor
+  states:
+    pending: Bekliyor
+    checking: Kontrol ediliyor…
+    confirmed: Eklendi
+    failed: Eklenmedi
+    unknown: Doğrulanamadı
+    notAttempted: Eklenmedi
+  errors:
+    videoLimit: En fazla {count} video seçin.
+    channelLimit: 1 ile {count} arasında katılımcı seçin.
+    operationLimit: Tek seferde en fazla {count} bahis ekleyebilirsiniz. Daha az video ya da katılımcı seçin.
+    readFailed: Katılımcılar yüklenemedi. Tekrar deneyin.
+    previewChanged: Katılımcılar değişti. Bu videoyu yeniden gözden geçirin.
+    forbidden: Bu bahisleri ekleme izniniz yok.
+    sessionChanged: Geçerli hesabınızla devam etmek için düzenleyiciyi yeniden açın.
+    rateLimited: Çok fazla istek. Tekrar denemeden önce biraz bekleyin.
+    rejected: Bu katılımcı eklenemedi. Videoyu kontrol edip tekrar deneyin.
+    unknown: Bu katılımcının eklenip eklenmediği doğrulanamadı.
+    notApplied: Bu katılımcı eklenmedi.
+  targetVideo: Hedef video
+  otherVideo: Başka bir video…
+  videoIdOrUrl: Video kimliği ya da Holodex / YouTube URL'si
+  targetChannel: Kaldırılacak katılımcı
+  chooseChannel: Bahsedilen bir katılımcı seçin…
+  includePageVideo: Bu sayfanın videosunu gruba dahil et
+  targetExcluded: Seçilen video düzenlenmez.
+  noParticipants: Bu videolarda yetenek bulunamadı.
+  confirmRemoval: Bu videolardaki tüm bahislerin kaldırılmasını onaylamak için {count} yazın.
+  smartLimits: '{minimum}–{maximum} video seçin.'
+  checkResults: Tekrar kontrol et
+  reviewAgain: Videoları yeniden düzenle
+  smartRunning: Değişiklikler kaydediliyor…
+  smartChecking: Güncellemeler kontrol ediliyor…
+  updatedVideos: '{count} video güncellendi.'
+  partialUpdatedVideos: '{total} videodan {done} tanesi güncellendi.'
+  smartUnconfirmed: Bazı güncellemeler doğrulanamadı. Kaydedilip kaydedilmediklerini görmek için tekrar kontrol edin.
+  smart:
+    merge-participants: Katılımcıları birleştir
+    make-simulcast: Eş zamanlı yayın olarak grupla
+    make-refer: Referans ekle
+    dissociate-video: Videoyla bağını kaldır…
+    dissociate-channel: Katılımcı kaldır…
+    remove-mentions: Tüm bahisleri kaldır
+  smartDescription:
+    merge-participants: Gruptaki yetenekleri ve ev sahiplerini seçilen her videoya ekler.
+    make-simulcast: Bu yayınları aynı etkinliğin bakış açıları olarak gruplar.
+    make-refer: Seçilen her videoyu diğerleri için referans olarak işaretler.
+    dissociate-video: Seçilen videoyla olan kaynak, referans ve eş zamanlı yayın bağlarını, o videodan bu gruba dönen eş zamanlı yayın bağları dahil, kaldırır.
+    dissociate-channel: Seçilen videolardan bir katılımcıyı kaldırır. Ev sahibi aynı kalır.
+    remove-mentions: Seçilen videolardaki tüm katılımcı bahislerini kaldırır. Ev sahibi aynı kalır.
+  smartSummary:
+    merge-participants: Katılımcıları {count} video arasında paylaştır.
+    make-simulcast: '{count} yayını eş zamanlı yayın olarak grupla.'
+    make-refer: '{count} video arasında referans ekle.'
+    dissociate-video: Bu videonun “{target}” ile bağını kaldır. | {count} videonun “{target}” ile bağını kaldır.
+    dissociate-channel: “{target}” bu videodan kaldırılsın. | “{target}” {count} videodan kaldırılsın.
+    remove-mentions: Bu videodaki tüm bahisleri kaldır. | {count} videodaki tüm bahisleri kaldır.
+  smartStates:
+    confirmed: Güncellendi
+    unverified: Doğrulanamadı
+    failed: Güncellenmedi
+    notAttempted: Güncellenmedi
+  smartErrors:
+    tooFew: Düzenlemek için en az {minimum} video seçin.
+    tooMany: Bu işlem için en fazla {maximum} video seçin.
+    streamsOnly: Yalnızca yayınlar eş zamanlı yayın olarak gruplanabilir.
+    noPlaceholders: Bu düzenleme yer tutucu videolarda kullanılamaz.
+    targetRequired: Bir video kimliği ya da Holodex / YouTube bağlantısı girin.
+    channelRequired: Kaldırılacak katılımcıyı seçin.
+    participantTypeUnknown: Bu videolardaki yetenekler belirlenemedi. Tekrar deneyin.
+    videoMissing: Videolardan biri yüklenemedi. Seçiminizi kontrol edip tekrar deneyin.
+    tooManyChanges: Bu, 500'den fazla bahis ekler. Daha az video seçin.
+    previewChanged: Bu videolar değişti. Kaydetmeden önce değişiklikleri yeniden gözden geçirin.
+    readFailed: Video bilgileri yüklenemedi. Tekrar deneyin.
+    stopped: Kaydetmeden önce durduruldu.
+    sessionChanged: Geçerli hesabınızla devam etmek için düzenleyiciyi yeniden açın.
+    forbidden: Bu değişiklikleri yapma izniniz yok.
+    rateLimited: Çok fazla istek. Tekrar denemeden önce biraz bekleyin.
+    rejected: Bu değişiklikler kaydedilemedi. Seçiminizi kontrol edip tekrar deneyin.
+    unknown: Değişikliklerin kaydedilip kaydedilmediği doğrulanamadı.
+videoEdit:
+  undo: Geri al
+  saved: Kaydedildi
+  logIn: Giriş yap
+  quick:
+    menu: Hızlı düzenle…
+    openEditor: Tam düzenleyiciyi aç
+  tabs:
+    label: Ne düzenlenecek
+    details: Konu ve katılımcılar
+    music: Şarkılar
+  player:
+    failed: Bu video burada oynatılamıyor. Yine de zamanları yazabilirsiniz.
+    keyboardLost: Kısayollar duraklatıldı · Devam etmek için tıklayın
+  queue:
+    start: Bu videoyu düzenle | Tek tek düzenle ({count})
+    position: '{index} / {total}'
+    previous: Önceki video
+    next: Sonraki
+    finish: Bitir
+  topic:
+    title: Konu
+    none: Henüz konu yok
+    cleared: Konu kaldırıldı
+    loadFailed: Bu videonun konusu yüklenemedi.
+    locked: Bu konuyu başka bir katkıcı belirledi. Yalnızca o kişi ya da bir editör değiştirebilir.
+    ownHint: Bu konuyu siz belirlediğiniz için değiştirebilirsiniz. Yalnızca editörler kaldırabilir.
+  mentions:
+    title: Katılımcılar
+    host: Ev sahibi
+    add: 'Ekle: {name}'
+    remove: 'Kaldır: {name}'
+    removed: '{name} kaldırıldı'
+    removeFailed: Bu katılımcı kaldırılamadı. Tekrar deneyin.
+    notYours: Bu katılımcıyı başka biri ekledi. Yalnızca o kişi ya da bir editör kaldırabilir.
+  songs:
+    count: Henüz şarkı yok | 1 şarkı | {count} şarkı
+    none: Bu videoya henüz şarkı eklenmemiş.
+    add: Şarkı ekle
+    addOne: 'Ekle: {name}'
+    addAll: '{count} şarkı ekle'
+    addedMany: '{count} şarkı eklendi'
+    writtenAs: “{text}” olarak yazılmış
+    useWritten: Yazıldığı gibi kullan
+    untitled: Adsız şarkı
+    namePlaceholder: Bir parça bulun ya da adını yazın
+    artistPlaceholder: Şarkı kime ait
+    endLabel: Bitiş
+    usePlayhead: Geçerli konumu kullan ({time})
+    hearStart: Başını dinle
+    hearEnd: Sonunu dinle
+    onHolodex: Holodex'te
+    searchPartial: Bazı müzik kaynaklarına ulaşılamadı. Birazdan tekrar deneyin.
+    noTracks: Eşleşen parça yok. Yazdığınız ad da olur.
+    markedForRemoval: Bu şarkı kaydettiğinizde kaldırılacak.
+    restore: Şarkıyı tut
+    remove: Kaldır
+    locked: Bu şarkıyı başka bir katkıcı ekledi. Yalnızca o kişi ya da bir editör değiştirebilir.
+    didYouMean: Bunlardan biri mi?
+    commentsSay: '{time} civarındaki yorumlar:'
+    useThis: Bunu kullan
+    endIsGuess: Bitiş bir tahmin. Kontrol etmek için dinleyin.
+    useTrackLength: Parça uzunluğunu kullan ({time})
+    openTrack: Parçayı Apple Music'te aç
+    unlink: Bilginin Bağını Kaldır
+    unlinkHint: Adı tutar ama bu parçanın kapak resmini kaldırır
+    lengthLabel: Uzunluk
+    done: Bitti
+    searchTracks: Parça ara
+    enterKeeps: yazdığınızı korur
+    enterTakes: ilk eşleşmeyi alır
+    swap: Yer değiştir
+    swapHint: Ters yazıldıklarında ad ile sanatçının yerini değiştirir.
+    playingNow: Video şu anda bu şarkıda
+    removedOne: “{name}” kaldırıldı
+    goToOther: Oraya git
+    fixes:
+      length: Uzunluğu {time} yap
+      videoEnd: Videoyla birlikte bitir ({time})
+      beforeNext: Sonraki başlayınca bitir ({time})
+      afterPrevious: Önceki bitince başlat ({time})
+    needsAttention: İlgilenilmesi gerekiyor
+    loadFailed: Bu videonun şarkıları yüklenemedi.
+    restored: Önceden kalan {count} kaydedilmemiş değişiklik geri yüklendi.
+    discard: At
+    states:
+      new: Yeni
+      edited: Düzenlendi
+      removed: Kaldırılacak
+      checked: Kontrol edildi
+    issues:
+      name: Bir ad gerekiyor.
+      order: Bitiş, başlangıçtan sonra olmalı.
+      short: Şarkı olamayacak kadar kısa. En az 13 saniye olmalı.
+      pastEnd: Videodan sonra bitiyor.
+      overlap: “{name}” ile {time} çakışıyor.
+    saveResults:
+      refused: Bu şarkıyı değiştirme izniniz yok.
+      failed: Bu şarkı kaydedilemedi.
+      unknown: Kaydedildiği doğrulanamadı. Emin olmak için tekrar kaydedin.
+    save:
+      action: '{count} değişikliği kaydet'
+      saving: Kaydediliyor…
+      allSaved: Hepsi kaydedildi
+      done: '{count} değişiklik kaydedildi.'
+      partial: '{total} değişiklikten {saved} tanesi kaydedildi.'
+      blocked: Kaydetmeden önce {count} şarkının düzeltilmesi gerekiyor.
+      show: Göster
+      stopped:
+        session: Kaydetmek için lütfen tekrar giriş yapın.
+        rateLimited: Çok fazla istek. Biraz bekleyip tekrar kaydedin.
+        connection: Bağlantı koptu. Değişiklikleriniz hâlâ burada, tekrar kaydedin.
+  setlist:
+    tab: Şarkı Listesi Yorumları
+    commentsTab: Tüm yorumlar ({count})
+    fromComment: Şarkı listesini almak için başka bir yoruma geç
+    fromDescription: Açıklamadan
+    fromPaste: Yapıştırıldı
+    sourcePosition: '{label} ({index} / {total})'
+    previousSource: Önceki şarkı listesi
+    nextSource: Sonraki şarkı listesi
+    allAdded: Hepsi eklendi
+    added: Zaten eklendi
+    playFrom: Buradan oynat
+    noText: Açıklama yok
+    noneFound: Yorumlarda henüz şarkı listesi yok.
+    renew: Yeni yorumları kontrol et
+    renewLimited: Yorumlar az önce kontrol edildi. Birkaç dakika sonra tekrar deneyin.
+    renewFailed: Yeni yorumlar kontrol edilemedi.
+    commentsFound: Zaman damgalı yorum bulunamadı. | Zaman damgalı 1 yorum bulundu. | Zaman damgalı {count} yorum bulundu.
+    pasteTitle: Şarkı listesi yapıştır
+    pasteDescription: Her satıra bir şarkı, her satırda bir zaman.
+    pasteFound: Henüz şarkı bulunamadı | 1 şarkı bulundu | {count} şarkı bulundu
+    pasteUnread: '{count} satırda zaman olmadığı için dışarıda bırakıldı.'
+    pasteUse: Bu şarkı listesini kullan
+    confirmNext: Doğru görünüyor, sonraki
+    checkedProgress: '{checked} / {total} kontrol edildi'
+    emptyList: Şarkı listesini yorumlardan ekleyin ya da bir şarkı başlayınca S'ye basın.
+  time:
+    notATime: Geçerli bir zaman değil
+    clamped: Video {time} anında bitiyor
+    formats: 1:02:03, 3m20s ya da +30. ↑ ↓ ya da kaydırma ile ayarlayın.
+    help:
+      title: Zaman yazma
+      clock: Saat, dakika, saniye
+      words: Herhangi bir dilde kelimelerle (1時間2分3秒)
+      relative: Şu andakinden daha geç ya da daha erken
+      step: 1 sn kaydır
+      stepMore: 5 sn adımlar
+      scroll: Değeri değiştirmek için fare tekerleği
+  keys:
+    title: Klavye kısayolları
+    description: Şarkı eklemek ve kontrol etmek için tuşlar.
+    groups:
+      playback: Oynatma
+      marking: Şarkıları işaretleme
+      list: Liste
+    toggle: Oynat ya da duraklat
+    back5: 5 saniye geri
+    forward5: 5 saniye ileri
+    back1: 1 saniye geri
+    forward1: 1 saniye ileri
+    back10: 10 saniye geri
+    forward10: 10 saniye ileri
+    nextHint: Yorumlardaki sonraki şarkıya atla
+    markStart: Şarkı burada başlıyor
+    markEnd: Şarkı burada bitiyor
+    hearStart: Başını dinle
+    hearEnd: Sonunu dinle
+    startEarlier: 1 saniye daha erken başlat
+    startLater: 1 saniye daha geç başlat
+    endEarlier: 1 saniye daha erken bitir
+    endLater: 1 saniye daha geç bitir
+    previous: Önceki şarkı
+    next: Sonraki şarkı
+    confirm: Onayla ve devam et
+    cancel: Kapat
+    remove: Şarkıyı kaldır
+    search: Parça bul
+    undo: Geri al
+    redo: Yinele
+    save: Kaydet
+    help: Bu listeyi göster
+musicdex:
+  common:
+    bestOf: En iyiler
+    loadingMusic: Müzik yükleniyor
+    keepListening: Dinlemeye devam et
+    playLabel: 'Oynat: {title}'
+    pauseLabel: 'Duraklat: {title}'
+    noPlayableSongs: Bu koleksiyonda henüz oynatılabilir şarkı yok.
+    couldNotStart: Bu koleksiyon başlatılamadı.
+    loadingPlaylist: Oynatma listesi yükleniyor
+    loadingRadio: Radyo yükleniyor
+    loadingLikedSongs: Beğenilen şarkılar yükleniyor
+    loadingPopularSongs: Popüler şarkılar yükleniyor
+    loadingArtistCollections: Sanatçı koleksiyonları yükleniyor
+    playAll: Tümünü oynat
+    addToQueue: Sıraya ekle
+    addedToQueue: '{count} şarkı sıraya eklendi'
+  format:
+    title:
+      artistRadio: Sanatçı radyosu
+      trending: Trend şarkılar
+      dailyMix: Günlük Miks
+      dailyMixFor: 'Günlük Miks: {name}'
+      weeklyMix: Haftalık Miks
+      orgWeeklyMix: '{org} Haftalık Miksi'
+      myWeeklyMix: Haftalık Miksim
+      history: Son çalınanlar
+      latest: En yeni şarkılar
+      orgLatest: '{org} cephesinde neler var'
+      coversAndOriginals: Coverlar ve özgün şarkılar
+      orgBestOf: '{org} en iyileri'
+      orgRecentCovers: Son {org} coverları ve özgün şarkıları
+      singingStream: Şarkı yayını
+      untitled: Adsız oynatma listesi
+    kind:
+      artistRadio: Sanatçı radyosu
+      singingSession: Şarkı yayını
+      dailyMix: Günlük miks
+      weeklyMix: Haftalık miks
+      coversAndOriginals: Coverlar ve özgün şarkılar
+      newDiscoveries: Yeni keşifler
+      community: Topluluk oynatma listesi
+      musicdexMix: Musicdex miksi
+    cover:
+      dailyMix: GÜNLÜK MİKS
+      weeklyMix: HAFTALIK MİKS
+    description:
+      radio: '{title} etrafında kurulmuş bir istasyon.'
+      radioFallback: Sevdiğiniz müzikler etrafında kurulmuş bir istasyon.
+      video: Söylendikleri sırayla şarkılar.
+      mix: Tekrar dinlemeye değer coverlar, özgün şarkılar ve performanslar.
+  search:
+    formLabel: Musicdex araması
+    inputLabel: Musicdex'te şarkı ve sanatçı ara
+    placeholder: Şarkı ve sanatçı ara
+    submitLabel: Müzik ara
+    documentTitle: Müzik Araması
+    sourceTitle: Müzik araması
+    queryLabel: Müzik ara
+    queryPlaceholder: Şarkı ya da sanatçı ara
+    songName: Şarkı adı
+    songPlaceholder: Şarkının adı
+    songChip: 'Şarkı: {value}'
+    originalArtist: Orijinal sanatçı
+    artistPlaceholder: Yazan ya da ilk söyleyen
+    artistChip: 'Sanatçı: {value}'
+    channels: Kanallar
+    channelPlaceholder: Bir yeteneğin adını yazın
+    organization: Organizasyon
+    allOrganizations: Tüm organizasyonlar
+    subOrganizations: Alt organizasyonlar
+    anySubOrganization: Herhangi bir alt organizasyon
+    fromDate: Başlangıç tarihi
+    toDate: Bitiş tarihi
+    fromChip: 'Başlangıç: {date}'
+    toChip: 'Bitiş: {date}'
+    typeStream: Yayın
+    sortBy: Sıralama ölçütü
+    sort: Sırala
+    sortLatest: En yeni
+    clearAll: Tümünü temizle
+    searching: Müzik aranıyor…
+    found: Şarkı bulunamadı | 1 şarkı bulundu | {total} şarkı bulundu
+    noResults: Şarkı bulunamadı
+    noResultsHint: Başka bir arama deneyin ya da filtreleri değiştirin.
+    resultCap: İlk {limit} sonuç gösteriliyor. Daha fazla şarkı bulmak için aramanızı ya da filtreleri daraltın.
+  playlists:
+    addToPlaylist: Oynatma listesine ekle
+    addMenuLabel: Musicdex oynatma listesine ekle
+    signInToAdd: Şarkı eklemek için giriş yapın
+    loadingPlaylists: Oynatma listeleri yükleniyor…
+    loadPlaylistsFailed: Oynatma listeleri yüklenemedi
+    noPlaylists: Henüz oynatma listesi yok
+    songAdded: Oynatma listesine eklendi
+    addFailed: Şarkının eklendiği doğrulanamadı. Tekrar denemeden önce oynatma listesini yenileyin.
+  sidebar:
+    loading: Yükleniyor…
+    loadFailed: Öğeler yüklenemedi
+    noItems: Henüz öğe yok
+    openLibrary: Müzik kütüphanesini aç
+    searchMusic: Müzik ara
+    likedSongs: Beğenilen şarkılar
+    radios: Radyolar
+    playlists: Musicdex oynatma listeleri
+  hero:
+    title: Music<span class="text-brand">dex</span> demek <span class="text-brand">{subject}</span> demek
+    yourOshis: oshi'leriniz
+    description: Topluluğumuzun eklediği etiketler sayesinde şarkı yayınlarından ve YouTube yüklemelerinden dinleyin, oynatma listeleri oluşturun.
+    favoritesDescription: Kaydettiğiniz performanslara, karaoke yayınlarına ve favori VTuber parçalarınıza hemen geçin.
+    queueSavedTracks: Kaydedilen Parçaları Sıraya Ekle
+    launchTalentRadio: Yetenek Radyosunu Başlat
+    playSpotlightMix: Öne Çıkan Miksi Oynat
+    indexingTracks: Parçalar dizine ekleniyor...
+    searchVtubersOrMvs: VTuber ya da MV ara
+    manageLibrary: Kütüphaneyi Yönet
+    exploreRadios: Radyoları Keşfet
+    featuredCollection: 'Öne çıkan koleksiyon: {title}'
+    yourNextFavorite: Sıradaki favoriniz
+    inTheSpotlight: SAHNE ONDA
+  songList:
+    signInToLike: Şarkı beğenmek için giriş yapın
+    likeFailed: Beğeni güncellenemedi
+    likeSong: Şarkıyı beğen
+    unlikeSong: Beğeniyi geri al
+    addedToQueue: Sıraya eklendi
+    nowPlaying: Şimdi çalıyor
+    musicVideo: Müzik videosu
+    singingStream: Şarkı yayını
+    openOnYoutube: Bu performansı YouTube'da aç
+    loadingSongs: Şarkılar yükleniyor
+    noSongsFound: Şarkı bulunamadı.
+    trackArtist: Parça / Sanatçı
+    performed: Söylenme tarihi
+    time: Süre
+    showMore: Daha fazla şarkı göster ({shown} / {total})
+  discovery:
+    seeAll: Tümünü gör
+    explore: 'Keşfet: {title}'
+    scrollLeft: 'Sola kaydır: {title}'
+    scrollRight: 'Sağa kaydır: {title}'
+    oshiMixes: Oshi Miksleri
+    orgMixes: '{name} Miksleri'
+    oshiRadios: Oshi Radyoları
+    orgRadios: '{name} Radyoları'
+    freshFromStage: Sahneden taze taze
+    freshFromStageDescription: En yeni şarkılar
+    loading: Müzik önerileri yükleniyor
+    performances: '{count} performans'
+    community: Topluluktan
+    communityDescription: Hayranların derlediği koleksiyonlar.
+    nextFavoriteVoice: Sıradaki favori sesinizle tanışın
+  channel:
+    popular: Popüler
+    queueCount: Sıra ({count})
+    addedToQueue: '{count} şarkı sıraya eklendi'
+    showMore: Daha fazla göster
+    showLess: Daha az göster
+    noMusicTitle: Henüz dizine eklenmiş müzik yok
+    noMusicDescription: '{name} için dizine eklenen performanslar burada görünecek.'
+    latestStreams: En yeni yayınlar
+    songCount: '{count} şarkı'
+    performedOn: 'Söylenme tarihi: {date}'
+    featuring: 'Konuk: {name}'
+    discoverMoreFrom: '{org} bünyesinden daha fazlasını keşfet'
+    discoverMoreArtists: Daha fazla sanatçı keşfet
+    backToOverview: Müzik özetine dön
+    allSongs: Tüm şarkılar
+    searchSongs: Şarkı ara
+    seeAllSongs: Tüm şarkıları gör
+    indexedPerformances: '{name} için dizine eklenmiş 1 performans. | {name} için dizine eklenmiş {total} performans.'
+    songPages: Şarkı sayfaları
+    previous: Önceki
+    next: Sonraki
+    page: Sayfa {page}
+    pageOf: Sayfa {page} / {pages}
+  player:
+    videoFrame: Müzik videosu oynatıcısı
+    musicPlayer: Müzik oynatıcısı
+    unknownArtist: Bilinmeyen sanatçı
+    from: 'Kaynak: {title}'
+    skipping: Burada oynatılamıyor. Atlanıyor…
+    cannotPlay: Bu video burada oynatılamıyor.
+    autoplayBlocked: Oynatma engellendi. Tekrar denemek için oynat'a basın.
+    youtubeLoadFailed: YouTube oynatıcısı yüklenemedi.
+    tooManyFailures: Art arda birkaç tanesi oynatılamadı.
+    radioEmpty: Radyodan başka şarkı gelmedi.
+    radioFailed: Daha fazla radyo şarkısı yüklenemedi.
+    retryRadio: Radyoyu tekrar dene
+    skip: Atla
+    shuffle: Karıştır
+    repeatLabel: 'Tekrarla: {mode}'
+    repeatNone: kapalı
+    repeatAll: tümü
+    repeatOne: tek şarkı
+    seek: Konum
+    upNext: Sıradaki
+    upNextCount: 'Sırada: şarkı yok | Sırada: 1 şarkı | Sırada: {count} şarkı'
+    enterFullscreen: Tam ekrana geç
+    expandPlayer: Oynatıcıyı genişlet
+    collapsePlayer: Oynatıcıyı daralt
+    openListeningView: Dinleme görünümünü aç
+    backToBrowsing: Göz atmaya dön
+    closePlayer: Oynatıcıyı kapat
+    onAirRadio: YAYINDA / SANATÇI RADYOSU
+    nowPlayingEyebrow: ŞİMDİ ÇALIYOR
+    clearQueue: Temizle
+    removeFromQueue: 'Sıradan kaldır: {name}'
+    emptyQueue: Burası biraz sessiz.
+    emptyQueueHint: Herhangi bir koleksiyondan şarkı ekleyin.
+  library:
+    bannerTitle: Sevdiğiniz şeyleri bir arada tutun
+    bannerDescription: Yol için bir miks yapın, bir sanatçının şarkılarını toplayın ya da bir radyo kaydedin.
+    bannerAction: Toplamaya başlamak için giriş yapın
+    artworkTitle: Koleksiyonunuz
+    playlistName: Oynatma listesi adı
+    description: Açıklama
+    create: Oluştur
+    creating: Oluşturuluyor…
+    cancel: İptal
+    newPlaylist: Yeni oynatma listesi
+    playlistCreated: Oynatma listesi oluşturuldu
+    createFailed: Oynatma listesinin oluşturulduğu doğrulanamadı. Tekrar denemeden önce kütüphanenizi kontrol edin.
+    yourPlaylists: Oynatma Listeleriniz
+    playlistCount: Koleksiyonunuzda {count} Musicdex oynatma listesi var.
+    blankPage: Şimdilik bomboş bir sayfa, hadi bir tane oluşturun!
+    loadMineFailed: Oynatma listeleriniz yüklenemedi.
+    loadingStarred: Yıldızlı öğeler yükleniyor…
+    loadStarredFailed: Yıldızlı öğeler yüklenemedi.
+    noPlaylists: Henüz oynatma listesi oluşturmadınız.
+    savedPlaylists: Kaydedilen Oynatma Listeleri ve Radyolar
+    noStarred: Burada bulmak için bir oynatma listesine ya da radyoya yıldız verin.
+  radio:
+    documentTitle: Müzik Radyosu
+    couldNotLoad: Radyo yüklenemedi
+    startRadio: Radyoyu başlat
+    moreSongs: Dinledikçe yeni şarkılar gelir
+    songCount: Başlangıç için {count} şarkı
+  playlist:
+    documentTitle: Müzik Oynatma Listesi
+    couldNotLoad: Oynatma listesi yüklenemedi
+    unavailableOrPrivate: Kullanılamıyor ya da gizli olabilir.
+    playCollection: Koleksiyonu oynat
+    saveToLibrary: Kütüphaneye kaydet
+    saved: Kaydedildi
+    edit: Oynatma listesini düzenle
+    deleteTitle: Oynatma listesi silinsin mi?
+    deleteDescription: '{title} kalıcı olarak silinecek.'
+    deleteConfirm: Oynatma listesini sil
+    deleting: Siliniyor...
+    deleted: Oynatma listesi silindi
+    deleteFailed: Oynatma listesi silinemedi
+    starFailed: Yıldız güncellenemedi
+    starStatusFailed: Yıldız durumu yüklenemedi.
+    refreshFailed: Bu oynatma listesi yenilenemedi; daha önce yüklenen veriler gösteriliyor.
+    noSongs: Henüz şarkı yok.
+    publicPlaylist: Herkese açık oynatma listesi
+    onlyYou: Yalnızca siz
+    durationHours: '{hours} sa'
+    durationMinutes: '{minutes} dk'
+    songs: Şarkılar
+    noSongsEditor: Bu oynatma listesinde henüz şarkı yok. Bir şarkı listesinden ekleyin.
+    moveUp: 'Yukarı taşı: {name}'
+    moveDown: 'Aşağı taşı: {name}'
+    removeSong: 'Kaldır: {name}'
+    playlistSaved: Oynatma listesi kaydedildi
+    saveFailed: Oynatma listesi kaydedilemedi. Taslağınız saklandı.
+    sessionChanged: Oturumunuz değişti. Taslağınız saklandı.
+    changedSinceEdit: Bu oynatma listesi siz düzenlemeye başladıktan sonra değişti. Taslağınız saklandı; son sürümü görmek için iptal edip yeniden açın.
+    notOwner: Bu oynatma listesi artık size ait değil. Taslağınız saklandı.
+    saveUnconfirmed: Kaydetme isteği gönderildi ama doğrulanamadı. Taslağınız saklandı; tekrar denemeden önce oynatma listesini kontrol edin.
+    serverMismatch: Sunucu farklı bir liste içeriği döndürdü. Taslağınız saklandı; gözden geçirmek için oynatma listesini yenileyin.
+  home:
+    popularSongs: Popüler şarkılar
+    popularSongsDescription: Musicdex dinleyicilerine göre trend şarkılar.
+    trendingSongs: Trend {org} şarkıları
+    noTrendingSongs: Trend şarkı bulunamadı.
+    loadMoreFavorites: Daha fazla favori kanal yükle
+    loadingFavoriteMusic: Favori kanalların müzikleri yükleniyor…
+    loadingFavorites: Favori kanallar yükleniyor…
+    favoritesEmptyMusic: Müziklerini burada görmek için kanalları favorilerinize ekleyin.
+    favoritesEmptyRadios: Radyolarını burada görmek için kanalları favorilerinize ekleyin.
+    signInTitle: Kendinizi evinizde hissedin.
+    signInDescription: Favori kanallarınızı dinleme odasına getirmek için Holodex hesabınızla giriş yapın.
+    signInAction: Holodex'e giriş yap
+    signIn: Giriş yap
+    signInToSeeLiked: Beğendiğiniz şarkıları görmek için giriş yapın
+    favoritesArtworkTitle: Favorileriniz
+    loadingLikedSongs: Beğenilen şarkılar yükleniyor…
+    noLikedSongs: Henüz beğenilen şarkı yok.
+    noLikedSongsTitle: Henüz beğenilen şarkı yok
+    likedDocumentTitle: Beğenilen Şarkılar
+    playSongsOnPage: Sayfadaki şarkıları oynat
+    addPageToQueue: Sayfayı sıraya ekle
+    loadingSavedRadios: Kaydedilen radyolar yükleniyor…
+    savedRadios: Kaydedilen radyolar
+    noSavedRadios: Henüz kayıtlı radyonuz yok.
+    loadingRadios: Radyolar yükleniyor
+    loadingFavoriteChannels: Favori kanallar yükleniyor
+    noRadiosForOrg: '{org} için radyo bulunamadı'
+    noRadiosForFavorites: Favori kanallarınız için radyo bulunamadı
+    tuneIn: Dinle
+    communityPlaylists: Topluluk oynatma listeleri
+    playlists: Oynatma listeleri
+    browseDocumentTitle: '{org} {title}'
+    loadingPlaylists: Oynatma listeleri yükleniyor
+    noPlaylistsForOrg: '{org} için oynatma listesi bulunamadı'
 channelRequest:
   RequestType: 'Talep Türü:'
   Types:
-    AddVtuber: Holodex'in kanalını ve kliplerini takip etmesi için bir Vtuber ▶️ ekle.
+    AddVtuber: VTuber ekle
     AddClipper: Holodex'e bir klip/altyazı kanalı ekle
     ModifyExistingInfo: Var olan kanal bilgilerini düzenle
     DeleteChannel: Kanalımı sil
+  typeHints:
+    AddVtuber: Yayınlarını ve hakkında yapılan klipleri takip edin.
+    AddClipper: VTuber yayınlarından klip yapan ya da onları çeviren bir kanalı listeleyin.
+    ModifyExistingInfo: Listelenen bir kanalın adını, grubunu, dilini ya da bağlantılarını düzeltin.
+    DeleteChannel: Kanalının Holodex'ten çıkarılmasını isteyen kanal sahipleri için.
+  ChannelLabel: YouTube kanalı
+  ChannelPlaceholder: youtube.com/@handle ya da bir kanal adı
+  ChannelHint: Kanalın YouTube bağlantısını yapıştırın. Eksik olduğundan emin değil misiniz? Önce adını yazıp kontrol edin.
+  ChannelPickPlaceholder: Adla arayın ya da bağlantı yapıştırın
+  ChannelPickHint: Kanalı adıyla bulun ya da YouTube bağlantısını yapıştırın.
+  finder:
+    clear: Temizle
+    checking: Kontrol ediliyor...
+    searching: Aranıyor...
+    matchesHeading: Zaten Holodex'te mi?
+    pickHeading: Kanalı seçin
+    noMatches: Holodex'te “{query}” ile eşleşen bir şey yok.
+    pasteLink: Listede yok mu? İstekte bulunmak için kanalın YouTube bağlantısını yapıştırın.
+    listed: Zaten Holodex'te
+    listedHint: İstekte bulunmanıza gerek yok. Kanalla ilgili bir yanlışlık varsa düzeltme isteyin.
+    openChannel: Kanalı aç
+    fixInstead: Bunun yerine bilgilerini düzelt
+    change: Değiştir
+    notListed: Henüz Holodex'te değil, istekte bulunabilirsiniz.
+    notListedUpdate: Bu kanal Holodex'te yok
+    notListedRemove: Bu kanal Holodex'te yok
+    addVtuberInstead: VTuber olarak iste
+    addClipperInstead: Klipçi olarak iste
+    lookupFailed: Sorgu başarısız oldu, Holodex çökmüş olabilir mi?
+    videoLink: Bu bir video bağlantısı. Lütfen yalnızca kanal bağlantısı girin.
+    vanityLink: /c/ ya da /user/ içeren bağlantılar kontrol edilemiyor. Bunun yerine kanalın @handle ya da /channel/UC… bağlantısını kullanın.
+  ChannelURLErrorFeedback: https://www.youtube.com/@handle ya da https://www.youtube.com/channel/UC… gibi bir bağlantı kullanın
   DirectContactDisclaimer: >-
     Geri bildirim sağlamak için letişime geçmemiz gerekirse size ulaşabilmemiz için e-postanızı, discord idnizi veya twitter hesabınızı (bu bilgiler gizli kalacak) bırakmaktan çekinmeyin. Sadece holodex yöneticileri bu bilgileri görebilecek.
   DirectContactLabel: İletişim Bilgileri (isteğe bağlı)
+  DirectContactRequiredLabel: Size nasıl ulaşabiliriz?
   TwitterHandle: Kanalın Twitter Tanıtıcısı (isteğe bağlı)
   VtuberGroupLabel: VTuber Grubu (isteğe bağlı)
   VtuberGroupHint: Bu vtuber hangi organizasyona / gruba bağlı?
@@ -642,6 +1940,156 @@ channelRequest:
   EnglishNameLabel: İngilizce Kanal İsmi
   Comments: Yorumlar
   CommentsHint: Bize iletmek istediğin diğer yorumlar.
+  UpdateCommentsHint: Neyin yanlış olduğunu ve nasıl olması gerektiğini anlatın.
+  VtuberRequirementText: Bağımsız VTuber'ların en az 15 bin abonesi olmalıdır. Holodex'in zaten listelediği bir organizasyondaki VTuber'lar kabul edilir.<br /><br />Yeni organizasyonlar, üyelerinin ortalama abone sayısına göre eklenir.<br /><br />Twitch yayıncılarının listelenebilmesi için resmî bir YouTube kanalı gerekir.<br /><br /><strong>“Geçmiş yaşamlardan” ya da başka kimliklerden söz eden istekler reddedilir.</strong>
+  ClipperRequirementText: "Kanal en az 2 aylık olmalı ve az çok düzenli paylaşım yapmalı ya da yeni olup bir ayda 10'dan fazla klip paylaşmış olmalıdır. Her gün kısa klip yağdırmak, yalnızca bir dakikanın altında klipler paylaşmak ve küçük düşürücü küçük resimler kullanmak olumsuz değerlendirilir.<br /><br />Klipler kaynaklarını kanal bağlantıları, @bahsetmeler ve video bağlantılarıyla belirtmelidir. Fazla kaynak göstermek (örneğin tüm Nijisanji'ye bağlantı vermek) Holodex editörlerine iş çıkarır, eksik göstermek (bağlantı koymamak) ise klipleri gizler.<br /><br />Holodex fazla kaynakları otomatik düzeltir ama kusursuz değildir; bu yüzden fazla kaynak gösteren klipçiler karmaşayı azaltmak için kaldırılabilir.<br /><br /> <b style='text-decoration: underline;'>Yapay zekâ hakkında</b>: <i>Holodex kliplerde yapay zekâ çevirisi kullanılmasını açıkça yasaklamaz</i>, ancak özellikle makine çevirisiyle <b>ciddi sonuçlar doğuran bir yanlış çeviri</b> yapan klipçiyi ilk seferde listeden çıkarır. Açıkça yapay zekâ ile üretilmiş küçük resimler kullanan klipçileri kabul etmiyoruz."
   DeletionRequirementText: >-
     Silme sadece kanal sahibi/sahipleri tarafından talep edilmeli, lütfen bunu doğrulamamız için iletişim bilgisi sağlayın.
+  errors:
+    channelMissing: Kanalın YouTube bağlantısını yapıştırın.
+    channelPick: Holodex'te olan bir kanal seçin.
+    langMissing: Bu kanalın en çok kullandığı dili seçin.
+    twitterInvalid: Bir @handle ya da x.com bağlantısı girin.
+    contactMissing: Kanalın size ait olduğunu doğrulayabilmemiz için bir iletişim yolu bırakın.
+    nothingToChange: Bize neyin değişmesi gerektiğini söyleyin.
+    commentsLong: En fazla {max} karakter yazın.
+    duplicate: Bu kanal son birkaç gün içinde zaten istendi ve bir moderatörü bekliyor, tekrar göndermenize gerek yok.
+    failed: İstek gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.
+  send: İsteği gönder
+  sent:
+    title: İstek gönderildi
+    body: Teşekkürler! Her isteği bir moderatör elle inceler. Bu biraz zaman alabilir ve her istek kabul edilmez.
+    another: Başka bir istek gönder
   PageTitle: Holodex Kanal Talebi
+  intro: İnceleme elle yapılıyor; aceleniz varsa formu gönderdikten sonra Discord'da bizi dürtün.
+tlClient:
+  title: TL İstemcisi
+  tagline: TL'leri Holodex kullanıcılarına ve YouTube sohbetine ileten yayın çeviri sistemi. Üçüncü taraf botlar çevirileri Discord'a da aktarır.
+  finding: Yayın bulunuyor…
+  errors:
+    sendFailed: Bir satır gönderilemedi
+    editFailed: Satır düzenlenemedi
+    deleteFailed: Satır silinemedi
+    editMerged: Düzenlenecek bir şey yok. TLdex bu satırı, başka bir çevirmenin aynı anda gönderdiği aynı satırla birleştirmişti.
+    deleteMerged: TLdex bu satırı, başka bir çevirmenin aynı anda gönderdiği aynı satırla birleştirmişti.
+  setup:
+    streamLabel: Yayın
+    streamPlaceholder: YouTube ya da Twitch bağlantısı, video kimliği ya da özel oda adı
+    choose: Kullan
+    language: Çevrilecek dil
+    start: Çevirmeye başla
+    loginNeeded: Çeviri göndermek için giriş yapın. Oturumu önceden hazırlayabilirsiniz.
+    recent: Son oturumlar
+    liveNow: Canlı ve yaklaşan
+    filter: Başlığa ya da kanala göre filtrele
+    noStreams: Eşleşen canlı ya da yaklaşan yayın yok.
+    customRoom: Holodex bu yayını listelemiyor. Satırlar tam olarak "{0}" adlı özel bir TLdex odasına gider; diğer araçlar onları bu adla bulabilir.
+    collabs: Collab yayınları
+    collabsHint: Her satır bu yayınların TLdex odalarına da gider, böylece hangi bakış açısını izlerse izlesin herkes görür.
+    suggested: Bu yayının diğer bakış açıları
+    addCollab: Bağlantı ya da kimlikle başka bir yayın ekle
+    add: Ekle
+    change: Değiştir
+    remove: Kaldır
+  layout:
+    resize: Panelleri yeniden boyutlandır
+    player: Yayın oynatıcısı
+    togglePlayer: Oynatıcı
+    toggleChat: Sohbet
+  chat:
+    title: Canlı sohbet
+    noExtension: Satırları sohbete Holodex+ eklentisi yazar ama eklenti bulunamadı. Sohbete göndermek için eklentiyi yükleyip bu sayfayı yenileyin.
+  feed:
+    title: Oda
+    live: Canlı
+    connecting: Bağlanıyor…
+    roomClosed: Yayından 15 dakika önce açılır
+    translators: Başka çevirmen yok | 1 çevirmen daha | {n} çevirmen daha
+    loadOlder: Önceki satırları yükle
+    empty: Henüz bir şey çevrilmedi. Satırlarınız gönderdikçe burada görünecek.
+    newLines: Yeni satırlar
+    you: Siz
+    edited: (düzenlendi)
+    tooLongForChat: Sohbet için çok uzun, bu yüzden yalnızca TLdex'e gitti
+    sending: Gönderiliyor
+    failed: Her yere gönderilemedi
+    sent: Gönderildi
+    edit: Düzenle
+    delete: Sil
+    confirmDelete: Silinsin mi?
+  composer:
+    label: Çeviri
+    placeholder: Bir çeviri yazın, sonra Enter
+    placeholderEditing: Satırı değiştirin, kaydetmek için Enter
+    send: Gönder
+    save: Kaydet
+    login: Göndermek için giriş yapın
+    noDestinations: Gönderilecek en az bir yeri açın.
+    editing: '{0} tarihli satırınızı düzenliyorsunuz'
+    editingHint: Enter kaydeder, Esc iptal eder. Düzeltmeniz TLdex arşivini günceller. Canlı TLdex oturumları ve YouTube sohbeti güncellenmez (üzgünüz!)
+    stamp: 'Zaman: {0}. Şu anki zamanı kullanmak için tıklayın.'
+    keyboardAwayPlayer: Klavye oynatıcıda.
+    keyboardAwayChat: Klavye sohbette.
+    keyboardBack: Çeviriye dön
+    tooLong: "{1} karakterlik sohbet sınırı {0} karakter aşıldı. Bu satır yalnızca TLdex'e gidecek."
+    charsLeft: Sohbet için {0} kaldı
+  speakers:
+    label: Konuşmacı
+    none: Konuşmacı yok
+    add: Konuşmacı ekle
+    namePlaceholder: Konuşmacı adı
+    edit: Konuşmacıları düzenle
+    fromStream: Katılımcıları ekle
+    fromStreamHint: Bu yayındaki her kanal için bir konuşmacı
+    title: Konuşmacılar
+    hint: Konuşmacılar kendi ön ek ve son eklerini otomatik uygular. Tab ve Shift+Tab konuşmacılar arasında geçiş yapar. {0}+[1] konuşmacı yok demektir, {0}+[2~9] hızlı geçiş içindir
+    name: Ad
+    prefix: Ön ek
+    suffix: Son ek
+    moveUp: Yukarı taşı
+    moveDown: Aşağı taşı
+    empty: Henüz konuşmacı yok. Çevireceğiniz kişileri ya da şarkı sözleri için ♪ gibi bir etiket ekleyin.
+    replace: Katılımcıları kullan
+    full: En fazla 8 konuşmacı
+  destinations:
+    label: Gönderilen yer
+    room: TLdex odası
+    customRoom: Özel TLdex odası
+    youtubeChat: YouTube sohbeti
+    twitchChat: Twitch sohbeti
+    connecting: Sohbete bağlanıyor
+    off: Yeni satırlar için kapalı
+    chatTagHint: Sohbet kopyaları {0} ile başlar
+  header:
+    back: TL İstemcisinden çık
+    streams: Yayınlar
+    streamsTitle: Bu oturumdaki yayınlar
+    main: Ana
+    makeMain: Ana yap
+    newSession: Yeni oturum
+    custom: Özel oda
+    live: Canlı
+    upcoming: Yaklaşan
+    ended: Bitti
+    shortcuts: Klavye kısayolları
+    settings: TL İstemcisi ayarları
+  shortcuts:
+    send: Satırı gönder
+    nextSpeaker: Sonraki konuşmacı
+    previousSpeaker: Önceki konuşmacı
+    pickSpeaker: Numarasıyla konuşmacı seç
+    noSpeaker: Konuşmacı yok
+    editLast: Kutu boşken son satırınızı düzenle
+    walkLines: Düzenlerken satırlarınız arasında gezin
+    cancel: Düzenlemeyi iptal et ya da kutuyu temizle
+    anywhere: Sayfanın herhangi bir yerinde yazdıklarınız kutuya girer
+  settings:
+    postingAs: Gönderen
+    chatTag: Sohbet etiketi
+    chatTagHint: Sohbete yazılan satırların önüne gelir, böylece izleyiciler ve TLdex bunların çeviri olduğunu anlar. Dile göre ayarlanması için boş bırakın.
+    stampOnType: Satır zamanını ilk tuş vuruşundan al
+    stampOnTypeHint: Böylece arşivdeki altyazılar yazmayı bitirdiğiniz ana değil, sözün söylendiği ana denk gelir. Bir dakikadan uzun bekleyen taslaklar gönderildiği anın zamanını alır.
+    tabCycles: Tab konuşmacı değiştirir
+    tabCyclesHint: Tab'ı kontroller arasında gezinmek için kullanmak isterseniz kapatın.
+    fontSize: Oda yazı boyutu (px)
+    localTime: Yayın süresi yerine saati göster

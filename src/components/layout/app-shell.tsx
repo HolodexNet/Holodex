@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState, type CSSProperties } from "react"
 import { matchPath, Outlet, useLocation } from "react-router"
 
+import { PlaylistDialogHost } from "@/components/playlist/playlist-dialog-host"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { SelectionActionHost } from "@/components/selection/action-dialog-host"
 import { SelectionTray } from "@/components/selection/selection-tray"
@@ -67,6 +68,7 @@ export function AppShell() {
       )}
       <SelectionTray />
       <SelectionActionHost />
+      <PlaylistDialogHost />
       <QuickEditHost />
       <ReportHost />
     </SidebarProvider>

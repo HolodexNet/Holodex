@@ -1,6 +1,51 @@
+talentHome:
+  overview: Aperçu
+  startWatching: Commencer à regarder
+  liveNow: En direct
+  upNext: Prochain stream
+  latestUpload: Dernière mise en ligne
+  recentClip: Clip récent
+  recentCollab: Collaboration récente
+  joinStream: Rejoindre le stream
+  openStream: Ouvrir le stream
+  watchVideo: Regarder la vidéo
+  noVideos: Un nouveau monde à explorer
+  officialChannel: Voir la chaine officielle
+  noVideosHint: Il n'y a aucune vidéo ici
+  recentUploads: Du nouveau sur la chaine
+  uploadsHint: Mises en ligne récentes
+  clipsTitle: Un peu plus de son univers
+  clipsHint: Clips récents de la communauté, dans les langues que vous avez choisies.
+  collabsTitle: Encore mieux ensemble
+  collabsHint: Vidéos récentes où ce talent apparait sur d'autres chaines.
+  viewAll: Tout voir
+  fullProfile: Lire le profil complet
+  exploreHint: Explorez ses vidéos, les clips de la communauté et les collaborations, ou visitez sa chaine officielle.
+  musicTitle: Musique
+  recentMusic: Musique des vidéos récentes
+  openMusicdex: Explorer Musicdex
+  noSchedule: Aucun stream en cours ou à venir n'est affiché pour l'instant. Consultez la chaine officielle pour les annonces.
+  directoryTitle: Trouvez votre prochain coup de cœur.
+  directoryHint: Chaque chaine a son propre univers. Entrez pour découvrir des streams, des clips, de la musique et un point de départ.
+  visitProfile: Explorer la chaine
+channelPages:
+  other: Autre
+  independent: Indépendant
+  inactive: Inactif
+  noChannels: Aucune chaine trouvée
+  noDescription: Cette chaine n'a pas encore de description.
+  emptyTab: Essayez un autre onglet ou chargez plus de vidéos. Les clips dépendent aussi de vos langues et des chaines que vous avez bloquées.
+  notFound: Chaine ou page introuvable
+  navigation: Navigation de la chaine
+  videoCount: Vidéos
+  clipCount: Clips
+  totalViews: Vues totales
 component:
   apiError:
     title: Gomenasorry!
+    generic: Impossible de charger le contenu. Vérifiez votre connexion et réessayez.
+    rateLimited: Trop de requêtes à la fois. Patientez un instant, puis réessayez.
+    retry: Réessayer
     textBeforeTwitter: 'Il y a eu une erreur lors de la récupération du contenu, veuillez vérifier sur twitter '
     textAfterTwitter: ' ou signaler le bug via'
     aboutPage: À propos
@@ -25,6 +70,21 @@ component:
     unblock: Débloquer cette chaine
     block: Bloquer le contenu de cette chaine dans Holodex
     blocked: Bloqué
+    blockedNotice: Vous avez bloqué cette chaine. Ses vidéos, clips et streams sont masqués partout sur Holodex.
+    blockedToast: '{0} est bloqué. Ses vidéos sont maintenant masquées.'
+    unblockedToast: '{0} est débloqué.'
+    undo: Annuler
+  loadMore: Charger plus
+  orgSelector:
+    search: Rechercher des organisations…
+    loading: Chargement des organisations…
+    manage: Gérer les organisations
+    change: Changer d'organisation (actuellement {0})
+    hint: Choisissez les organisations à toujours afficher dans la barre latérale
+    show: Afficher {0} dans la barre latérale
+    moveUp: Monter {0}
+    moveDown: Descendre {0}
+    noMatch: Aucune organisation ne correspond.
   mainNav:
     home: Accueil
     favorites: Favoris
@@ -40,15 +100,34 @@ component:
     multiview: Multivue
     points: points
     playlist: Playlist
+    toggleSidebar: Afficher ou masquer la navigation
   videoCard:
+    openOnPlatform: Ouvrir sur {platform}
     clips: '{n} Clips'
     watching: '{0} Visionnages'
     liveNow: En Direct
     edit: Modifier
+    editVideo: Modifier la vidéo
+    blockChannel: Bloquer la chaine
+    unblockChannel: Débloquer la chaine
     copiedToClipboard: Lien copié dans le presse-papiers.
     copyLink: Copier le lien Holodex
     premiere: PREMIÈRE
     googleCalendar: Ajouter à Google Agenda
+    totalTLs: Nombre total de TL du chat en direct
+    totalSongs: Nombre total de chansons horodatées
+    tlPresence: Traducteur actif au cours des 30 dernières minutes
+    uncertainPlaceholder: L'heure de début n'est pas confirmée officiellement et peut varier.
+    typeScheduledYT: Stream provisoire
+    typeExternalStream: Stream externe
+    typeEventPlaceholder: Événement
+    openClient: Ouvrir le client TL
+    openScriptEditor: Ouvrir l'éditeur de script
+    popoutChat: Détacher le chat YouTube
+    uploadScript: Envoyer un script TL
+    copyFailed: Impossible de copier le lien.
+    moreActions: Plus d'actions
+    viewChannel: Voir la chaine
   videoDescription:
     description: Description
   description:
@@ -62,6 +141,14 @@ component:
       all: Tout
   search:
     searchLabel: Rechercher
+    searchType: Type de recherche
+    searchVideos: Rechercher des vidéos
+    placeholder: Rechercher des vidéos, des chaines, des sujets
+    removeFilter: Retirer {0}
+    clearAll: Tout effacer
+    noMatch: Aucune correspondance
+    typeToSearch: Saisissez du texte pour rechercher
+    searching: Recherche…
     type:
       channel: chaine
       topic: sujet
@@ -74,18 +161,28 @@ component:
   relatedVideo:
     clipsLabel: Clips
     simulcastsLabel: diffusions simultanées
+    simulcasts:
+      linkToMultiview:
+        tooltip: Ouvrir toutes les diffusions simultanées dans la multivue
+        error:
+          layoutBuildFailure: Une erreur est survenue lors de la création du lien multivue. Veuillez signaler ce bug sur GitHub ou sur Discord.
+          noDefaultLayout: La multivue n'a pas de disposition pour {videoCount} vidéos.
+          noSimulcasts: Il n'y a pas de diffusion simultanée pour cette vidéo.
     refersLabel: références
     sourcesLabel: Sources
     songsLabel: Chansons
     recommendationsLabel: Recommandation
+    sameSourceClips: Des mêmes streams
   paginateLoad:
     newer: Plus récente
     older: Plus ancienne
   music:
     clearPlaylist: Réinitialiser
+    trendingForOrg: Tendances pour {0}
   channelMusic:
     recentSongsHeader: Titres récents
     weeklyTopPlaysHeader: Les plus écoutés de cette semaine
+    trending: Tendances
   songList:
     songTitle: Titre
     songCoveredBy: Cover fait par
@@ -110,7 +207,32 @@ component:
     readMore: En savoir plus
   reportDialog:
     title: Signaler
+    collabing: Cette chaine est peut-être en collaboration avec un membre de {org} ou avec vos favoris. Vous pouvez désactiver cette fonctionnalité dans les paramètres
+    comments: Que doit faire Holodex ?
     success: Signalement envoyé, merci !
+    consider: Envisagez plutôt d'utiliser le filtre et d'abandonner ce signalement.
+    reasonsLabel: Quel est le problème ?
+    submit: Envoyer le signalement
+    commentsHint: English / 日本語 / 繁體中文 OK
+    commentOptional: Facultatif. Les modifications que vous suggérez sont incluses.
+    commentMissing: Dites aux modérateurs ce qu'il faut changer.
+    commentShort: Ajoutez un peu plus de détails. Les signalements trop courts sont ignorés.
+    commentLong: Ne dépassez pas {max} caractères.
+    failed: Impossible d'envoyer le signalement. Rien de ce que vous avez écrit n'est perdu, réessayez dans un instant.
+    notFound: Holodex n'a plus cette vidéo, elle ne peut donc pas être signalée.
+    blockInstead: Bloquer plutôt la chaine
+    fixedDirectly: Vous pouvez corriger ceci vous-même et les modifications sont enregistrées aussitôt. Ne signalez que ce que vous n'avez pas pu modifier.
+    signInToFix: Connectez-vous pour le corriger vous-même.
+    topicCurrent: Sujet actuel
+    topicSuggest: Suggérer un sujet
+    topicSuggestNone: Suggérer de le retirer
+    topicSuggestedNone: 'Suggestion : aucun sujet'
+    mentionsFlagged: Quelqu'un d'autre les a ajoutés, ils seront donc inclus dans votre signalement pour être retirés.
+    mentionsMarkRemove: Marquer {name} comme incorrect
+    mentionsUnmark: Garder {name}
+    mentionsUnsuggest: Ne pas suggérer {name}
+    mentionsSuggestAdd: Suggérer une personne manquante
+    dispute: Les signalements concernent les contenus nuisibles ou trompeurs, pas un désaccord avec le style ou les choix de traduction d'une chaine. Pour un petit problème, laissez plutôt un commentaire au créateur. Si vous préférez ne plus voir cette chaine, vous pouvez la bloquer.
     reasons:
       - Vidéo taguée incorrectement
       - Contenu dangereux de faible qualité/trompeur
@@ -118,7 +240,7 @@ component:
       - Autre
       - Sujet de vidéo incorrect
       - Mentions de chaine incorrectes
-      - 
+      - Ce {0} n'appartient pas à {1}
   thirdpartycookie:
     explanation: >-
       En raison du fonctionnement de votre navigateur Internet, certains navigateurs avec des politiques strictes de <b>Cookie tiers</b> ou ceux qui bloquent les cookies de <kbd>YouTube.com</kbd> peuvent avoir du mal à se connecter / utiliser le chat YouTube. <br /><br /> Vous pouvez corriger cela en mettant sur la liste blanche <kbd>YouTube.com</kbd> dans les bloqueurs de cookies tiers, ou diminuant votre niveau de sécurité / confidentialité des cookies pour <kbd>Holodex.net</kbd>. <br /><br /> Nous avons inclus certains sites Web qui fournissent plus d'informations sur la façon de procéder.
@@ -136,7 +258,15 @@ component:
       clear-playlist: Vider la Playlist
     save-error-not-logged-in: Vous devez être connecté pour enregistrer les playlists
   placeholderVideo:
+    discordCredit: "Données de l'événement fournies par {0} depuis : {1}"
+    datasourceCredit: Données de l'événement issues de la source {0}.
+    botCredit: Données de l'événement fournies via la source {0}, créée par {1}.
+    streamPageBtn: Page du stream
+    eventPageBtn: Page de l'événement
+    scheduledEvent: Programmé
+    editorCredit: Événement créé par l'éditeur Holodex {0}.
     creditTitleText: 'Crédits:'
+    enlargeImage: Agrandir l'image
 views:
   channel:
     video: Vidéos
@@ -160,9 +290,24 @@ views:
     favoritesAreEmpty: Vous n'avez aucun favoris
     blockedAreEmpty: Vous n'avez bloqué aucune chaine.
   home:
+    collateCollabs: Regrouper les collaborations
+    collateCollabsHint: Allège l'affichage en regroupant les streams qui ressemblent à des collaborations
+    collabPerspectives: '{n} point de vue | {n} points de vue'
+    collabViewers: "{0} sur l'ensemble des streams"
+    previewPerspective: Prévisualiser le point de vue de {0}
+    watchPerspective: Regarder le point de vue de {0}
+    upcomingStreams: À venir
     liveOrUpcomingHeading: En Direct / À Venir
     recentVideosHeading: Vidéos Récentes
     noStreams: Aucun live ou événement en direct à venir pour l'instant
+    noVideos: Aucune vidéo à afficher
+    filters: Filtres
+    sortStartTime: Heure de début
+    sortViewers: Plus de spectateurs
+    uploadedBefore: Mise en ligne avant le
+    viewGrid: Grille
+    viewList: Liste
+    viewCompact: Liste compacte
     recentVideoToggles:
       all: Tout
       official: Archives
@@ -170,10 +315,10 @@ views:
   library:
     savedVideosTitle: Vidéos Sauvegardées
     createYtPlaylistButton: Créer une playlist YT ({0})
-    deleteFromLibraryButton: Annuler
-    deleteConfirmation: Supprimer ({0})
+    deleteFromLibraryButton: Supprimer ({0})
+    deleteConfirmation: Voulez-vous vraiment supprimer {0} vidéos ?
     deleteConfirmationOK: Supprimer
-    deleteConfirmationCancel: Voulez-vous vraiment supprimer {0} vidéos ?
+    deleteConfirmationCancel: Annuler
     selectionReset: Désélectionner
     selectionSelectAll: Tout Sélectionner
     emptyLibrary: Vous n'avez aucune vidéo sauvegardée
@@ -191,6 +336,10 @@ views:
       dateaddedLatestFirst: Date d'ajout à la bibliothèque, la plus récente en premier
       dateuploadedLatestFirst: Date d'upload, les plus anciens en premier
       dateuploadedEarliestFirst: Date d'upload, les plus récents en premier
+  notReady:
+    title: Cette page est en cours de refonte
+    description: Elle ne fait pas encore partie du nouveau Holodex. Vous pouvez toujours l'utiliser sur le site actuel.
+    openLegacy: Ouvrir sur holodex.net
   notFound:
     title: Contenu introuvable
     back: Revenir à l'Accueil
@@ -199,6 +348,9 @@ views:
       newest: Plus récent
       oldest: Plus ancien
       longest: Plus long
+      shortest: Les plus courtes
+      relevance: Pertinence
+      views: Les plus vues
     type:
       all: Tout
       official: Officiel
@@ -207,6 +359,25 @@ views:
       Actuellement, la recherche de clips par <kbd>Sujet</kbd> et <kbd>Organisation</kbd> n'est pas supportée. Aucun <b>clips</b> n'apparaîtra.
     sortByLabel: Trier par
     typeDropdownLabel: Type
+    searchIn: Rechercher dans
+    inTitles: Titres et chaines
+    inComments: Commentaires horodatés
+    dateRange: Période
+    dateFrom: Du
+    dateTo: Au
+    songs: Chansons
+    songsAny: Peu importe
+    songsNone: Aucune chanson
+    songsOne: Une chanson
+    songsMany: Plusieurs chansons
+    clipLanguages: Langues des clips
+    clipLanguagesDefault: Les langues de clips de vos paramètres sont utilisées.
+    resultCount: '{0} résultats'
+    promptTitle: Rechercher sur Holodex
+    promptDescription: Écrivez dans la barre de recherche ou affinez avec les filtres ci-dessus.
+    noResults: Aucun résultat
+    noResultsHint: Essayez d'autres mots ou moins de filtres.
+    clearFilters: Effacer les filtres
   settings:
     title: Paramètres
     darkModeLabel: Thème Sombre
@@ -234,7 +405,16 @@ views:
       Ouvrir cette page par défaut lorsque vous êtes sur holodex.net, ou en cliquant sur le logo en haut à gauche.
     videoFeedSettings: Paramètres du flux vidéo
     siteNavigationSettings: Site/Navigation
+    musicSidebarMode: Afficher Musicdex sous forme de menu / liste dans la barre latérale
+    musicSidebarModeDescription: Choisissez si les liens Musicdex apparaissent ensemble dans un menu ou séparément dans la barre latérale.
+    musicSidebarMenu: Menu
+    musicSidebarList: Liste
+    musicSidebarCollapsed: Vous n'avez pas beaucoup ouvert Musicdex ces derniers temps, nous avons donc regroupé ses liens dans un seul menu. Vous pouvez changer cela dans les Paramètres.
     languageSettings: Langue
+    headerSize: Taille de l'en-tête
+    headerSizeDescription: Les téléphones utilisent toujours le petit en-tête.
+    headerSizeTall: Grand
+    headerSizeSmall: Plus petit
     gridSizeLabel: Miniature/Taille de la Grille
     gridSizeMsg: Change la taille des miniatures et de la grille de vidéo sur la page d'accueil et des favoris
     gridSize:
@@ -243,17 +423,121 @@ views:
       - Petite
     hideCollabStreamsLabel: Masquer les streams en collaborations
     hideCollabStreamsMsg: Masquer les streams en collaborations de vos favoris
+    hidePlaceholderStreams: Masquer les streams provisoires
+    hideMissingStreams: Masquer les streams manquants
     ignoredTopicsLabel: Sujets ignorés
     ignoredTopicsMsg: Cacher les vidéos avec ces sujets de la page d'accueil et des favoris
     theme: Thème
     moreSettings: Plus de paramètres
+    interfaceLanguage: Langue de l'interface
+    timestampTooltips: Infobulles des horaires
+    timestampTimeZonesLabel: Fuseaux horaires affichés
+    timestampTimeZonesDescription: Choisissez les fuseaux horaires affichés au survol de l'horaire d'une vidéo. Si aucun n'est choisi, l'heure locale est affichée.
+    timeZoneSearch: Rechercher des fuseaux horaires…
+    localTimeZone: Heure locale ({zone})
+    themeMode: Apparence
+    themeLight: Clair
+    themeDark: Sombre
+    themeSystem: Système
+    primaryColor: Changer la couleur principale
+    resetColor: Réinitialiser
+    computedPalette: Couleurs du thème actuel
+    colorPicker: 'Choisir : {color}'
+    colorHex: 'Couleur hexadécimale : {color}'
+    colorOpacity: 'Opacité : {color}'
+    resetNamedColor: 'Réinitialiser : {color}'
+    colorCustom: Défini manuellement
+    colorAutomatic: Calculé automatiquement
+    editingPalette: Modification de la palette du mode {mode}. Les couleurs personnalisées des modes clair et sombre sont enregistrées séparément.
+    resetPalette: Réinitialiser la palette
+    themeColors: Couleurs du thème
+    secondaryColor: Couleur secondaire
+    secondaryColorMsg: Teinte les arrière-plans et le texte. Sert aussi aux accents secondaires.
+    secondaryAuto: Auto
+    secondaryTriadA: Triadique (+120°)
+    secondaryTriadB: Triadique (−120°)
+    secondaryComplementary: Complémentaire (180°)
+    surfaceTint: Teinte des surfaces
+    surfaceTintMsg: Intensité avec laquelle la couleur secondaire teinte les arrière-plans et le texte. 0 % donne un gris neutre.
+    contrast: Contraste
+    contrastMsg: À 100 %, le mode sombre est noir pur et le mode clair est blanc pur.
+    shareTheme: Partager le thème
+    shareThemeMsg: Sauvegardez votre thème ou transférez-le sur un autre appareil. Partagez-le avec nous sur Discord, il deviendra peut-être un préréglage !
+    copyTheme: Copier le thème
+    themeCopied: Thème copié dans le presse-papiers.
+    themeCopyFailed: Impossible de copier le thème.
+    importTheme: Importer un thème
+    importThemeMsg: Collez un thème copié. Il remplace les couleurs de votre thème actuel en mode clair et en mode sombre.
+    importThemeApply: Utiliser ce thème
+    importThemeInvalid: Ceci n'est pas un thème Holodex.
+    themeImported: Thème importé.
+    colorGroupsTitle: Paramètres de couleur avancés
+    individualColors: Couleurs individuelles ({count})
+    customCount: '{count} personnalisées'
+    contrastRatio: Contraste {ratio}:1
+    contrastLow: Contraste faible {ratio}:1
+    colorGroups:
+      surfaces: Arrière-plans
+      text: Texte
+      brand: Accents principaux
+      onPrimary: Texte sur couleur principale
+      secondary: Accents secondaires
+      borders: Bordures
+      status: Couleurs d'état
+    colors:
+      complement: Couleur complémentaire
+      background: Arrière-plan de la page
+      card: Arrière-plan des cartes
+      popover: Arrière-plan des fenêtres contextuelles
+      header: Arrière-plan de l'en-tête
+      secondary: Arrière-plan secondaire
+      muted: Arrière-plan atténué
+      accent: Arrière-plan au survol
+      foreground: Texte de la page
+      card-foreground: Texte des cartes
+      popover-foreground: Texte des fenêtres contextuelles
+      primary-foreground: Texte sur couleur principale
+      secondary-foreground: Texte secondaire
+      muted-foreground: Texte atténué
+      accent-foreground: Texte au survol
+      brand: Texte et icônes de la marque
+      complement-soft: Complémentaire douce
+      border: Bordures
+      input: Bordures des champs
+      ring: Anneaux de focus
+      destructive: Actions destructrices
+      live: Indicateurs de direct
+      sidebar: Arrière-plan de la barre latérale
+      sidebar-foreground: Texte de la barre latérale
+      sidebar-primary: Couleur principale de la barre latérale
+      sidebar-primary-foreground: Texte sur couleur principale de la barre latérale
+      sidebar-accent: Arrière-plan de la barre latérale au survol
+      sidebar-accent-foreground: Texte de la barre latérale au survol
+      sidebar-border: Bordures de la barre latérale
+      sidebar-ring: Anneaux de focus de la barre latérale
+    palettePrimary: Principale
+    paletteComplement: Complémentaire
+    paletteHeader: En-tête
+    paletteSurface: Surface
+    paletteBase: Base
+    scrollModeDescription: Charge automatiquement plus de vidéos au défilement. Si désactivé, un bouton charge la page suivante.
+    hidePlaceholderStreamsMsg: Masque les événements et les streams d'autres plateformes que Holodex ne peut pas lire.
+    hideMissingStreamsMsg: Masque les streams supprimés ou passés en privé.
+    hide247Streams: Masquer les streams 24h/24
+    hide247StreamsMsg: Masque les streams en direct depuis plus de 24 heures.
+    blockedDescription: Les vidéos des chaines bloquées sont masquées partout sur Holodex.
+    unblock: Débloquer
   app:
     update_available: Une mise à jour est disponible
     update_btn: Mettre à jour
     close_btn: Fermer
     check_about_page: Visitez la page À Propos pour voir les changements
+    nowSupportsMultiOrg: "Astuce : vous pouvez changer d'organisation ici !"
     loginCallToAction: Connectez-vous pour définir vos propres favoris.
+  about:
+    add_my_channel: Demander une chaine
   watch:
+    loading: Chargement de la vidéo…
     theaterMode: Mode cinéma (alt + t)
     mentionIconLabel: MENTIONS
     chat:
@@ -262,9 +546,14 @@ views:
       showTLBtn: Afficher les traductions
       TLSettingsTitle: Paramètres des traductions
       showSubtitle: Afficher les sous-titres
+      expandTL: Agrandir TLdex
       tlStart: Début des messages
+      StickBottomSettingLabel: Coller en bas
+      StickBottomSettingsDesc: La boite de TL est placée sous le chat YouTube
       showVerifiedMessages: Afficher les messages vérifiés
       showModeratorMessages: Afficher les messages des modérateurs
+      showVtuberMessages: Afficher les messages des VTubers
+      showLocalTime: Afficher les heures locales
       tlFontSize: Taille de la police
       tlWindowSize: Taille de la fenêtre de traduction (%), laissez 0% pour la taille par défaut
       retryBtn: Réessayez
@@ -275,12 +564,23 @@ views:
           Le stream n'est pas encore lancé, veuillez réessayez lorsqu'il ne reste que 15 minutes avant le début
         connectedToChat: Connecté
         disconnectedToChat: Déconnecté
+      archiveNeedExtension: Le chat des archives ne fonctionne pas sans l'extension {0}
+      hideSpoiler: Masquer les spoilers
     removeFromPlaylist: Retirer la vidéo de la playlist actuelle
     saveToPlaylist: Enregistrer la vidéo dans la playlist actuelle
+    likeOnYoutube: Aimer la vidéo sur YouTube
     uploadPanel:
+      title: Envoyer un script
+      usernameText: La TL sera envoyée sous le nom d'utilisateur
+      usernameChange: Modifier
+      tlLang: Langue de la TL
       headerStart: Début
-      cancelBtn: Voulez-vous vraiment supprimer {0} vidéos ?
+      headerEnd: Fin
+      headerText: Texte
+      cancelBtn: Annuler
       okBtn: Ok
+      notifTextErr: IMPOSSIBLE DE LIRE LE FICHIER (FICHIER CORROMPU ?)
+      notifTextParsing: Analyse du fichier...
       notifTextErrExt: Extension de fichier non reconnue.
   favorites:
     promptForAction: >-
@@ -303,6 +603,7 @@ views:
     apikeyMsg: >-
       Vous pouvez utiliser la clé API pour faire une requête sur l'API d'Holodex par programme. Une seule clé par compte, après l'acquisition d'une nouvelle clé, l'ancienne expire sous 24 heures.
     apikeyNew: Obtenir une nouvelle clé API
+    failed: Échec de la connexion. Veuillez réessayer.
     ownedYtChannel: Chaine Youtube possédée
     futureYtcOwnerMessage: >-
       Dans le futur, nous prévoyons de fournir plus de services aux propriétaires des chaines comme l'édition de métadonnées pour leurs propres vidéos.
@@ -320,9 +621,9 @@ views:
       - Si vous ne parvenez pas à vous connecter à Holodex via un compte Twitter (et n'avez lié aucune autre méthode de connexion), veuillez nous contacter par message privé sur Twitter ou Discord pour obtenir de l'aide.
     username: Nom d'utilisateur
     usernameBtn:
-      - 
+      - Modifier
       - Confirmer
-      - 
+      - Enregistrer
   multiview:
     confirmOverwrite: Remplacer la disposition actuelle ?
     confirmOverwriteYes: Confirmer
@@ -331,9 +632,169 @@ views:
     addframe: Ajouter une cellule
     muteAll: Désactiver le son
     unmuteAll: Réactiver le son
+    muteOthers: Focus audio
+    muteOthersDetail: Un seul stream a le son à la fois. Réactiver le son d'un autre le transfère sur celui-ci.
+    audioFocus:
+      unmuting: Réactivation du son de {0}…
+      hearing: Vous écoutez {0}
+      paused: '{0} a le son, mais est en pause'
+      silenced: Son coupé
+      soundOff: Son désactivé
+      soundOn: Son activé
+      volume: '{0} : {1} %'
+    director:
+      mode: Mode Réalisateur
+      swap: Mettre {0} sur le grand écran
+      swapMuted: Le son de {0} est coupé
+      noBigScreen: Cette disposition n'a pas de grand écran. Le mode Réalisateur fait de la plus grande vidéo le grand écran.
+      layout: Disposition réalisateur
+      equalsHint: Ces vidéos ont toutes la même taille. Une disposition réalisateur comporte un grand écran et le reste aligné en dessous.
+      noLayout: Une disposition réalisateur nécessite au moins deux vidéos et assez de place pour tout mettre sur une ligne.
+    control:
+      close: Fermer
+      cell: Commandes
+      dock: Placer dans la disposition
+      float: Afficher dans une fenêtre flottante
+    keyboardFocus:
+      tab: Raccourcis en pause · Cliquez pour reprendre
+      advertTitle: Une vidéo a pris le clavier
+      advertDetail: Les touches sur lesquelles vous appuyez vont au lecteur de cette vidéo, les raccourcis de la multivue ne peuvent donc pas les recevoir. Cet onglet apparait à chaque fois que cela se produit. Cliquez dessus pour les récupérer.
+    shortcuts:
+      title: Raccourcis clavier
+      detail: Cliquez sur une touche pour la changer. Les raccourcis ne gênent pas pendant que vous écrivez, ou utilisez un curseur ou un menu.
+      hint: Appuyez sur <b>?</b> pour consulter et réattribuer les raccourcis clavier
+      groupPlayback: Lecture
+      groupAudio: Audio
+      groupLayout: Disposition
+      groupEditing: Pendant la modification de la disposition
+      playPause: Lire ou mettre en pause toutes les vidéos
+      seekBack: Reculer de 10 secondes
+      seekForward: Avancer de 10 secondes
+      mute: Couper tous les sons, ou les rétablir
+      hearPrevious: Passer le son au stream précédent
+      hearNext: Passer le son au stream suivant
+      volumeUp: Augmenter le volume
+      volumeDown: Baisser le volume
+      toolbar: Afficher ou masquer la barre d'outils
+      help: Afficher cette liste
+      screenNext: Stream suivant sur le grand écran
+      screenPrevious: Stream précédent sur le grand écran
+      swapPosition: Mettre la vidéo {0} sur le grand écran
+      swapRow: Mettre une vidéo numérotée sur le grand écran
+      syncBar: Afficher ou masquer la barre de synchronisation
+      syncPlayPause: Lire ou mettre en pause la chronologie
+      syncBack: Reculer la chronologie de 10 secondes
+      syncForward: Avancer la chronologie de 10 secondes
+      syncSlower: Plus lent
+      syncFaster: Plus rapide
+      displaced: Cette touche était attribuée à « {0} », qui n'a maintenant plus de touche.
+      reserved: Cette touche sert à naviguer dans la page, choisissez-en une autre.
+      characterKeys: Raccourcis à une touche
+      characterKeysDetail: Lettres, chiffres et symboles seuls. Désactivez-les s'ils entrent en conflit avec un lecteur d'écran ou la commande vocale ; les raccourcis avec Ctrl, Alt ou Commande continuent de fonctionner.
+      resetAll: Tout réinitialiser
+      reset: Réinitialiser {0}
+      change: Changer la touche de {0}, actuellement {1}
+      none: Aucun
+      pressKey: Appuyez sur une touche…
+      editMove: Déplacer la cellule sélectionnée
+      editResize: Redimensionner la cellule sélectionnée
+      editDelete: Supprimer la cellule sélectionnée
+      editLeave: Annuler un déplacement, ou quitter la modification
     autoLayoutTip: Cliquez sur une chaine pour la regarder en utilisant la disposition automatique
     createLayoutTip: Créez votre propre disposition en ajoutant une cellule ou en utilisant un modèle
+    openToolbarTip: Ouvrez la barre d'outils pour commencer à utiliser la multivue
+    archiveSync: Synchronisation des archives
+    chat: Chat
+    tl: TL
+    tlEmpty: Aucune traduction pour l'instant.
+    addVideo: Ajouter une vidéo
+    refresh: Actualiser
+    noRoom: Il n'y a pas de place pour une autre cellule. Redimensionnez-en ou supprimez-en une d'abord.
+    noVideos: Rien à afficher ici pour l'instant.
+    playerLoadFailed: Impossible de charger le lecteur.
+    noVodChat: Twitch ne propose pas la rediffusion du chat pour les anciennes diffusions.
+    archiveBefore: Afficher les vidéos antérieures à cette date
+    fillEmptyCells: Remplir les cellules vides avec les vidéos en cours
+    clearAll: Vider toutes les cellules
+    collapseToolbar: Masquer la barre d'outils
+    expandToolbar: Afficher la barre d'outils
+    tips:
+      siteMenu: Retour à Holodex
+      siteMenuDetail: Quitter la multivue
+      videoSource: Changer l'organisation de l'accès rapide
+      videoSourceDetail: Changez l'accès rapide pour afficher une autre organisation ou vos chaines favorites. Vous pouvez même ajouter une vidéo par URL.
+      refresh: Cliquez pour chercher de nouveaux streams
+      addVideo: Trouvez un stream ou collez un lien, et il aura sa propre place à l'écran.
+      edit: Permet de déplacer les vidéos, de les redimensionner et de créer de nouvelles cellules en glissant, jusqu'à obtenir l'écran souhaité.
+      presets: Choisissez un agencement prêt à l'emploi ou configurez les valeurs par défaut de la disposition automatique.
+      addCell: Ajoute une cellule vide à l'écran, à remplir avec une vidéo ou un chat.
+      director: "Fait de la plus grande vidéo votre écran principal : un clic ou une touche numérique suffit pour l'échanger avec une autre."
+      mediaControls: Lecture, pause et volume de toutes les vidéos au même endroit.
+      archiveSync: Aligne d'anciens streams sur une même chronologie pour les lire en synchronisation, comme en direct. Ajustez les décalages pour un résultat parfait.
+      save: Conserve cette disposition sous le nom de votre choix, à retrouver dans les Préréglages.
+      clear: Retire tout de l'écran pour recommencer. Cette action est irréversible.
+      clearEditing: Retire tout de l'écran pour recommencer. Annuler permet de tout récupérer.
+      fullScreen: Met la multivue en plein écran avec la fonction de votre navigateur.
+      exitFullScreen: Revenir à une fenêtre de navigateur normale.
+      shortcuts: Liste des touches qui contrôlent la multivue. Vous pouvez les réattribuer et les personnaliser.
+      permalink: Vous donne un lien vers cette disposition exacte, vidéos comprises, à partager ou à retrouver plus tard.
+      moreActions: Certains outils sont masqués en raison de la taille de l'écran
+      collapseToolbar: Replie cette barre d'accès rapide. Une petite flèche dans le coin permet de la faire revenir.
+      expandToolbar: Fait revenir la barre d'outils.
+      undo: Annule votre dernière modification de la disposition.
+      redo: Rétablit la modification que vous venez d'annuler.
+      discard: Remet la disposition telle qu'elle était au début de la modification.
+      done: Termine la modification et conserve les changements.
+    editHint: <b>Modifier la disposition</b> permet de glisser les cellules pour les déplacer ou les échanger, de les redimensionner par n'importe quel bord et d'en dessiner de nouvelles
+    play: Lecture
+    pause: Pause
+    mute: Couper le son
+    unmute: Rétablir le son
+    fastForward: Vitesse double
+    volume: Volume
+    volumeAll: Volume de tous les streams
+    playAll: Tout lire
+    pauseAll: Tout mettre en pause
+    reloadAll: Tout recharger
+    syncAll: Rattraper le direct
+    tlMembersOnly: Cette vidéo est réservée aux membres. Lancez la vidéo pour voir TLdex et les traductions.
+    tlUnexpectedError: Une erreur inattendue est survenue.
+    tlBlockedCount: '{0} messages bloqués'
+    tlLoadAll: Tout charger
+    tlBlock: Bloquer la chaine
+    tlUnblock: Débloquer
+    tlEditBlocked: Modifier la liste de blocage
+    tlNothingBlocked: Personne n'est bloqué.
+    tlBack: Retour
+    edit:
+      enter: Modifier la disposition
+      hint: Glissez pour déplacer • Déposez sur une cellule pour échanger • Tirez un bord pour redimensionner, en repoussant ce qu'il rencontre • Glissez dans un espace vide pour dessiner une cellule
+      cellLabel: Cellule, {0} sur {1}. Les flèches la déplacent, Maj et les flèches la redimensionnent, Suppr la supprime.
+      undo: Annuler
+      redo: Rétablir
+      discard: Abandonner les modifications
+      bind: Glissez sur une vidéo pour y associer ce chat
+      replace: Choisir une autre vidéo
+      reload: Recharger
+      clear: Vider cette cellule
+      delete: Supprimer cette cellule
+    chatTarget:
+      change: Choisir la vidéo associée à ce chat
+      onGrid: Vidéos de cette disposition
+      offGrid: Non affichées
+      offGridHint: '{0} ne fait pas partie des vidéos de cette disposition'
+      none: Aucune vidéo
+      auto: Automatique
+      autoHint: Suivre une vidéo qui n'a pas encore de chat
+      other: Autre stream…
+      otherHint: Chat d'un stream absent de cette disposition
+      previous: Vidéo précédente
+      next: Vidéo suivante
+      waiting: Ajoutez une vidéo pour voir son chat ici, ou choisissez un stream dans le menu ci-dessus.
+      pickTitle: Choisir un stream pour ce chat
     preset:
+      none: Aucun
+      noCustom: Les dispositions que vous enregistrez apparaitront ici.
       shareOnDiscord: >-
         Vous avez une mise en page sympa à partager ? Appuyez sur partager et faites le nous savoir sur notre <a href="https://discord.gg/jctkgHBt4b">serveur Discord</a>!
       custom: Mes dispositions
@@ -350,8 +811,27 @@ views:
       selectLive: Sélectionner Live
       addCustomVideo: Ajouter une vidéo personnalisée
     fullScreen: Plein Écran
+    exitFullScreen: Quitter le plein écran
     mediaControls: Contrôle multimédia
     mediaControlsEmpty: Les vidéos en cours de lecture apparaîtront ici
+    editAutoLayout: Modifier la disposition automatique
+    changeLayout: Changer de disposition
+    done: Terminé
+    hints: Astuces
+    presetsHint: Changez de disposition et configurez les choix de disposition automatique
+    mediaControlsHint1: Utilisez le <b>Contrôle multimédia</b> pour couper le son et synchroniser les streams en direct
+    dragDropHint: Glissez des streams de la barre d'outils vers les cellules pour les organiser
+    reorderHint: Utilisez le menu Réorganiser la disposition pour changer la position des vidéos et des chats
+    reorderLayout: Réorganiser la disposition
+    reorderLayoutDetail: Glissez-déposez les icônes à l'endroit souhaité
+    sync:
+      playbackRate: Vitesse de lecture
+      shareAtTime: Copier le lien à ce moment
+      offset: Décalage
+      seconds: s
+      nothingToSync: Rien à synchroniser, veuillez ouvrir deux archives qui se chevauchent
+      syncSettings: Paramètres de synchronisation
+      syncSettingsDetail: Les vidéos sont synchronisées d'après l'heure de début du stream et peuvent se désynchroniser à cause de problèmes techniques ou de parties supprimées. Utilisez les décalages pour aligner les vidéos manuellement
   mugen:
     welcome: >-
       Bienvenue sur MugenClips! Tout le monde sur cette page est en train de regarder une vidéo d'Hololive en même temps. Regardez et discutez avec les fans d'Hololive du monde entier. Si vous avancez dans la vidéo et voulez être re-synchronisé avec tout le monde, veuillez rafraîchir la page.
@@ -366,16 +846,87 @@ views:
   extension:
     title: Extension Holodex Plus
     features: Fonctionnalités
+    featureset:
+      one: Active le chat en direct des archives sur les pages de visionnage et la multivue
+      two: Permet d'aimer des vidéos depuis la page de visionnage de Holodex
+      three: Corrige une fuite de mémoire dans le chat en direct de YouTube
+      four: Corrige des options expérimentales du lecteur YouTube (comme la désactivation de plusieurs streams ou la miniature de la salle d'attente qui ne s'affiche pas), et bien plus !
+    raycast:
+      features:
+        - Afficher les streams en cours
+        - Rechercher dans les archives
+        - Rechercher des clips
+        - Rechercher des chaines
   tlClient:
     menu:
       title: Menu
-    cancelBtn: Voulez-vous vraiment supprimer {0} vidéos ?
+      setting: Paramètres du salon TLDex
+      loadVideo: Afficher la vidéo
+      unloadVideo: Masquer la vidéo
+      loadChat: Ajouter un chat YT où diffuser les TL
+      unloadChat: Détacher du chat YT
+    tlControl:
+      enterBtn: Entrée
+      prefix: Préfixe
+      suffix: Suffixe
+      fontColour: Couleur du texte
+      outlineColour: Couleur du contour
+      localPrefix: Balise de langue dans le chat
+      addProfile: Ajouter un profil
+      removeProfile: Retirer un profil
+      shiftUp: Monter le profil
+      shiftDown: Descendre le profil
+      showSetting: Paramètres
+      hideSetting: Masquer
+    addProfilePanel:
+      title: Ajouter un nouveau profil
+      inputLabel: Nom du profil
+    settingPanel:
+      title: Paramètres
+      mainStreamLink: Lien du stream principal
+      collabLink: Liens des collaborations
+    removeProfileTitle: Confirmer le retrait du profil
+    loadChatPanel:
+      title: Charger le chat
+      inputLabel: Lien du stream
+    unloadChatTitle: Décharger TOUS les chats actifs ?
+    pangram: Portez ce vieux whisky au juge blond qui fume
+    cancelBtn: Annuler
     okBtn: Ok
   scriptEditor:
+    menu:
+      save: Enregistrer
+      continuousEnd: Rendre les temps continus (modifie la fin)
+      clearAll: Supprimer le script
+      exportFile: Exporter un fichier
+      importFile: Importer un fichier
+      editorMode: Mode éditeur
     table:
       headerStart: Début
+      headerEnd: Fin
+      headerProfile: Profil
+      headerText: Texte
+      setAsStart: Définir comme début
+      shiftCurrentTime: Décaler au temps actuel
+      deleteEntry: Supprimer l'entrée
+    loadVideoPanel:
+      title: Charger la vidéo
+      inputLabel: Lien du stream
+    setStartTitle: Définir l'entrée sélectionnée comme début ; toutes les entrées précédentes seront supprimées.
+    importFile:
+      overwriteBtn: Écraser
+    editorModePanel:
+      activateMode: Activer le mode éditeur
+      deactivateMode: Désactiver le mode éditeur
+      roleWarning: Vous n'avez pas les droits suffisants
+      filterTranslator: Filtrer les traducteurs
   tlManager:
+    title: Gestionnaire de scripts
+    headerID: ID de la vidéo
+    headerEntries: Entrées
+    download: Télécharger
     delete: Supprimer
+    deleteTitle: Supprimer les entrées
     langPick: Langue
 time:
   soon: Bientôt
@@ -401,6 +952,7 @@ editor:
     testStart: Tester le début
     startInput: Début
     endInput: 'Durée en secondes: (fin @ {0})'
+    inheritItunesMusic: 'Définir la durée via iTunes : {0}'
   exitMode: Quitter l'éditeur
   enterMode: Éditer la vidéo
 about:
@@ -428,8 +980,7 @@ about:
       Contents:
         - >-
           Les favoris sont un moyen de voir vos vtubers préférés en priorité, vous pouvez ajouter vos chaines en favoris en cliquant sur l'icône cœur sur la
-        - >-
-
+        - page. Notez qu'il n'est pas encore possible d'ajouter les créateurs de clips en favoris, mais pensez à vous abonner et à les soutenir autrement !
       disappear:
         title: Mes favoris ont disparu / Je ne peux pas ajouter de favori
       contents:
@@ -449,16 +1000,19 @@ about:
           - en bas de Safari, et cliquez sur "Sur l'écran d'accueil"
     MugenClips:
       title: Qu'est-ce que MugenClips ?
+      contents:
+        - MugenClips, ou clips infinis, est une séance collective où les visiteurs du site regardent ensemble une sélection de clips en rotation constante, mis en ligne par les nombreuses chaines de traduction de la communauté
     subber:
       title: Je fais des clips et je ne trouve pas ma chaine ou mes clips sur Holodex
       contents:
-        - >-
-
+        - La page de demande de chaine vérifie aussitôt si vous êtes référencé. Si ce n'est pas le cas, veuillez remplir
         - ce formulaire
         - >-
           , et nous vous ajouterons manuellement. Si vous êtes déjà sur la liste, assurez-vous que vos descriptions de vidéos ont les bons liens vers la source/chaine youtube.
     feedback:
       title: J'ai des retours/idées à donner pour le projet ou je veux aider
+      contents:
+        - Toute aide et toute idée sont les bienvenues ! L'interface et le backend sont tous deux ouverts aux contributions, même si seule l'interface est open source pour le moment. Contactez-nous sur Discord pour accéder au code du backend, ou simplement pour parler de vos idées.
     support:
       title: Comment puis-je soutenir Holodex ?
       contents:
@@ -477,14 +1031,1049 @@ about:
     contents:
       - Je voudrais remercier chaleureusement l'équipe de
       - pour leur travail sur
-      - >-
-
+      - Merci aussi à tous les créateurs de clips qui aident les fans du monde entier ! Allez les découvrir !
       - >-
         Il s'agit d'un site web fait par des fans et le contenu de ce site est la propriété de Cover Corp et de ses partenaires. Le site suit les directives établies par Cover Corp dans leur
       - Accord de licence sur les œuvres dérivées
   changelog:
     title: Notes de mise à jour
+    heading: Nouveautés
+    full: Journal des modifications complet
+    unavailable: Impossible de charger le journal des modifications.
   news:
     title: Nouveautés
+  bookmarklet:
+    title: Bookmarklets
+    description: 'Glissez ces bookmarklets dans votre barre de favoris pour ouvrir facilement une page de vidéo YouTube dans Holodex :'
+    open: Ouvrir dans Holodex
+    openBeta: Ouvrir dans Holodex Beta
+    dragHint: Glissez-moi dans votre barre de favoris
+    clickHint: "Les bookmarklets s'exécutent depuis votre barre de favoris : glissez-y ce bouton au lieu de cliquer dessus."
+  nav:
+    label: Sur cette page
+    numbers: Statistiques de la base de données
+    thanks: Merci
+    pitchIn: Participer
+    extras: Bonus
+    faq: FAQ
+    updates: Mises à jour
+    finePrint: Petites lignes
+  hero:
+    title: Fait par des fans, pour des fans.
+    liveNow: '{n} talent en direct chez {org} en ce moment | {n} talents en direct chez {org} en ce moment'
+    liveNowAll: '{n} talent en direct en ce moment | {n} talents en direct en ce moment'
+  general:
+    summary:
+      '1': Holodex organise les clips et les collaborations par talent, répertorie les chansons interprétées dans les vidéos et les karaokés, classe les agences et les groupes par génération et par branche, propose des fonctions personnalisées pour enregistrer vos favoris et améliore le visionnage des directs grâce aux outils de sous-titrage de la communauté.
+      '2': Nous respectons l'accord sur les œuvres dérivées de hololive production et cherchons à témoigner le même respect aux autres organisations. Notre plateforme fonctionne dans le cadre des conditions d'utilisation de l'API de données et du lecteur intégré de YouTube. Pour toute question sur notre service, contactez-nous sur Discord ou par message privé sur Twitter.
+    credits:
+      addRequest: (Si vous souhaitez ajouter votre nom à cette liste, faites-nous signe sur Discord !)
+  stats:
+    title: Au cœur des archives
+    vtubers: VTubers
+    subbers: Clippeurs et sous-titreurs
+    videos: Vidéos
+    songs: Chansons horodatées
+    lastMonth: +{n} au cours du dernier mois
+    yesterday: +{n} hier
+    updated: Compté {time}
+    updatedNow: Compté à l'instant
+    orgs: Couvre {n} organisations et tout un tas d'indépendants.
+    unavailable: Les chiffres font une pause. Réessayez dans un moment.
+  thanks:
+    title: Super mercis
+    description: Holodex est un projet amateur, le serveur vit dans un sous-sol sur une caisse de ferraille
+    sender: Holodex
+    amount: merci
+    talents:
+      to: Aux talents
+      message: La raison d'être de tout ceci, merci pour tous ces streams !
+    subbers:
+      to: Aux clippeurs et traducteurs
+    editors:
+      to: À nos éditeurs
+      message: Vous êtes plus de 100 à étiqueter les sujets, à horodater les chansons de karaoké et à corriger tous les mauvais liens de collaboration. Sans vous, ce serait un sacré bazar.
+    holotools:
+      to: À HoloTools
+    translators:
+      to: À nos traducteurs
+      message: Holodex existe en {n} langues (dont quelques-unes très loufoques), toutes traduites par des bénévoles.
+    contributors:
+      to: À tous ceux qui ont envoyé une correction
+      message: Des centaines de rapports de bugs, de pull requests et d'idées que vous avez envoyés
+    crew: L'équipe
+    oshi: Oshi
+    translatorsTitle: Traduit par des fans
+  roles:
+    creator: Créateur
+    admin: Admin
+    developer: Développeur
+    designer: Designer
+    twitch: Support Twitch
+    editor: Éditeur
+  pitchIn:
+    title: Venez vous détendre avec nous !
+    discord:
+      title: Discuter sur Discord
+      body: Signalez des bugs, suggérez des fonctionnalités ou plaignez-vous d'un bug bizarre sur le site
+    translate:
+      title: Traduire Holodex
+      body: Corrigez une traduction ou ajoutez-en une manquante sur Crowdin.
+      action: Ouvrir Crowdin
+    edit:
+      title: Horodater des chansons et étiqueter des streams
+      body: Toute personne ayant un compte peut ajouter des chansons, des sujets et des mentions de collaboration à n'importe quelle vidéo.
+      action: Connectez-vous pour commencer à modifier
+      loggedIn: Ouvrez le menu d'une vidéo et choisissez « Modifier la vidéo ».
+    request:
+      title: Il manque une chaine ?
+      body: Demandez l'ajout d'une chaine de VTuber ou de clips que nous n'avons pas encore.
+    github:
+      title: Envoyer une pull request
+      body: Le site que vous consultez est open source.
+    api:
+      title: Utiliser l'API
+      body: Holodex propose une API publique pour les bots, les extensions et les sites de fans. Obtenez une clé sur la page de votre compte.
+    kofi:
+      title: Contribuer aux frais
+      body: Les dons sur Ko-fi aident à payer le serveur.
+  quicklink:
+    apiDocs: API
+  extensions:
+    heading: Allez plus loin avec Holodex
+    description: De petits outils pour rendre le visionnage un peu plus agréable.
+    github: Installer depuis GitHub
+    raycast: Extension Raycast (macOS)
+    raycastStore: Disponible sur le Raycast Store
+  faqGroups:
+    watching: Regarder et discuter
+    account: Votre compte et vos données
+    creators: Pour les clippeurs et sous-titreurs
+    project: À propos du projet
+  faqExtra:
+    copyLink: Copier le lien vers cette réponse
+    linkCopied: Lien copié.
+    ytchatWhy: Comme Holodex n'est pas YouTube, votre navigateur refuse de partager le cookie de connexion de YouTube, ce qui vous fait apparaitre déconnecté. Cela concerne le chat YouTube, l'historique et d'autres fonctions personnalisées.
+    ytchatQuickFix: Solution rapide
+    ytchatLearnMore: Cliquez sur le lien « En savoir plus » qui apparait dans le lecteur juste après l'actualisation. Votre navigateur considérera alors Holodex comme fiable, et les cookies de YouTube fonctionneront après une nouvelle actualisation.
+    ytchatFirefox: Firefox
+    ytchatFirefoxSteps:
+      '0': Ouvrez {0} dans la barre d'adresse.
+      '1': Recherchez {0}.
+      '2': Réglez la valeur sur {0}.
+    ytchatOther: Autres navigateurs
+    autoplayHint: La plupart des navigateurs placent ce réglage sous l'icône des paramètres du site dans la barre d'adresse, sous le nom Lecture automatique ou Son.
+  contact:
+    discord: Rejoindre le Discord de Holodex
+    twitter: Nous écrire en privé sur Twitter
+    issues: Signaler un bug sur GitHub
+  finePrint:
+    title: Les petites lignes
+    youtubeTos: En utilisant ce site, vous acceptez les {0}.
+    youtubeTosLink: Conditions d'utilisation de YouTube
+selection:
+  label: Sélection de vidéos
+  start: Sélectionner des vidéos
+  startHere: Sélectionner la vidéo
+  done: Terminer la sélection
+  count: '{count} sélectionnée(s)'
+  selectVideo: Sélectionner {title}
+  deselectVideo: Désélectionner {title}
+  selectGroup: Sélectionner les {count} points de vue
+  selectLoaded: Sélectionner {count} vidéos
+  copyLinks: Copier les liens
+  review: Vidéos sélectionnées
+  clear: Tout désélectionner
+  close: Fermer
+  remove: Désélectionner
+  limit: Vous pouvez sélectionner jusqu'à {count} vidéos.
+  actionLimit: Sélectionnez au maximum {count} vidéos pour cette action.
+playlists:
+  videos: Aucune vidéo | 1 vidéo | {count} vidéos
+  updated: Mis à jour {time}
+  view: Voir
+  play: Tout lire
+  playSelected: Lire dans le mini-lecteur
+  nothingToPlay: Aucune de ces vidéos ne peut être lue ici.
+  notPlayable: 1 vidéo ignorée car elle ne peut pas être lue ici. | {count} vidéos ignorées car elles ne peuvent pas être lues ici.
+  upNextCount: 'À suivre : aucune vidéo | À suivre : 1 vidéo | À suivre : {count} vidéos'
+  logIn: Connectez-vous pour créer des playlists
+  logInHint: Les playlists sont enregistrées sur votre compte Holodex.
+  added: Ajoutée à {name} | {count} vidéos ajoutées à {name}
+  alreadyIn: Déjà dans {name} | Les {count} vidéos sont déjà dans {name}
+  placeholdersOnly: Les événements provisoires ne peuvent pas être enregistrés dans des playlists.
+  removed: Retirée de {name} | {count} vidéos retirées de {name}
+  saveFailed: Impossible d'enregistrer vos modifications de {name}.
+  saving: Enregistrement…
+  empty: Aucune vidéo pour l'instant
+  emptyLibrary: Aucune playlist pour l'instant
+  findVideos: Trouver des vidéos
+  filterLists: Filtrer les playlists
+  noMatches: Rien ne correspond à « {query} ».
+  notFound: Cette playlist n'existe pas
+  notFoundHint: Elle a peut-être été supprimée.
+  all: Toutes les playlists
+  copyLink: Copier le lien de la playlist
+  linkCopied: Lien copié. Toute personne qui l'a peut voir cette playlist.
+  exportCsv: Exporter en CSV
+  exportFailed: Impossible de charger cette playlist.
+  saveCopy: Enregistrer une copie
+  name: Nom
+  withVideos: Avec 1 vidéo | Avec {count} vidéos
+  nameTaken: Vous avez déjà une playlist portant ce nom.
+  addInstead: L'ajouter à celle-ci
+  createFailed: Impossible de créer la playlist. Réessayez.
+  created: '{name} a été créée'
+  deleteTitle: Supprimer {name} ?
+  deleteHint: Cette action est irréversible, et les liens vers la playlist ne fonctionneront plus.
+  deleteFailed: Impossible de supprimer la playlist. Réessayez.
+  deleted: '{name} a été supprimée'
+  remove: Retirer de la playlist
+  unavailable: Indisponible
+  removeUnavailable: Retirer 1 vidéo indisponible | Retirer {count} vidéos indisponibles
+  sorted: Playlist triée
+  sortTitle: Titre
+  sortChannel: Chaine
+  reorder: Déplacer {title}. Utilisez les flèches haut et bas.
+  moved: Déplacée en position {position} sur {total}
+  moveTop: Placer en haut
+  moveBottom: Placer en bas
+  legacy: Vous avez une playlist non enregistrée de l'ancien Holodex, {name}, avec 1 vidéo. | Vous avez une playlist non enregistrée de l'ancien Holodex, {name}, avec {count} vidéos.
+  legacySave: L'enregistrer
+  legacyDismiss: Ignorer
+curation:
+  topics:
+    title: Définir le sujet…
+    description: Choisissez un sujet pour les vidéos sélectionnées.
+    choose: Choisir un sujet…
+    clear: Retirer le sujet
+    empty: Aucun sujet ne correspond.
+    loading: Chargement des sujets…
+    loadFailed: Impossible de charger les sujets. Essayez de recharger la liste.
+    userHint: Vous pouvez modifier les sujets que vous avez ajoutés, ou en ajouter un là où il n'y en a pas encore.
+    summary: Définir le sujet « {topic} » pour cette vidéo. | Définir le sujet « {topic} » pour {count} vidéos.
+    clearSummary: Retirer le sujet de cette vidéo. | Retirer le sujet de {count} vidéos.
+    running: Enregistrement des sujets…
+    checking: Vérification des modifications…
+    stop: Arrêter
+    stopping: Arrêt en cours…
+    save: Enregistrer le sujet
+    done: Terminé
+    tryAgain: Réessayer
+    checkAgain: Vérifier à nouveau
+    editRemaining: Modifier les vidéos restantes
+    resultTopic: 'Sujet : {topic}'
+    allUpdated: Sujet mis à jour sur 1 vidéo. | Sujet mis à jour sur {count} vidéos.
+    allCleared: Sujet retiré de 1 vidéo. | Sujet retiré de {count} vidéos.
+    partialUpdated: Sujet mis à jour sur {count} des {total} vidéos.
+    partialCleared: Sujet retiré de {count} des {total} vidéos.
+    skippedReason: Cette vidéo est indisponible ou vous n'avez pas l'autorisation de la modifier.
+    unconfirmedHint: Certaines modifications n'ont pas pu être confirmées. Vérifiez à nouveau pour savoir si elles ont été enregistrées.
+    cleared: Retiré
+    states:
+      confirmed: Mis à jour
+      skipped: Non mis à jour
+      unverified: Non confirmé
+      failed: Non mis à jour
+      notAttempted: Non mis à jour
+    errors:
+      stopped: Arrêté avant l'enregistrement.
+      sessionChanged: Veuillez vous reconnecter pour modifier les sujets.
+      forbidden: Vous n'avez pas l'autorisation de modifier ces sujets.
+      rateLimited: Trop de requêtes. Patientez un instant avant de réessayer.
+      rejected: Impossible d'enregistrer le sujet. Vérifiez votre choix et réessayez.
+  editVideos: Modifier les vidéos
+  addMentions: Ajouter des mentions…
+  description: Ajouter des participants à cette vidéo. | Ajouter des participants à {count} vidéos.
+  channels: Participants
+  pickChannels: Trouver un talent…
+  limits: Jusqu'à {videos} vidéos, {channels} participants et {requests} nouvelles mentions.
+  previewButton: Vérifier les modifications
+  preparing: Chargement des participants…
+  previewSummary: Aucune nouvelle mention nécessaire. | Ajouter 1 mention. | Ajouter {count} mentions.
+  mentionResult: Aucune mention ajoutée. | 1 mention ajoutée. | {count} mentions ajoutées.
+  runningProgress: Ajout des mentions…
+  back: Retour
+  apply: Enregistrer les modifications
+  saveMentions: Ajouter des mentions
+  stop: Arrêter
+  stopping: Arrêt en cours…
+  done: Terminé
+  tryAgain: Réessayer
+  reviewRemaining: Modifier les vidéos restantes
+  preview:
+    add: Ajouter un participant
+    existing: Déjà mentionné
+    uploader: Déjà l'hôte
+    placeholder: Mentions indisponibles
+  states:
+    pending: En attente
+    checking: Vérification…
+    confirmed: Ajouté
+    failed: Non ajouté
+    unknown: Non confirmé
+    notAttempted: Non ajouté
+  errors:
+    videoLimit: Sélectionnez au maximum {count} vidéos.
+    channelLimit: Choisissez entre 1 et {count} participants.
+    operationLimit: Vous pouvez ajouter jusqu'à {count} mentions à la fois. Choisissez moins de vidéos ou de participants.
+    readFailed: Impossible de charger les participants. Réessayez.
+    previewChanged: Les participants ont changé. Vérifiez à nouveau cette vidéo.
+    forbidden: Vous n'avez pas l'autorisation d'ajouter ces mentions.
+    sessionChanged: Veuillez rouvrir l'éditeur pour continuer avec votre compte actuel.
+    rateLimited: Trop de requêtes. Patientez un instant avant de réessayer.
+    rejected: Impossible d'ajouter ce participant. Vérifiez la vidéo et réessayez.
+    unknown: Impossible de confirmer si ce participant a été ajouté.
+    notApplied: Ce participant n'a pas été ajouté.
+  targetVideo: Vidéo cible
+  otherVideo: Autre vidéo…
+  videoIdOrUrl: ID de la vidéo ou URL Holodex / YouTube
+  targetChannel: Participant à retirer
+  chooseChannel: Choisir un participant mentionné…
+  includePageVideo: Inclure la vidéo de cette page dans le groupe
+  targetExcluded: La vidéo choisie ne sera pas modifiée.
+  noParticipants: Aucun talent trouvé dans ces vidéos.
+  confirmRemoval: Saisissez {count} pour confirmer le retrait de toutes les mentions de ces vidéos.
+  smartLimits: Choisissez entre {minimum} et {maximum} vidéos.
+  checkResults: Vérifier à nouveau
+  reviewAgain: Modifier à nouveau les vidéos
+  smartRunning: Enregistrement des modifications…
+  smartChecking: Vérification des modifications…
+  updatedVideos: 1 vidéo mise à jour. | {count} vidéos mises à jour.
+  partialUpdatedVideos: '{done} vidéos sur {total} mises à jour.'
+  smartUnconfirmed: Certaines modifications n'ont pas pu être confirmées. Vérifiez à nouveau pour savoir si elles ont été enregistrées.
+  smart:
+    merge-participants: Fusionner les participants
+    make-simulcast: Regrouper en diffusion simultanée
+    make-refer: Ajouter des références
+    dissociate-video: Dissocier d'une vidéo…
+    dissociate-channel: Retirer un participant…
+    remove-mentions: Retirer toutes les mentions
+  smartDescription:
+    merge-participants: Ajoute les talents et les hôtes du groupe à chaque vidéo sélectionnée.
+    make-simulcast: Regroupe ces streams comme points de vue d'un même événement.
+    make-refer: Marque chaque vidéo sélectionnée comme référence des autres.
+    dissociate-video: Retire les liens de source, de référence et de diffusion simultanée avec la vidéo choisie, y compris ses liens de diffusion simultanée vers ce groupe.
+    dissociate-channel: Retire un participant des vidéos sélectionnées. L'hôte reste le même.
+    remove-mentions: Retire toutes les mentions de participants des vidéos sélectionnées. L'hôte reste le même.
+  smartSummary:
+    merge-participants: Partager les participants entre {count} vidéos.
+    make-simulcast: Regrouper {count} streams en diffusion simultanée.
+    make-refer: Ajouter des références entre {count} vidéos.
+    dissociate-video: Dissocier cette vidéo de « {target} ». | Dissocier {count} vidéos de « {target} ».
+    dissociate-channel: Retirer « {target} » de cette vidéo. | Retirer « {target} » de {count} vidéos.
+    remove-mentions: Retirer toutes les mentions de cette vidéo. | Retirer toutes les mentions de {count} vidéos.
+  smartStates:
+    confirmed: Mis à jour
+    unverified: Non confirmé
+    failed: Non mis à jour
+    notAttempted: Non mis à jour
+  smartErrors:
+    tooFew: Sélectionnez au moins {minimum} vidéos à modifier.
+    tooMany: Sélectionnez au maximum {maximum} vidéos pour cette action.
+    streamsOnly: Seuls les streams peuvent être regroupés en diffusion simultanée.
+    noPlaceholders: Cette modification n'est pas disponible pour les vidéos provisoires.
+    targetRequired: Saisissez un ID de vidéo ou un lien Holodex / YouTube.
+    channelRequired: Choisissez le participant à retirer.
+    participantTypeUnknown: Impossible d'identifier les talents de ces vidéos. Réessayez.
+    videoMissing: Impossible de charger l'une des vidéos. Vérifiez votre sélection et réessayez.
+    tooManyChanges: Cela ajouterait plus de 500 mentions. Choisissez moins de vidéos.
+    previewChanged: Ces vidéos ont changé. Vérifiez à nouveau les modifications avant d'enregistrer.
+    readFailed: Impossible de charger les informations de la vidéo. Réessayez.
+    stopped: Arrêté avant l'enregistrement.
+    sessionChanged: Veuillez rouvrir l'éditeur pour continuer avec votre compte actuel.
+    forbidden: Vous n'avez pas l'autorisation d'effectuer ces modifications.
+    rateLimited: Trop de requêtes. Patientez un instant avant de réessayer.
+    rejected: Impossible d'enregistrer ces modifications. Vérifiez votre sélection et réessayez.
+    unknown: Impossible de confirmer si les modifications ont été enregistrées.
+videoEdit:
+  undo: Annuler
+  saved: Enregistré
+  logIn: Se connecter
+  quick:
+    menu: Modification rapide…
+    openEditor: Ouvrir l'éditeur complet
+  tabs:
+    label: Que modifier
+    details: Sujet et participants
+    music: Chansons
+  player:
+    failed: Cette vidéo ne peut pas être lue ici. Vous pouvez tout de même saisir les temps.
+    keyboardLost: Raccourcis en pause · Cliquez pour reprendre
+  queue:
+    start: Modifier cette vidéo | Modifier une par une ({count})
+    position: '{index} sur {total}'
+    previous: Vidéo précédente
+    next: Suivant
+    finish: Terminer
+  topic:
+    title: Sujet
+    none: Pas encore de sujet
+    cleared: Sujet retiré
+    loadFailed: Impossible de charger le sujet de cette vidéo.
+    locked: Un autre contributeur a défini ce sujet. Seul lui ou un éditeur peut le modifier.
+    ownHint: Vous avez défini ce sujet, vous pouvez donc le modifier. Seuls les éditeurs peuvent en retirer un.
+  mentions:
+    title: Participants
+    host: Hôte
+    add: Ajouter {name}
+    remove: Retirer {name}
+    removed: '{name} a été retiré'
+    removeFailed: Impossible de retirer ce participant. Réessayez.
+    notYours: Quelqu'un d'autre a ajouté ce participant. Seule cette personne ou un éditeur peut le retirer.
+  songs:
+    count: Aucune chanson pour l'instant | 1 chanson | {count} chansons
+    none: Aucune chanson n'a encore été ajoutée à cette vidéo.
+    add: Ajouter une chanson
+    addOne: Ajouter {name}
+    addAll: Ajouter 1 chanson | Ajouter {count} chansons
+    addedMany: 1 chanson ajoutée | {count} chansons ajoutées
+    writtenAs: Écrit « {text} »
+    useWritten: Utiliser tel quel
+    untitled: Chanson sans titre
+    namePlaceholder: Trouvez un morceau ou saisissez un nom
+    artistPlaceholder: De qui est la chanson
+    endLabel: Fin
+    usePlayhead: Utiliser la position actuelle ({time})
+    hearStart: Écouter le début
+    hearEnd: Écouter la fin
+    onHolodex: Sur Holodex
+    searchPartial: Impossible de joindre toutes les sources musicales. Réessayez dans un instant.
+    noTracks: Aucun morceau ne correspond. Le nom saisi convient aussi.
+    markedForRemoval: Cette chanson sera retirée à l'enregistrement.
+    restore: Garder la chanson
+    remove: Retirer
+    locked: Un autre contributeur a ajouté cette chanson. Seul lui ou un éditeur peut la modifier.
+    didYouMean: Est-ce l'une de celles-ci ?
+    commentsSay: 'Commentaires autour de {time} :'
+    useThis: Utiliser celle-ci
+    endIsGuess: La fin est une estimation. Écoutez pour la vérifier.
+    useTrackLength: Utiliser la durée du morceau ({time})
+    openTrack: Ouvrir le morceau dans Apple Music
+    unlink: Dissocier les infos
+    unlinkHint: Garde le nom, mais retire la pochette de ce morceau
+    lengthLabel: Durée
+    done: Terminé
+    searchTracks: Rechercher des morceaux
+    enterKeeps: garde ce que vous avez saisi
+    enterTakes: prend le premier résultat
+    swap: Échanger
+    swapHint: Échange le nom et l'artiste, quand ils ont été inversés.
+    playingNow: La vidéo est dans cette chanson en ce moment
+    removedOne: « {name} » retirée
+    goToOther: Y aller
+    fixes:
+      length: Durée de {time}
+      videoEnd: Finir avec la vidéo ({time})
+      beforeNext: Finir quand la suivante commence ({time})
+      afterPrevious: Commencer quand la précédente finit ({time})
+    needsAttention: À vérifier
+    loadFailed: Impossible de charger les chansons de cette vidéo.
+    restored: 1 modification non enregistrée a été récupérée. | {count} modifications non enregistrées ont été récupérées.
+    discard: Abandonner
+    states:
+      new: Nouvelle
+      edited: Modifiée
+      removed: À retirer
+      checked: Vérifiée
+    issues:
+      name: Il faut un nom.
+      order: La fin doit venir après le début.
+      short: Trop court pour une chanson. Il faut au moins 13 secondes.
+      pastEnd: Se termine après la vidéo.
+      overlap: Chevauche « {name} » de {time}.
+    saveResults:
+      refused: Vous n'avez pas l'autorisation de modifier cette chanson.
+      failed: Impossible d'enregistrer cette chanson.
+      unknown: Impossible de confirmer l'enregistrement. Enregistrez à nouveau pour être sûr.
+    save:
+      action: Enregistrer 1 modification | Enregistrer {count} modifications
+      saving: Enregistrement…
+      allSaved: Tout est enregistré
+      done: 1 modification enregistrée. | {count} modifications enregistrées.
+      partial: '{saved} modifications sur {total} enregistrées.'
+      blocked: 1 chanson doit être corrigée avant de pouvoir être enregistrée. | {count} chansons doivent être corrigées avant de pouvoir être enregistrées.
+      show: Afficher
+      stopped:
+        session: Veuillez vous reconnecter pour enregistrer.
+        rateLimited: Trop de requêtes. Patientez un instant, puis enregistrez à nouveau.
+        connection: Connexion perdue. Vos modifications sont toujours là, enregistrez à nouveau.
+  setlist:
+    tab: Commentaires avec setlist
+    commentsTab: Tous les commentaires ({count})
+    fromComment: Passer à un autre commentaire pour extraire la setlist
+    fromDescription: Depuis la description
+    fromPaste: Collé
+    sourcePosition: '{label} ({index} sur {total})'
+    previousSource: Setlist précédente
+    nextSource: Setlist suivante
+    allAdded: Toutes ajoutées
+    added: Déjà ajoutée
+    playFrom: Lire à partir d'ici
+    noText: Aucune description
+    noneFound: Pas encore de setlist dans les commentaires.
+    renew: Chercher de nouveaux commentaires
+    renewLimited: Les commentaires ont été vérifiés récemment. Réessayez dans quelques minutes.
+    renewFailed: Impossible de chercher de nouveaux commentaires.
+    commentsFound: Aucun commentaire horodaté trouvé. | 1 commentaire horodaté trouvé. | {count} commentaires horodatés trouvés.
+    pasteTitle: Coller une setlist
+    pasteDescription: Une chanson par ligne, avec un temps sur chaque ligne.
+    pasteFound: Aucune chanson trouvée pour l'instant | 1 chanson trouvée | {count} chansons trouvées
+    pasteUnread: 1 ligne n'a pas de temps et a donc été ignorée. | {count} lignes n'ont pas de temps et ont donc été ignorées.
+    pasteUse: Utiliser cette setlist
+    confirmNext: C'est bon, suivante
+    checkedProgress: '{checked} vérifiées sur {total}'
+    emptyList: Ajoutez la setlist depuis les commentaires, ou appuyez sur S quand une chanson commence.
+  time:
+    notATime: Ce n'est pas un temps
+    clamped: La vidéo se termine à {time}
+    formats: 1:02:03, 3m20s ou +30. ↑ ↓ ou la molette pour ajuster.
+    help:
+      title: Saisir un temps
+      clock: Heures, minutes, secondes
+      words: En toutes lettres, dans n'importe quelle langue (1時間2分3秒)
+      relative: Plus tard ou plus tôt qu'actuellement
+      step: Décaler de 1 s
+      stepMore: Décaler de 5 s
+      scroll: Molette de la souris pour changer la valeur
+  keys:
+    title: Raccourcis clavier
+    description: Touches pour ajouter et vérifier des chansons.
+    groups:
+      playback: Lecture
+      marking: Repérer les chansons
+      list: La liste
+    toggle: Lecture ou pause
+    back5: Reculer de 5 secondes
+    forward5: Avancer de 5 secondes
+    back1: Reculer de 1 seconde
+    forward1: Avancer de 1 seconde
+    back10: Reculer de 10 secondes
+    forward10: Avancer de 10 secondes
+    nextHint: Passer à la chanson suivante dans les commentaires
+    markStart: La chanson commence ici
+    markEnd: La chanson finit ici
+    hearStart: Écouter le début
+    hearEnd: Écouter la fin
+    startEarlier: Commencer 1 seconde plus tôt
+    startLater: Commencer 1 seconde plus tard
+    endEarlier: Finir 1 seconde plus tôt
+    endLater: Finir 1 seconde plus tard
+    previous: Chanson précédente
+    next: Chanson suivante
+    confirm: Confirmer et continuer
+    cancel: Fermer
+    remove: Retirer la chanson
+    search: Trouver un morceau
+    undo: Annuler
+    redo: Rétablir
+    save: Enregistrer
+    help: Afficher cette liste
+musicdex:
+  common:
+    bestOf: Le meilleur de
+    loadingMusic: Chargement de la musique
+    keepListening: Continuer l'écoute
+    playLabel: Lire {title}
+    pauseLabel: Mettre {title} en pause
+    noPlayableSongs: Aucune chanson lisible dans cette collection pour l'instant.
+    couldNotStart: Impossible de lancer cette collection.
+    loadingPlaylist: Chargement de la playlist
+    loadingRadio: Chargement de la radio
+    loadingLikedSongs: Chargement des titres aimés
+    loadingPopularSongs: Chargement des chansons populaires
+    loadingArtistCollections: Chargement des collections d'artistes
+    playAll: Tout lire
+    addToQueue: Ajouter à la file d'attente
+    addedToQueue: 1 chanson ajoutée à la file d'attente | {count} chansons ajoutées à la file d'attente
+  format:
+    title:
+      artistRadio: Radio de l'artiste
+      trending: Chansons tendance
+      dailyMix: Mix du jour
+      dailyMixFor: 'Mix du jour : {name}'
+      weeklyMix: Mix de la semaine
+      orgWeeklyMix: Mix de la semaine {org}
+      myWeeklyMix: Mon mix de la semaine
+      history: Écouté récemment
+      latest: Dernières chansons
+      orgLatest: Les nouveautés de {org}
+      coversAndOriginals: Reprises et originaux
+      orgBestOf: Le meilleur de {org}
+      orgRecentCovers: Reprises et originaux récents de {org}
+      singingStream: Stream de chant
+      untitled: Playlist sans titre
+    kind:
+      artistRadio: Radio de l'artiste
+      singingSession: Session de chant
+      dailyMix: Mix du jour
+      weeklyMix: Mix de la semaine
+      coversAndOriginals: Reprises et originaux
+      newDiscoveries: Nouvelles découvertes
+      community: Playlist de la communauté
+      musicdexMix: Mix Musicdex
+    cover:
+      dailyMix: MIX DU JOUR
+      weeklyMix: MIX DE LA SEMAINE
+    description:
+      radio: Une station construite autour de {title}.
+      radioFallback: Une station construite autour de la musique que vous aimez.
+      video: Les chansons, dans l'ordre où elles ont été chantées.
+      mix: Des reprises, des originaux et des prestations qui méritent d'être réécoutés.
+  search:
+    formLabel: Recherche Musicdex
+    inputLabel: Rechercher des chansons et artistes sur Musicdex
+    placeholder: Rechercher des chansons et des artistes
+    submitLabel: Rechercher de la musique
+    documentTitle: Recherche de musique
+    sourceTitle: Recherche de musique
+    queryLabel: Rechercher de la musique
+    queryPlaceholder: Rechercher des chansons ou des artistes
+    songName: Nom de la chanson
+    songPlaceholder: Titre de la chanson
+    songChip: 'Chanson : {value}'
+    originalArtist: Artiste original
+    artistPlaceholder: Qui l'a écrite ou chantée en premier
+    artistChip: 'Artiste : {value}'
+    channels: Chaines
+    channelPlaceholder: Saisissez le nom d'un talent
+    organization: Organisation
+    allOrganizations: Toutes les organisations
+    subOrganizations: Sous-organisations
+    anySubOrganization: N'importe quelle sous-organisation
+    fromDate: Date de début
+    toDate: Date de fin
+    fromChip: À partir du {date}
+    toChip: Jusqu'au {date}
+    typeStream: Stream
+    sortBy: Trier par
+    sort: Trier
+    sortLatest: Plus récentes
+    clearAll: Tout effacer
+    searching: Recherche de musique…
+    found: Aucune chanson trouvée | 1 chanson trouvée | {total} chansons trouvées
+    noResults: Aucune chanson trouvée
+    noResultsHint: Essayez une autre recherche ou modifiez les filtres.
+    resultCap: Affichage des {limit} premiers résultats. Affinez votre recherche ou vos filtres pour trouver plus de chansons.
+  playlists:
+    addToPlaylist: Ajouter à la playlist
+    addMenuLabel: Ajouter à une playlist Musicdex
+    signInToAdd: Connectez-vous pour ajouter des chansons
+    loadingPlaylists: Chargement des playlists…
+    loadPlaylistsFailed: Impossible de charger les playlists
+    noPlaylists: Aucune playlist pour l'instant
+    songAdded: Ajoutée à la playlist
+    addFailed: Impossible de confirmer l'ajout de la chanson. Actualisez la playlist avant de réessayer.
+  sidebar:
+    loading: Chargement…
+    loadFailed: Impossible de charger les éléments
+    noItems: Rien pour l'instant
+    openLibrary: Ouvrir la bibliothèque musicale
+    searchMusic: Rechercher de la musique
+    likedSongs: Titres aimés
+    radios: Radios
+    playlists: Playlists Musicdex
+  hero:
+    title: Music<span class="text-brand">dex</span>, c'est avant tout <span class="text-brand">{subject}</span>
+    yourOshis: vos oshis
+    description: Écoutez leurs streams de chant et leurs vidéos YouTube et composez-en des playlists, grâce aux étiquettes ajoutées par la communauté.
+    favoritesDescription: Retrouvez directement vos prestations enregistrées, vos karaokés sauvegardés et vos morceaux de VTubers préférés.
+    queueSavedTracks: Mettre en file les morceaux enregistrés
+    launchTalentRadio: Lancer la radio du talent
+    playSpotlightMix: Lire le mix à l'affiche
+    indexingTracks: Indexation des morceaux...
+    searchVtubersOrMvs: Rechercher des VTubers ou des clips musicaux
+    manageLibrary: Gérer la bibliothèque
+    exploreRadios: Explorer les radios
+    featuredCollection: 'Collection à la une : {title}'
+    yourNextFavorite: Votre prochain coup de cœur
+    inTheSpotlight: À L'AFFICHE
+  songList:
+    signInToLike: Connectez-vous pour aimer des chansons
+    likeFailed: Impossible de mettre à jour ce titre aimé
+    likeSong: Aimer la chanson
+    unlikeSong: Ne plus aimer la chanson
+    addedToQueue: Ajoutée à la file d'attente
+    nowPlaying: En cours de lecture
+    musicVideo: Clip musical
+    singingStream: Stream de chant
+    openOnYoutube: Ouvrir cette prestation sur YouTube
+    loadingSongs: Chargement des chansons
+    noSongsFound: Aucune chanson trouvée.
+    trackArtist: Morceau / Artiste
+    performed: Interprétée
+    time: Durée
+    showMore: Afficher plus de chansons ({shown} sur {total})
+  discovery:
+    seeAll: Tout voir
+    explore: Explorer {title}
+    scrollLeft: Faire défiler {title} vers la gauche
+    scrollRight: Faire défiler {title} vers la droite
+    oshiMixes: Mix de vos oshis
+    orgMixes: Mix {name}
+    oshiRadios: Radios de vos oshis
+    orgRadios: Radios {name}
+    freshFromStage: Tout juste sorties de scène
+    freshFromStageDescription: Dernières chansons
+    loading: Chargement des découvertes musicales
+    performances: '{count} prestation | {count} prestations'
+    community: De la communauté
+    communityDescription: Des collections choisies par des fans.
+    nextFavoriteVoice: Rencontrez votre prochaine voix préférée
+  channel:
+    popular: Populaires
+    queueCount: File d'attente ({count})
+    addedToQueue: 1 chanson ajoutée à la file d'attente | {count} chansons ajoutées à la file d'attente
+    showMore: Afficher plus
+    showLess: Afficher moins
+    noMusicTitle: Aucune musique indexée pour l'instant
+    noMusicDescription: Les prestations indexées de {name} apparaitront ici.
+    latestStreams: Derniers streams
+    songCount: 1 chanson | {count} chansons
+    performedOn: Interprétée le {date}
+    featuring: Avec {name}
+    discoverMoreFrom: Découvrir plus de {org}
+    discoverMoreArtists: Découvrir plus d'artistes
+    backToOverview: Retour à l'aperçu musical
+    allSongs: Toutes les chansons
+    searchSongs: Rechercher des chansons
+    seeAllSongs: Voir toutes les chansons
+    indexedPerformances: 1 prestation indexée de {name}. | {total} prestations indexées de {name}.
+    songPages: Pages de chansons
+    previous: Précédent
+    next: Suivant
+    page: Page {page}
+    pageOf: Page {page} sur {pages}
+  player:
+    videoFrame: Lecteur de clips musicaux
+    musicPlayer: Lecteur de musique
+    unknownArtist: Artiste inconnu
+    from: De {title}
+    skipping: Lecture impossible ici. Passage à la suivante…
+    cannotPlay: Cette vidéo ne peut pas être lue ici.
+    autoplayBlocked: La lecture a été bloquée. Appuyez sur lecture pour réessayer.
+    youtubeLoadFailed: Impossible de charger le lecteur YouTube.
+    tooManyFailures: Plusieurs lectures d'affilée ont échoué.
+    radioEmpty: La radio n'a plus de chansons à proposer.
+    radioFailed: Impossible de charger plus de chansons de la radio.
+    retryRadio: Relancer la radio
+    skip: Passer
+    shuffle: Aléatoire
+    repeatLabel: 'Répéter : {mode}'
+    repeatNone: non
+    repeatAll: tout
+    repeatOne: une
+    seek: Position
+    upNext: À suivre
+    upNextCount: 'À suivre : aucune chanson | À suivre : 1 chanson | À suivre : {count} chansons'
+    enterFullscreen: Passer en plein écran
+    expandPlayer: Agrandir le lecteur
+    collapsePlayer: Réduire le lecteur
+    openListeningView: Ouvrir la vue d'écoute
+    backToBrowsing: Retour à la navigation
+    closePlayer: Fermer le lecteur
+    onAirRadio: À L'ANTENNE / RADIO DE L'ARTISTE
+    nowPlayingEyebrow: EN COURS DE LECTURE
+    clearQueue: Effacer
+    removeFromQueue: Retirer {name} de la file d'attente
+    emptyQueue: C'est un peu calme ici.
+    emptyQueueHint: Ajoutez une chanson depuis n'importe quelle collection.
+  library:
+    bannerTitle: Gardez vos coups de cœur à portée de main
+    bannerDescription: Faites un mix pour vos trajets, rassemblez les chansons d'un artiste ou enregistrez une radio.
+    bannerAction: Connectez-vous pour commencer votre collection
+    artworkTitle: Votre collection
+    playlistName: Nom de la playlist
+    description: Description
+    create: Créer
+    creating: Création…
+    cancel: Annuler
+    newPlaylist: Nouvelle playlist
+    playlistCreated: Playlist créée
+    createFailed: Impossible de confirmer la création de la playlist. Vérifiez votre bibliothèque avant de réessayer.
+    yourPlaylists: Vos playlists
+    playlistCount: 1 playlist Musicdex dans votre collection. | {count} playlists Musicdex dans votre collection.
+    blankPage: La page est blanche pour l'instant, à vous d'en créer une !
+    loadMineFailed: Impossible de charger vos playlists.
+    loadingStarred: Chargement des éléments favoris…
+    loadStarredFailed: Impossible de charger les éléments favoris.
+    noPlaylists: Vous n'avez pas encore créé de playlist.
+    savedPlaylists: Playlists et radios enregistrées
+    noStarred: Ajoutez une étoile à une playlist ou une radio pour la retrouver ici.
+  radio:
+    documentTitle: Radio musicale
+    couldNotLoad: Impossible de charger la radio
+    startRadio: Lancer la radio
+    moreSongs: D'autres chansons au fil de l'écoute
+    songCount: 1 chanson pour commencer | {count} chansons pour commencer
+  playlist:
+    documentTitle: Playlist musicale
+    couldNotLoad: Impossible de charger la playlist
+    unavailableOrPrivate: Elle est peut-être indisponible ou privée.
+    playCollection: Lire la collection
+    saveToLibrary: Enregistrer dans la bibliothèque
+    saved: Enregistré
+    edit: Modifier la playlist
+    deleteTitle: Supprimer la playlist ?
+    deleteDescription: '{title} sera supprimée définitivement.'
+    deleteConfirm: Supprimer la playlist
+    deleting: Suppression...
+    deleted: Playlist supprimée
+    deleteFailed: Impossible de supprimer la playlist
+    starFailed: Impossible de mettre à jour l'étoile
+    starStatusFailed: Impossible de charger l'état de l'étoile.
+    refreshFailed: Impossible d'actualiser cette playlist ; affichage des données chargées précédemment.
+    noSongs: Aucune chanson pour l'instant.
+    publicPlaylist: Playlist publique
+    onlyYou: Vous uniquement
+    durationHours: '{hours} h'
+    durationMinutes: '{minutes} min'
+    songs: Chansons
+    noSongsEditor: Aucune chanson dans cette playlist pour l'instant. Ajoutez-en depuis une liste de chansons.
+    moveUp: Monter {name}
+    moveDown: Descendre {name}
+    removeSong: Retirer {name}
+    playlistSaved: Playlist enregistrée
+    saveFailed: Impossible d'enregistrer la playlist. Votre brouillon a été conservé.
+    sessionChanged: Votre session a changé. Votre brouillon a été conservé.
+    changedSinceEdit: Cette playlist a changé depuis le début de votre modification. Votre brouillon a été conservé ; annulez et rouvrez-la pour voir la dernière version.
+    notOwner: Cette playlist ne vous appartient plus. Votre brouillon a été conservé.
+    saveUnconfirmed: L'enregistrement a été envoyé mais n'a pas pu être confirmé. Votre brouillon a été conservé ; vérifiez la playlist avant de réessayer.
+    serverMismatch: Le serveur a renvoyé un contenu différent. Votre brouillon a été conservé ; actualisez la playlist pour le vérifier.
+  home:
+    popularSongs: Chansons populaires
+    popularSongsDescription: Chansons tendance selon les auditeurs de Musicdex.
+    trendingSongs: Chansons tendance de {org}
+    noTrendingSongs: Aucune chanson tendance trouvée.
+    loadMoreFavorites: Charger plus de chaines favorites
+    loadingFavoriteMusic: Chargement de la musique de vos chaines favorites…
+    loadingFavorites: Chargement des chaines favorites…
+    favoritesEmptyMusic: Ajoutez des chaines à vos favoris pour voir leur musique ici.
+    favoritesEmptyRadios: Ajoutez des chaines à vos favoris pour voir leurs radios ici.
+    signInTitle: Faites comme chez vous.
+    signInDescription: Connectez-vous avec votre compte Holodex pour inviter vos chaines favorites dans le salon d'écoute.
+    signInAction: Se connecter à Holodex
+    signIn: Se connecter
+    signInToSeeLiked: Connectez-vous pour voir vos titres aimés
+    favoritesArtworkTitle: Vos favoris
+    loadingLikedSongs: Chargement des titres aimés…
+    noLikedSongs: Aucun titre aimé pour l'instant.
+    noLikedSongsTitle: Aucun titre aimé pour l'instant
+    likedDocumentTitle: Titres aimés
+    playSongsOnPage: Lire les chansons de la page
+    addPageToQueue: Ajouter la page à la file d'attente
+    loadingSavedRadios: Chargement des radios enregistrées…
+    savedRadios: Radios enregistrées
+    noSavedRadios: Vous n'avez pas encore de radio enregistrée.
+    loadingRadios: Chargement des radios
+    loadingFavoriteChannels: Chargement des chaines favorites
+    noRadiosForOrg: Aucune radio trouvée pour {org}
+    noRadiosForFavorites: Aucune radio trouvée pour vos chaines favorites
+    tuneIn: Écouter
+    communityPlaylists: Playlists de la communauté
+    playlists: Playlists
+    browseDocumentTitle: '{title} – {org}'
+    loadingPlaylists: Chargement des playlists
+    noPlaylistsForOrg: Aucune playlist trouvée pour {org}
 channelRequest:
+  PageTitle: Demander une chaine
+  intro: 'La vérification est manuelle : si vous êtes pressé, faites-nous signe sur Discord après avoir envoyé le formulaire.'
+  RequestType: Comment pouvons-nous vous aider ?
+  Types:
+    AddVtuber: Ajouter un VTuber
+    AddClipper: Ajouter un clippeur ou un sous-titreur
+    ModifyExistingInfo: Corriger les informations d'une chaine
+    DeleteChannel: Retirer ma chaine
+  typeHints:
+    AddVtuber: Suivre ses streams et les clips qui lui sont consacrés.
+    AddClipper: Référencer une chaine qui fait des clips ou traduit des streams de VTubers.
+    ModifyExistingInfo: Corriger le nom, le groupe, la langue ou les liens d'une chaine référencée.
+    DeleteChannel: Pour les propriétaires qui souhaitent retirer leur chaine de Holodex.
+  ChannelLabel: Chaine YouTube
+  ChannelPlaceholder: youtube.com/@handle, ou un nom de chaine
+  ChannelHint: Collez le lien YouTube de la chaine. Vous ne savez pas si elle manque ? Saisissez son nom pour vérifier d'abord.
+  ChannelPickPlaceholder: Cherchez par nom ou collez un lien
+  ChannelPickHint: Trouvez la chaine par son nom ou collez son lien YouTube.
+  finder:
+    clear: Effacer
+    checking: Vérification...
+    searching: Recherche...
+    matchesHeading: Déjà sur Holodex ?
+    pickHeading: Choisissez la chaine
+    noMatches: Rien sur Holodex ne correspond à « {query} ».
+    pasteLink: Pas dans la liste ? Collez le lien YouTube de la chaine pour la demander.
+    listed: Déjà sur Holodex
+    listedHint: Inutile de la demander. Si quelque chose est incorrect, demandez plutôt une correction.
+    openChannel: Ouvrir la chaine
+    fixInstead: Corriger plutôt ses informations
+    change: Modifier
+    notListed: Pas encore sur Holodex, vous pouvez donc la demander.
+    notListedUpdate: Cette chaine n'est pas sur Holodex
+    notListedRemove: Cette chaine n'est pas sur Holodex
+    addVtuberInstead: Demander comme VTuber
+    addClipperInstead: Demander comme chaine de clips
+    lookupFailed: La vérification a échoué, Holodex serait-il en panne ?
+    videoLink: C'est un lien de vidéo. Uniquement des liens de chaine, s'il vous plait.
+    vanityLink: Les liens avec /c/ ou /user/ ne peuvent pas être vérifiés. Utilisez le lien @handle de la chaine ou son lien /channel/UC….
+  ChannelURLErrorFeedback: Utilisez un lien comme https://www.youtube.com/@handle ou https://www.youtube.com/channel/UC…
+  EnglishNameLabel: Nom anglais (facultatif)
+  EnglishNameHint: Indiquez un nom anglais si le nom de la chaine n'est pas en anglais. Respectez l'ordre des noms de la langue d'origine du VTuber (Natsuiro Matsuri), ou utilisez son nom anglais officiel (Elu the Elf, Emma★August).
+  VtuberGroupLabel: Groupe du VTuber (facultatif)
+  VtuberGroupHint: À quelle organisation ou à quel groupe appartient-il ?
+  ChannelLanguageLabel: Langue principale de la chaine
+  TwitterHandle: X / Twitter de la chaine (facultatif)
+  DirectContactLabel: Contact (facultatif)
+  DirectContactRequiredLabel: Comment vous contacter ?
+  DirectContactDisclaimer: Discord, e-mail ou X. Seuls les admins de Holodex le voient, et uniquement pour donner suite à votre demande.
   Comments: Commentaires
+  CommentsHint: Toute autre information utile aux modérateurs.
+  UpdateCommentsHint: Décrivez ce qui est incorrect et ce que cela devrait être.
+  VtuberRequirementText: Les VTubers indépendants doivent avoir au moins 15 000 abonnés. Les VTubers d'une organisation déjà référencée sur Holodex sont acceptés.<br /><br />Les nouvelles organisations sont ajoutées selon le nombre moyen d'abonnés de leurs membres.<br /><br />Les streamers Twitch doivent avoir une chaine YouTube officielle pour être référencés.<br /><br /><strong>Les demandes mentionnant des « vies antérieures » ou d'autres identités sont rejetées.</strong>
+  ClipperRequirementText: "La chaine doit avoir au moins 2 mois et publier assez régulièrement, ou être nouvelle et avoir publié plus de 10 clips en un mois. Inonder la chaine de clips courts chaque jour, ne publier que des clips de moins d'une minute et utiliser des miniatures peu flatteuses jouent en sa défaveur.<br /><br />Les clips doivent créditer leurs sources avec des liens de chaine, des @mentions et des liens vidéo. Trop citer (par exemple, mettre tout Nijisanji en lien) donne du travail aux éditeurs de Holodex, et ne pas assez citer (aucun lien) masque les clips.<br /><br />Holodex corrige automatiquement les citations excessives, mais pas parfaitement ; les clippeurs qui citent trop peuvent donc être retirés pour réduire le bruit.<br /><br /> <b style='text-decoration: underline;'>Concernant l'IA</b> : <i>Holodex n'interdit pas explicitement les traductions par IA dans les clips</i>, mais retirera dès la première fois tout clippeur produisant une <b>erreur de traduction aux conséquences importantes</b>, surtout avec de la traduction automatique. Nous n'acceptons pas les clippeurs utilisant des miniatures manifestement générées par IA."
+  DeletionRequirementText: Seuls les propriétaires d'une chaine peuvent demander son retrait. Laissez un moyen de vous joindre, afin que nous puissions confirmer que la chaine est à vous.
+  errors:
+    channelMissing: Collez le lien YouTube de la chaine.
+    channelPick: Choisissez une chaine présente sur Holodex.
+    langMissing: Choisissez la langue principalement utilisée par cette chaine.
+    twitterInvalid: Saisissez un @handle ou un lien x.com.
+    contactMissing: Laissez un moyen de vous joindre, afin que nous puissions confirmer que la chaine est à vous.
+    nothingToChange: Dites-nous ce qu'il faut changer.
+    commentsLong: Ne dépassez pas {max} caractères.
+    duplicate: Cette chaine a déjà été demandée ces derniers jours et attend un modérateur, inutile de renvoyer la demande.
+    failed: Impossible d'envoyer la demande. Vérifiez votre connexion et réessayez.
+  send: Envoyer la demande
+  sent:
+    title: Demande envoyée
+    body: Merci ! Un modérateur examine chaque demande à la main. Cela peut prendre du temps, et toutes les demandes ne sont pas acceptées.
+    another: Envoyer une autre demande
+tlClient:
+  title: Client TL
+  tagline: Système de traduction de streams pour diffuser des TL aux utilisateurs de Holodex et dans le chat YouTube. Des bots tiers relaient aussi les traductions sur Discord.
+  finding: Recherche du stream…
+  errors:
+    sendFailed: Une ligne n'a pas pu être publiée
+    editFailed: Impossible de modifier la ligne
+    deleteFailed: Impossible de supprimer la ligne
+    editMerged: Rien à modifier. TLdex avait fusionné cette ligne avec une ligne identique publiée au même moment par un autre traducteur.
+    deleteMerged: TLdex avait fusionné cette ligne avec une ligne identique publiée au même moment par un autre traducteur.
+  setup:
+    streamLabel: Stream
+    streamPlaceholder: Lien YouTube ou Twitch, ID de vidéo ou nom de salon personnalisé
+    choose: Utiliser
+    language: Traduire vers
+    start: Commencer à traduire
+    loginNeeded: Connectez-vous pour publier des traductions. Vous pouvez déjà préparer une session.
+    recent: Sessions récentes
+    liveNow: En direct et à venir
+    filter: Filtrer par titre ou chaine
+    noStreams: Aucun stream en direct ou à venir ne correspond.
+    customRoom: Holodex ne référence pas ce stream. Les lignes iront dans un salon TLdex personnalisé nommé exactement « {0} », où d'autres outils pourront les retrouver sous ce nom.
+    collabs: Streams de la collaboration
+    collabsHint: Chaque ligne est aussi envoyée aux salons TLdex de ces streams, pour que les spectateurs de tous les points de vue la reçoivent.
+    suggested: Autres points de vue de ce stream
+    addCollab: Ajouter un autre stream par lien ou ID
+    add: Ajouter
+    change: Modifier
+    remove: Retirer
+  layout:
+    resize: Redimensionner les panneaux
+    player: Lecteur du stream
+    togglePlayer: Lecteur
+    toggleChat: Chat
+  chat:
+    title: Chat en direct
+    noExtension: Les lignes sont écrites dans le chat par l'extension Holodex+, qui n'a pas été trouvée. Installez-la et rechargez cette page pour publier dans le chat.
+  feed:
+    title: Salon
+    live: En direct
+    connecting: Connexion…
+    roomClosed: Ouvre 15 minutes avant le stream
+    translators: Aucun autre traducteur | 1 autre traducteur | {n} autres traducteurs
+    loadOlder: Charger les lignes précédentes
+    empty: Rien n'a encore été traduit. Vos lignes apparaitront ici au fur et à mesure.
+    newLines: Nouvelles lignes
+    you: Vous
+    edited: (modifié)
+    tooLongForChat: Trop longue pour le chat, elle n'est allée que sur TLdex
+    sending: Envoi
+    failed: Pas publiée partout
+    sent: Publiée
+    edit: Modifier
+    delete: Supprimer
+    confirmDelete: Supprimer ?
+  composer:
+    label: Traduction
+    placeholder: Saisissez une traduction, puis Entrée
+    placeholderEditing: Modifiez la ligne, puis Entrée pour enregistrer
+    send: Envoyer
+    save: Enregistrer
+    login: Se connecter pour publier
+    noDestinations: Activez au moins un endroit où publier.
+    editing: Modification de votre ligne de {0}
+    editingHint: Entrée enregistre, Échap annule. Votre correction met à jour l'archive TLdex. Les sessions TLdex en direct et le chat YouTube ne seront pas mis à jour (désolé !)
+    stamp: Horodatée à {0}. Cliquez pour utiliser l'heure actuelle.
+    keyboardAwayPlayer: Le clavier est dans le lecteur.
+    keyboardAwayChat: Le clavier est dans le chat.
+    keyboardBack: Revenir à la traduction
+    tooLong: "{0} caractères au-dessus de la limite de {1} du chat. Cette ligne n'ira que sur TLdex."
+    charsLeft: '{0} restants pour le chat'
+  speakers:
+    label: Interlocuteur
+    none: Aucun interlocuteur
+    add: Ajouter un interlocuteur
+    namePlaceholder: Nom de l'interlocuteur
+    edit: Modifier les interlocuteurs
+    fromStream: Ajouter les participants
+    fromStreamHint: Un interlocuteur pour chaque chaine de ce stream
+    title: Interlocuteurs
+    hint: Chaque interlocuteur applique automatiquement son préfixe et son suffixe. Tab et Maj+Tab changent d'interlocuteur. {0}+[1] pour aucun interlocuteur, et {0}+[2~9] pour changer rapidement
+    name: Nom
+    prefix: Préfixe
+    suffix: Suffixe
+    moveUp: Monter
+    moveDown: Descendre
+    empty: Aucun interlocuteur pour l'instant. Ajoutez les personnes que vous allez traduire, ou une balise comme ♪ pour les paroles.
+    replace: Utiliser les participants
+    full: Jusqu'à 8 interlocuteurs
+  destinations:
+    label: Publication dans
+    room: Salon TLdex
+    customRoom: Salon TLdex personnalisé
+    youtubeChat: Chat YouTube
+    twitchChat: Chat Twitch
+    connecting: Connexion au chat
+    off: Désactivé pour les nouvelles lignes
+    chatTagHint: Les copies du chat commencent par {0}
+  header:
+    back: Quitter le client TL
+    streams: Streams
+    streamsTitle: Streams de cette session
+    main: Principal
+    makeMain: Rendre principal
+    newSession: Nouvelle session
+    custom: Salon personnalisé
+    live: En direct
+    upcoming: À venir
+    ended: Terminé
+    shortcuts: Raccourcis clavier
+    settings: Paramètres du client TL
+  shortcuts:
+    send: Envoyer la ligne
+    nextSpeaker: Interlocuteur suivant
+    previousSpeaker: Interlocuteur précédent
+    pickSpeaker: Choisir un interlocuteur par son numéro
+    noSpeaker: Aucun interlocuteur
+    editLast: Modifier votre dernière ligne, depuis un champ vide
+    walkLines: Parcourir vos lignes pendant la modification
+    cancel: Annuler la modification, ou vider le champ
+    anywhere: Tout ce que vous tapez sur la page va dans le champ
+  settings:
+    postingAs: Publier en tant que
+    chatTag: Balise du chat
+    chatTagHint: Placée devant les lignes écrites dans le chat, pour que les spectateurs et TLdex sachent qu'il s'agit de traductions. Laissez vide pour suivre la langue.
+    stampOnType: Horodater les lignes dès la première frappe
+    stampOnTypeHint: Les sous-titres archivés correspondent ainsi au moment où c'est dit, et non à la fin de votre saisie. Les brouillons laissés plus d'une minute sont horodatés à l'envoi.
+    tabCycles: Tab change d'interlocuteur
+    tabCyclesHint: Désactivez pour garder Tab pour passer d'une commande à l'autre.
+    fontSize: Taille du texte du salon (px)
+    localTime: Afficher l'heure réelle au lieu du temps du stream

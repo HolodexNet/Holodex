@@ -307,7 +307,7 @@ export function AppSidebar() {
     },
     {
       label: t("component.mainNav.playlist"),
-      to: "/playlists",
+      to: "/playlist",
       icon: <QueueIcon />,
     },
   ]

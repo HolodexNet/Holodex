@@ -43,6 +43,18 @@ export interface Thumbnail {
   srcSet?: string
 }
 
+/** A remote image served through Holodex's own thumbnail proxy. */
+export function proxiedThumbnail(
+  url: string,
+  size: "default" | "maxres" = "default"
+): string {
+  const encoded = btoa(String.fromCharCode(...new TextEncoder().encode(url)))
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "")
+  return `/statics/thumbnail/${size}/${encoded}.jpg`
+}
+
 export function videoThumbnail(video: Video): Thumbnail {
   const source = videoSource(video)
   const thumbnail =
@@ -50,15 +62,7 @@ export function videoThumbnail(video: Video): Thumbnail {
     (source.provider === "twitch" && source.channel
       ? `https://static-cdn.jtvnw.net/previews-ttv/live_user_${source.channel}-640x360.jpg`
       : null)
-  if (thumbnail) {
-    const encoded = btoa(
-      String.fromCharCode(...new TextEncoder().encode(thumbnail))
-    )
-      .replace(/\+/g, "-")
-      .replace(/\//g, "_")
-      .replace(/=+$/, "")
-    return { src: `/statics/thumbnail/default/${encoded}.jpg` }
-  }
+  if (thumbnail) return { src: proxiedThumbnail(thumbnail) }
   if (source.provider !== "youtube") {
     return {
       src: `/statics/channelImg/${video.channel_id ?? video.channel.id}.png`,

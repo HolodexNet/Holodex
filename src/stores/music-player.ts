@@ -2,6 +2,8 @@ import { create } from "zustand"
 import type { Song } from "@/lib/musicdex/types"
 
 export type MusicSource = { id: string; title: string; type?: string }
+/** Usually a song. `watchPath` marks a whole video from a saved playlist. */
+export type Track = Song & { watchPath?: string }
 type RepeatMode = "none" | "all" | "one"
 
 function shuffled<T>(items: T[]): T[] {
@@ -14,11 +16,11 @@ function shuffled<T>(items: T[]): T[] {
 }
 
 interface MusicPlayerState {
-  current: Song | null
-  queue: Song[]
+  current: Track | null
+  queue: Track[]
   queuedCount: number
-  history: Song[]
-  playlist: Song[]
+  history: Track[]
+  playlist: Track[]
   source?: MusicSource
   radio: boolean
   playing: boolean
@@ -28,7 +30,7 @@ interface MusicPlayerState {
   expanded: boolean
   playbackId: number
   playSongs: (
-    songs: Song[],
+    songs: Track[],
     options?: {
       index?: number
       shuffle?: boolean
@@ -55,7 +57,7 @@ interface MusicPlayerState {
   close: () => void
 }
 
-const valid = (songs: Song[]) =>
+const valid = (songs: Track[]) =>
   songs.filter((song) => song?.id && song.video_id)
 
 /**

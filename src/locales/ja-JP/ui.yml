@@ -1,6 +1,51 @@
+talentHome:
+  overview: 概要
+  startWatching: 見はじめる
+  liveNow: 配信中
+  upNext: 次の配信
+  latestUpload: 最新の動画
+  recentClip: 最近の切り抜き
+  recentCollab: 最近のコラボ
+  joinStream: 配信を見に行く
+  openStream: 配信を開く
+  watchVideo: 動画を見る
+  noVideos: 新しい世界を見つけよう
+  officialChannel: 公式チャンネルを見る
+  noVideosHint: ここには動画がありません
+  recentUploads: チャンネルの新着
+  uploadsHint: 最近の動画
+  clipsTitle: もっと深く知る
+  clipsHint: 選択した言語の、コミュニティによる最近の切り抜きです。
+  collabsTitle: 一緒ならもっと楽しい
+  collabsHint: このタレントが出演している、他のチャンネルの最近の動画です。
+  viewAll: すべて見る
+  fullProfile: プロフィール全文を読む
+  exploreHint: 動画や切り抜き、コラボをチェックしたり、公式チャンネルを訪れてみましょう。
+  musicTitle: 音楽
+  recentMusic: 最近の動画の音楽
+  openMusicdex: Musicdexを見る
+  noSchedule: 現在、配信中または予定されている配信はありません。最新情報は公式チャンネルをご確認ください。
+  directoryTitle: 次の推しを見つけよう。
+  directoryHint: どのチャンネルにも、それぞれの世界があります。配信、切り抜き、音楽など、気になるところから覗いてみましょう。
+  visitProfile: チャンネルを見る
+channelPages:
+  other: その他
+  independent: 個人勢
+  inactive: 活動終了
+  noChannels: チャンネルが見つかりません
+  noDescription: このチャンネルにはまだ説明がありません。
+  emptyTab: 別のタブを試すか、動画をさらに読み込んでください。切り抜きには言語設定とブロックしたチャンネルの設定も反映されます。
+  notFound: チャンネルまたはページが見つかりません
+  navigation: チャンネルナビゲーション
+  videoCount: 動画
+  clipCount: 切り抜き
+  totalViews: 総再生回数
 component:
   apiError:
     title: ゴメナソーリー!
+    generic: コンテンツを読み込めませんでした。接続を確認して、もう一度お試しください。
+    rateLimited: リクエストが多すぎます。少し待ってから、もう一度お試しください。
+    retry: 再試行
     textBeforeTwitter: 'コンテンツの取得中にエラーが発生しました。Twitter '
     textAfterTwitter: ' をご確認いただくか、'
     aboutPage: 案内ページ
@@ -25,6 +70,21 @@ component:
     unblock: このチャンネルのブロックを解除する
     block: このチャンネルのコンテンツをHolodex内では非表示にする
     blocked: ブロック済み
+    blockedNotice: このチャンネルはブロック中です。動画、切り抜き、配信はHolodex全体で非表示になります。
+    blockedToast: '{0}をブロックしました。今後、動画は表示されません。'
+    unblockedToast: '{0}のブロックを解除しました。'
+    undo: 元に戻す
+  loadMore: さらに読み込む
+  orgSelector:
+    search: 所属を検索…
+    loading: 所属を読み込み中…
+    manage: 所属を管理
+    change: '所属を変更（現在: {0}）'
+    hint: サイドバーに常に表示する所属を選んでください
+    show: '{0}をサイドバーに表示'
+    moveUp: '{0}を上に移動'
+    moveDown: '{0}を下に移動'
+    noMatch: 一致する所属がありません。
   mainNav:
     home: ホーム
     favorites: お気に入り
@@ -40,25 +100,34 @@ component:
     multiview: マルチビュー
     points: ポイント
     playlist: プレイリスト
+    toggleSidebar: ナビゲーションの開閉
   videoCard:
+    openOnPlatform: '{platform}で開く'
     clips: '{n} 本の切り抜き'
     watching: '{0}人が視聴中'
     liveNow: 配信中
     edit: 編集
+    editVideo: 動画を編集
+    blockChannel: チャンネルをブロック
+    unblockChannel: チャンネルのブロックを解除
     copiedToClipboard: リンクをクリップボードにコピーしました
     copyLink: Holodexでのリンクをコピー
     premiere: プレミア公開
     googleCalendar: Googleカレンダーに追加
     totalTLs: ライブチャット翻訳の合計
+    totalSongs: タイムスタンプ付きの歌の数
     tlPresence: 30分以内にアクティブだった翻訳者
     uncertainPlaceholder: 開始時刻は確定していません。実際の開始時刻は異なる可能性があります。
-    typeScheduledYT: 予定された配信
+    typeScheduledYT: 仮の配信枠
     typeExternalStream: 外部配信
     typeEventPlaceholder: 予定されたイベント
     openClient: 翻訳クライアントを開く
     openScriptEditor: スクリプトエディターを開く
     popoutChat: YouTubeチャットをポップアップ
     uploadScript: 翻訳スクリプトをアップロード
+    copyFailed: リンクをコピーできませんでした。
+    moreActions: その他の操作
+    viewChannel: チャンネルを見る
   videoDescription:
     description: 概要
   description:
@@ -72,6 +141,14 @@ component:
       all: すべて
   search:
     searchLabel: 検索
+    searchType: 検索の種類
+    searchVideos: 動画を検索
+    placeholder: 動画、チャンネル、トピックを検索
+    removeFilter: '{0}を削除'
+    clearAll: すべてクリア
+    noMatch: 一致するものがありません
+    typeToSearch: 入力して検索
+    searching: 検索中…
     type:
       channel: チャンネル
       topic: 配信内容
@@ -84,6 +161,13 @@ component:
   relatedVideo:
     clipsLabel: 切り抜き
     simulcastsLabel: 裏枠
+    simulcasts:
+      linkToMultiview:
+        tooltip: すべての裏枠をマルチビューで開く
+        error:
+          layoutBuildFailure: マルチビューのリンクを作成中にエラーが発生しました。GitHubまたはDiscordで不具合をご報告ください。
+          noDefaultLayout: マルチビューには{videoCount}本の動画に対応するレイアウトがありません。
+          noSimulcasts: この動画に裏枠はありません。
     refersLabel: 関連配信
     sourcesLabel: 本編
     songsLabel: 楽曲
@@ -101,7 +185,7 @@ component:
     trending: トレンド
   songList:
     songTitle: 曲名
-    songCoveredBy: Covered by
+    songCoveredBy: 歌唱
     songDuration: 曲の長さ
     sangOnTime: 配信日時
   orgMusic:
@@ -127,14 +211,37 @@ component:
       このチャンネルは {org} のメンバーまたはあなたのお気に入りとコラボしているかもしれません。この機能は設定から無効にできます。
     comments: Holodex はどのような対応をすべきですか？
     success: ご報告ありがとうございます。
+    consider: 報告を取りやめ、代わりにフィルターの利用をご検討ください。
+    reasonsLabel: 何が問題ですか？
+    submit: 報告を送信
+    commentsHint: English / 日本語 / 繁體中文 OK
+    commentOptional: 任意です。提案した変更は報告に含まれます。
+    commentMissing: 何を変更すべきか、モデレーターに伝えてください。
+    commentShort: もう少し詳しく書いてください。短すぎる報告は破棄されます。
+    commentLong: '{max}文字以内で入力してください。'
+    failed: 報告を送信できませんでした。入力内容は残っているので、少し待ってからもう一度お試しください。
+    notFound: この動画はHolodexから削除されているため、報告できません。
+    blockInstead: 代わりにチャンネルをブロック
+    fixedDirectly: これは自分で修正でき、変更はすぐに保存されます。自分で変更できなかったことだけを報告してください。
+    signInToFix: ログインすれば自分で修正できます。
+    topicCurrent: 現在のトピック
+    topicSuggest: トピックを提案
+    topicSuggestNone: 削除を提案
+    topicSuggestedNone: トピックなしを提案中
+    mentionsFlagged: 他の人が追加したものなので、削除の提案として報告に含まれます。
+    mentionsMarkRemove: '{name}を誤りとして指定'
+    mentionsUnmark: '{name}を残す'
+    mentionsUnsuggest: '{name}の提案を取り消す'
+    mentionsSuggestAdd: 抜けている人を提案
+    dispute: 報告は有害または誤解を招くコンテンツのためのものです。チャンネルの作風や翻訳の選び方に賛同できない場合のものではありません。小さな問題であれば、制作者にコメントで伝えてください。このチャンネルを見たくない場合は、ブロックできます。
     reasons:
       - タグが間違っています
       - これはミスリードを引き起こす、または低クオリティなコンテンツです。
       - これは二次創作ガイドラインに違反している、もしくは不適切なコンテンツです
       - その他
-      - 
+      - 動画のトピックが間違っています
       - 不正なチャンネルメンションです
-      - 
+      - この{0}は{1}の所属ではありません
   thirdpartycookie:
     explanation: >-
       ブラウザの<b>サードパーティー Cookie</b>ポリシーによる場合や<kbd>Youtube.com</kbd>でのCookieをブロックしている場合にはYoutubeライブチャットへのログインが難しい、もしくは不可能な場合があります。 <br /><br />これはサードパーティーCookieのホワイトリストに<kbd>Youtube.com</kbd>を追加するか、ブラウザの設定から<kbd>Holodex.net</kbd>でのプライバシー設定を低レベルのものに設定することにより解決可能な場合があります。<br /><br />それに関する詳しい情報を提供しているサイトをいくつか紹介しています。
@@ -160,6 +267,7 @@ component:
     scheduledEvent: スケジュール済み
     editorCredit: このイベントは Holodex エディターの {0} がセットアップしました。
     creditTitleText: 'クレジット:'
+    enlargeImage: 画像を拡大
 views:
   channel:
     video: 動画
@@ -183,9 +291,24 @@ views:
     favoritesAreEmpty: お気に入りチャンネルにはまだ何も登録されていません！
     blockedAreEmpty: ブロックしているチャンネルはありません
   home:
+    collateCollabs: コラボをまとめる
+    collateCollabsHint: コラボと思われる配信をまとめて、一覧をすっきりさせます
+    collabPerspectives: '{n}視点'
+    collabViewers: '全配信の合計: {0}'
+    previewPerspective: '{0}の視点をプレビュー'
+    watchPerspective: '{0}の視点で見る'
+    upcomingStreams: まもなく配信
     liveOrUpcomingHeading: 配信中・配信予定
     recentVideosHeading: 最近の動画
     noStreams: 現在配信中/配信予定の動画はありません。
+    noVideos: 表示できる動画がありません
+    filters: フィルター
+    sortStartTime: 開始時刻
+    sortViewers: 視聴者数順
+    uploadedBefore: この日より前に投稿
+    viewGrid: グリッド
+    viewList: リスト
+    viewCompact: コンパクトリスト
     recentVideoToggles:
       all: すべて
       official: アーカイブ
@@ -214,6 +337,10 @@ views:
       dateaddedLatestFirst: 'ライブラリ追加日時 : 新しい順'
       dateuploadedLatestFirst: '投稿日時 : 新しい順'
       dateuploadedEarliestFirst: '投稿日時 : 古い順'
+  notReady:
+    title: このページは現在作り直しています
+    description: 新しいHolodexにはまだ含まれていません。現在のサイトでは引き続きご利用いただけます。
+    openLegacy: holodex.netで開く
   notFound:
     title: コンテンツが見つかりません
     back: 戻る
@@ -222,6 +349,9 @@ views:
       newest: 新しい順
       oldest: 古い順
       longest: 長い順
+      shortest: 短い順
+      relevance: 関連度
+      views: 再生回数順
     type:
       all: すべて
       official: 公式
@@ -230,6 +360,25 @@ views:
       現在<kbd>配信内容</kbd>と<kbd>所属</kbd>での検索はサポートされていません。<b>切り抜き</b>は検索結果に表示されません。
     sortByLabel: 並べ替え
     typeDropdownLabel: 動画のタイプ
+    searchIn: 検索対象
+    inTitles: タイトルとチャンネル
+    inComments: タイムスタンプのコメント
+    dateRange: 期間
+    dateFrom: 開始日
+    dateTo: 終了日
+    songs: 歌
+    songsAny: 指定なし
+    songsNone: 歌なし
+    songsOne: 1曲
+    songsMany: 複数曲
+    clipLanguages: 切り抜きの言語
+    clipLanguagesDefault: 設定で選んだ切り抜きの言語を使用しています。
+    resultCount: '{0}件'
+    promptTitle: Holodexを検索
+    promptDescription: 検索バーに入力するか、上のフィルターで絞り込んでください。
+    noResults: 結果がありません
+    noResultsHint: 別の言葉を試すか、フィルターを減らしてください。
+    clearFilters: フィルターをクリア
   settings:
     title: 設定
     darkModeLabel: ダークモード
@@ -257,7 +406,16 @@ views:
       holodex.net にアクセスしたときやページ左上のロゴをクリックしたとき、デフォルトでこのページを開きます。
     videoFeedSettings: 動画フィードの設定
     siteNavigationSettings: サイトナビゲーション
+    musicSidebarMode: サイドバーのMusicdexをメニュー/リストで表示
+    musicSidebarModeDescription: Musicdexのリンクを1つのメニューにまとめるか、サイドバーに個別に表示するかを選びます。
+    musicSidebarMenu: メニュー
+    musicSidebarList: リスト
+    musicSidebarCollapsed: 最近Musicdexをあまり開いていないようなので、サイドバーのリンクを1つのメニューにまとめました。設定で変更できます。
     languageSettings: 言語
+    headerSize: ヘッダーのサイズ
+    headerSizeDescription: スマートフォンでは常に小さいヘッダーが使われます。
+    headerSizeTall: 大きめ
+    headerSizeSmall: 小さめ
     gridSizeLabel: サムネイルのサイズを変更
     gridSizeMsg: ホーム/お気に入り画面で表示されるサムネイルの大きさを変更します
     gridSize:
@@ -272,6 +430,104 @@ views:
     ignoredTopicsMsg: これらのトピックの動画はホームとお気に入りに表示されなくなります
     theme: テーマ
     moreSettings: その他の設定
+    interfaceLanguage: 表示言語
+    timestampTooltips: タイムスタンプのツールチップ
+    timestampTimeZonesLabel: 表示するタイムゾーン
+    timestampTimeZonesDescription: 動画のタイムスタンプにカーソルを合わせたときに表示するタイムゾーンを選びます。何も選ばない場合は現地時間が表示されます。
+    timeZoneSearch: タイムゾーンを検索…
+    localTimeZone: 現地時間 ({zone})
+    themeMode: 外観
+    themeLight: ライト
+    themeDark: ダーク
+    themeSystem: システム
+    primaryColor: メインカラーを変更
+    resetColor: リセット
+    computedPalette: 現在のテーマカラー
+    colorPicker: '{color}を選択'
+    colorHex: '{color}の16進数カラー'
+    colorOpacity: '{color}の不透明度'
+    resetNamedColor: '{color}をリセット'
+    colorCustom: 手動設定
+    colorAutomatic: 自動計算
+    editingPalette: '{mode}のパレットを編集中です。ライトとダークのカスタムカラーは別々に保存されます。'
+    resetPalette: パレットをリセット
+    themeColors: テーマカラー
+    secondaryColor: サブカラー
+    secondaryColorMsg: 背景と文字に色味を加えます。サブのアクセントにも使われます。
+    secondaryAuto: 自動
+    secondaryTriadA: トライアド (+120°)
+    secondaryTriadB: トライアド (−120°)
+    secondaryComplementary: 補色 (180°)
+    surfaceTint: 背景の色味
+    surfaceTintMsg: サブカラーが背景と文字に影響する強さです。0%で無彩色のグレーになります。
+    contrast: コントラスト
+    contrastMsg: 100%にすると、ダークモードは真っ黒、ライトモードは真っ白になります。
+    shareTheme: テーマを共有
+    shareThemeMsg: テーマをバックアップしたり、他の端末に移したりできます。Discordで共有すると、プリセットに採用されるかもしれません！
+    copyTheme: テーマをコピー
+    themeCopied: テーマをクリップボードにコピーしました。
+    themeCopyFailed: テーマをコピーできませんでした。
+    importTheme: テーマをインポート
+    importThemeMsg: コピーしたテーマを貼り付けてください。ライト・ダーク両方の現在のテーマカラーが置き換えられます。
+    importThemeApply: このテーマを使う
+    importThemeInvalid: これはHolodexのテーマではありません。
+    themeImported: テーマをインポートしました。
+    colorGroupsTitle: カラーの詳細設定
+    individualColors: 個別のカラー ({count})
+    customCount: カスタム{count}件
+    contrastRatio: コントラスト {ratio}:1
+    contrastLow: 低コントラスト {ratio}:1
+    colorGroups:
+      surfaces: 背景
+      text: 文字
+      brand: メインアクセント
+      onPrimary: メインカラー上の文字
+      secondary: サブアクセント
+      borders: 枠線
+      status: ステータスカラー
+    colors:
+      complement: 補色
+      background: ページの背景
+      card: カードの背景
+      popover: ポップオーバーの背景
+      header: ヘッダーの背景
+      secondary: サブの背景
+      muted: 控えめな背景
+      accent: ホバー時の背景
+      foreground: ページの文字
+      card-foreground: カードの文字
+      popover-foreground: ポップオーバーの文字
+      primary-foreground: メインカラー上の文字
+      secondary-foreground: サブの文字
+      muted-foreground: 控えめな文字
+      accent-foreground: ホバー時の文字
+      brand: ブランドの文字とアイコン
+      complement-soft: 淡い補色
+      border: 枠線
+      input: 入力欄の枠線
+      ring: フォーカスリング
+      destructive: 取り消せない操作
+      live: 配信中の表示
+      sidebar: サイドバーの背景
+      sidebar-foreground: サイドバーの文字
+      sidebar-primary: サイドバーのメインカラー
+      sidebar-primary-foreground: サイドバーのメインカラー上の文字
+      sidebar-accent: サイドバーのホバー背景
+      sidebar-accent-foreground: サイドバーのホバー文字
+      sidebar-border: サイドバーの枠線
+      sidebar-ring: サイドバーのフォーカスリング
+    palettePrimary: メイン
+    paletteComplement: 補色
+    paletteHeader: ヘッダー
+    paletteSurface: サーフェス
+    paletteBase: ベース
+    scrollModeDescription: スクロールに合わせて動画を自動で読み込みます。オフの場合はボタンで次のページを読み込みます。
+    hidePlaceholderStreamsMsg: Holodexで再生できない、他のプラットフォームのイベントや配信を非表示にします。
+    hideMissingStreamsMsg: 削除または非公開になった配信を非表示にします。
+    hide247Streams: 24時間配信を非表示
+    hide247StreamsMsg: 24時間以上続いている配信を非表示にします。
+    blockedDescription: ブロックしたチャンネルの動画は、Holodexのどこにも表示されません。
+    unblock: ブロック解除
   app:
     update_available: ページの更新を利用可能です
     update_btn: アップデート
@@ -283,6 +539,7 @@ views:
   about:
     add_my_channel: チャンネルのリクエスト
   watch:
+    loading: 動画を読み込み中…
     theaterMode: シアターモード (alt + t)
     mentionIconLabel: メンション
     chat:
@@ -349,6 +606,7 @@ views:
     apikeyMsg: >-
       APIキーを使用することでプログラムからHolodex APIにクエリを送信することができます。 キーはアカウント毎に一つのみ使用可能で、新しくキーを取得すると過去のキーは24時間以内に失効します。
     apikeyNew: 新規APIキーを発行する
+    failed: ログインに失敗しました。もう一度お試しください。
     ownedYtChannel: あなたのYoutubeチャンネル
     futureYtcOwnerMessage: >-
       今後のアップデートでHolodexに登録した自分のチャンネル上の動画のメタデータを編集可能になります
@@ -377,13 +635,169 @@ views:
     addframe: セルを追加
     muteAll: 全てミュート
     unmuteAll: 全てミュート解除
-    muteOthers: 他をミュート
-    muteOthersDetail: 1つの配信以外をすべてミュートにする
+    muteOthers: 音声フォーカス
+    muteOthersDetail: 音声が出る配信は常に1つだけです。別の配信のミュートを解除すると、音声がそちらに移ります。
+    audioFocus:
+      unmuting: '{0}のミュートを解除中…'
+      hearing: '{0}の音声を再生中'
+      paused: 音声は{0}にありますが、一時停止中です
+      silenced: ミュート中
+      soundOff: 音声オフ
+      soundOn: 音声オン
+      volume: '{0}: {1}%'
+    director:
+      mode: ディレクターモード
+      swap: '{0}を大画面に表示'
+      swapMuted: '{0}はミュート中です'
+      noBigScreen: このレイアウトには大画面がありません。ディレクターモードでは、一番大きい動画が大画面になります。
+      layout: ディレクターレイアウト
+      equalsHint: これらの動画はすべて同じ大きさです。ディレクターレイアウトは、大画面1つと、その下に並ぶ残りの動画で構成されます。
+      noLayout: ディレクターレイアウトには、2本以上の動画と、すべてを1列に並べるスペースが必要です。
+    control:
+      close: 閉じる
+      cell: コントロール
+      dock: レイアウトに入れる
+      float: ウィンドウで表示
+    keyboardFocus:
+      tab: ショートカット停止中 · クリックで再開
+      advertTitle: キー入力が動画に渡っています
+      advertDetail: 今押したキーは動画のプレーヤーに送られるため、マルチビューのショートカットは反応しません。この状態になるとこのタブが表示されます。クリックすると元に戻ります。
+    shortcuts:
+      title: キーボードショートカット
+      detail: キーをクリックすると変更できます。文字の入力中や、スライダー・メニューの操作中はショートカットは働きません。
+      hint: <b>?</b>を押すとショートカットの確認と再割り当てができます
+      groupPlayback: 再生
+      groupAudio: 音声
+      groupLayout: レイアウト
+      groupEditing: レイアウトの編集中
+      playPause: すべて再生/一時停止
+      seekBack: 10秒戻る
+      seekForward: 10秒進む
+      mute: すべてミュート、またはミュートを戻す
+      hearPrevious: 前の配信に音声を移す
+      hearNext: 次の配信に音声を移す
+      volumeUp: 音量を上げる
+      volumeDown: 音量を下げる
+      toolbar: ツールバーの表示/非表示
+      help: この一覧を表示
+      screenNext: 次の配信を大画面に
+      screenPrevious: 前の配信を大画面に
+      swapPosition: 動画{0}を大画面に表示
+      swapRow: 番号の動画を大画面に表示
+      syncBar: 同期バーの表示/非表示
+      syncPlayPause: タイムラインを再生/一時停止
+      syncBack: タイムラインを10秒戻す
+      syncForward: タイムラインを10秒進める
+      syncSlower: 遅くする
+      syncFaster: 速くする
+      displaced: そのキーは「{0}」に使われていました。「{0}」にはキーがなくなりました。
+      reserved: そのキーはページの操作に必要です。別のキーを選んでください。
+      characterKeys: 1キーのショートカット
+      characterKeysDetail: 文字、数字、記号だけのショートカットです。スクリーンリーダーや音声操作と競合する場合はオフにしてください。Ctrl、Alt、Commandを使うショートカットは引き続き使えます。
+      resetAll: すべてリセット
+      reset: '{0}をリセット'
+      change: '{0}のキーを変更（現在: {1}）'
+      none: なし
+      pressKey: キーを押してください…
+      editMove: 選択中のセルを移動
+      editResize: 選択中のセルのサイズを変更
+      editDelete: 選択中のセルを削除
+      editLeave: ドラッグをキャンセル、またはレイアウト編集を終了
     autoLayoutTip: チャンネルをクリックすると自動でレイアウトされた状態で視聴できます
     createLayoutTip: セルを追加してオリジナルのレイアウトを作成するか、プリセットを使用してください
     openToolbarTip: ツールバーを開いてマルチビューを開始
     archiveSync: アーカイブ同期
+    chat: チャット
+    tl: 翻訳
+    tlEmpty: まだ翻訳がありません。
+    addVideo: 動画を追加
+    refresh: 更新
+    noRoom: セルを追加するスペースがありません。先にサイズを変更するか、1つ削除してください。
+    noVideos: 現在表示できるものはありません。
+    playerLoadFailed: プレーヤーを読み込めませんでした。
+    noVodChat: Twitchでは過去の配信のチャットリプレイを利用できません。
+    archiveBefore: この日付より前の動画を表示
+    fillEmptyCells: 空のセルを配信中の動画で埋める
+    clearAll: すべてのセルを空にする
+    collapseToolbar: ツールバーを隠す
+    expandToolbar: ツールバーを表示
+    tips:
+      siteMenu: Holodexに戻る
+      siteMenuDetail: マルチビューを終了
+      videoSource: クイックアクセスの所属を変更
+      videoSourceDetail: クイックアクセスに表示する所属を変更したり、お気に入りのチャンネルを表示したりできます。URLで動画を追加することもできます。
+      refresh: クリックで新しい配信を確認
+      addVideo: 配信を探すかリンクを貼り付けると、画面に専用のスペースができます。
+      edit: 動画をドラッグで移動したり、サイズを変えたり、ドラッグで新しいセルを作ったりして、画面を好みの形に整えられます。
+      presets: 用意された配置を選ぶか、自動レイアウトの初期設定を変更します。
+      addCell: 画面に空のセルを追加します。動画やチャットを入れられます。
+      director: 一番大きい動画をメイン画面にし、クリックや数字キー1つで他の動画と入れ替えられるようにします。
+      mediaControls: すべての動画の再生、一時停止、音量調整を1か所で行えます。
+      archiveSync: 過去の配信を1つのタイムラインに並べ、生配信のように同期して再生します。オフセットを微調整すればぴったり合わせられます。
+      save: このレイアウトに名前を付けて保存し、いつでもプリセットから選べるようにします。
+      clear: 画面をすべて空にしてやり直します。この操作は元に戻せません。
+      clearEditing: 画面をすべて空にしてやり直します。「元に戻す」で復元できます。
+      fullScreen: ブラウザの全画面機能でマルチビューを全画面表示にします。
+      exitFullScreen: 通常のブラウザウィンドウに戻ります。
+      shortcuts: マルチビューを操作するキーの一覧です。割り当てを自由に変更できます。
+      permalink: 動画も含めて、このレイアウトそのままのリンクを作成します。共有したり、後で開いたりできます。
+      moreActions: 画面サイズの都合で一部のツールを隠しています
+      collapseToolbar: クイックアクセスのツールバーを折りたたみます。隅の小さな矢印で元に戻せます。
+      expandToolbar: ツールバーを再表示します。
+      undo: レイアウトへの直前の変更を取り消します。
+      redo: 取り消した変更をやり直します。
+      discard: レイアウトを編集開始時の状態に戻します。
+      done: 編集を終了して変更を保存します。
+    editHint: <b>レイアウト編集</b>では、セルをドラッグして移動や入れ替え、端からのサイズ変更、新しいセルの作成ができます
+    play: 再生
+    pause: 一時停止
+    mute: ミュート
+    unmute: ミュート解除
+    fastForward: 2倍速
+    volume: 音量
+    volumeAll: すべての配信の音量
+    playAll: すべて再生
+    pauseAll: すべて一時停止
+    reloadAll: すべて再読み込み
+    syncAll: 生配信を最新の位置に合わせる
+    tlMembersOnly: この動画はメンバー限定です。TLdexと翻訳を見るには動画を再生してください。
+    tlUnexpectedError: 予期しないエラーが発生しました。
+    tlBlockedCount: ブロックしたメッセージ {0}件
+    tlLoadAll: すべて読み込む
+    tlBlock: チャンネルをブロック
+    tlUnblock: ブロック解除
+    tlEditBlocked: ブロックリストを編集
+    tlNothingBlocked: ブロック中の人はいません。
+    tlBack: 戻る
+    edit:
+      enter: レイアウト編集
+      hint: ドラッグで移動 • セルに重ねると入れ替え • 端をドラッグするとサイズ変更（隣のセルを押し戻します） • 空いている場所をドラッグすると新しいセルを作成
+      cellLabel: セル、{0}×{1}。矢印キーで移動、Shift+矢印キーでサイズ変更、Deleteで削除します。
+      undo: 元に戻す
+      redo: やり直す
+      discard: 変更を破棄
+      bind: 動画の上にドラッグすると、このチャットとリンクします
+      replace: 別の動画を選ぶ
+      reload: 再読み込み
+      clear: このセルを空にする
+      delete: このセルを削除
+    chatTarget:
+      change: このチャットの対象動画を選ぶ
+      onGrid: このレイアウトの動画
+      offGrid: 非表示
+      offGridHint: '{0}はこのレイアウトの動画ではありません'
+      none: 動画なし
+      auto: 自動
+      autoHint: まだチャットのない動画に自動で合わせます
+      other: 別の配信…
+      otherHint: このレイアウトにない配信のチャット
+      previous: 前の動画
+      next: 次の動画
+      waiting: 動画を追加するとここにチャットが表示されます。上のメニューから配信を選ぶこともできます。
+      pickTitle: このチャットの配信を選ぶ
     preset:
+      none: なし
+      noCustom: 保存したレイアウトがここに表示されます。
       shareOnDiscord: >-
         なにか良いレイアウトが思いついたら私達の <a href="https://discord.gg/jctkgHBt4b">Discordサーバー</a>でお知らせください!
       custom: マイレイアウト
@@ -400,6 +814,7 @@ views:
       selectLive: 配信を選択
       addCustomVideo: 任意の動画を追加
     fullScreen: フルスクリーン
+    exitFullScreen: 全画面表示を終了
     mediaControls: メディアコントロール
     mediaControlsEmpty: 再生中の動画はここに表示されます
     editAutoLayout: 自動レイアウトを編集
@@ -407,13 +822,17 @@ views:
     done: 完了
     hints: ヒント
     presetsHint: プリセットメニューを開くとレイアウトを切り替えたり自動レイアウトについて設定したりできます
-    mediaControlsHint1: メディアコントロールを使うとライブストリームのミュートや同期 (
+    mediaControlsHint1: <b>メディアコントロール</b>で生配信のミュートや同期ができます
     mediaControlsHint2: ) ができます
     dragDropHint: ツールバーからセルに配信をドラッグ&ドロップして配信を整理します
     reorderHint: 動画/チャットの位置を変更するには、レイアウトの並べ替えメニューを使用します
     reorderLayout: レイアウトの並べ替え
     reorderLayoutDetail: アイコンを目的の位置にドラッグ&ドロップします
     sync:
+      playbackRate: 再生速度
+      shareAtTime: この時点のリンクをコピー
+      offset: オフセット
+      seconds: 秒
       nothingToSync: >-
         同期するものがありません。配信時刻が重なるアーカイブ (例：コラボ配信) を2つ開いてください。
       syncSettings: 同期設定
@@ -439,6 +858,12 @@ views:
       three: Youtube のライブチャットのメモリリークを修正
       four: >-
         Youtube プレイヤーの実験的フラグ (複数の配信を再生できない、待合室のサムネイルが表示されない) を修正、などなど!
+    raycast:
+      features:
+        - 配信中の生放送を表示
+        - アーカイブを検索
+        - 切り抜きを検索
+        - チャンネルを検索
   tlClient:
     menu:
       title: メニュー
@@ -624,22 +1049,888 @@ about:
       - 二次創作ガイドライン
   changelog:
     title: 更新履歴
+    heading: 新着情報
+    full: すべての変更履歴
+    unavailable: 変更履歴を読み込めませんでした。
   news:
     title: ニュース
   bookmarklet:
     title: ブックマークレット
     description: >-
       これらのブックマークレットをブックマークバーにドラッグすると、YouTube ウォッチページを Holodex で簡単に開くことができます:
+    open: Holodexで開く
+    openBeta: Holodex Betaで開く
+    dragHint: ブックマークバーにドラッグしてください
+    clickHint: ブックマークレットはブックマークバーから実行します。クリックせず、このボタンをブックマークバーにドラッグしてください。
+  nav:
+    label: このページの内容
+    numbers: データベースの統計
+    thanks: ありがとう
+    pitchIn: 参加する
+    extras: おまけ
+    faq: よくある質問
+    updates: 更新情報
+    finePrint: 細かい決まりごと
+  hero:
+    title: ファンによる、ファンのためのサイト。
+    liveNow: '{org}では現在{n}人のタレントが配信中'
+    liveNowAll: 現在{n}人のタレントが配信中
+  general:
+    summary:
+      '1': Holodexは、出演タレントごとの切り抜きやコラボの整理、動画や歌枠で歌われた曲の記録、事務所やグループの世代・部門別の分類、お気に入りの保存といった個人向け機能、コミュニティ字幕ツールによる生配信の視聴サポートを提供しています。
+      '2': 当サイトはホロライブプロダクションの二次創作ガイドラインを遵守し、他の事務所にも同様の敬意を払うよう努めています。また、YouTubeのData APIおよび埋め込みプレーヤーの利用規約の範囲内で運営しています。サービスに関するお問い合わせは、DiscordまたはTwitterのDMまでお願いします。
+    credits:
+      addRequest: （この一覧に名前を載せたい方は、Discordで気軽に声をかけてください！）
+  stats:
+    title: アーカイブの中身
+    vtubers: VTuber
+    subbers: 切り抜き・翻訳チャンネル
+    videos: 動画
+    songs: 記録された歌
+    lastMonth: この1か月で+{n}
+    yesterday: 昨日 +{n}
+    updated: '{time}に集計'
+    updatedNow: たった今集計
+    orgs: '{n}の事務所と、たくさんの個人勢を網羅。'
+    unavailable: 数字は休憩中です。少ししてからもう一度お試しください。
+  thanks:
+    title: スーパーサンクス
+    description: Holodexは趣味のプロジェクトで、サーバーは地下室のガラクタ箱の上で動いています
+    sender: Holodex
+    amount: 感謝
+    talents:
+      to: タレントの皆さんへ
+      message: このサイトがあるのは皆さんのおかげです。たくさんの配信をありがとうございます！
+    subbers:
+      to: 切り抜き師・翻訳者の皆さんへ
+    editors:
+      to: 編集者の皆さんへ
+      message: 100人を超える皆さんが、トピックのタグ付けや歌枠の時刻入力、間違ったコラボリンクの修正をしてくれています。皆さんがいなければめちゃくちゃになっていました。
+    holotools:
+      to: HoloToolsへ
+    translators:
+      to: 翻訳者の皆さんへ
+      message: Holodexは{n}言語に対応しています（うちいくつかはかなりふざけています）。すべてボランティアによる翻訳です。
+    contributors:
+      to: 修正を送ってくれた皆さんへ
+      message: 何百ものバグ報告、プルリクエスト、アイデアをいただきました
+    crew: 運営メンバー
+    oshi: 推し
+    translatorsTitle: ファンによる翻訳
+  roles:
+    creator: 制作者
+    admin: 管理者
+    developer: 開発者
+    designer: デザイナー
+    twitch: Twitch対応
+    editor: 編集者
+  pitchIn:
+    title: 一緒にのんびりしませんか！
+    discord:
+      title: Discordで話そう
+      body: 不具合の報告、機能の提案、サイトの変なバグへの愚痴など、何でもどうぞ
+    translate:
+      title: Holodexを翻訳する
+      body: Crowdinで訳を直したり、足りない訳を追加したりできます。
+      action: Crowdinを開く
+    edit:
+      title: 歌の時刻入力とタグ付け
+      body: アカウントがあれば、誰でも動画に歌、トピック、コラボ相手を追加できます。
+      action: ログインして編集を始める
+      loggedIn: 動画のメニューを開いて「動画を編集」を選んでください。
+    request:
+      title: チャンネルが見つからない？
+      body: まだ掲載されていないVTuberや切り抜きチャンネルをリクエストできます。
+    github:
+      title: プルリクエストを送る
+      body: 今見ているこのサイトはオープンソースです。
+    api:
+      title: APIを使う
+      body: Holodexには、ボットや拡張機能、ファンサイト向けの公開APIがあります。キーはアカウントページで取得できます。
+    kofi:
+      title: 支援する
+      body: Ko-fiへの寄付はサーバー代に充てられます。
+  quicklink:
+    apiDocs: API
+  extensions:
+    heading: Holodexをもっと便利に
+    description: 視聴が少し快適になる、ちょっとしたツールです。
+    github: GitHubからインストール
+    raycast: Raycast拡張機能 (macOS)
+    raycastStore: Raycast Storeで入手
+  faqGroups:
+    watching: 視聴とチャット
+    account: アカウントとデータ
+    creators: 切り抜き師・翻訳者の方へ
+    project: プロジェクトについて
+  faqExtra:
+    copyLink: この回答へのリンクをコピー
+    linkCopied: リンクをコピーしました。
+    ytchatWhy: HolodexはYouTubeではないため、ブラウザがYouTubeのログイン用Cookieを共有せず、ログアウトしているように見えます。YouTubeのチャット、再生履歴などの個人向け機能に影響します。
+    ytchatQuickFix: 簡単な対処法
+    ytchatLearnMore: 更新直後の埋め込み画面に表示される「詳細」リンクをクリックしてください。ブラウザがHolodexを信頼するようになり、もう一度更新するとYouTubeのCookieが使えるようになります。
+    ytchatFirefox: Firefox
+    ytchatFirefoxSteps:
+      '0': アドレスバーで{0}を開きます。
+      '1': '{0}を検索します。'
+      '2': 値を{0}に設定します。
+    ytchatOther: その他のブラウザ
+    autoplayHint: ほとんどのブラウザでは、アドレスバーのサイト設定アイコンの中にある「自動再生」や「音声」という項目で変更できます。
+  contact:
+    discord: HolodexのDiscordに参加
+    twitter: TwitterでDMを送る
+    issues: GitHubでバグを報告
+  finePrint:
+    title: 細かい決まりごと
+    youtubeTos: このサイトを利用することで、{0}に同意したものとみなされます。
+    youtubeTosLink: YouTube利用規約
+selection:
+  label: 動画の選択
+  start: 動画を選択
+  startHere: 動画を選択
+  done: 選択を終了
+  count: '{count}件選択中'
+  selectVideo: '{title}を選択'
+  deselectVideo: '{title}の選択を解除'
+  selectGroup: '{count}視点すべてを選択'
+  selectLoaded: '{count}本の動画を選択'
+  copyLinks: リンクをコピー
+  review: 選択した動画
+  clear: すべての選択を解除
+  close: 閉じる
+  remove: 選択を解除
+  limit: 最大{count}本の動画を選択できます。
+  actionLimit: この操作では最大{count}本の動画を選択できます。
+playlists:
+  videos: 動画なし | 1本の動画 | {count}本の動画
+  updated: '{time}に更新'
+  view: 表示
+  play: すべて再生
+  playSelected: ミニプレーヤーで再生
+  nothingToPlay: ここで再生できる動画がありません。
+  notPlayable: ここで再生できない動画を{count}本スキップしました。
+  upNextCount: '次に再生: 動画なし | 次に再生: 1本の動画 | 次に再生: {count}本の動画'
+  logIn: ログインしてプレイリストを作成
+  logInHint: プレイリストはHolodexアカウントに保存されます。
+  added: '{name}に追加しました | {count}本の動画を{name}に追加しました'
+  alreadyIn: すでに{name}にあります | {count}本すべてがすでに{name}にあります
+  placeholdersOnly: 仮枠はプレイリストに保存できません。
+  removed: '{name}から削除しました | {count}本の動画を{name}から削除しました'
+  saveFailed: '{name}への変更を保存できませんでした。'
+  saving: 保存中…
+  empty: まだ動画がありません
+  emptyLibrary: まだプレイリストがありません
+  findVideos: 動画を探す
+  filterLists: プレイリストを絞り込む
+  noMatches: 「{query}」に一致するものがありません。
+  notFound: このプレイリストは存在しません
+  notFoundHint: 削除された可能性があります。
+  all: すべてのプレイリスト
+  copyLink: プレイリストのリンクをコピー
+  linkCopied: リンクをコピーしました。リンクを知っている人は誰でもこのプレイリストを見られます。
+  exportCsv: CSVでエクスポート
+  exportFailed: このプレイリストを読み込めませんでした。
+  saveCopy: コピーを保存
+  name: 名前
+  withVideos: '{count}本の動画を含む'
+  nameTaken: 同じ名前のプレイリストがすでにあります。
+  addInstead: 代わりにそちらへ追加
+  createFailed: プレイリストを作成できませんでした。もう一度お試しください。
+  created: '{name}を作成しました'
+  deleteTitle: '{name}を削除しますか？'
+  deleteHint: この操作は元に戻せません。リンクも使えなくなります。
+  deleteFailed: プレイリストを削除できませんでした。もう一度お試しください。
+  deleted: '{name}を削除しました'
+  remove: プレイリストから削除
+  unavailable: 利用できません
+  removeUnavailable: 利用できない動画を{count}本削除
+  sorted: プレイリストを並べ替えました
+  sortTitle: タイトル
+  sortChannel: チャンネル
+  reorder: '{title}を移動。上下の矢印キーを使ってください。'
+  moved: '{total}件中{position}番目に移動しました'
+  moveTop: 一番上に移動
+  moveBottom: 一番下に移動
+  legacy: 旧Holodexの未保存のプレイリスト「{name}」（動画{count}本）があります。
+  legacySave: 保存する
+  legacyDismiss: 閉じる
+curation:
+  topics:
+    title: トピックを設定…
+    description: 選択した動画のトピックを選んでください。
+    choose: トピックを選択…
+    clear: トピックを消去
+    empty: 一致するトピックがありません。
+    loading: トピックを読み込み中…
+    loadFailed: トピックを読み込めませんでした。一覧をもう一度読み込んでください。
+    userHint: 自分が追加したトピックの変更と、トピックがない動画への追加ができます。
+    summary: この動画のトピックを「{topic}」に設定します。 | {count}本の動画のトピックを「{topic}」に設定します。
+    clearSummary: この動画のトピックを消去します。 | {count}本の動画のトピックを消去します。
+    running: トピックを保存中…
+    checking: 更新を確認中…
+    stop: 停止
+    stopping: 停止中…
+    save: トピックを保存
+    done: 完了
+    tryAgain: 再試行
+    checkAgain: もう一度確認
+    editRemaining: 残りの動画を編集
+    resultTopic: 'トピック: {topic}'
+    allUpdated: '{count}本の動画のトピックを更新しました。'
+    allCleared: '{count}本の動画のトピックを消去しました。'
+    partialUpdated: '{total}本中{count}本の動画のトピックを更新しました。'
+    partialCleared: '{total}本中{count}本の動画のトピックを消去しました。'
+    skippedReason: この動画は利用できないか、編集する権限がありません。
+    unconfirmedHint: 一部の更新を確認できませんでした。もう一度確認して、保存されたかどうかを確かめてください。
+    cleared: 消去済み
+    states:
+      confirmed: 更新済み
+      skipped: 未更新
+      unverified: 確認できません
+      failed: 未更新
+      notAttempted: 未更新
+    errors:
+      stopped: 保存前に停止しました。
+      sessionChanged: トピックを編集するには、もう一度ログインしてください。
+      forbidden: これらのトピックを編集する権限がありません。
+      rateLimited: リクエストが多すぎます。少し待ってからもう一度お試しください。
+      rejected: トピックを保存できませんでした。選択内容を確認して、もう一度お試しください。
+  editVideos: 動画を編集
+  addMentions: メンションを追加…
+  description: この動画に出演者を追加します。 | {count}本の動画に出演者を追加します。
+  channels: 出演者
+  pickChannels: タレントを探す…
+  limits: 動画は最大{videos}本、出演者は最大{channels}人、新しいメンションは最大{requests}件です。
+  previewButton: 変更を確認
+  preparing: 出演者を読み込み中…
+  previewSummary: 新しいメンションは必要ありません。 | 1件のメンションを追加します。 | {count}件のメンションを追加します。
+  mentionResult: メンションは追加されませんでした。 | 1件のメンションを追加しました。 | {count}件のメンションを追加しました。
+  runningProgress: メンションを追加中…
+  back: 戻る
+  apply: 変更を保存
+  saveMentions: メンションを追加
+  stop: 停止
+  stopping: 停止中…
+  done: 完了
+  tryAgain: 再試行
+  reviewRemaining: 残りの動画を編集
+  preview:
+    add: 出演者を追加
+    existing: メンション済み
+    uploader: すでに配信主です
+    placeholder: メンションを利用できません
+  states:
+    pending: 待機中
+    checking: 確認中…
+    confirmed: 追加済み
+    failed: 未追加
+    unknown: 確認できません
+    notAttempted: 未追加
+  errors:
+    videoLimit: 動画は最大{count}本まで選択できます。
+    channelLimit: 出演者を1〜{count}人選んでください。
+    operationLimit: 一度に追加できるメンションは最大{count}件です。動画か出演者を減らしてください。
+    readFailed: 出演者を読み込めませんでした。もう一度お試しください。
+    previewChanged: 出演者が変更されています。この動画をもう一度確認してください。
+    forbidden: これらのメンションを追加する権限がありません。
+    sessionChanged: 現在のアカウントで続けるには、エディターを開き直してください。
+    rateLimited: リクエストが多すぎます。少し待ってからもう一度お試しください。
+    rejected: この出演者を追加できませんでした。動画を確認して、もう一度お試しください。
+    unknown: この出演者が追加されたかどうか確認できませんでした。
+    notApplied: この出演者は追加されませんでした。
+  targetVideo: 対象の動画
+  otherVideo: 別の動画…
+  videoIdOrUrl: 動画IDまたはHolodex / YouTubeのURL
+  targetChannel: 削除する出演者
+  chooseChannel: メンション済みの出演者を選択…
+  includePageVideo: このページの動画もグループに含める
+  targetExcluded: 選んだ動画自体は編集されません。
+  noParticipants: これらの動画にタレントが見つかりませんでした。
+  confirmRemoval: これらの動画からすべてのメンションを削除するには、{count}と入力してください。
+  smartLimits: 動画を{minimum}〜{maximum}本選んでください。
+  checkResults: もう一度確認
+  reviewAgain: 動画をもう一度編集
+  smartRunning: 変更を保存中…
+  smartChecking: 更新を確認中…
+  updatedVideos: '{count}本の動画を更新しました。'
+  partialUpdatedVideos: '{total}本中{done}本の動画を更新しました。'
+  smartUnconfirmed: 一部の更新を確認できませんでした。もう一度確認して、保存されたかどうかを確かめてください。
+  smart:
+    merge-participants: 出演者をまとめる
+    make-simulcast: 裏枠としてまとめる
+    make-refer: 関連動画として追加
+    dissociate-video: 動画とのリンクを解除…
+    dissociate-channel: 出演者を削除…
+    remove-mentions: すべてのメンションを削除
+  smartDescription:
+    merge-participants: グループ内のタレントと配信主を、選択した各動画に追加します。
+    make-simulcast: これらの配信を、同じイベントの別視点としてまとめます。
+    make-refer: 選択した動画を互いの関連動画として登録します。
+    dissociate-video: 選んだ動画への元動画・関連動画・裏枠のリンクと、その動画からこのグループへの裏枠リンクを削除します。
+    dissociate-channel: 選択した動画から出演者を1人削除します。配信主は変わりません。
+    remove-mentions: 選択した動画からすべての出演者メンションを削除します。配信主は変わりません。
+  smartSummary:
+    merge-participants: '{count}本の動画で出演者を共有します。'
+    make-simulcast: '{count}件の配信を裏枠としてまとめます。'
+    make-refer: '{count}本の動画を互いに関連付けます。'
+    dissociate-video: この動画と「{target}」のリンクを解除します。 | {count}本の動画と「{target}」のリンクを解除します。
+    dissociate-channel: この動画から「{target}」を削除します。 | {count}本の動画から「{target}」を削除します。
+    remove-mentions: この動画からすべてのメンションを削除します。 | {count}本の動画からすべてのメンションを削除します。
+  smartStates:
+    confirmed: 更新済み
+    unverified: 確認できません
+    failed: 未更新
+    notAttempted: 未更新
+  smartErrors:
+    tooFew: 編集するには動画を{minimum}本以上選択してください。
+    tooMany: この操作では動画を最大{maximum}本まで選択できます。
+    streamsOnly: 裏枠としてまとめられるのは配信だけです。
+    noPlaceholders: 仮枠の動画にはこの編集を使えません。
+    targetRequired: 動画IDか、Holodex / YouTubeのリンクを入力してください。
+    channelRequired: 削除する出演者を選んでください。
+    participantTypeUnknown: これらの動画のタレントを特定できませんでした。もう一度お試しください。
+    videoMissing: 動画の1つを読み込めませんでした。選択内容を確認して、もう一度お試しください。
+    tooManyChanges: 500件を超えるメンションが追加されます。動画を減らしてください。
+    previewChanged: これらの動画は変更されています。保存する前に、もう一度変更を確認してください。
+    readFailed: 動画情報を読み込めませんでした。もう一度お試しください。
+    stopped: 保存前に停止しました。
+    sessionChanged: 現在のアカウントで続けるには、エディターを開き直してください。
+    forbidden: この変更を行う権限がありません。
+    rateLimited: リクエストが多すぎます。少し待ってからもう一度お試しください。
+    rejected: 変更を保存できませんでした。選択内容を確認して、もう一度お試しください。
+    unknown: 変更が保存されたかどうか確認できませんでした。
+videoEdit:
+  undo: 元に戻す
+  saved: 保存済み
+  logIn: ログイン
+  quick:
+    menu: クイック編集…
+    openEditor: エディターを開く
+  tabs:
+    label: 編集する内容
+    details: トピックと出演者
+    music: 歌
+  player:
+    failed: この動画はここでは再生できません。時刻は手入力できます。
+    keyboardLost: ショートカット停止中 · クリックで再開
+  queue:
+    start: この動画を編集 | 1本ずつ編集 ({count})
+    position: '{index} / {total}'
+    previous: 前の動画
+    next: 次へ
+    finish: 完了
+  topic:
+    title: トピック
+    none: まだトピックがありません
+    cleared: トピックを消去しました
+    loadFailed: この動画のトピックを読み込めませんでした。
+    locked: このトピックは他の人が設定したものです。変更できるのは設定した本人か編集者だけです。
+    ownHint: 自分で設定したトピックなので変更できます。削除できるのは編集者だけです。
+  mentions:
+    title: 出演者
+    host: 配信主
+    add: '{name}を追加'
+    remove: '{name}を削除'
+    removed: '{name}を削除しました'
+    removeFailed: この出演者を削除できませんでした。もう一度お試しください。
+    notYours: この出演者は他の人が追加したものです。削除できるのは追加した本人か編集者だけです。
+  songs:
+    count: まだ歌がありません | 1曲 | {count}曲
+    none: この動画にはまだ歌が登録されていません。
+    add: 歌を追加
+    addOne: '{name}を追加'
+    addAll: '{count}曲を追加'
+    addedMany: '{count}曲を追加しました'
+    writtenAs: 「{text}」と記載
+    useWritten: 記載どおりに使う
+    untitled: 無題の歌
+    namePlaceholder: 曲を探すか、曲名を入力
+    artistPlaceholder: 歌っているアーティスト
+    endLabel: 終了
+    usePlayhead: 現在の位置を使う ({time})
+    hearStart: 出だしを聴く
+    hearEnd: 終わりを聴く
+    onHolodex: Holodexに登録済み
+    searchPartial: 一部の音楽ソースに接続できませんでした。少し待ってからもう一度お試しください。
+    noTracks: 一致する曲がありません。入力した名前のままでも使えます。
+    markedForRemoval: この歌は保存時に削除されます。
+    restore: 歌を残す
+    remove: 削除
+    locked: この歌は他の人が追加したものです。変更できるのは追加した本人か編集者だけです。
+    didYouMean: この中にありますか？
+    commentsSay: '{time}付近のコメント:'
+    useThis: これを使う
+    endIsGuess: 終了位置は推測です。聴いて確認してください。
+    useTrackLength: 曲の長さを使う ({time})
+    openTrack: Apple Musicで曲を開く
+    unlink: 曲情報のリンクを解除
+    unlinkHint: 名前は残し、この曲のジャケット画像を外します
+    lengthLabel: 長さ
+    done: 完了
+    searchTracks: 曲を検索
+    enterKeeps: で入力した内容を使う
+    enterTakes: で最初の候補を使う
+    swap: 入れ替え
+    swapHint: 曲名とアーティストが逆になっているときに入れ替えます。
+    playingNow: 動画は現在この歌の途中です
+    removedOne: 「{name}」を削除しました
+    goToOther: そこへ移動
+    fixes:
+      length: 長さを{time}にする
+      videoEnd: 動画の終わりで終了 ({time})
+      beforeNext: 次の歌の開始で終了 ({time})
+      afterPrevious: 前の歌の終了から開始 ({time})
+    needsAttention: 要確認
+    loadFailed: この動画の歌を読み込めませんでした。
+    restored: 以前の未保存の変更を{count}件復元しました。
+    discard: 破棄
+    states:
+      new: 新規
+      edited: 編集済み
+      removed: 削除予定
+      checked: 確認済み
+    issues:
+      name: 曲名が必要です。
+      order: 終了は開始より後にしてください。
+      short: 歌としては短すぎます。13秒以上必要です。
+      pastEnd: 動画の終わりを過ぎています。
+      overlap: 「{name}」と{time}重なっています。
+    saveResults:
+      refused: この歌を変更する権限がありません。
+      failed: この歌を保存できませんでした。
+      unknown: 保存されたか確認できませんでした。念のためもう一度保存してください。
+    save:
+      action: '{count}件の変更を保存'
+      saving: 保存中…
+      allSaved: すべて保存済み
+      done: '{count}件の変更を保存しました。'
+      partial: '{total}件中{saved}件の変更を保存しました。'
+      blocked: 保存する前に{count}曲の修正が必要です。
+      show: 表示
+      stopped:
+        session: 保存するには、もう一度ログインしてください。
+        rateLimited: リクエストが多すぎます。少し待ってから、もう一度保存してください。
+        connection: 接続が切れました。変更は残っているので、もう一度保存してください。
+  setlist:
+    tab: セトリのコメント
+    commentsTab: すべてのコメント ({count})
+    fromComment: 別のコメントからセトリを取り込む
+    fromDescription: 概要欄から
+    fromPaste: 貼り付け
+    sourcePosition: '{label} ({index} / {total})'
+    previousSource: 前のセトリ
+    nextSource: 次のセトリ
+    allAdded: すべて追加済み
+    added: 追加済み
+    playFrom: ここから再生
+    noText: 説明なし
+    noneFound: コメントにまだセトリがありません。
+    renew: 新しいコメントを確認
+    renewLimited: コメントは確認したばかりです。数分後にもう一度お試しください。
+    renewFailed: 新しいコメントを確認できませんでした。
+    commentsFound: タイムスタンプ付きのコメントは見つかりませんでした。 | タイムスタンプ付きのコメントが1件見つかりました。 | タイムスタンプ付きのコメントが{count}件見つかりました。
+    pasteTitle: セトリを貼り付け
+    pasteDescription: 1行に1曲ずつ、各行に時刻を入れてください。
+    pasteFound: まだ歌が見つかりません | 1曲見つかりました | {count}曲見つかりました
+    pasteUnread: 時刻のない{count}行は除外しました。
+    pasteUse: このセトリを使う
+    confirmNext: OK、次へ
+    checkedProgress: '{total}件中{checked}件確認済み'
+    emptyList: コメントからセトリを追加するか、歌が始まったらSを押してください。
+  time:
+    notATime: 時刻ではありません
+    clamped: 動画は{time}で終わります
+    formats: 1:02:03、3m20s、+30など。↑ ↓またはスクロールで調整できます。
+    help:
+      title: 時刻の入力方法
+      clock: 時、分、秒
+      words: どの言語の言葉でもOK (1時間2分3秒)
+      relative: 現在の値より後ろ、または前
+      step: 1秒ずつ動かす
+      stepMore: 5秒ずつ動かす
+      scroll: マウスホイールで値を変更
+  keys:
+    title: キーボードショートカット
+    description: 歌の追加と確認に使うキーです。
+    groups:
+      playback: 再生
+      marking: 歌の区切り
+      list: 一覧
+    toggle: 再生/一時停止
+    back5: 5秒戻る
+    forward5: 5秒進む
+    back1: 1秒戻る
+    forward1: 1秒進む
+    back10: 10秒戻る
+    forward10: 10秒進む
+    nextHint: コメントにある次の歌へスキップ
+    markStart: ここで歌が始まる
+    markEnd: ここで歌が終わる
+    hearStart: 出だしを聴く
+    hearEnd: 終わりを聴く
+    startEarlier: 開始を1秒早める
+    startLater: 開始を1秒遅らせる
+    endEarlier: 終了を1秒早める
+    endLater: 終了を1秒遅らせる
+    previous: 前の歌
+    next: 次の歌
+    confirm: 確定して次へ
+    cancel: 閉じる
+    remove: 歌を削除
+    search: 曲を探す
+    undo: 元に戻す
+    redo: やり直す
+    save: 保存
+    help: この一覧を表示
+musicdex:
+  common:
+    bestOf: ベスト
+    loadingMusic: 音楽を読み込み中
+    keepListening: 続けて聴く
+    playLabel: '{title}を再生'
+    pauseLabel: '{title}を一時停止'
+    noPlayableSongs: このコレクションには再生できる歌がまだありません。
+    couldNotStart: このコレクションを再生できませんでした。
+    loadingPlaylist: プレイリストを読み込み中
+    loadingRadio: ラジオを読み込み中
+    loadingLikedSongs: 高く評価した歌を読み込み中
+    loadingPopularSongs: 人気の歌を読み込み中
+    loadingArtistCollections: アーティストのコレクションを読み込み中
+    playAll: すべて再生
+    addToQueue: キューに追加
+    addedToQueue: '{count}曲をキューに追加しました'
+  format:
+    title:
+      artistRadio: アーティストラジオ
+      trending: 急上昇の歌
+      dailyMix: デイリーミックス
+      dailyMixFor: 'デイリーミックス: {name}'
+      weeklyMix: ウィークリーミックス
+      orgWeeklyMix: '{org}ウィークリーミックス'
+      myWeeklyMix: マイウィークリーミックス
+      history: 最近再生した曲
+      latest: 最新の歌
+      orgLatest: '{org}の最新をチェック'
+      coversAndOriginals: カバー＆オリジナル
+      orgBestOf: '{org}ベスト'
+      orgRecentCovers: '{org}の最近のカバー＆オリジナル'
+      singingStream: 歌枠
+      untitled: 無題のプレイリスト
+    kind:
+      artistRadio: アーティストラジオ
+      singingSession: 歌枠
+      dailyMix: デイリーミックス
+      weeklyMix: ウィークリーミックス
+      coversAndOriginals: カバー＆オリジナル
+      newDiscoveries: 新しい発見
+      community: コミュニティプレイリスト
+      musicdexMix: Musicdexミックス
+    cover:
+      dailyMix: デイリーミックス
+      weeklyMix: ウィークリーミックス
+    description:
+      radio: '{title}を中心にしたステーションです。'
+      radioFallback: 好きな音楽を中心にしたステーションです。
+      video: 歌われた順に並んだ曲です。
+      mix: 何度でも聴きたいカバー、オリジナル曲、パフォーマンス。
+  search:
+    formLabel: Musicdex検索
+    inputLabel: Musicdexの歌とアーティストを検索
+    placeholder: 歌とアーティストを検索
+    submitLabel: 音楽を検索
+    documentTitle: 音楽検索
+    sourceTitle: 音楽検索
+    queryLabel: 音楽を検索
+    queryPlaceholder: 歌やアーティストを検索
+    songName: 曲名
+    songPlaceholder: 歌のタイトル
+    songChip: '歌: {value}'
+    originalArtist: 原曲アーティスト
+    artistPlaceholder: 作った人、または最初に歌った人
+    artistChip: 'アーティスト: {value}'
+    channels: チャンネル
+    channelPlaceholder: タレントの名前を入力
+    organization: 所属
+    allOrganizations: すべての所属
+    subOrganizations: グループ・世代
+    anySubOrganization: すべてのグループ・世代
+    fromDate: 開始日
+    toDate: 終了日
+    fromChip: '{date}以降'
+    toChip: '{date}以前'
+    typeStream: 配信
+    sortBy: 並べ替え
+    sort: 並べ替え
+    sortLatest: 新しい順
+    clearAll: すべてクリア
+    searching: 音楽を検索中…
+    found: 歌が見つかりません | 1曲見つかりました | {total}曲見つかりました
+    noResults: 歌が見つかりません
+    noResultsHint: 別の言葉で検索するか、フィルターを変更してください。
+    resultCap: 最初の{limit}件を表示しています。検索やフィルターを絞り込むと、さらに見つかります。
+  playlists:
+    addToPlaylist: プレイリストに追加
+    addMenuLabel: Musicdexのプレイリストに追加
+    signInToAdd: ログインして歌を追加
+    loadingPlaylists: プレイリストを読み込み中…
+    loadPlaylistsFailed: プレイリストを読み込めませんでした
+    noPlaylists: まだプレイリストがありません
+    songAdded: プレイリストに追加しました
+    addFailed: 歌が追加されたか確認できませんでした。プレイリストを更新してから、もう一度お試しください。
+  sidebar:
+    loading: 読み込み中…
+    loadFailed: 読み込めませんでした
+    noItems: まだ何もありません
+    openLibrary: 音楽ライブラリを開く
+    searchMusic: 音楽を検索
+    likedSongs: 高く評価した歌
+    radios: ラジオ
+    playlists: Musicdexプレイリスト
+  hero:
+    title: Music<span class="text-brand">dex</span>は<span class="text-brand">{subject}</span>のための場所
+    yourOshis: あなたの推し
+    description: コミュニティによるタグ付けのおかげで、歌枠やYouTubeの動画から曲を聴いたり、プレイリストを作ったりできます。
+    favoritesDescription: ブックマークしたパフォーマンス、保存した歌枠、お気に入りのVTuberの曲をすぐに楽しめます。
+    queueSavedTracks: 保存した曲をキューに追加
+    launchTalentRadio: タレントラジオを開始
+    playSpotlightMix: スポットライトミックスを再生
+    indexingTracks: 曲を登録中...
+    searchVtubersOrMvs: VTuberやMVを検索
+    manageLibrary: ライブラリを管理
+    exploreRadios: ラジオを探す
+    featuredCollection: '注目のコレクション: {title}'
+    yourNextFavorite: 次のお気に入り
+    inTheSpotlight: スポットライト
+  songList:
+    signInToLike: ログインして歌を高く評価
+    likeFailed: 高評価を更新できませんでした
+    likeSong: 歌を高く評価
+    unlikeSong: 高評価を取り消す
+    addedToQueue: キューに追加しました
+    nowPlaying: 再生中
+    musicVideo: ミュージックビデオ
+    singingStream: 歌枠
+    openOnYoutube: このパフォーマンスをYouTubeで開く
+    loadingSongs: 歌を読み込み中
+    noSongsFound: 歌が見つかりません。
+    trackArtist: 曲 / アーティスト
+    performed: 歌唱日
+    time: 時間
+    showMore: さらに歌を表示 ({shown} / {total})
+  discovery:
+    seeAll: すべて見る
+    explore: '{title}を見る'
+    scrollLeft: '{title}を左にスクロール'
+    scrollRight: '{title}を右にスクロール'
+    oshiMixes: 推しミックス
+    orgMixes: '{name}ミックス'
+    oshiRadios: 推しラジオ
+    orgRadios: '{name}ラジオ'
+    freshFromStage: ステージから届いたばかり
+    freshFromStageDescription: 最新の歌
+    loading: おすすめの音楽を読み込み中
+    performances: '{count}回の歌唱'
+    community: コミュニティから
+    communityDescription: ファンが選んだコレクション。
+    nextFavoriteVoice: 次に好きになる歌声に出会おう
+  channel:
+    popular: 人気
+    queueCount: キュー ({count})
+    addedToQueue: '{count}曲をキューに追加しました'
+    showMore: もっと見る
+    showLess: 閉じる
+    noMusicTitle: 登録された音楽がまだありません
+    noMusicDescription: '{name}の登録済みパフォーマンスがここに表示されます。'
+    latestStreams: 最新の配信
+    songCount: '{count}曲'
+    performedOn: '{date}に歌唱'
+    featuring: '{name}出演'
+    discoverMoreFrom: '{org}をもっと探す'
+    discoverMoreArtists: 他のアーティストを探す
+    backToOverview: 音楽の概要に戻る
+    allSongs: すべての歌
+    searchSongs: 歌を検索
+    seeAllSongs: すべての歌を見る
+    indexedPerformances: '{name}の登録済みパフォーマンス1件。 | {name}の登録済みパフォーマンス{total}件。'
+    songPages: 歌のページ
+    previous: 前へ
+    next: 次へ
+    page: '{page}ページ'
+    pageOf: '{page} / {pages}ページ'
+  player:
+    videoFrame: ミュージックビデオプレーヤー
+    musicPlayer: 音楽プレーヤー
+    unknownArtist: 不明なアーティスト
+    from: '{title}より'
+    skipping: ここでは再生できません。スキップします…
+    cannotPlay: この動画はここでは再生できません。
+    autoplayBlocked: 再生がブロックされました。再生ボタンを押してもう一度お試しください。
+    youtubeLoadFailed: YouTubeプレーヤーを読み込めませんでした。
+    tooManyFailures: 続けて何曲か再生できませんでした。
+    radioEmpty: ラジオの次の曲がありませんでした。
+    radioFailed: ラジオの続きを読み込めませんでした。
+    retryRadio: ラジオを再試行
+    skip: スキップ
+    shuffle: シャッフル
+    repeatLabel: 'リピート: {mode}'
+    repeatNone: なし
+    repeatAll: 全曲
+    repeatOne: 1曲
+    seek: シーク
+    upNext: 次に再生
+    upNextCount: '次に再生: 曲なし | 次に再生: 1曲 | 次に再生: {count}曲'
+    enterFullscreen: 全画面表示
+    expandPlayer: プレーヤーを広げる
+    collapsePlayer: プレーヤーを折りたたむ
+    openListeningView: リスニング画面を開く
+    backToBrowsing: 一覧に戻る
+    closePlayer: プレーヤーを閉じる
+    onAirRadio: オンエア / アーティストラジオ
+    nowPlayingEyebrow: 再生中
+    clearQueue: クリア
+    removeFromQueue: キューから{name}を削除
+    emptyQueue: ちょっと静かですね。
+    emptyQueueHint: 好きなコレクションから歌を追加しましょう。
+  library:
+    bannerTitle: お気に入りを残しておこう
+    bannerDescription: 通勤用のミックスを作ったり、アーティストの歌を集めたり、ラジオを保存したりできます。
+    bannerAction: ログインしてコレクションを始める
+    artworkTitle: あなたのコレクション
+    playlistName: プレイリスト名
+    description: 説明
+    create: 作成
+    creating: 作成中…
+    cancel: キャンセル
+    newPlaylist: 新しいプレイリスト
+    playlistCreated: プレイリストを作成しました
+    createFailed: プレイリストが作成されたか確認できませんでした。ライブラリを確認してから、もう一度お試しください。
+    yourPlaylists: あなたのプレイリスト
+    playlistCount: コレクションにMusicdexプレイリストが{count}件あります。
+    blankPage: まだ真っ白です。さっそく作ってみましょう！
+    loadMineFailed: あなたのプレイリストを読み込めませんでした。
+    loadingStarred: スター付きの項目を読み込み中…
+    loadStarredFailed: スター付きの項目を読み込めませんでした。
+    noPlaylists: まだプレイリストを作成していません。
+    savedPlaylists: 保存したプレイリストとラジオ
+    noStarred: プレイリストやラジオにスターを付けると、ここに表示されます。
+  radio:
+    documentTitle: 音楽ラジオ
+    couldNotLoad: ラジオを読み込めませんでした
+    startRadio: ラジオを開始
+    moreSongs: 聴いている間に曲が追加されます
+    songCount: まずは{count}曲から
+  playlist:
+    documentTitle: 音楽プレイリスト
+    couldNotLoad: プレイリストを読み込めませんでした
+    unavailableOrPrivate: 利用できないか、非公開の可能性があります。
+    playCollection: コレクションを再生
+    saveToLibrary: ライブラリに保存
+    saved: 保存済み
+    edit: プレイリストを編集
+    deleteTitle: プレイリストを削除しますか？
+    deleteDescription: '{title}を完全に削除します。'
+    deleteConfirm: プレイリストを削除
+    deleting: 削除中...
+    deleted: プレイリストを削除しました
+    deleteFailed: プレイリストを削除できませんでした
+    starFailed: スターを更新できませんでした
+    starStatusFailed: スターの状態を読み込めませんでした。
+    refreshFailed: このプレイリストを更新できませんでした。以前に読み込んだ内容を表示しています。
+    noSongs: まだ歌がありません。
+    publicPlaylist: 公開プレイリスト
+    onlyYou: 自分のみ
+    durationHours: '{hours}時間'
+    durationMinutes: '{minutes}分'
+    songs: 歌
+    noSongsEditor: このプレイリストにはまだ歌がありません。歌の一覧から追加してください。
+    moveUp: '{name}を上に移動'
+    moveDown: '{name}を下に移動'
+    removeSong: '{name}を削除'
+    playlistSaved: プレイリストを保存しました
+    saveFailed: プレイリストを保存できませんでした。下書きは残っています。
+    sessionChanged: ログイン状態が変わりました。下書きは残っています。
+    changedSinceEdit: 編集を始めてからこのプレイリストが変更されました。下書きは残っています。最新版を見るには、キャンセルして開き直してください。
+    notOwner: このプレイリストの所有者ではなくなりました。下書きは残っています。
+    saveUnconfirmed: 保存を送信しましたが、確認できませんでした。下書きは残っています。再試行する前にプレイリストを確認してください。
+    serverMismatch: サーバーから異なる内容のプレイリストが返されました。下書きは残っています。プレイリストを更新して確認してください。
+  home:
+    popularSongs: 人気の歌
+    popularSongsDescription: Musicdexのリスナーに人気の歌です。
+    trendingSongs: '{org}の急上昇の歌'
+    noTrendingSongs: 急上昇の歌が見つかりません。
+    loadMoreFavorites: お気に入りチャンネルをさらに読み込む
+    loadingFavoriteMusic: お気に入りチャンネルの音楽を読み込み中…
+    loadingFavorites: お気に入りチャンネルを読み込み中…
+    favoritesEmptyMusic: お気に入りにチャンネルを追加すると、その音楽がここに表示されます。
+    favoritesEmptyRadios: お気に入りにチャンネルを追加すると、そのラジオがここに表示されます。
+    signInTitle: ゆっくりしていってね。
+    signInDescription: Holodexアカウントでログインすると、お気に入りのチャンネルがリスニングルームに並びます。
+    signInAction: Holodexにログイン
+    signIn: ログイン
+    signInToSeeLiked: ログインして高く評価した歌を見る
+    favoritesArtworkTitle: あなたのお気に入り
+    loadingLikedSongs: 高く評価した歌を読み込み中…
+    noLikedSongs: 高く評価した歌はまだありません。
+    noLikedSongsTitle: 高く評価した歌はまだありません
+    likedDocumentTitle: 高く評価した歌
+    playSongsOnPage: このページの歌を再生
+    addPageToQueue: このページをキューに追加
+    loadingSavedRadios: 保存したラジオを読み込み中…
+    savedRadios: 保存したラジオ
+    noSavedRadios: 保存したラジオはまだありません。
+    loadingRadios: ラジオを読み込み中
+    loadingFavoriteChannels: お気に入りチャンネルを読み込み中
+    noRadiosForOrg: '{org}のラジオが見つかりません'
+    noRadiosForFavorites: お気に入りチャンネルのラジオが見つかりません
+    tuneIn: 聴く
+    communityPlaylists: コミュニティプレイリスト
+    playlists: プレイリスト
+    browseDocumentTitle: '{org} {title}'
+    loadingPlaylists: プレイリストを読み込み中
+    noPlaylistsForOrg: '{org}のプレイリストが見つかりません'
 channelRequest:
   RequestType: 'リクエストの種類:'
   Types:
-    AddVtuber: Vtuberを追加 ▶️ して、Holodexでチャンネルと切り抜きを追跡したい
+    AddVtuber: VTuberを追加
     AddClipper: 切り抜き/翻訳チャンネルをHolodexに追加したい
     ModifyExistingInfo: 既存のチャンネル情報を修正したい
     DeleteChannel: 自分のチャンネルを削除したい
+  typeHints:
+    AddVtuber: 配信と、その人の切り抜きを追跡します。
+    AddClipper: VTuberの配信を切り抜き・翻訳しているチャンネルを掲載します。
+    ModifyExistingInfo: 掲載中のチャンネルの名前、グループ、言語、リンクを修正します。
+    DeleteChannel: 自分のチャンネルをHolodexから外したいチャンネル所有者向けです。
+  ChannelLabel: YouTubeチャンネル
+  ChannelPlaceholder: youtube.com/@handle、またはチャンネル名
+  ChannelHint: チャンネルのYouTubeリンクを貼り付けてください。未掲載かわからない場合は、まず名前を入力して確認できます。
+  ChannelPickPlaceholder: 名前で検索、またはリンクを貼り付け
+  ChannelPickHint: チャンネルを名前で探すか、YouTubeリンクを貼り付けてください。
+  finder:
+    clear: クリア
+    checking: 確認中...
+    searching: 検索中...
+    matchesHeading: すでにHolodexにありますか？
+    pickHeading: チャンネルを選択
+    noMatches: 「{query}」に一致するものはHolodexにありません。
+    pasteLink: 見つかりませんか？リクエストするにはチャンネルのYouTubeリンクを貼り付けてください。
+    listed: すでにHolodexに掲載済み
+    listedHint: リクエストは不要です。チャンネル情報に誤りがある場合は、修正を依頼してください。
+    openChannel: チャンネルを開く
+    fixInstead: 代わりに情報を修正
+    change: 変更
+    notListed: まだHolodexにないので、リクエストできます。
+    notListedUpdate: このチャンネルはHolodexにありません
+    notListedRemove: このチャンネルはHolodexにありません
+    addVtuberInstead: VTuberとしてリクエスト
+    addClipperInstead: 切り抜きチャンネルとしてリクエスト
+    lookupFailed: 確認に失敗しました。Holodexが落ちているかもしれません。
+    videoLink: それは動画のリンクです。チャンネルのリンクを入力してください。
+    vanityLink: /c/や/user/のリンクは確認できません。代わりにチャンネルの@handleリンクか/channel/UC…リンクを使ってください。
+  ChannelURLErrorFeedback: https://www.youtube.com/@handle または https://www.youtube.com/channel/UC… の形式のリンクを使ってください
   DirectContactDisclaimer: >-
     Discord ID、メールアドレス、Twitterアカウントをご自由にご記入ください (この情報は非公開です)。フィードバックが必要な場合にご連絡させていただきます。この情報は、Holodexの管理者のみ閲覧可能となります。
   DirectContactLabel: 連絡方法 (任意)
+  DirectContactRequiredLabel: 連絡先を教えてください
   TwitterHandle: このチャンネルのTwitterアカウント (任意)
   VtuberGroupLabel: VTuberグループ (任意)
   VtuberGroupHint: このvtuberはどの組織/グループに所属していますか?
@@ -649,8 +1940,156 @@ channelRequest:
   EnglishNameLabel: 英語でのチャンネル名
   Comments: コメント
   CommentsHint: 私たちにお伝えしたいその他のコメント。
-  ClipperRequirementText: >-
-    切り抜きチャンネルの場合、少なくとも開設から2ヶ月以上経過していて定期的に投稿している、または1ヶ月に20以上の切り抜き動画を投稿している必要があります。短い切り抜きを毎日スパムのように投稿する、1分未満の短い切り抜きしか投稿しない、悪印象なサムネイルの使用などは、すべてチャンネルにとって不利になります。コンテンツの質も審査対象となる場合があります。<br /><br />重要な点として、切り抜きチャンネルは切り抜き元を、チャンネルURLや@形式のチャンネルリンク、動画へのリンクを用いて明記する必要があります。過剰なリンクの掲示 (例: にじさんじメンバーの全員にリンクする) はHolodexの編集者にとって負担となり、リンクが足りない場合には切り抜きが閲覧されづらくなります。<br /><br />Holodexは過剰なリンクを検出し自動的に修正するアルゴリズムを備えていますが、常に正しく動作するとは限りません。こうしたノイズを減らすため、過剰なリンクを行う切り抜きチャンネルについては登録を解消する場合があります。
+  UpdateCommentsHint: 何が間違っていて、正しくはどうあるべきかを書いてください。
+  VtuberRequirementText: 個人勢のVTuberはチャンネル登録者数15,000人以上が必要です。Holodexに掲載済みの事務所に所属するVTuberは受け付けています。<br /><br />新しい事務所は、所属メンバーの平均登録者数をもとに追加されます。<br /><br />Twitchの配信者は、掲載に公式YouTubeチャンネルが必要です。<br /><br /><strong>「前世」や別名義に触れたリクエストは却下されます。</strong>
+  ClipperRequirementText: "チャンネルは開設から2か月以上経ち、ある程度定期的に投稿している必要があります。新しいチャンネルの場合は、1か月に10本を超える切り抜きを投稿していることが条件です。短い切り抜きの毎日の大量投稿、1分未満の切り抜きのみの投稿、印象を損なうサムネイルは、いずれもマイナス評価になります。<br /><br />切り抜きには、チャンネルリンク、@メンション、動画リンクで元の配信を明記してください。過剰な記載（例: にじさんじ全員へのリンク）はHolodexの編集者の負担になり、記載不足（リンクなし）の切り抜きは表示されません。<br /><br />Holodexは過剰な記載を自動で修正しますが、完璧ではありません。そのため、過剰に記載する切り抜き師は、ノイズを減らすために削除されることがあります。<br /><br /> <b style='text-decoration: underline;'>AIについて</b>: <i>Holodexは切り抜きでのAI翻訳の使用を明確には禁止していません</i>が、特に機械翻訳によって<b>影響の大きい誤訳</b>を出した切り抜き師は、一度で掲載を取り消します。明らかにAI生成のサムネイルを使う切り抜き師は受け付けません。"
   DeletionRequirementText: >-
     削除は、あなたがチャンネルの所有者である場合にのみリクエストしてください。そのことを確認できるよう、連絡先をお知らせください。
+  errors:
+    channelMissing: チャンネルのYouTubeリンクを貼り付けてください。
+    channelPick: Holodexにあるチャンネルを選んでください。
+    langMissing: このチャンネルで主に使われている言語を選んでください。
+    twitterInvalid: '@handleまたはx.comのリンクを入力してください。'
+    contactMissing: チャンネルの所有者であることを確認できるよう、連絡先を記入してください。
+    nothingToChange: 何を変更すべきか教えてください。
+    commentsLong: '{max}文字以内で入力してください。'
+    duplicate: このチャンネルは数日以内にすでにリクエストされ、モデレーターの確認待ちです。もう一度送る必要はありません。
+    failed: リクエストを送信できませんでした。接続を確認して、もう一度お試しください。
+  send: リクエストを送信
+  sent:
+    title: リクエストを送信しました
+    body: ありがとうございます！すべてのリクエストをモデレーターが手作業で確認しています。時間がかかる場合があり、すべてが承認されるわけではありません。
+    another: 別のリクエストを送る
   PageTitle: Holodexチャンネルリクエスト
+  intro: 審査は手作業で行っています。お急ぎの場合は、フォームを送信した後にDiscordで声をかけてください。
+tlClient:
+  title: TLクライアント
+  tagline: Holodexの利用者とYouTubeチャットに翻訳を届ける配信翻訳システムです。サードパーティのボットを通じてDiscordにも反映されます。
+  finding: 配信を探しています…
+  errors:
+    sendFailed: 投稿できなかった行があります
+    editFailed: 行を編集できませんでした
+    deleteFailed: 行を削除できませんでした
+    editMerged: 編集するものがありません。同時に投稿された他の翻訳者の同じ内容の行と、TLdexが統合していました。
+    deleteMerged: 同時に投稿された他の翻訳者の同じ内容の行と、TLdexがこの行を統合していました。
+  setup:
+    streamLabel: 配信
+    streamPlaceholder: YouTubeまたはTwitchのリンク、動画ID、カスタムルーム名
+    choose: 使用
+    language: 翻訳先の言語
+    start: 翻訳を始める
+    loginNeeded: 翻訳を投稿するにはログインしてください。セッションの準備は先にできます。
+    recent: 最近のセッション
+    liveNow: 配信中・配信予定
+    filter: タイトルやチャンネルで絞り込む
+    noStreams: 一致する配信中・配信予定の枠がありません。
+    customRoom: この配信はHolodexに掲載されていません。翻訳は「{0}」という名前のカスタムTLdexルームに送られ、他のツールからもその名前で見つけられます。
+    collabs: コラボ配信
+    collabsHint: すべての行がこれらの配信のTLdexルームにも送られ、どの視点の視聴者にも届きます。
+    suggested: この配信の他の視点
+    addCollab: リンクまたはIDで別の配信を追加
+    add: 追加
+    change: 変更
+    remove: 削除
+  layout:
+    resize: パネルのサイズを変更
+    player: 配信プレーヤー
+    togglePlayer: プレーヤー
+    toggleChat: チャット
+  chat:
+    title: ライブチャット
+    noExtension: チャットへの入力にはHolodex+拡張機能が必要ですが、見つかりませんでした。チャットに投稿するには、インストールしてこのページを再読み込みしてください。
+  feed:
+    title: ルーム
+    live: 配信中
+    connecting: 接続中…
+    roomClosed: 配信の15分前に開きます
+    translators: 他の翻訳者はいません | 他に1人の翻訳者 | 他に{n}人の翻訳者
+    loadOlder: 以前の行を読み込む
+    empty: まだ翻訳がありません。送信した行がここに表示されます。
+    newLines: 新しい行
+    you: あなた
+    edited: (編集済み)
+    tooLongForChat: チャットには長すぎるため、TLdexにのみ送信しました
+    sending: 送信中
+    failed: 一部に投稿できませんでした
+    sent: 投稿済み
+    edit: 編集
+    delete: 削除
+    confirmDelete: 削除しますか？
+  composer:
+    label: 翻訳
+    placeholder: 翻訳を入力してEnter
+    placeholderEditing: 行を直してEnterで保存
+    send: 送信
+    save: 保存
+    login: ログインして投稿
+    noDestinations: 投稿先を1つ以上オンにしてください。
+    editing: '{0}の行を編集中'
+    editingHint: Enterで保存、Escでキャンセル。修正はTLdexのアーカイブに反映されます。進行中のTLdexセッションとYouTubeチャットは更新されません（ごめんなさい！）
+    stamp: 時刻は{0}です。クリックすると現在の時刻を使います。
+    keyboardAwayPlayer: キー入力がプレーヤーに渡っています。
+    keyboardAwayChat: キー入力がチャットに渡っています。
+    keyboardBack: 翻訳に戻る
+    tooLong: チャットの上限{1}文字を{0}文字超えています。この行はTLdexにのみ送信されます。
+    charsLeft: チャットの残り{0}文字
+  speakers:
+    label: 話者
+    none: 話者なし
+    add: 話者を追加
+    namePlaceholder: 話者の名前
+    edit: 話者を編集
+    fromStream: 出演者を追加
+    fromStreamHint: この配信の各チャンネルを話者として追加します
+    title: 話者
+    hint: 話者ごとに設定した接頭辞・接尾辞が自動で付きます。TabとShift+Tabで話者を切り替えられます。{0}+[1]で話者なし、{0}+[2~9]ですばやく切り替え
+    name: 名前
+    prefix: 接頭辞
+    suffix: 接尾辞
+    moveUp: 上に移動
+    moveDown: 下に移動
+    empty: まだ話者がいません。翻訳する人や、歌詞用の♪などのタグを追加してください。
+    replace: 出演者を使う
+    full: 話者は最大8人です
+  destinations:
+    label: 投稿先
+    room: TLdexルーム
+    customRoom: カスタムTLdexルーム
+    youtubeChat: YouTubeチャット
+    twitchChat: Twitchチャット
+    connecting: チャットに接続中
+    off: 新しい行には使いません
+    chatTagHint: チャットへの投稿は{0}で始まります
+  header:
+    back: TLクライアントを終了
+    streams: 配信
+    streamsTitle: このセッションの配信
+    main: メイン
+    makeMain: メインにする
+    newSession: 新しいセッション
+    custom: カスタムルーム
+    live: 配信中
+    upcoming: 配信予定
+    ended: 終了
+    shortcuts: キーボードショートカット
+    settings: TLクライアントの設定
+  shortcuts:
+    send: 行を送信
+    nextSpeaker: 次の話者
+    previousSpeaker: 前の話者
+    pickSpeaker: 番号で話者を選ぶ
+    noSpeaker: 話者なし
+    editLast: 入力欄が空のとき、最後の行を編集
+    walkLines: 編集中に自分の行を順に移動
+    cancel: 編集をキャンセル、または入力欄をクリア
+    anywhere: ページのどこで入力しても入力欄に入ります
+  settings:
+    postingAs: 投稿者名
+    chatTag: チャットタグ
+    chatTagHint: チャットに入力する行の先頭に付き、視聴者やTLdexが翻訳だと判別できるようにします。空欄の場合は言語に合わせます。
+    stampOnType: 最初のキー入力の時刻を使う
+    stampOnTypeHint: アーカイブの字幕が、入力し終えた時刻ではなく発言された時刻に合います。1分以上放置した下書きは送信時の時刻になります。
+    tabCycles: Tabで話者を切り替える
+    tabCyclesHint: オフにすると、Tabは項目間の移動に使えます。
+    fontSize: ルームの文字サイズ (px)
+    localTime: 配信時間の代わりに時計の時刻を表示

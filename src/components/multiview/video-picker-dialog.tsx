@@ -17,11 +17,11 @@ import { Spinner } from "@/components/ui/spinner"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { VideoThumbnail } from "@/components/video/video-card"
 import { useIsMobile } from "@/hooks/use-mobile"
-import { api } from "@/lib/api"
 import { useT } from "@/lib/i18n"
 import { activeVideos } from "@/lib/multiview/cells"
 import { toMultiviewVideo } from "@/lib/multiview/stream"
 import type { MultiviewVideo } from "@/lib/multiview/types"
+import { playlistOptions, useSavedPlaylists } from "@/lib/playlists/queries"
 import { flattenPages, useVideoFeed } from "@/lib/queries"
 import type { Video } from "@/lib/types"
 import { channelName, videoTitle } from "@/lib/video"
@@ -223,16 +223,11 @@ function PlaylistContent({
   const local = readLegacyState()?.playlist?.active
   const hasLocal = !!local?.videos?.length
 
-  const lists = useQuery({
-    queryKey: ["saved-playlists"],
-    queryFn: ({ signal }) => api.savedPlaylists(signal),
-    enabled: loggedIn,
-  })
+  const lists = useSavedPlaylists()
   const current =
     selected ?? (hasLocal ? "local" : (lists.data?.[0]?.id ?? null))
   const detail = useQuery({
-    queryKey: ["saved-playlist", current],
-    queryFn: ({ signal }) => api.savedPlaylist(current as number, signal),
+    ...playlistOptions(Number(current)),
     enabled: typeof current === "number",
   })
   const videos =

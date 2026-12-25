@@ -1,6 +1,51 @@
+talentHome:
+  overview: 總覽
+  startWatching: 開始觀看
+  liveNow: 正在實況
+  upNext: 下一場實況
+  latestUpload: 最新影片
+  recentClip: 最近的剪輯
+  recentCollab: 最近的連動
+  joinStream: 進入實況
+  openStream: 開啟實況
+  watchVideo: 觀看影片
+  noVideos: 等您探索的新世界
+  officialChannel: 前往官方頻道
+  noVideosHint: 這裡沒有影片
+  recentUploads: 頻道最新內容
+  uploadsHint: 最近上傳
+  clipsTitle: 更多精彩內容
+  clipsHint: 社群製作的最新剪輯，依您選擇的語言顯示。
+  collabsTitle: 一起更精彩
+  collabsHint: 這位藝人在其他頻道登場的最近影片。
+  viewAll: 查看全部
+  fullProfile: 閱讀完整簡介
+  exploreHint: 瀏覽影片、社群剪輯與連動，或前往官方頻道。
+  musicTitle: 音樂
+  recentMusic: 最近影片中的音樂
+  openMusicdex: 探索Musicdex
+  noSchedule: 目前沒有正在實況或預定的實況。請查看官方頻道的公告。
+  directoryTitle: 找到您的下一個最愛。
+  directoryHint: 每個頻道都是獨一無二的世界。進來看看實況、剪輯與音樂，從這裡開始吧。
+  visitProfile: 探索頻道
+channelPages:
+  other: 其他
+  independent: 個人勢
+  inactive: 已停止活動
+  noChannels: 找不到頻道
+  noDescription: 這個頻道尚未提供簡介。
+  emptyTab: 試試其他分頁，或載入更多影片。剪輯也會依照您的語言設定與已封鎖頻道顯示。
+  notFound: 找不到頻道或頁面
+  navigation: 頻道導覽
+  videoCount: 影片
+  clipCount: 剪輯
+  totalViews: 總觀看次數
 component:
   apiError:
     title: 灰常拍謝！
+    generic: 無法載入內容。請檢查網路連線後再試一次。
+    rateLimited: 請求過於頻繁。請稍候片刻再試。
+    retry: 再試一次
     textBeforeTwitter: '取得內容時發生錯誤，請於推特確認目前狀況'
     textAfterTwitter: '，或是從'
     aboutPage: 關於本站
@@ -25,6 +70,21 @@ component:
     unblock: 取消封鎖此頻道
     block: 在 Holodex 上封鎖此頻道
     blocked: 黑名單
+    blockedNotice: 您已封鎖這個頻道。其影片、剪輯與實況在整個Holodex中都不會顯示。
+    blockedToast: 已封鎖{0}，其影片現在已隱藏。
+    unblockedToast: 已解除封鎖{0}。
+    undo: 復原
+  loadMore: 載入更多
+  orgSelector:
+    search: 搜尋團體…
+    loading: 正在載入團體…
+    manage: 管理團體
+    change: 變更團體（目前為{0}）
+    hint: 選擇要一律顯示在側邊欄的團體
+    show: 在側邊欄顯示{0}
+    moveUp: 將{0}上移
+    moveDown: 將{0}下移
+    noMatch: 沒有符合的團體。
   mainNav:
     home: 首頁
     favorites: 我的收藏
@@ -40,11 +100,16 @@ component:
     multiview: 多窗工具
     points: pts
     playlist: 播放清單
+    toggleSidebar: 展開或收合導覽列
   videoCard:
+    openOnPlatform: 在{platform}開啟
     clips: '{n} 部剪輯'
     watching: '{0} 人正在觀看'
     liveNow: 實況中
     edit: 編輯
+    editVideo: 編輯影片
+    blockChannel: 封鎖頻道
+    unblockChannel: 解除封鎖頻道
     copiedToClipboard: 連結已複製到剪貼簿。
     copyLink: 複製 Holodex 連結
     premiere: 首播
@@ -53,17 +118,20 @@ component:
     totalSongs: 已標記歌曲數
     tlPresence: 過去半小時內有即時翻譯
     uncertainPlaceholder: 尚未有正式的開始時間，實際的開始時間可能會有誤差。
-    typeScheduledYT: 已排定實況
+    typeScheduledYT: 草稿實況
     typeExternalStream: 外部實況
     typeEventPlaceholder: 已排定活動
     openClient: 開啟翻譯客戶端
     openScriptEditor: 開啟文本編輯器
     popoutChat: 彈出YouTube聊天室視窗
     uploadScript: 上傳翻譯文本
+    copyFailed: 無法複製連結。
+    moreActions: 更多動作
+    viewChannel: 查看頻道
   videoDescription:
     description: 說明
   video:
-    comment: { }
+    comment: {}
   description:
     showLess: 只顯示部分資訊
     showMore: 顯示完整資訊
@@ -75,6 +143,14 @@ component:
       all: 全部
   search:
     searchLabel: 搜尋
+    searchType: 搜尋類型
+    searchVideos: 搜尋影片
+    placeholder: 搜尋影片、頻道、內容標籤
+    removeFilter: 移除{0}
+    clearAll: 全部清除
+    noMatch: 沒有符合的項目
+    typeToSearch: 輸入以搜尋
+    searching: 正在搜尋…
     type:
       channel: 頻道
       topic: 內容標籤
@@ -87,6 +163,13 @@ component:
   relatedVideo:
     clipsLabel: 翻譯剪輯
     simulcastsLabel: 同時聯播
+    simulcasts:
+      linkToMultiview:
+        tooltip: 在多窗工具中開啟所有同時聯播
+        error:
+          layoutBuildFailure: 建立多窗工具連結時發生錯誤。請在GitHub或Discord上回報問題。
+          noDefaultLayout: 多窗工具沒有適合{videoCount}部影片的版面。
+          noSimulcasts: 這部影片沒有同時聯播。
     refersLabel: 相關影片
     sourcesLabel: 剪輯來源
     songsLabel: 歌曲
@@ -131,6 +214,28 @@ component:
     comments: 請於此處簡略描述您檢舉該影片的原因
     success: 檢舉已送出，謝謝您
     consider: 推薦您啟用篩選器中的「隱藏連動實況」來解決此問題
+    reasonsLabel: 有什麼問題？
+    submit: 送出檢舉
+    commentsHint: English / 日本語 / 繁體中文 OK
+    commentOptional: 選填。您建議的變更會一併附上。
+    commentMissing: 請告訴管理員應該變更什麼。
+    commentShort: 請再補充一些細節。過短的檢舉會被捨棄。
+    commentLong: 請控制在{max}個字元以內。
+    failed: 無法送出檢舉。您填寫的內容都還在，請稍後再試一次。
+    notFound: Holodex已不再收錄這部影片，因此無法檢舉。
+    blockInstead: 改為封鎖頻道
+    fixedDirectly: 您可以自行修正，變更會立即儲存。只需檢舉您無法變更的部分。
+    signInToFix: 登入後即可自行修正。
+    topicCurrent: 目前的內容標籤
+    topicSuggest: 建議內容標籤
+    topicSuggestNone: 建議移除標籤
+    topicSuggestedNone: 建議不設標籤
+    mentionsFlagged: 這些是其他人新增的，因此會在您的檢舉中列為移除建議。
+    mentionsMarkRemove: 將{name}標示為錯誤
+    mentionsUnmark: 保留{name}
+    mentionsUnsuggest: 不再建議{name}
+    mentionsSuggestAdd: 建議遺漏的人
+    dispute: 檢舉是針對有害或誤導性的內容，而不是因為不認同頻道的風格或翻譯選擇。小問題請直接留言給創作者。如果您完全不想看到這個頻道，可以將其封鎖。
     reasons:
       - 影片標籤錯誤
       - 影片品質過於低劣 / 含有誤導性內容
@@ -164,6 +269,7 @@ component:
     scheduledEvent: 已排定
     editorCredit: 本活動由 Holodex 編輯者 {0} 建立。
     creditTitleText: '感謝：'
+    enlargeImage: 放大圖片
 views:
   channel:
     video: 影片
@@ -187,9 +293,24 @@ views:
     favoritesAreEmpty: 您目前沒有任何收藏！
     blockedAreEmpty: 沒有任何頻道在您的黑名單中
   home:
+    collateCollabs: 合併連動
+    collateCollabsHint: 將看似連動的實況歸為一組，讓畫面更清爽
+    collabPerspectives: '{n}個視角'
+    collabViewers: 所有實況共{0}
+    previewPerspective: 預覽{0}的視角
+    watchPerspective: 觀看{0}的視角
+    upcomingStreams: 即將開始
     liveOrUpcomingHeading: 實況中／即將開始
     recentVideosHeading: 最近新增影片
     noStreams: 目前沒有任何正在實況／預定實況的頻道
+    noVideos: 沒有可顯示的影片
+    filters: 篩選
+    sortStartTime: 開始時間
+    sortViewers: 觀看人數最多
+    uploadedBefore: 上傳日期早於
+    viewGrid: 格狀
+    viewList: 清單
+    viewCompact: 精簡清單
     recentVideoToggles:
       all: 全部
       official: 存檔
@@ -209,8 +330,7 @@ views:
     exportCsv: CSV檔案
     selectionSelect50: 選擇50部影片
     exportYTExplanation: >-
-      以此功能建立的YouTube播放清單的瀏覽權限是<b>不公開</b>的，而且有可能會被YouTube刪除。<br />
-      因為YouTube提供的功能不足，您需要透過以下方式來將<b>未列出的</b>YouTube播放清單儲存至帳號內。
+      以此功能建立的YouTube播放清單的瀏覽權限是<b>不公開</b>的，而且有可能會被YouTube刪除。<br /> 因為YouTube提供的功能不足，您需要透過以下方式來將<b>未列出的</b>YouTube播放清單儲存至帳號內。
     exportYTHeading: YouTube播放清單保存教學
     exportYTInstructions: >-
       <b class="red--text">第一步</b>：播放YouTube播放清單，並且將介面變更為迷你播放器模式。<br /><br /><b class="red--text">第二步</b>：選擇任意影片，將其加入待播清單。<br /><br /><b class="red--text">第三步</b>：播放清單已可透過點擊「儲存」按鈕儲存。
@@ -219,6 +339,10 @@ views:
       dateaddedLatestFirst: 依加入日期排序（最新）
       dateuploadedLatestFirst: 依上傳日期排序（最新）
       dateuploadedEarliestFirst: 依上傳日期排序（最舊）
+  notReady:
+    title: 這個頁面正在重建
+    description: 它尚未加入新版Holodex。您仍可在目前的網站上使用。
+    openLegacy: 在holodex.net開啟
   notFound:
     title: 查無此內容
     back: 返回首頁
@@ -227,6 +351,9 @@ views:
       newest: 新增日期（最新）
       oldest: 新增日期（最舊）
       longest: 時長最長
+      shortest: 最短
+      relevance: 關聯性
+      views: 觀看次數最多
     type:
       all: 全部
       official: 官方
@@ -235,6 +362,25 @@ views:
       目前無法透過 <kbd>影片內容</kbd> 與 <kbd>所屬團體</kbd> 搜尋剪輯影片。
     sortByLabel: 排序方式
     typeDropdownLabel: 影片類型
+    searchIn: 搜尋範圍
+    inTitles: 標題與頻道
+    inComments: 時間軸留言
+    dateRange: 日期範圍
+    dateFrom: 從
+    dateTo: 至
+    songs: 歌曲
+    songsAny: 不限
+    songsNone: 沒有歌曲
+    songsOne: 一首歌
+    songsMany: 多首歌
+    clipLanguages: 剪輯語言
+    clipLanguagesDefault: 使用您設定中的剪輯語言。
+    resultCount: '{0}筆結果'
+    promptTitle: 搜尋Holodex
+    promptDescription: 在搜尋列中輸入，或使用上方的篩選條件縮小範圍。
+    noResults: 沒有結果
+    noResultsHint: 請試試其他關鍵字或減少篩選條件。
+    clearFilters: 清除篩選
   settings:
     title: 網站設定
     darkModeLabel: 深色主題
@@ -262,7 +408,16 @@ views:
       進入 holodex.net 或是點擊左上角網站標誌時預設開啟此頁面。
     videoFeedSettings: 影片列表設定
     siteNavigationSettings: 全域設定
+    musicSidebarMode: 在側邊欄以選單／清單顯示Musicdex
+    musicSidebarModeDescription: 選擇要將Musicdex連結集中在一個選單，或在側邊欄中分開顯示。
+    musicSidebarMenu: 選單
+    musicSidebarList: 清單
+    musicSidebarCollapsed: 您最近不常開啟Musicdex，所以我們把側邊欄的連結收進一個選單了。您可以在設定中變更。
     languageSettings: 語言設定
+    headerSize: 頁首大小
+    headerSizeDescription: 手機一律使用較小的頁首。
+    headerSizeTall: 較高
+    headerSizeSmall: 較小
     gridSizeLabel: 縮圖/網格大小
     gridSizeMsg: 設定首頁和我的收藏頁面的影片縮圖大小
     gridSize:
@@ -277,6 +432,104 @@ views:
     ignoredTopicsMsg: 在首頁與我的收藏頁面中隱藏含有下列內容標籤的影片
     theme: 佈景主題
     moreSettings: 更多設定
+    interfaceLanguage: 介面語言
+    timestampTooltips: 時間提示
+    timestampTimeZonesLabel: 顯示的時區
+    timestampTimeZonesDescription: 選擇滑鼠停留在影片時間上時要顯示哪些時區。若都不選，則顯示當地時間。
+    timeZoneSearch: 搜尋時區…
+    localTimeZone: 當地時間（{zone}）
+    themeMode: 外觀
+    themeLight: 淺色
+    themeDark: 深色
+    themeSystem: 跟隨系統
+    primaryColor: 變更主要顏色
+    resetColor: 重設
+    computedPalette: 目前的主題顏色
+    colorPicker: 選擇{color}
+    colorHex: '{color}的十六進位色碼'
+    colorOpacity: '{color}的不透明度'
+    resetNamedColor: 重設{color}
+    colorCustom: 手動設定
+    colorAutomatic: 自動計算
+    editingPalette: 正在編輯{mode}配色。淺色與深色的自訂顏色會分開儲存。
+    resetPalette: 重設配色
+    themeColors: 主題顏色
+    secondaryColor: 次要顏色
+    secondaryColorMsg: 為背景與文字染色，也用於次要強調色。
+    secondaryAuto: 自動
+    secondaryTriadA: 三等分色 (+120°)
+    secondaryTriadB: 三等分色 (−120°)
+    secondaryComplementary: 互補色 (180°)
+    surfaceTint: 表面染色
+    surfaceTintMsg: 次要顏色對背景與文字的染色強度。0%為中性灰。
+    contrast: 對比
+    contrastMsg: 設為100%時，深色模式為純黑，淺色模式為純白。
+    shareTheme: 分享主題
+    shareThemeMsg: 備份您的主題，或移到其他裝置。在Discord上分享給我們，說不定會成為預設主題！
+    copyTheme: 複製主題
+    themeCopied: 主題已複製到剪貼簿。
+    themeCopyFailed: 無法複製主題。
+    importTheme: 匯入主題
+    importThemeMsg: 貼上複製的主題。它會取代您目前淺色與深色模式的主題顏色。
+    importThemeApply: 使用這個主題
+    importThemeInvalid: 這不是Holodex主題。
+    themeImported: 主題已匯入。
+    colorGroupsTitle: 進階顏色設定
+    individualColors: 個別顏色（{count}）
+    customCount: '{count}項自訂'
+    contrastRatio: 對比 {ratio}:1
+    contrastLow: 對比過低 {ratio}:1
+    colorGroups:
+      surfaces: 背景
+      text: 文字
+      brand: 主要強調色
+      onPrimary: 主要顏色上的文字
+      secondary: 次要強調色
+      borders: 邊框
+      status: 狀態顏色
+    colors:
+      complement: 互補色
+      background: 頁面背景
+      card: 卡片背景
+      popover: 彈出視窗背景
+      header: 頁首背景
+      secondary: 次要背景
+      muted: 柔和背景
+      accent: 滑鼠停留背景
+      foreground: 頁面文字
+      card-foreground: 卡片文字
+      popover-foreground: 彈出視窗文字
+      primary-foreground: 主要顏色上的文字
+      secondary-foreground: 次要文字
+      muted-foreground: 柔和文字
+      accent-foreground: 滑鼠停留文字
+      brand: 品牌文字與圖示
+      complement-soft: 柔和互補色
+      border: 邊框
+      input: 輸入框邊框
+      ring: 焦點框
+      destructive: 破壞性操作
+      live: 實況標示
+      sidebar: 側邊欄背景
+      sidebar-foreground: 側邊欄文字
+      sidebar-primary: 側邊欄主色
+      sidebar-primary-foreground: 側邊欄主色上的文字
+      sidebar-accent: 側邊欄停留背景
+      sidebar-accent-foreground: 側邊欄停留文字
+      sidebar-border: 側邊欄邊框
+      sidebar-ring: 側邊欄焦點框
+    palettePrimary: 主色
+    paletteComplement: 互補色
+    paletteHeader: 頁首
+    paletteSurface: 表面
+    paletteBase: 基底
+    scrollModeDescription: 捲動時自動載入更多影片。關閉後，需按按鈕載入下一頁。
+    hidePlaceholderStreamsMsg: 隱藏Holodex無法播放的其他平台活動與實況。
+    hideMissingStreamsMsg: 隱藏已刪除或設為私人的實況。
+    hide247Streams: 隱藏24小時實況
+    hide247StreamsMsg: 隱藏持續超過24小時的實況。
+    blockedDescription: 已封鎖頻道的影片在Holodex各處都不會顯示。
+    unblock: 解除封鎖
   app:
     update_available: 已取得更新
     update_btn: 更新
@@ -288,6 +541,7 @@ views:
   about:
     add_my_channel: 將我的頻道加入Holodex
   watch:
+    loading: 正在載入影片…
     theaterMode: 劇院模式 (Alt+T)
     mentionIconLabel: 提及人物
     chat:
@@ -354,6 +608,7 @@ views:
     apikeyMsg: >-
       您可以透過API金鑰的方式來存取Holodex API。一個帳號最多只能取得一把金鑰。取得新API金鑰後，舊金鑰將會於0~24小時內過期。
     apikeyNew: 取得新API金鑰
+    failed: 登入失敗，請再試一次。
     ownedYtChannel: 擁有的YouTube頻道
     futureYtcOwnerMessage: >-
       我們未來預計將會提供頻道擁有者在Holodex上編輯影片資料的功能。
@@ -382,13 +637,169 @@ views:
     addframe: 增加新分割
     muteAll: 全部靜音
     unmuteAll: 全部取消靜音
-    muteOthers: 靜音其餘影片
-    muteOthersDetail: 僅啟用單一影片的聲音輸出
+    muteOthers: 音訊焦點
+    muteOthersDetail: 一次只有一個實況有聲音。取消另一個的靜音後，聲音會移到那邊。
+    audioFocus:
+      unmuting: 正在取消{0}的靜音…
+      hearing: 正在聆聽{0}
+      paused: 聲音在{0}，但它已暫停
+      silenced: 已靜音
+      soundOff: 聲音關閉
+      soundOn: 聲音開啟
+      volume: '{0}：{1}%'
+    director:
+      mode: 導播模式
+      swap: 將{0}放到大畫面
+      swapMuted: '{0}已靜音'
+      noBigScreen: 這個版面沒有大畫面。導播模式會把最大的影片當作大畫面。
+      layout: 導播版面
+      equalsHint: 這些影片大小都相同。導播版面由一個大畫面和下方一排其他影片組成。
+      noLayout: 導播版面至少需要兩部影片，並且要有足夠空間將全部排成一列。
+    control:
+      close: 關閉
+      cell: 控制項
+      dock: 放入版面
+      float: 以浮動視窗顯示
+    keyboardFocus:
+      tab: 快速鍵已暫停 · 點擊以恢復
+      advertTitle: 某部影片正在接收鍵盤輸入
+      advertDetail: 您現在按的鍵會傳送到該影片的播放器，因此多窗工具的快速鍵無法收到。發生這種情況時會出現此標籤，點擊即可取回。
+    shortcuts:
+      title: 鍵盤快速鍵
+      detail: 點擊按鍵即可變更。輸入文字、使用滑桿或選單時，快速鍵不會作用。
+      hint: 按<b>?</b>查看並重新設定鍵盤快速鍵
+      groupPlayback: 播放
+      groupAudio: 音訊
+      groupLayout: 版面
+      groupEditing: 編輯版面時
+      playPause: 全部播放或暫停
+      seekBack: 倒退10秒
+      seekForward: 快轉10秒
+      mute: 全部靜音，或恢復聲音
+      hearPrevious: 將聲音移到上一個實況
+      hearNext: 將聲音移到下一個實況
+      volumeUp: 提高音量
+      volumeDown: 降低音量
+      toolbar: 顯示或隱藏控制欄
+      help: 顯示這份清單
+      screenNext: 大畫面切換到下一個實況
+      screenPrevious: 大畫面切換到上一個實況
+      swapPosition: 將影片{0}放到大畫面
+      swapRow: 將指定編號的影片放到大畫面
+      syncBar: 顯示或隱藏同步列
+      syncPlayPause: 播放或暫停時間軸
+      syncBack: 時間軸倒退10秒
+      syncForward: 時間軸快轉10秒
+      syncSlower: 減速
+      syncFaster: 加速
+      displaced: 這個按鍵原本用於「{0}」，現在「{0}」沒有按鍵了。
+      reserved: 瀏覽頁面需要用到這個按鍵，請選擇其他按鍵。
+      characterKeys: 單鍵快速鍵
+      characterKeysDetail: 單獨的字母、數字與符號。如果與螢幕閱讀器或語音控制衝突，請將其關閉；使用Ctrl、Alt或Command的快速鍵仍然有效。
+      resetAll: 全部重設
+      reset: 重設{0}
+      change: 變更{0}的按鍵，目前為{1}
+      none: 無
+      pressKey: 請按下按鍵…
+      editMove: 移動選取的分割
+      editResize: 調整選取分割的大小
+      editDelete: 刪除選取的分割
+      editLeave: 取消拖曳，或離開編輯版面
     autoLayoutTip: 點擊任意頻道即可使用自動排版模式觀看實況
     createLayoutTip: 增加新分割以創造專屬排版，亦能使用預設佈局
     openToolbarTip: 開啟控制欄以開始使用多窗工具
     archiveSync: 存檔同步
+    chat: 聊天室
+    tl: 翻譯
+    tlEmpty: 還沒有翻譯。
+    addVideo: 新增影片
+    refresh: 重新整理
+    noRoom: 沒有空間再放一個分割了。請先調整大小或移除一個。
+    noVideos: 目前這裡沒有可顯示的內容。
+    playerLoadFailed: 無法載入播放器。
+    noVodChat: Twitch不提供過往實況的聊天室重播。
+    archiveBefore: 顯示此日期之前的影片
+    fillEmptyCells: 以目前的影片填滿空白分割
+    clearAll: 清空所有分割
+    collapseToolbar: 隱藏控制欄
+    expandToolbar: 顯示控制欄
+    tips:
+      siteMenu: 返回Holodex
+      siteMenuDetail: 離開多窗工具
+      videoSource: 變更快速存取的團體
+      videoSourceDetail: 變更快速存取，改為顯示其他團體或您收藏的頻道。您甚至可以用網址新增影片。
+      refresh: 點擊以檢查新實況
+      addVideo: 尋找實況或貼上連結，它就會在畫面上有自己的位置。
+      edit: 讓您拖曳影片、調整大小，並以拖曳建立新的分割，直到畫面符合您的喜好。
+      presets: 選擇現成的排列，或設定自動版面的預設值。
+      addCell: 在畫面上新增空白分割，可放入影片或聊天室。
+      director: 將最大的影片設為主畫面，只要點一下或按數字鍵，就能把其他影片換上去。
+      mediaControls: 在同一處播放、暫停並設定每部影片的音量。
+      archiveSync: 將過往實況排在同一條時間軸上，像直播時一樣同步播放。微調偏移量即可完美對齊。
+      save: 以您指定的名稱儲存這個版面，之後可隨時從版面配置中選用。
+      clear: 清空畫面重新開始。此動作無法復原。
+      clearEditing: 清空畫面重新開始。可用復原還原。
+      fullScreen: 使用瀏覽器的全螢幕功能讓多窗工具全螢幕顯示。
+      exitFullScreen: 返回一般瀏覽器視窗。
+      shortcuts: 列出控制多窗工具的按鍵。您可以重新設定並自訂。
+      permalink: 產生這個版面（包含影片）的連結，方便分享或日後再回來看。
+      moreActions: 因螢幕大小而隱藏部分工具
+      collapseToolbar: 收合這個快速存取控制欄。角落的小箭頭可以讓它重新出現。
+      expandToolbar: 重新顯示控制欄。
+      undo: 復原您上一次對版面的變更。
+      redo: 重做剛剛復原的變更。
+      discard: 將版面還原到開始編輯時的樣子。
+      done: 結束編輯並保留變更。
+    editHint: <b>編輯版面</b>可讓您拖曳分割來移動或交換、從任一邊調整大小，並繪製新的分割
+    play: 播放
+    pause: 暫停
+    mute: 靜音
+    unmute: 取消靜音
+    fastForward: 兩倍速
+    volume: 音量
+    volumeAll: 所有實況的音量
+    playAll: 全部播放
+    pauseAll: 全部暫停
+    reloadAll: 全部重新載入
+    syncAll: 追上實況進度
+    tlMembersOnly: 這部影片僅限會員觀看。請播放影片以查看TLdex與翻譯。
+    tlUnexpectedError: 發生未預期的錯誤。
+    tlBlockedCount: '{0}則已封鎖訊息'
+    tlLoadAll: 全部載入
+    tlBlock: 封鎖頻道
+    tlUnblock: 解除封鎖
+    tlEditBlocked: 編輯封鎖清單
+    tlNothingBlocked: 沒有封鎖任何人。
+    tlBack: 返回
+    edit:
+      enter: 編輯版面
+      hint: 拖曳以移動 • 放到分割上以交換 • 拖曳邊緣以調整大小，會推開相鄰的分割 • 拖曳空白處以繪製分割
+      cellLabel: 分割，{0}×{1}。方向鍵移動，Shift加方向鍵調整大小，Delete刪除。
+      undo: 復原
+      redo: 重做
+      discard: 捨棄變更
+      bind: 拖曳到影片上，將這個聊天室與它連結
+      replace: 選擇其他影片
+      reload: 重新載入
+      clear: 清空這個分割
+      delete: 刪除這個分割
+    chatTarget:
+      change: 選擇這個聊天室對應的影片
+      onGrid: 這個版面中的影片
+      offGrid: 未顯示
+      offGridHint: '{0}不在這個版面的影片中'
+      none: 沒有影片
+      auto: 自動
+      autoHint: 跟隨尚未有聊天室的影片
+      other: 其他實況…
+      otherHint: 不在這個版面中的實況聊天室
+      previous: 上一部影片
+      next: 下一部影片
+      waiting: 新增影片即可在此查看聊天室，或從上方選單選擇實況。
+      pickTitle: 為這個聊天室選擇實況
     preset:
+      none: 無
+      noCustom: 您儲存的版面會顯示在這裡。
       shareOnDiscord: >-
         想到了什麼很棒的分割方式嗎？將該分割佈局的永久連結分享至我們的 <a href="https://discord.gg/jctkgHBt4b">Discord伺服器</a> 吧！
       custom: 自訂佈局
@@ -405,6 +816,7 @@ views:
       selectLive: 選擇實況
       addCustomVideo: 添加指定YouTube影片
     fullScreen: 全螢幕顯示
+    exitFullScreen: 離開全螢幕
     mediaControls: 媒體控制面板
     mediaControlsEmpty: 加入任意影片後即會顯示控制按鈕
     editAutoLayout: 自動排版設定
@@ -412,13 +824,17 @@ views:
     done: 儲存設定
     hints: 使用小技巧
     presetsHint: 開啟版面配置視窗來變更布局與自動排版模式的設定
-    mediaControlsHint1: 使用媒體控制面板來靜音或是同步 (
+    mediaControlsHint1: 使用<b>媒體控制面板</b>來靜音及同步實況
     mediaControlsHint2: ) 複數實況
     dragDropHint: 從置頂欄拖曳實況至不同分割來自訂顯示位置
     reorderHint: 使用佈局調整面板來快速更改影片/聊天室位置
     reorderLayout: 佈局調整面板
     reorderLayoutDetail: 拖曳圖示以重新配置分割
     sync:
+      playbackRate: 播放速度
+      shareAtTime: 複製目前時間的連結
+      offset: 偏移量
+      seconds: 秒
       nothingToSync: >-
         沒有影片可供同步，請開啟複數且實況時間點重疊的影片存檔（例如多視角的連動實況）
       syncSettings: 同步設定
@@ -444,6 +860,12 @@ views:
       three: 修復 YouTube 實況聊天室的記憶體洩漏問題
       four: >-
         修復 YouTube 撥放器的實驗性功能（例：禁用多窗實況 / 實況等待室未顯示縮圖）
+    raycast:
+      features:
+        - 顯示進行中的實況
+        - 搜尋存檔
+        - 搜尋剪輯
+        - 搜尋頻道
   tlClient:
     menu:
       title: 選單
@@ -629,22 +1051,887 @@ about:
       - 二創條款
   changelog:
     title: 更新紀錄
+    heading: 最新消息
+    full: 完整更新日誌
+    unavailable: 無法載入更新日誌。
   news:
     title: 最新消息
   bookmarklet:
     title: 書籤跳轉功能
     description: >-
       將以下書籤腳本拖拉至您的瀏覽器書籤欄，能更輕鬆的從 YouTube 頁面快速跳轉至 Holodex 頁面
+    open: 在Holodex中開啟
+    openBeta: 在Holodex Beta中開啟
+    dragHint: 把我拖曳到書籤列
+    clickHint: 書籤小工具要從書籤列執行，請將此按鈕拖曳到書籤列，而不是點擊它。
+  nav:
+    label: 本頁內容
+    numbers: 資料庫統計
+    thanks: 感謝
+    pitchIn: 一起參與
+    extras: 附加內容
+    faq: 常見問題
+    updates: 更新
+    finePrint: 細則
+  hero:
+    title: 由粉絲打造，為粉絲服務。
+    liveNow: '{org}目前有{n}位藝人正在實況'
+    liveNowAll: 目前有{n}位藝人正在實況
+  general:
+    summary:
+      '1': Holodex依登場藝人整理剪輯與連動，收錄影片與歌回中演唱的歌曲，依世代與分部歸類事務所與團體，提供儲存收藏等個人化功能，並以社群字幕工具提升實況觀看體驗。
+      '2': 我們遵守hololive production的二次創作協議，並力求對其他團體給予同樣的尊重。本平台在YouTube Data API與嵌入播放器服務條款的範圍內運作。如對我們的服務有任何疑問，請透過Discord或Twitter私訊聯絡我們。
+    credits:
+      addRequest: （如果您想將自己的名字加入這份名單，請到Discord戳我們一下！）
+  stats:
+    title: 資料庫一覽
+    vtubers: VTuber
+    subbers: 剪輯與字幕製作者
+    videos: 影片
+    songs: 已標記的歌曲
+    lastMonth: 近一個月 +{n}
+    yesterday: 昨天 +{n}
+    updated: 統計於{time}
+    updatedNow: 剛剛統計
+    orgs: 涵蓋{n}個團體，以及許多個人勢。
+    unavailable: 數字正在休息，請稍後再試。
+  thanks:
+    title: 超級感謝
+    description: Holodex是一個興趣專案，伺服器住在地下室的一箱廢料上
+    sender: Holodex
+    amount: 感謝
+    talents:
+      to: 致各位藝人
+      message: 這一切存在的理由，感謝你們的每一場實況！
+    subbers:
+      to: 致剪輯者與翻譯者
+    editors:
+      to: 致我們的編輯
+      message: 你們有一百多人標記內容標籤、為歌回歌曲標註時間，並修正所有錯誤的連動連結。沒有你們，我們早就亂成一團了。
+    holotools:
+      to: 致HoloTools
+    translators:
+      to: 致我們的翻譯者
+      message: Holodex支援{n}種語言（其中幾種非常搞笑），全部由志工翻譯。
+    contributors:
+      to: 致每一位送來修正的人
+      message: 你們送來的數百份錯誤回報、Pull Request與想法
+    crew: 團隊成員
+    oshi: 推
+    translatorsTitle: 由粉絲翻譯
+  roles:
+    creator: 創辦人
+    admin: 管理員
+    developer: 開發者
+    designer: 設計師
+    twitch: Twitch支援
+    editor: 編輯
+  pitchIn:
+    title: 來跟我們一起放鬆吧！
+    discord:
+      title: 來Discord聊聊
+      body: 回報錯誤、提出功能建議，或抱怨網站上的奇怪bug
+    translate:
+      title: 翻譯Holodex
+      body: 在Crowdin上修正翻譯，或補上缺少的翻譯。
+      action: 開啟Crowdin
+    edit:
+      title: 標註歌曲時間與實況標籤
+      body: 任何有帳號的人都能為影片新增歌曲、內容標籤與連動提及。
+      action: 登入以開始編輯
+      loggedIn: 開啟任一影片的選單，選擇「編輯影片」。
+    request:
+      title: 缺少某個頻道？
+      body: 申請新增我們尚未收錄的VTuber或剪輯頻道。
+    github:
+      title: 送出Pull Request
+      body: 您正在瀏覽的這個網站是開放原始碼的。
+    api:
+      title: 使用API
+      body: Holodex為機器人、擴充功能與粉絲網站提供公開API。可在帳號頁面取得金鑰。
+    kofi:
+      title: 贊助
+      body: Ko-fi捐款會用於支付伺服器費用。
+  quicklink:
+    apiDocs: API
+  extensions:
+    heading: 讓Holodex更進一步
+    description: 讓觀看體驗更舒適的小工具。
+    github: 從GitHub安裝
+    raycast: Raycast擴充功能（macOS）
+    raycastStore: 在Raycast Store取得
+  faqGroups:
+    watching: 觀看與聊天
+    account: 您的帳號與資料
+    creators: 給剪輯與字幕製作者
+    project: 關於本專案
+  faqExtra:
+    copyLink: 複製這個回答的連結
+    linkCopied: 已複製連結。
+    ytchatWhy: 由於Holodex不是YouTube，您的瀏覽器會拒絕共用YouTube的登入Cookie，因此看起來像是未登入。這會影響YouTube聊天室、觀看記錄與其他個人化功能。
+    ytchatQuickFix: 快速解決
+    ytchatLearnMore: 重新整理後，點擊嵌入視窗中出現的「瞭解詳情」連結。這會讓瀏覽器信任Holodex，再次重新整理後YouTube的Cookie就能正常運作。
+    ytchatFirefox: Firefox
+    ytchatFirefoxSteps:
+      '0': 在網址列中開啟{0}。
+      '1': 搜尋{0}。
+      '2': 將值設為{0}。
+    ytchatOther: 其他瀏覽器
+    autoplayHint: 大多數瀏覽器將此選項放在網址列的網站設定圖示下，名稱為「自動播放」或「音效」。
+  contact:
+    discord: 加入Holodex Discord
+    twitter: 在Twitter上私訊我們
+    issues: 在GitHub上回報錯誤
+  finePrint:
+    title: 細則
+    youtubeTos: 使用本網站即表示您同意受{0}約束。
+    youtubeTosLink: YouTube服務條款
+selection:
+  label: 影片選取
+  start: 選取影片
+  startHere: 選取影片
+  done: 完成選取
+  count: 已選取{count}個
+  selectVideo: 選取{title}
+  deselectVideo: 取消選取{title}
+  selectGroup: 選取全部{count}個視角
+  selectLoaded: 選取{count}部影片
+  copyLinks: 複製連結
+  review: 已選取的影片
+  clear: 取消全選
+  close: 關閉
+  remove: 取消選取
+  limit: 最多可選取{count}部影片。
+  actionLimit: 此動作最多可選取{count}部影片。
+playlists:
+  videos: 沒有影片 | 1部影片 | {count}部影片
+  updated: 更新於{time}
+  view: 查看
+  play: 全部播放
+  playSelected: 在迷你播放器中播放
+  nothingToPlay: 這些影片都無法在此播放。
+  notPlayable: 已略過{count}部無法在此播放的影片。
+  upNextCount: 接下來：沒有影片 | 接下來：1部影片 | 接下來：{count}部影片
+  logIn: 登入以建立播放清單
+  logInHint: 播放清單會儲存到您的Holodex帳號。
+  added: 已新增到{name} | 已將{count}部影片新增到{name}
+  alreadyIn: 已在{name}中 | 全部{count}部影片都已在{name}中
+  placeholdersOnly: 預留位置無法儲存到播放清單。
+  removed: 已從{name}移除 | 已從{name}移除{count}部影片
+  saveFailed: 無法儲存您對{name}的變更。
+  saving: 正在儲存…
+  empty: 還沒有影片
+  emptyLibrary: 還沒有播放清單
+  findVideos: 尋找影片
+  filterLists: 篩選播放清單
+  noMatches: 沒有符合「{query}」的內容。
+  notFound: 這個播放清單不存在
+  notFoundHint: 它可能已被刪除。
+  all: 所有播放清單
+  copyLink: 複製播放清單連結
+  linkCopied: 已複製連結。任何擁有連結的人都能查看這個播放清單。
+  exportCsv: 匯出為CSV
+  exportFailed: 無法載入這個播放清單。
+  saveCopy: 儲存副本
+  name: 名稱
+  withVideos: 包含{count}部影片
+  nameTaken: 您已經有同名的播放清單。
+  addInstead: 改為新增到該清單
+  createFailed: 無法建立播放清單，請再試一次。
+  created: 已建立{name}
+  deleteTitle: 刪除{name}？
+  deleteHint: 此動作無法復原，而且指向它的連結會失效。
+  deleteFailed: 無法刪除播放清單，請再試一次。
+  deleted: 已刪除{name}
+  remove: 從播放清單移除
+  unavailable: 無法使用
+  removeUnavailable: 移除{count}部無法使用的影片
+  sorted: 已排序播放清單
+  sortTitle: 標題
+  sortChannel: 頻道
+  reorder: 移動{title}。請使用上下方向鍵。
+  moved: 已移動到第{position}個，共{total}個
+  moveTop: 移到最上方
+  moveBottom: 移到最下方
+  legacy: 您有一個來自舊版Holodex的未儲存播放清單「{name}」，包含{count}部影片。
+  legacySave: 儲存
+  legacyDismiss: 略過
+curation:
+  topics:
+    title: 設定內容標籤…
+    description: 為選取的影片選擇內容標籤。
+    choose: 選擇內容標籤…
+    clear: 清除內容標籤
+    empty: 沒有符合的內容標籤。
+    loading: 正在載入內容標籤…
+    loadFailed: 無法載入內容標籤，請重新載入清單。
+    userHint: 您可以變更自己新增的內容標籤，或為尚無標籤的影片新增標籤。
+    summary: 將這部影片的內容標籤設為「{topic}」。 | 將{count}部影片的內容標籤設為「{topic}」。
+    clearSummary: 清除這部影片的內容標籤。 | 清除{count}部影片的內容標籤。
+    running: 正在儲存內容標籤…
+    checking: 正在檢查更新…
+    stop: 停止
+    stopping: 正在停止…
+    save: 儲存內容標籤
+    done: 完成
+    tryAgain: 再試一次
+    checkAgain: 再次檢查
+    editRemaining: 編輯剩餘影片
+    resultTopic: 內容標籤：{topic}
+    allUpdated: 已更新{count}部影片的內容標籤。
+    allCleared: 已清除{count}部影片的內容標籤。
+    partialUpdated: 已更新{total}部影片中{count}部的內容標籤。
+    partialCleared: 已清除{total}部影片中{count}部的內容標籤。
+    skippedReason: 這部影片無法使用，或您沒有編輯權限。
+    unconfirmedHint: 部分更新無法確認。請再次檢查是否已儲存。
+    cleared: 已清除
+    states:
+      confirmed: 已更新
+      skipped: 未更新
+      unverified: 無法確認
+      failed: 未更新
+      notAttempted: 未更新
+    errors:
+      stopped: 已在儲存前停止。
+      sessionChanged: 請重新登入以編輯內容標籤。
+      forbidden: 您沒有編輯這些內容標籤的權限。
+      rateLimited: 請求過多，請稍候片刻再試。
+      rejected: 無法儲存內容標籤。請檢查您的選擇後再試一次。
+  editVideos: 編輯影片
+  addMentions: 新增提及…
+  description: 為這部影片新增參與者。 | 為{count}部影片新增參與者。
+  channels: 參與者
+  pickChannels: 尋找藝人…
+  limits: 最多{videos}部影片、{channels}位參與者與{requests}則新提及。
+  previewButton: 檢查變更
+  preparing: 正在載入參與者…
+  previewSummary: 不需要新增提及。 | 新增1則提及。 | 新增{count}則提及。
+  mentionResult: 未新增提及。 | 已新增1則提及。 | 已新增{count}則提及。
+  runningProgress: 正在新增提及…
+  back: 返回
+  apply: 儲存變更
+  saveMentions: 新增提及
+  stop: 停止
+  stopping: 正在停止…
+  done: 完成
+  tryAgain: 再試一次
+  reviewRemaining: 編輯剩餘影片
+  preview:
+    add: 新增參與者
+    existing: 已提及
+    uploader: 已是頻道主
+    placeholder: 無法使用提及
+  states:
+    pending: 等待中
+    checking: 正在檢查…
+    confirmed: 已新增
+    failed: 未新增
+    unknown: 無法確認
+    notAttempted: 未新增
+  errors:
+    videoLimit: 最多選取{count}部影片。
+    channelLimit: 請選擇1至{count}位參與者。
+    operationLimit: 一次最多可新增{count}則提及。請減少影片或參與者。
+    readFailed: 無法載入參與者，請再試一次。
+    previewChanged: 參與者已變更，請重新檢查這部影片。
+    forbidden: 您沒有新增這些提及的權限。
+    sessionChanged: 請重新開啟編輯器，以目前的帳號繼續。
+    rateLimited: 請求過多，請稍候片刻再試。
+    rejected: 無法新增這位參與者。請檢查影片後再試一次。
+    unknown: 無法確認是否已新增這位參與者。
+    notApplied: 未新增這位參與者。
+  targetVideo: 目標影片
+  otherVideo: 其他影片…
+  videoIdOrUrl: 影片ID或Holodex／YouTube網址
+  targetChannel: 要移除的參與者
+  chooseChannel: 選擇已提及的參與者…
+  includePageVideo: 將本頁影片納入群組
+  targetExcluded: 所選的影片本身不會被編輯。
+  noParticipants: 這些影片中找不到藝人。
+  confirmRemoval: 請輸入{count}以確認移除這些影片的所有提及。
+  smartLimits: 請選擇{minimum}–{maximum}部影片。
+  checkResults: 再次檢查
+  reviewAgain: 再次編輯影片
+  smartRunning: 正在儲存變更…
+  smartChecking: 正在檢查更新…
+  updatedVideos: 已更新{count}部影片。
+  partialUpdatedVideos: 已更新{total}部影片中的{done}部。
+  smartUnconfirmed: 部分更新無法確認。請再次檢查是否已儲存。
+  smart:
+    merge-participants: 合併參與者
+    make-simulcast: 歸為同時聯播
+    make-refer: 新增參考
+    dissociate-video: 取消與影片的連結…
+    dissociate-channel: 移除參與者…
+    remove-mentions: 移除所有提及
+  smartDescription:
+    merge-participants: 將群組中的藝人與頻道主新增到每部選取的影片。
+    make-simulcast: 將這些實況歸為同一活動的不同視角。
+    make-refer: 將每部選取的影片標記為其他影片的參考。
+    dissociate-video: 移除與所選影片之間的來源、參考與同時聯播連結，包括它指回這個群組的同時聯播連結。
+    dissociate-channel: 從選取的影片中移除一位參與者。頻道主維持不變。
+    remove-mentions: 從選取的影片中移除所有參與者提及。頻道主維持不變。
+  smartSummary:
+    merge-participants: 在{count}部影片間共用參與者。
+    make-simulcast: 將{count}場實況歸為同時聯播。
+    make-refer: 在{count}部影片間新增參考。
+    dissociate-video: 取消這部影片與「{target}」的連結。 | 取消{count}部影片與「{target}」的連結。
+    dissociate-channel: 從這部影片移除「{target}」。 | 從{count}部影片移除「{target}」。
+    remove-mentions: 移除這部影片的所有提及。 | 移除{count}部影片的所有提及。
+  smartStates:
+    confirmed: 已更新
+    unverified: 無法確認
+    failed: 未更新
+    notAttempted: 未更新
+  smartErrors:
+    tooFew: 請至少選取{minimum}部影片進行編輯。
+    tooMany: 此動作最多可選取{maximum}部影片。
+    streamsOnly: 只有實況可以歸為同時聯播。
+    noPlaceholders: 預留位置影片無法使用這項編輯。
+    targetRequired: 請輸入影片ID或Holodex／YouTube連結。
+    channelRequired: 請選擇要移除的參與者。
+    participantTypeUnknown: 無法辨識這些影片中的藝人，請再試一次。
+    videoMissing: 無法載入其中一部影片。請檢查您的選擇後再試一次。
+    tooManyChanges: 這會新增超過500則提及。請減少影片。
+    previewChanged: 這些影片已變更。儲存前請重新檢查變更。
+    readFailed: 無法載入影片資訊，請再試一次。
+    stopped: 已在儲存前停止。
+    sessionChanged: 請重新開啟編輯器，以目前的帳號繼續。
+    forbidden: 您沒有進行這些變更的權限。
+    rateLimited: 請求過多，請稍候片刻再試。
+    rejected: 無法儲存這些變更。請檢查您的選擇後再試一次。
+    unknown: 無法確認變更是否已儲存。
+videoEdit:
+  undo: 復原
+  saved: 已儲存
+  logIn: 登入
+  quick:
+    menu: 快速編輯…
+    openEditor: 開啟完整編輯器
+  tabs:
+    label: 要編輯的項目
+    details: 內容標籤與參與者
+    music: 歌曲
+  player:
+    failed: 這部影片無法在此播放。您仍可手動輸入時間。
+    keyboardLost: 快速鍵已暫停 · 點擊以恢復
+  queue:
+    start: 編輯這部影片 | 逐一編輯（{count}）
+    position: '{index} / {total}'
+    previous: 上一部影片
+    next: 下一個
+    finish: 完成
+  topic:
+    title: 內容標籤
+    none: 還沒有內容標籤
+    cleared: 已清除內容標籤
+    loadFailed: 無法載入這部影片的內容標籤。
+    locked: 這個內容標籤由其他貢獻者設定。只有本人或編輯可以變更。
+    ownHint: 這個內容標籤由您設定，因此您可以變更。只有編輯可以移除。
+  mentions:
+    title: 參與者
+    host: 頻道主
+    add: 新增{name}
+    remove: 移除{name}
+    removed: 已移除{name}
+    removeFailed: 無法移除這位參與者，請再試一次。
+    notYours: 這位參與者由其他人新增。只有本人或編輯可以移除。
+  songs:
+    count: 還沒有歌曲 | 1首歌 | {count}首歌
+    none: 這部影片還沒有新增歌曲。
+    add: 新增歌曲
+    addOne: 新增{name}
+    addAll: 新增{count}首歌
+    addedMany: 已新增{count}首歌
+    writtenAs: 原文為「{text}」
+    useWritten: 依原文使用
+    untitled: 未命名的歌曲
+    namePlaceholder: 尋找曲目，或輸入名稱
+    artistPlaceholder: 歌曲的演唱者
+    endLabel: 結束
+    usePlayhead: 使用目前位置（{time}）
+    hearStart: 試聽開頭
+    hearEnd: 試聽結尾
+    onHolodex: 已收錄於Holodex
+    searchPartial: 部分音樂來源無法連線，請稍後再試。
+    noTracks: 沒有符合的曲目。直接使用您輸入的名稱也可以。
+    markedForRemoval: 儲存時會移除這首歌。
+    restore: 保留歌曲
+    remove: 移除
+    locked: 這首歌由其他貢獻者新增。只有本人或編輯可以變更。
+    didYouMean: 是其中之一嗎？
+    commentsSay: '{time}附近的留言：'
+    useThis: 使用這個
+    endIsGuess: 結束時間是推測的，請試聽確認。
+    useTrackLength: 使用曲目長度（{time}）
+    openTrack: 在Apple Music中開啟曲目
+    unlink: 取消連結資訊
+    unlinkHint: 保留名稱，但移除這首曲目的封面圖片
+    lengthLabel: 長度
+    done: 完成
+    searchTracks: 搜尋曲目
+    enterKeeps: 保留您輸入的內容
+    enterTakes: 採用第一個符合的項目
+    swap: 互換
+    swapHint: 當歌名與歌手顛倒時，將兩者互換。
+    playingNow: 影片目前正播放到這首歌
+    removedOne: 已移除「{name}」
+    goToOther: 前往
+    fixes:
+      length: 將長度設為{time}
+      videoEnd: 隨影片結束（{time}）
+      beforeNext: 在下一首開始時結束（{time}）
+      afterPrevious: 在上一首結束時開始（{time}）
+    needsAttention: 需要處理
+    loadFailed: 無法載入這部影片的歌曲。
+    restored: 已恢復先前未儲存的{count}項變更。
+    discard: 捨棄
+    states:
+      new: 新增
+      edited: 已編輯
+      removed: 將移除
+      checked: 已檢查
+    issues:
+      name: 需要填寫名稱。
+      order: 結束時間必須晚於開始時間。
+      short: 以歌曲來說太短了，至少需要13秒。
+      pastEnd: 結束時間超過影片長度。
+      overlap: 與「{name}」重疊{time}。
+    saveResults:
+      refused: 您沒有變更這首歌的權限。
+      failed: 無法儲存這首歌。
+      unknown: 無法確認是否已儲存。為保險起見，請再儲存一次。
+    save:
+      action: 儲存{count}項變更
+      saving: 正在儲存…
+      allSaved: 已全部儲存
+      done: 已儲存{count}項變更。
+      partial: 已儲存{total}項變更中的{saved}項。
+      blocked: 有{count}首歌需要修正才能儲存。
+      show: 顯示
+      stopped:
+        session: 請重新登入以儲存。
+        rateLimited: 請求過多。請稍候片刻，然後再儲存一次。
+        connection: 連線中斷。您的變更都還在，請再儲存一次。
+  setlist:
+    tab: 歌單留言
+    commentsTab: 所有留言（{count}）
+    fromComment: 改用其他留言擷取歌單
+    fromDescription: 來自影片說明
+    fromPaste: 已貼上
+    sourcePosition: '{label}（{index} / {total}）'
+    previousSource: 上一份歌單
+    nextSource: 下一份歌單
+    allAdded: 已全部新增
+    added: 已新增
+    playFrom: 從這裡播放
+    noText: 沒有說明
+    noneFound: 留言中還沒有歌單。
+    renew: 檢查新留言
+    renewLimited: 剛剛才檢查過留言，請過幾分鐘再試。
+    renewFailed: 無法檢查新留言。
+    commentsFound: 找不到含時間戳記的留言。 | 找到1則含時間戳記的留言。 | 找到{count}則含時間戳記的留言。
+    pasteTitle: 貼上歌單
+    pasteDescription: 每行一首歌，每行都要有時間。
+    pasteFound: 還沒有找到歌曲 | 找到1首歌 | 找到{count}首歌
+    pasteUnread: 有{count}行沒有時間，因此已略過。
+    pasteUse: 使用這份歌單
+    confirmNext: 沒問題，下一個
+    checkedProgress: 已檢查{checked} / {total}
+    emptyList: 從留言新增歌單，或在歌曲開始時按S。
+  time:
+    notATime: 不是有效的時間
+    clamped: 影片在{time}結束
+    formats: 1:02:03、3m20s或+30。可用↑ ↓或滾輪調整。
+    help:
+      title: 輸入時間
+      clock: 時、分、秒
+      words: 可用任何語言的文字（1時間2分3秒）
+      relative: 比目前的時間更晚或更早
+      step: 移動1秒
+      stepMore: 每次移動5秒
+      scroll: 用滑鼠滾輪變更數值
+  keys:
+    title: 鍵盤快速鍵
+    description: 用於新增與檢查歌曲的按鍵。
+    groups:
+      playback: 播放
+      marking: 標記歌曲
+      list: 清單
+    toggle: 播放或暫停
+    back5: 倒退5秒
+    forward5: 快轉5秒
+    back1: 倒退1秒
+    forward1: 快轉1秒
+    back10: 倒退10秒
+    forward10: 快轉10秒
+    nextHint: 跳到留言中的下一首歌
+    markStart: 歌曲從這裡開始
+    markEnd: 歌曲在這裡結束
+    hearStart: 試聽開頭
+    hearEnd: 試聽結尾
+    startEarlier: 開始時間提早1秒
+    startLater: 開始時間延後1秒
+    endEarlier: 結束時間提早1秒
+    endLater: 結束時間延後1秒
+    previous: 上一首歌
+    next: 下一首歌
+    confirm: 確認並繼續
+    cancel: 關閉
+    remove: 移除歌曲
+    search: 尋找曲目
+    undo: 復原
+    redo: 重做
+    save: 儲存
+    help: 顯示這份清單
+musicdex:
+  common:
+    bestOf: 精選
+    loadingMusic: 正在載入音樂
+    keepListening: 繼續聆聽
+    playLabel: 播放{title}
+    pauseLabel: 暫停{title}
+    noPlayableSongs: 這個合輯還沒有可播放的歌曲。
+    couldNotStart: 無法播放這個合輯。
+    loadingPlaylist: 正在載入播放清單
+    loadingRadio: 正在載入電台
+    loadingLikedSongs: 正在載入喜歡的歌曲
+    loadingPopularSongs: 正在載入熱門歌曲
+    loadingArtistCollections: 正在載入歌手合輯
+    playAll: 全部播放
+    addToQueue: 加入佇列
+    addedToQueue: 已將{count}首歌加入佇列
+  format:
+    title:
+      artistRadio: 歌手電台
+      trending: 熱門趨勢歌曲
+      dailyMix: 每日精選
+      dailyMixFor: 每日精選：{name}
+      weeklyMix: 每週精選
+      orgWeeklyMix: '{org}每週精選'
+      myWeeklyMix: 我的每週精選
+      history: 最近播放
+      latest: 最新歌曲
+      orgLatest: '{org}最新動態'
+      coversAndOriginals: 翻唱與原創
+      orgBestOf: '{org}精選'
+      orgRecentCovers: '{org}近期翻唱與原創'
+      singingStream: 歌回
+      untitled: 未命名的播放清單
+    kind:
+      artistRadio: 歌手電台
+      singingSession: 歌回
+      dailyMix: 每日精選
+      weeklyMix: 每週精選
+      coversAndOriginals: 翻唱與原創
+      newDiscoveries: 新發現
+      community: 社群播放清單
+      musicdexMix: Musicdex精選
+    cover:
+      dailyMix: 每日精選
+      weeklyMix: 每週精選
+    description:
+      radio: 以{title}為主題的電台。
+      radioFallback: 以您喜愛的音樂為主題的電台。
+      video: 依演唱順序排列的歌曲。
+      mix: 值得一再回味的翻唱、原創與演出。
+  search:
+    formLabel: Musicdex搜尋
+    inputLabel: 搜尋Musicdex的歌曲與歌手
+    placeholder: 搜尋歌曲與歌手
+    submitLabel: 搜尋音樂
+    documentTitle: 音樂搜尋
+    sourceTitle: 音樂搜尋
+    queryLabel: 搜尋音樂
+    queryPlaceholder: 搜尋歌曲或歌手
+    songName: 歌名
+    songPlaceholder: 歌曲標題
+    songChip: 歌曲：{value}
+    originalArtist: 原唱
+    artistPlaceholder: 創作者或首唱者
+    artistChip: 歌手：{value}
+    channels: 頻道
+    channelPlaceholder: 輸入藝人名字
+    organization: 團體
+    allOrganizations: 所有團體
+    subOrganizations: 子團體
+    anySubOrganization: 任何子團體
+    fromDate: 開始日期
+    toDate: 結束日期
+    fromChip: '{date}起'
+    toChip: 至{date}
+    typeStream: 實況
+    sortBy: 排序方式
+    sort: 排序
+    sortLatest: 最新
+    clearAll: 全部清除
+    searching: 正在搜尋音樂…
+    found: 找不到歌曲 | 找到1首歌 | 找到{total}首歌
+    noResults: 找不到歌曲
+    noResultsHint: 請試試其他關鍵字或變更篩選條件。
+    resultCap: 僅顯示前{limit}筆結果。請縮小搜尋或篩選範圍以找到更多歌曲。
+  playlists:
+    addToPlaylist: 新增到播放清單
+    addMenuLabel: 新增到Musicdex播放清單
+    signInToAdd: 登入以新增歌曲
+    loadingPlaylists: 正在載入播放清單…
+    loadPlaylistsFailed: 無法載入播放清單
+    noPlaylists: 還沒有播放清單
+    songAdded: 已新增到播放清單
+    addFailed: 無法確認歌曲是否已新增。請重新整理播放清單後再試。
+  sidebar:
+    loading: 正在載入…
+    loadFailed: 無法載入項目
+    noItems: 還沒有任何項目
+    openLibrary: 開啟音樂庫
+    searchMusic: 搜尋音樂
+    likedSongs: 喜歡的歌曲
+    radios: 電台
+    playlists: Musicdex播放清單
+  hero:
+    title: Music<span class="text-brand">dex</span>，一切都為了<span class="text-brand">{subject}</span>
+    yourOshis: 您的推
+    description: 多虧社群提交的標記，您可以聆聽她們的歌回與YouTube影片，並組成播放清單。
+    favoritesDescription: 直接進入您收藏的演出、儲存的歌回與最愛的VTuber曲目。
+    queueSavedTracks: 將已儲存曲目加入佇列
+    launchTalentRadio: 啟動藝人電台
+    playSpotlightMix: 播放焦點精選
+    indexingTracks: 正在收錄曲目...
+    searchVtubersOrMvs: 搜尋VTuber或MV
+    manageLibrary: 管理音樂庫
+    exploreRadios: 探索電台
+    featuredCollection: 精選合輯：{title}
+    yourNextFavorite: 您的下一個最愛
+    inTheSpotlight: 焦點推薦
+  songList:
+    signInToLike: 登入以標記喜歡的歌曲
+    likeFailed: 無法更新喜歡狀態
+    likeSong: 喜歡這首歌
+    unlikeSong: 取消喜歡
+    addedToQueue: 已加入佇列
+    nowPlaying: 正在播放
+    musicVideo: 音樂影片
+    singingStream: 歌回
+    openOnYoutube: 在YouTube上開啟這場演出
+    loadingSongs: 正在載入歌曲
+    noSongsFound: 找不到歌曲。
+    trackArtist: 曲目 / 歌手
+    performed: 演唱時間
+    time: 長度
+    showMore: 顯示更多歌曲（{shown} / {total}）
+  discovery:
+    seeAll: 查看全部
+    explore: 探索{title}
+    scrollLeft: 向左捲動{title}
+    scrollRight: 向右捲動{title}
+    oshiMixes: 推的精選
+    orgMixes: '{name}精選'
+    oshiRadios: 推的電台
+    orgRadios: '{name}電台'
+    freshFromStage: 剛出爐的演出
+    freshFromStageDescription: 最新歌曲
+    loading: 正在載入音樂推薦
+    performances: '{count}次演唱'
+    community: 來自社群
+    communityDescription: 粉絲精選合輯。
+    nextFavoriteVoice: 遇見您下一個最愛的聲音
+  channel:
+    popular: 熱門
+    queueCount: 佇列（{count}）
+    addedToQueue: 已將{count}首歌加入佇列
+    showMore: 顯示更多
+    showLess: 顯示較少
+    noMusicTitle: 尚未收錄音樂
+    noMusicDescription: '{name}已收錄的演出會顯示在這裡。'
+    latestStreams: 最新實況
+    songCount: '{count}首歌'
+    performedOn: 演唱於{date}
+    featuring: 參與：{name}
+    discoverMoreFrom: 探索更多{org}內容
+    discoverMoreArtists: 探索更多歌手
+    backToOverview: 返回音樂總覽
+    allSongs: 所有歌曲
+    searchSongs: 搜尋歌曲
+    seeAllSongs: 查看所有歌曲
+    indexedPerformances: 已收錄{name}的1場演出。 | 已收錄{name}的{total}場演出。
+    songPages: 歌曲分頁
+    previous: 上一頁
+    next: 下一個
+    page: 第{page}頁
+    pageOf: 第{page}頁，共{pages}頁
+  player:
+    videoFrame: 音樂影片播放器
+    musicPlayer: 音樂播放器
+    unknownArtist: 未知歌手
+    from: 來自{title}
+    skipping: 無法在此播放，正在略過…
+    cannotPlay: 這部影片無法在此播放。
+    autoplayBlocked: 播放遭到阻擋。請按播放鍵再試一次。
+    youtubeLoadFailed: 無法載入YouTube播放器。
+    tooManyFailures: 連續多首無法播放。
+    radioEmpty: 沒有更多電台歌曲。
+    radioFailed: 無法載入更多電台歌曲。
+    retryRadio: 重試電台
+    skip: 略過
+    shuffle: 隨機播放
+    repeatLabel: 循環：{mode}
+    repeatNone: 關閉
+    repeatAll: 全部
+    repeatOne: 單曲
+    seek: 播放進度
+    upNext: 接下來
+    upNextCount: 接下來：沒有歌曲 | 接下來：1首歌 | 接下來：{count}首歌
+    enterFullscreen: 進入全螢幕
+    expandPlayer: 展開播放器
+    collapsePlayer: 收合播放器
+    openListeningView: 開啟聆聽畫面
+    backToBrowsing: 返回瀏覽
+    closePlayer: 關閉播放器
+    onAirRadio: 播送中 / 歌手電台
+    nowPlayingEyebrow: 正在播放
+    clearQueue: 清除
+    removeFromQueue: 從佇列移除{name}
+    emptyQueue: 這裡有點安靜。
+    emptyQueueHint: 從任一合輯新增歌曲吧。
+  library:
+    bannerTitle: 記錄您喜愛的一切
+    bannerDescription: 為通勤製作歌單、收集某位歌手的歌曲，或儲存電台。
+    bannerAction: 登入以開始收藏
+    artworkTitle: 您的收藏
+    playlistName: 播放清單名稱
+    description: 說明
+    create: 建立
+    creating: 正在建立…
+    cancel: 取消
+    newPlaylist: 新增播放清單
+    playlistCreated: 已建立播放清單
+    createFailed: 無法確認播放清單是否已建立。請先查看您的音樂庫再重試。
+    yourPlaylists: 您的播放清單
+    playlistCount: 您的收藏中有{count}個Musicdex播放清單。
+    blankPage: 現在還是一片空白，快去建立一個吧！
+    loadMineFailed: 無法載入您的播放清單。
+    loadingStarred: 正在載入星號項目…
+    loadStarredFailed: 無法載入星號項目。
+    noPlaylists: 您尚未建立播放清單。
+    savedPlaylists: 已儲存的播放清單與電台
+    noStarred: 為播放清單或電台加上星號，就能在這裡找到。
+  radio:
+    documentTitle: 音樂電台
+    couldNotLoad: 無法載入電台
+    startRadio: 播放電台
+    moreSongs: 聆聽時會自動加入更多歌曲
+    songCount: 先從{count}首歌開始
+  playlist:
+    documentTitle: 音樂播放清單
+    couldNotLoad: 無法載入播放清單
+    unavailableOrPrivate: 它可能無法使用或為私人。
+    playCollection: 播放合輯
+    saveToLibrary: 儲存到音樂庫
+    saved: 已儲存
+    edit: 編輯播放清單
+    deleteTitle: 刪除播放清單？
+    deleteDescription: 這會永久刪除{title}。
+    deleteConfirm: 刪除播放清單
+    deleting: 正在刪除...
+    deleted: 已刪除播放清單
+    deleteFailed: 無法刪除播放清單
+    starFailed: 無法更新星號
+    starStatusFailed: 無法載入星號狀態。
+    refreshFailed: 無法重新整理這個播放清單，顯示的是先前載入的資料。
+    noSongs: 還沒有歌曲。
+    publicPlaylist: 公開播放清單
+    onlyYou: 只有您
+    durationHours: '{hours}小時'
+    durationMinutes: '{minutes}分鐘'
+    songs: 歌曲
+    noSongsEditor: 這個播放清單還沒有歌曲。請從歌曲清單中新增。
+    moveUp: 將{name}上移
+    moveDown: 將{name}下移
+    removeSong: 移除{name}
+    playlistSaved: 已儲存播放清單
+    saveFailed: 無法儲存播放清單。您的草稿已保留。
+    sessionChanged: 您的登入狀態已變更。您的草稿已保留。
+    changedSinceEdit: 這個播放清單在您開始編輯後有所變更。您的草稿已保留；請取消並重新開啟以查看最新版本。
+    notOwner: 您不再是這個播放清單的擁有者。您的草稿已保留。
+    saveUnconfirmed: 已送出儲存要求，但無法確認結果。您的草稿已保留；重試前請先檢查播放清單。
+    serverMismatch: 伺服器傳回的播放清單內容不同。您的草稿已保留；請重新整理播放清單進行檢查。
+  home:
+    popularSongs: 熱門歌曲
+    popularSongsDescription: 根據Musicdex聽眾統計的熱門歌曲。
+    trendingSongs: '{org}熱門歌曲'
+    noTrendingSongs: 找不到熱門歌曲。
+    loadMoreFavorites: 載入更多收藏頻道
+    loadingFavoriteMusic: 正在載入收藏頻道的音樂…
+    loadingFavorites: 正在載入收藏頻道…
+    favoritesEmptyMusic: 將頻道加入收藏，即可在此查看其音樂。
+    favoritesEmptyRadios: 將頻道加入收藏，即可在此查看其電台。
+    signInTitle: 請當作自己家。
+    signInDescription: 使用Holodex帳號登入，把您收藏的頻道帶進聆聽室。
+    signInAction: 登入Holodex
+    signIn: 登入
+    signInToSeeLiked: 登入以查看您喜歡的歌曲
+    favoritesArtworkTitle: 您的收藏
+    loadingLikedSongs: 正在載入喜歡的歌曲…
+    noLikedSongs: 還沒有喜歡的歌曲。
+    noLikedSongsTitle: 還沒有喜歡的歌曲
+    likedDocumentTitle: 喜歡的歌曲
+    playSongsOnPage: 播放本頁歌曲
+    addPageToQueue: 將本頁加入佇列
+    loadingSavedRadios: 正在載入已儲存的電台…
+    savedRadios: 已儲存的電台
+    noSavedRadios: 您還沒有儲存電台。
+    loadingRadios: 正在載入電台
+    loadingFavoriteChannels: 正在載入收藏頻道
+    noRadiosForOrg: 找不到{org}的電台
+    noRadiosForFavorites: 找不到您收藏頻道的電台
+    tuneIn: 收聽
+    communityPlaylists: 社群播放清單
+    playlists: 播放清單
+    browseDocumentTitle: '{org} {title}'
+    loadingPlaylists: 正在載入播放清單
+    noPlaylistsForOrg: 找不到{org}的播放清單
 channelRequest:
   RequestType: '申請類型：'
   Types:
-    AddVtuber: Vtuber 頻道｜追蹤實況/存檔影片和相關翻譯剪輯
+    AddVtuber: 新增VTuber
     AddClipper: 翻譯剪輯頻道｜追蹤此翻譯/剪輯者所上傳的精華影片
     ModifyExistingInfo: 資料修正｜變更已在資料庫內的頻道資訊
     DeleteChannel: 移除我的頻道
+  typeHints:
+    AddVtuber: 追蹤其實況，以及相關的剪輯。
+    AddClipper: 收錄剪輯或翻譯VTuber實況的頻道。
+    ModifyExistingInfo: 更正已收錄頻道的名稱、團體、語言或連結。
+    DeleteChannel: 適用於希望將自己頻道從Holodex移除的頻道擁有者。
+  ChannelLabel: YouTube頻道
+  ChannelPlaceholder: youtube.com/@handle，或頻道名稱
+  ChannelHint: 貼上頻道的YouTube連結。不確定是否已收錄？可先輸入名稱查詢。
+  ChannelPickPlaceholder: 依名稱搜尋，或貼上連結
+  ChannelPickHint: 依名稱尋找頻道，或貼上其YouTube連結。
+  finder:
+    clear: 清除
+    checking: 正在檢查...
+    searching: 正在搜尋...
+    matchesHeading: 已經在Holodex上了嗎？
+    pickHeading: 選擇頻道
+    noMatches: Holodex上沒有符合「{query}」的內容。
+    pasteLink: 沒有找到？貼上頻道的YouTube連結即可申請。
+    listed: 已在Holodex上
+    listedHint: 不需要申請。如果頻道資訊有誤，請改為申請更正。
+    openChannel: 開啟頻道
+    fixInstead: 改為更正其資訊
+    change: 變更
+    notListed: 尚未在Holodex上，您可以提出申請。
+    notListedUpdate: 這個頻道不在Holodex上
+    notListedRemove: 這個頻道不在Holodex上
+    addVtuberInstead: 以VTuber申請
+    addClipperInstead: 以剪輯頻道申請
+    lookupFailed: 查詢失敗，Holodex是不是掛了？
+    videoLink: 這是影片連結。請只填寫頻道連結。
+    vanityLink: 無法檢查含有/c/或/user/的連結。請改用頻道的@handle連結或/channel/UC…連結。
   DirectContactDisclaimer: >-
     請依您的方便留下Discord ID, 電子郵件地址或是Twitter帳號，以利在需要的時候我們能夠為您的問題提供協助與建議（本資料僅有 Holodex 管理員可供觀看, 不會公開）
   DirectContactLabel: 您的聯絡方式（選填）
+  DirectContactRequiredLabel: 我們該如何聯絡您？
   TwitterHandle: 本頻道的 Twitter 使用者名稱（選填）
   VtuberGroupLabel: Vtuber 團體（選填）
   VtuberGroupHint: 此 Vtuber 隸屬於哪個公司/團體呢？
@@ -654,11 +1941,157 @@ channelRequest:
   EnglishNameLabel: 頻道英文名稱（選填）
   Comments: 備註（選填）
   CommentsHint: 有什麼想要補充的嗎？
-  VtuberRequirementText: >-
-    個人勢 Vtuber 的審核標準為至少需要擁有１.５萬名訂閱者。<br /><br />若該 Vtuber 為 Holodex 現有 Vtuber 團體成員之一，將會直接通過審核。<br /><br />Holodex 的團體頁籤的新增與否，將以該團體的平均訂閱數多寡作為審核基準。<br /><br />若是以 Twitch 為主要實況平台的 Vtuber 來申請的話，至少需要擁有一個 YouTube 頻道來讓我們的 BOT 做追蹤才有可能通過。
-  ClipperRequirementText: >-
-    翻譯剪輯頻道的審核標準如下：該頻道至少需要有兩個月的影片上傳歷史並且定時更新頻道內容。此外管理員也會依照該頻道內容的品質來決定是否通過審核— Holodex 不接受每天洗版式的大量更新短影片，或是上傳的翻譯剪輯內容幾乎全數都低於一分鐘的頻道，使用釣魚/誤導式縮圖的翻譯剪輯片段也包含在不通過的標準之內。<br /><br />另外一點要注意的是，剪輯者應於影片描述欄位填寫「實況/影片出處」、「@YouTube頻道」或是「Vtuber頻道連結」來註明影片來源，過度標註（像是在描述欄位填寫一堆彩虹社成員連結）會增加 Holodex 編輯者群們的負擔，而沒有標註（未標明來源）將會導致 Holodex 後台無法判定其內容使否為精華剪輯，進而導致該影片不會出現於 Holodex 頁面上。<br /><br />Holodex 資料庫雖然有標註的自動錯誤修正機制，但此機制運作並不穩定，過度標註可能會導致管理員們被迫於 Holodex 上移除其頻道內容以避免相關問題重複出現。
+  UpdateCommentsHint: 請說明哪裡有誤，以及應該是什麼。
+  VtuberRequirementText: 個人勢VTuber至少需要15,000名訂閱者。所屬團體已收錄於Holodex的VTuber皆可接受。<br /><br />新團體會依其成員的平均訂閱數決定是否新增。<br /><br />Twitch實況主需要有官方YouTube頻道才能收錄。<br /><br /><strong>提及「前世」或其他身分的申請將被拒絕。</strong>
+  ClipperRequirementText: "頻道應至少成立2個月並大致定期發布內容；若為新頻道，則需在一個月內發布超過10部剪輯。每天大量發布短剪輯、只發布不到一分鐘的剪輯，以及使用有損形象的縮圖，都會影響審核。<br /><br />剪輯應以頻道連結、@提及與影片連結註明來源。過度標註（例如連結整個彩虹社）會增加Holodex編輯的工作量，而標註不足（沒有連結）則會使剪輯被隱藏。<br /><br />Holodex會自動修正過度標註，但並不完美，因此過度標註的剪輯者可能會被移除以減少雜訊。<br /><br /> <b style='text-decoration: underline;'>關於AI</b>：<i>Holodex並未明確禁止在剪輯中使用AI翻譯</i>，但任何剪輯者只要出現<b>影響重大的誤譯</b>，尤其是使用機器翻譯造成的，將直接下架，沒有第二次機會。我們不接受使用明顯由AI生成縮圖的剪輯者。"
   DeletionRequirementText: >-
     刪除頻道的申請僅限頻道擁有者提出，請您提供聯絡資料以供我們與您聯絡。
+  errors:
+    channelMissing: 請貼上頻道的YouTube連結。
+    channelPick: 請選擇Holodex上已有的頻道。
+    langMissing: 請選擇這個頻道主要使用的語言。
+    twitterInvalid: 請輸入@handle或x.com連結。
+    contactMissing: 請留下聯絡方式，以便我們確認您是頻道擁有者。
+    nothingToChange: 請告訴我們應該變更什麼。
+    commentsLong: 請控制在{max}個字元以內。
+    duplicate: 這個頻道在最近幾天內已有人申請，正在等待管理員審核，因此不需要再次送出。
+    failed: 無法送出申請。請檢查網路連線後再試一次。
+  send: 送出申請
+  sent:
+    title: 已送出申請
+    body: 感謝您！每份申請都由管理員人工審核。可能需要一些時間，且並非所有申請都會通過。
+    another: 再送出一份申請
   PageTitle: Holodex 頻道追蹤申請表
+  intro: 審核由人工進行，如果您比較急，可以在送出表單後到Discord戳我們一下。
   ChannelURLErrorFeedback: 頻道連結格式須為 "https://www.youtube.com/channel/UC_____" 或是 "https://www.youtube.com/@_____" 其中之一
+tlClient:
+  title: 翻譯用戶端
+  tagline: 將翻譯推送給Holodex使用者與YouTube聊天室的實況翻譯系統。第三方機器人也會將翻譯轉送到Discord。
+  finding: 正在尋找實況…
+  errors:
+    sendFailed: 有一行無法發布
+    editFailed: 無法編輯這一行
+    deleteFailed: 無法刪除這一行
+    editMerged: 沒有可編輯的內容。TLdex已將這一行與另一位翻譯者同時發布的相同內容合併。
+    deleteMerged: TLdex已將這一行與另一位翻譯者同時發布的相同內容合併。
+  setup:
+    streamLabel: 實況
+    streamPlaceholder: YouTube或Twitch連結、影片ID或自訂房間名稱
+    choose: 使用
+    language: 翻譯為
+    start: 開始翻譯
+    loginNeeded: 登入才能發布翻譯。您仍可先設定好工作階段。
+    recent: 最近的工作階段
+    liveNow: 正在實況與即將開始
+    filter: 依標題或頻道篩選
+    noStreams: 沒有符合的正在進行或即將開始的實況。
+    customRoom: Holodex未收錄這場實況。內容將傳送到名為「{0}」的自訂TLdex房間，其他工具可透過該名稱找到它們。
+    collabs: 連動實況
+    collabsHint: 每一行也會傳送到這些實況的TLdex房間，任何視角的觀眾都能看到。
+    suggested: 這場實況的其他視角
+    addCollab: 以連結或ID新增其他實況
+    add: 新增
+    change: 變更
+    remove: 移除
+  layout:
+    resize: 調整面板大小
+    player: 實況播放器
+    togglePlayer: 播放器
+    toggleChat: 聊天室
+  chat:
+    title: 即時聊天室
+    noExtension: 翻譯由Holodex+擴充功能輸入到聊天室，但找不到該擴充功能。請安裝後重新載入此頁面，以便發布到聊天室。
+  feed:
+    title: 房間
+    live: 實況中
+    connecting: 正在連線…
+    roomClosed: 實況開始前15分鐘開放
+    translators: 沒有其他翻譯者 | 還有1位翻譯者 | 還有{n}位翻譯者
+    loadOlder: 載入較早的內容
+    empty: 還沒有翻譯。您送出的內容會顯示在這裡。
+    newLines: 新內容
+    you: 您
+    edited: （已編輯）
+    tooLongForChat: 對聊天室來說太長，因此只傳送到TLdex
+    sending: 正在傳送
+    failed: 未能發布到所有位置
+    sent: 已發布
+    edit: 編輯
+    delete: 刪除
+    confirmDelete: 刪除？
+  composer:
+    label: 翻譯
+    placeholder: 輸入翻譯，然後按Enter
+    placeholderEditing: 修改這一行，然後按Enter儲存
+    send: 傳送
+    save: 儲存
+    login: 登入以發布
+    noDestinations: 請至少開啟一個發布位置。
+    editing: 正在編輯您在{0}的內容
+    editingHint: Enter儲存，Esc取消。您的修正會更新TLdex存檔，但不會更新進行中的TLdex工作階段與YouTube聊天室（抱歉！）
+    stamp: 時間定為{0}。點擊可改用目前時間。
+    keyboardAwayPlayer: 鍵盤輸入目前在播放器中。
+    keyboardAwayChat: 鍵盤輸入目前在聊天室中。
+    keyboardBack: 返回翻譯
+    tooLong: 超過聊天室{1}字元上限{0}個字元。這一行只會傳送到TLdex。
+    charsLeft: 聊天室還可輸入{0}個字元
+  speakers:
+    label: 說話者
+    none: 無說話者
+    add: 新增說話者
+    namePlaceholder: 說話者名稱
+    edit: 編輯說話者
+    fromStream: 新增參與者
+    fromStreamHint: 為這場實況的每個頻道新增一位說話者
+    title: 說話者
+    hint: 說話者會自動套用各自的前綴與後綴。用Tab與Shift+Tab切換說話者。{0}+[1]為無說話者，{0}+[2~9]可快速切換
+    name: 名稱
+    prefix: 前綴
+    suffix: 後綴
+    moveUp: 上移
+    moveDown: 下移
+    empty: 還沒有說話者。請新增您要翻譯的人，或加入♪之類的歌詞標記。
+    replace: 使用參與者
+    full: 最多8位說話者
+  destinations:
+    label: 發布到
+    room: TLdex房間
+    customRoom: 自訂TLdex房間
+    youtubeChat: YouTube聊天室
+    twitchChat: Twitch聊天室
+    connecting: 正在連線到聊天室
+    off: 新內容不會傳送到這裡
+    chatTagHint: 傳送到聊天室的內容以{0}開頭
+  header:
+    back: 離開翻譯用戶端
+    streams: 實況
+    streamsTitle: 這個工作階段中的實況
+    main: 主要
+    makeMain: 設為主要
+    newSession: 新工作階段
+    custom: 自訂房間
+    live: 實況中
+    upcoming: 即將開始
+    ended: 已結束
+    shortcuts: 鍵盤快速鍵
+    settings: 翻譯用戶端設定
+  shortcuts:
+    send: 送出這一行
+    nextSpeaker: 下一位說話者
+    previousSpeaker: 上一位說話者
+    pickSpeaker: 以編號選擇說話者
+    noSpeaker: 無說話者
+    editLast: 輸入框空白時，編輯您的上一行
+    walkLines: 編輯時在您的各行之間切換
+    cancel: 取消編輯，或清空輸入框
+    anywhere: 在頁面任何地方輸入都會進入輸入框
+  settings:
+    postingAs: 發布身分
+    chatTag: 聊天室標記
+    chatTagHint: 顯示在傳送到聊天室的內容前面，讓觀眾與TLdex知道這是翻譯。留空則依照語言設定。
+    stampOnType: 以第一次按鍵的時間為準
+    stampOnTypeHint: 這樣存檔字幕會對齊說話的時間，而不是您輸入完成的時間。擱置超過一分鐘的草稿則以送出時間為準。
+    tabCycles: 用Tab切換說話者
+    tabCyclesHint: 關閉後，Tab會用於在控制項之間移動。
+    fontSize: 房間文字大小（px）
+    localTime: 顯示時鐘時間，而不是實況時間

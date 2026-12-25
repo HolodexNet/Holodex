@@ -1,6 +1,51 @@
+talentHome:
+  overview: Ringkasan
+  startWatching: Mulai menonton
+  liveNow: Sedang live
+  upNext: Siaran berikutnya
+  latestUpload: Unggahan terbaru
+  recentClip: Klip terbaru
+  recentCollab: Kolaborasi terbaru
+  joinStream: Gabung ke siaran
+  openStream: Buka siaran
+  watchVideo: Tonton video
+  noVideos: Dunia baru untuk dijelajahi
+  officialChannel: Kunjungi saluran resmi
+  noVideosHint: Tidak ada video di sini
+  recentUploads: Terbaru dari saluran ini
+  uploadsHint: Unggahan terbaru
+  clipsTitle: Lebih dekat dengan dunianya
+  clipsHint: Klip terbaru dari komunitas, dalam bahasa pilihanmu.
+  collabsTitle: Lebih seru bersama
+  collabsHint: Video terbaru di saluran lain yang menampilkan talent ini.
+  viewAll: Lihat semua
+  fullProfile: Baca profil lengkap
+  exploreHint: Jelajahi unggahan, klip komunitas, dan kolaborasinya, atau kunjungi saluran resminya.
+  musicTitle: Musik
+  recentMusic: Musik di unggahan terbaru
+  openMusicdex: Jelajahi Musicdex
+  noSchedule: Saat ini tidak ada siaran live atau yang akan datang. Cek pengumuman di saluran resminya.
+  directoryTitle: Temukan favorit berikutnya.
+  directoryHint: Setiap saluran punya dunianya sendiri. Masuk dan temukan siaran, klip, musik, dan titik awal yang pas.
+  visitProfile: Jelajahi saluran
+channelPages:
+  other: Lainnya
+  independent: Independen
+  inactive: Tidak aktif
+  noChannels: Saluran tidak ditemukan
+  noDescription: Saluran ini belum punya deskripsi.
+  emptyTab: Coba tab lain atau muat lebih banyak video. Klip juga mengikuti pengaturan bahasa dan saluran yang kamu blokir.
+  notFound: Saluran atau halaman tidak ditemukan
+  navigation: Navigasi saluran
+  videoCount: Video
+  clipCount: Klip
+  totalViews: Total penayangan
 component:
   apiError:
     title: Maafkeun
+    generic: Konten tidak bisa dimuat. Periksa koneksimu lalu coba lagi.
+    rateLimited: Terlalu banyak permintaan sekaligus. Tunggu sebentar, lalu coba lagi.
+    retry: Coba lagi
     textBeforeTwitter: 'Ada kesalahan saat memuat konten, silahkan cek twitter '
     textAfterTwitter: ' atau laporkan hal ini melalui'
     aboutPage: halaman tentang
@@ -9,6 +54,8 @@ component:
     signInToFavorite: Masuk untuk menambahkan favorit
     unfavoriteAllInGroup: Unfavoritkan semua dalam grup
     favoriteAllInGroup: Favoritkan semua dalam grup
+    enableGroupDisplay: Tampilkan saluran dari grup ini di halaman Beranda
+    disableGroupDisplay: Sembunyikan saluran dari grup ini di halaman Beranda
   channelInfo:
     stats: Statistik
     videoCount: '{0} Video'
@@ -23,6 +70,21 @@ component:
     unblock: Batalkan blokiran channel ini
     block: Blokir konten channel ini di Holodex
     blocked: Diblokir
+    blockedNotice: Kamu memblokir saluran ini. Video, klip, dan siarannya disembunyikan di seluruh Holodex.
+    blockedToast: '{0} diblokir. Videonya sekarang disembunyikan.'
+    unblockedToast: Blokir {0} dibuka.
+    undo: Urungkan
+  loadMore: Muat lebih banyak
+  orgSelector:
+    search: Cari organisasi…
+    loading: Memuat organisasi…
+    manage: Kelola organisasi
+    change: Ganti organisasi (saat ini {0})
+    hint: Pilih organisasi yang selalu tampil di bilah samping
+    show: Tampilkan {0} di bilah samping
+    moveUp: Naikkan {0}
+    moveDown: Turunkan {0}
+    noMatch: Tidak ada organisasi yang cocok.
   mainNav:
     home: Beranda
     favorites: Favorit
@@ -38,25 +100,34 @@ component:
     multiview: MultiView
     points: poin
     playlist: Playlist
+    toggleSidebar: Buka atau tutup navigasi
   videoCard:
+    openOnPlatform: Buka di {platform}
     clips: '{n} Klip'
     watching: '{0} sedang menonton'
     liveNow: Live Sekarang
     edit: Ubah
+    editVideo: Edit video
+    blockChannel: Blokir saluran
+    unblockChannel: Buka blokir saluran
     copiedToClipboard: Tautan disalin ke clipboard.
     copyLink: Salin Tautan Holodex
     premiere: PREMIER
     googleCalendar: Tambahkan ke Kalender Google
     totalTLs: Jumlah Terjemahan Obrolan
+    totalSongs: Total lagu dengan timestamp
     tlPresence: Penerjemah aktif dalam 30 menit terakhir
     uncertainPlaceholder: Waktu mulai tidak terkonfirmasi secara resmi, waktu mulai sebenarnya bisa saja berbeda.
-    typeScheduledYT: Stream Terjadwal
+    typeScheduledYT: Draf Siaran
     typeExternalStream: Stream Eksternal
     typeEventPlaceholder: Acara Terjadwal
     openClient: Buka Klien TL
     openScriptEditor: Buka Editor Naskah
     popoutChat: Pindahkan YouTube Chat
     uploadScript: Unggah Naskah TL
+    copyFailed: Tautan tidak bisa disalin.
+    moreActions: Tindakan lain
+    viewChannel: Lihat saluran
   videoDescription:
     description: Deskripsi
   description:
@@ -70,6 +141,14 @@ component:
       all: Semua
   search:
     searchLabel: Cari
+    searchType: Jenis pencarian
+    searchVideos: Cari video
+    placeholder: Cari video, saluran, topik
+    removeFilter: Hapus {0}
+    clearAll: Hapus semua
+    noMatch: Tidak ada yang cocok
+    typeToSearch: Ketik untuk mencari
+    searching: Mencari…
     type:
       channel: Saluran
       topic: topik
@@ -82,6 +161,13 @@ component:
   relatedVideo:
     clipsLabel: Klip
     simulcastsLabel: Siaran
+    simulcasts:
+      linkToMultiview:
+        tooltip: Buka semua Simulcast di MultiView
+        error:
+          layoutBuildFailure: Terjadi kesalahan saat membuat tautan MultiView. Laporkan bug ini di GitHub atau lewat Discord.
+          noDefaultLayout: MultiView tidak punya tata letak untuk {videoCount} video.
+          noSimulcasts: Tidak ada simulcast untuk video ini.
     refersLabel: Referensi
     sourcesLabel: Sumber
     songsLabel: lagu
@@ -126,6 +212,28 @@ component:
     comments: Tindakan apa yang harus Holodex lakukan?
     success: Laporan telah dikirim, Terima Kasih!
     consider: Sebaiknya gunakan filter dan batalkan laporan ini.
+    reasonsLabel: Apa yang salah?
+    submit: Kirim laporan
+    commentsHint: English / 日本語 / 繁體中文 OK
+    commentOptional: Opsional. Perubahan yang kamu sarankan sudah disertakan.
+    commentMissing: Beri tahu moderator apa yang harus diubah.
+    commentShort: Tambahkan sedikit detail. Laporan yang terlalu singkat akan diabaikan.
+    commentLong: Jangan lebih dari {max} karakter.
+    failed: Laporan gagal dikirim. Tulisanmu tidak hilang, jadi coba lagi sebentar lagi.
+    notFound: Video ini sudah tidak ada di Holodex, jadi tidak bisa dilaporkan.
+    blockInstead: Blokir salurannya saja
+    fixedDirectly: Kamu bisa memperbaikinya sendiri, dan perubahan langsung tersimpan. Laporkan hanya yang tidak bisa kamu ubah.
+    signInToFix: Masuk untuk memperbaikinya sendiri.
+    topicCurrent: Topik saat ini
+    topicSuggest: Sarankan topik
+    topicSuggestNone: Sarankan untuk dihapus
+    topicSuggestedNone: Menyarankan tanpa topik
+    mentionsFlagged: Ini ditambahkan orang lain, jadi akan masuk ke laporanmu untuk dihapus.
+    mentionsMarkRemove: Tandai {name} sebagai salah
+    mentionsUnmark: Pertahankan {name}
+    mentionsUnsuggest: Jangan sarankan {name}
+    mentionsSuggestAdd: Sarankan orang yang belum tercantum
+    dispute: Laporan ditujukan untuk konten berbahaya atau menyesatkan, bukan karena tidak setuju dengan gaya atau pilihan terjemahan sebuah saluran. Untuk masalah kecil, tinggalkan komentar kepada pembuatnya saja. Kalau kamu tidak ingin melihat saluran ini sama sekali, kamu bisa memblokirnya.
     reasons:
       - Tag Video salah
       - Kualitas Rendah / Konten Menyesatkan
@@ -159,6 +267,7 @@ component:
     scheduledEvent: Terjadwal
     editorCredit: Persiapan Acara dibuat oleh Holodex editor {0}.
     creditTitleText: 'Kredit:'
+    enlargeImage: Perbesar gambar
 views:
   channel:
     video: Video
@@ -182,9 +291,24 @@ views:
     favoritesAreEmpty: Kamu tidak memiliki favorit!
     blockedAreEmpty: Kamu tidak memblokir channel manapun.
   home:
+    collateCollabs: Kelompokkan kolaborasi
+    collateCollabsHint: Merapikan tampilan dengan mengelompokkan siaran yang tampak seperti kolaborasi
+    collabPerspectives: '{n} perspektif'
+    collabViewers: '{0} di semua siaran'
+    previewPerspective: Pratinjau perspektif {0}
+    watchPerspective: Tonton perspektif {0}
+    upcomingStreams: Segera tayang
     liveOrUpcomingHeading: Live Sekarang / Akan Tayang
     recentVideosHeading: Video Terkini
     noStreams: Saat ini tidak ada siaran yang sedang berlangsung atau akan tayang
+    noVideos: Tidak ada video untuk ditampilkan
+    filters: Filter
+    sortStartTime: Waktu mulai
+    sortViewers: Penonton terbanyak
+    uploadedBefore: Diunggah sebelum
+    viewGrid: Kisi
+    viewList: Daftar
+    viewCompact: Daftar ringkas
     recentVideoToggles:
       all: Semua
       official: Arsip
@@ -213,6 +337,10 @@ views:
       dateaddedLatestFirst: Tanggal Ditambahkan ke Koleksi, dari yang terbaru
       dateuploadedLatestFirst: Tanggal unggah, dari yang terbaru
       dateuploadedEarliestFirst: Tanggal unggah, dari yang paling awal
+  notReady:
+    title: Halaman ini sedang dibangun ulang
+    description: Halaman ini belum ada di Holodex yang baru. Kamu masih bisa memakainya di situs yang sekarang.
+    openLegacy: Buka di holodex.net
   notFound:
     title: Konten tidak ditemukan
     back: Kembali ke Beranda
@@ -221,6 +349,9 @@ views:
       newest: Terbaru
       oldest: Terlama
       longest: Terlama
+      shortest: Terpendek
+      relevance: Relevansi
+      views: Paling banyak ditonton
     type:
       all: Semua
       official: Resmi
@@ -229,6 +360,25 @@ views:
       Saat ini mencari klip dengan <kbd>Topik</kbd> dan <kbd>Organisasi</kbd> belum dapat dilakukan. Tidak ada <b>klip</b> yang akan muncul.
     sortByLabel: Urutkan Berdasarkan
     typeDropdownLabel: Tipe
+    searchIn: Cari di
+    inTitles: Judul dan saluran
+    inComments: Komentar timestamp
+    dateRange: Rentang tanggal
+    dateFrom: Dari
+    dateTo: Sampai
+    songs: Lagu
+    songsAny: Semua
+    songsNone: Tanpa lagu
+    songsOne: Satu lagu
+    songsMany: Beberapa lagu
+    clipLanguages: Bahasa klip
+    clipLanguagesDefault: Memakai bahasa klip dari pengaturanmu.
+    resultCount: '{0} hasil'
+    promptTitle: Cari di Holodex
+    promptDescription: Ketik di bilah pencarian, atau persempit dengan filter di atas.
+    noResults: Tidak ada hasil
+    noResultsHint: Coba kata lain atau kurangi filter.
+    clearFilters: Hapus filter
   settings:
     title: Pengaturan
     darkModeLabel: Mode Malam
@@ -256,7 +406,16 @@ views:
       Membuka halaman ini ketika kamu mengunjungi holodex.net, atau dengan menekan logo pada pojok kiri atas.
     videoFeedSettings: Pengaturan Mengenai Video
     siteNavigationSettings: Navigasi/Situs
+    musicSidebarMode: Tampilkan Musicdex sebagai Menu / Daftar di bilah samping
+    musicSidebarModeDescription: Pilih apakah tautan Musicdex tampil bersama dalam satu menu atau terpisah di bilah samping.
+    musicSidebarMenu: Menu
+    musicSidebarList: Daftar
+    musicSidebarCollapsed: Akhir-akhir ini kamu jarang membuka Musicdex, jadi tautannya kami kumpulkan ke dalam satu menu. Kamu bisa mengubahnya di Pengaturan.
     languageSettings: Bahasa
+    headerSize: Ukuran header
+    headerSizeDescription: Ponsel selalu memakai header yang kecil.
+    headerSizeTall: Tinggi
+    headerSizeSmall: Lebih kecil
     gridSizeLabel: Ukuran Grid/Thumbnail
     gridSizeMsg: Mengubah ukuran grid/thumbnail video pada halaman Beranda/Favorit
     gridSize:
@@ -271,6 +430,104 @@ views:
     ignoredTopicsMsg: Menyembunyikan video yang berkaitan dengan topik yang dipilih dari halaman Beranda dan Favorit
     theme: Tema
     moreSettings: Pengaturan Lainnya
+    interfaceLanguage: Bahasa antarmuka
+    timestampTooltips: Tooltip waktu
+    timestampTimeZonesLabel: Zona waktu yang ditampilkan
+    timestampTimeZonesDescription: Pilih zona waktu yang muncul saat kursor diarahkan ke waktu video. Jika tidak ada yang dipilih, waktu setempat yang ditampilkan.
+    timeZoneSearch: Cari zona waktu…
+    localTimeZone: Waktu setempat ({zone})
+    themeMode: Tampilan
+    themeLight: Terang
+    themeDark: Gelap
+    themeSystem: Sistem
+    primaryColor: Ubah Warna Utama
+    resetColor: Reset
+    computedPalette: Warna Tema Saat Ini
+    colorPicker: Pilih {color}
+    colorHex: Warna hex {color}
+    colorOpacity: Opasitas {color}
+    resetNamedColor: Reset {color}
+    colorCustom: Diatur manual
+    colorAutomatic: Dihitung otomatis
+    editingPalette: Mengedit palet {mode}. Warna kustom terang dan gelap disimpan terpisah.
+    resetPalette: Reset palet
+    themeColors: Warna tema
+    secondaryColor: Warna sekunder
+    secondaryColorMsg: Memberi rona pada latar dan teks. Juga dipakai untuk aksen sekunder.
+    secondaryAuto: Otomatis
+    secondaryTriadA: Triadik (+120°)
+    secondaryTriadB: Triadik (−120°)
+    secondaryComplementary: Komplementer (180°)
+    surfaceTint: Rona permukaan
+    surfaceTintMsg: Seberapa kuat warna sekunder mewarnai latar dan teks. 0% berarti abu-abu netral.
+    contrast: Kontras
+    contrastMsg: Pada 100%, mode gelap menjadi hitam pekat dan mode terang menjadi putih bersih.
+    shareTheme: Bagikan tema
+    shareThemeMsg: Cadangkan temamu atau pindahkan ke perangkat lain. Bagikan dengan kami di Discord, siapa tahu jadi preset!
+    copyTheme: Salin tema
+    themeCopied: Tema disalin ke papan klip.
+    themeCopyFailed: Tema tidak bisa disalin.
+    importTheme: Impor tema
+    importThemeMsg: Tempelkan tema yang sudah disalin. Tema ini akan menggantikan warna temamu di mode terang dan gelap.
+    importThemeApply: Pakai tema ini
+    importThemeInvalid: Ini bukan tema Holodex.
+    themeImported: Tema diimpor.
+    colorGroupsTitle: Pengaturan Warna Lanjutan
+    individualColors: Warna satuan ({count})
+    customCount: '{count} kustom'
+    contrastRatio: Kontras {ratio}:1
+    contrastLow: Kontras rendah {ratio}:1
+    colorGroups:
+      surfaces: Latar
+      text: Teks
+      brand: Aksen utama
+      onPrimary: Teks di atas warna utama
+      secondary: Aksen sekunder
+      borders: Garis tepi
+      status: Warna status
+    colors:
+      complement: Warna komplementer
+      background: Latar halaman
+      card: Latar kartu
+      popover: Latar popover
+      header: Latar header
+      secondary: Latar sekunder
+      muted: Latar redup
+      accent: Latar saat disorot
+      foreground: Teks halaman
+      card-foreground: Teks kartu
+      popover-foreground: Teks popover
+      primary-foreground: Teks di atas warna utama
+      secondary-foreground: Teks sekunder
+      muted-foreground: Teks redup
+      accent-foreground: Teks saat disorot
+      brand: Teks dan ikon merek
+      complement-soft: Komplementer lembut
+      border: Garis tepi
+      input: Garis tepi kolom isian
+      ring: Cincin fokus
+      destructive: Tindakan merusak
+      live: Indikator live
+      sidebar: Latar bilah samping
+      sidebar-foreground: Teks bilah samping
+      sidebar-primary: Warna utama bilah samping
+      sidebar-primary-foreground: Teks di atas warna utama bilah samping
+      sidebar-accent: Latar bilah samping saat disorot
+      sidebar-accent-foreground: Teks bilah samping saat disorot
+      sidebar-border: Garis tepi bilah samping
+      sidebar-ring: Cincin fokus bilah samping
+    palettePrimary: Utama
+    paletteComplement: Komplementer
+    paletteHeader: Header
+    paletteSurface: Permukaan
+    paletteBase: Dasar
+    scrollModeDescription: Memuat lebih banyak video otomatis saat kamu menggulir. Jika dimatikan, halaman berikutnya dimuat lewat tombol.
+    hidePlaceholderStreamsMsg: Menyembunyikan acara dan siaran di platform lain yang tidak bisa diputar Holodex.
+    hideMissingStreamsMsg: Menyembunyikan siaran yang sudah dihapus atau dijadikan privat.
+    hide247Streams: Sembunyikan Siaran 24/7
+    hide247StreamsMsg: Menyembunyikan siaran yang sudah live lebih dari 24 jam.
+    blockedDescription: Video dari saluran yang diblokir disembunyikan di seluruh Holodex.
+    unblock: Buka blokir
   app:
     update_available: Pembaharuan tersedia
     update_btn: Perbarui
@@ -282,6 +539,7 @@ views:
   about:
     add_my_channel: Mengajukan Channel
   watch:
+    loading: Memuat video…
     theaterMode: Mode Teater (alt + t)
     mentionIconLabel: MENTION
     chat:
@@ -348,6 +606,7 @@ views:
     apikeyMsg: >-
       Kamu dapat menggunakan kunci API untuk Kueri Holodex API secara terprogram. Hanya satu kunci per akun. Setelah mendapat kunci baru, kunci lama akan kedaluwarsa dalam kurun 0-24 jam.'
     apikeyNew: Dapatkan Kunci API baru
+    failed: Gagal masuk. Silakan coba lagi.
     ownedYtChannel: Memiliki Channel YouTube
     futureYtcOwnerMessage: >-
       Kedepannya, kami berencana untuk menyediakan pelayanan bagi pemilik channel seperti mengubah metadata video unggahan mereka sendiri.
@@ -376,13 +635,169 @@ views:
     addframe: Tambah Skema
     muteAll: Matikan Suara Semua Video
     unmuteAll: Nyalakan Suara Semua Video
-    muteOthers: Senyapkan yang lain
-    muteOthersDetail: Senyapkan semua kecuali satu siaran
+    muteOthers: Fokus Audio
+    muteOthersDetail: Hanya satu siaran yang bersuara. Menyalakan suara siaran lain akan memindahkan suaranya ke sana.
+    audioFocus:
+      unmuting: Menyalakan suara {0}…
+      hearing: Sekarang mendengar {0}
+      paused: Suara ada di {0}, tapi sedang dijeda
+      silenced: Dibisukan
+      soundOff: Suara mati
+      soundOn: Suara nyala
+      volume: '{0}: {1}%'
+    director:
+      mode: Mode Sutradara
+      swap: Pindahkan {0} ke layar besar
+      swapMuted: '{0} dibisukan'
+      noBigScreen: Tata letak ini tidak punya layar besar. Mode Sutradara menjadikan video terbesar sebagai layar besar.
+      layout: Tata letak sutradara
+      equalsHint: Semua video ini berukuran sama. Tata letak sutradara punya satu layar besar dengan sisanya berjajar di bawah.
+      noLayout: Tata letak sutradara butuh minimal dua video dan ruang agar semuanya muat dalam satu baris.
+    control:
+      close: Tutup
+      cell: Kontrol
+      dock: Masukkan ke tata letak
+      float: Jadikan jendela mengambang
+    keyboardFocus:
+      tab: Pintasan dijeda · Klik untuk melanjutkan
+      advertTitle: Keyboard sedang dipakai video
+      advertDetail: Tombol yang kamu tekan sekarang masuk ke pemutar video itu, jadi pintasan MultiView tidak menerimanya. Tab ini muncul setiap kali hal itu terjadi. Klik untuk mengembalikannya.
+    shortcuts:
+      title: Pintasan Keyboard
+      detail: Klik sebuah tombol untuk mengubahnya. Pintasan tidak mengganggu saat kamu mengetik, atau memakai penggeser atau menu.
+      hint: Tekan <b>?</b> untuk melihat dan mengatur ulang pintasan keyboard
+      groupPlayback: Pemutaran
+      groupAudio: Audio
+      groupLayout: Tata letak
+      groupEditing: Saat mengedit tata letak
+      playPause: Putar atau jeda semuanya
+      seekBack: Mundur 10 detik
+      seekForward: Maju 10 detik
+      mute: Bisukan semuanya, atau kembalikan suaranya
+      hearPrevious: Pindahkan suara ke siaran sebelumnya
+      hearNext: Pindahkan suara ke siaran berikutnya
+      volumeUp: Naikkan volume
+      volumeDown: Turunkan volume
+      toolbar: Tampilkan atau sembunyikan bilah alat
+      help: Tampilkan daftar ini
+      screenNext: Siaran berikutnya di layar besar
+      screenPrevious: Siaran sebelumnya di layar besar
+      swapPosition: Pindahkan video {0} ke layar besar
+      swapRow: Pindahkan video bernomor ke layar besar
+      syncBar: Tampilkan atau sembunyikan bilah sinkronisasi
+      syncPlayPause: Putar atau jeda lini masa
+      syncBack: Lini masa mundur 10 detik
+      syncForward: Lini masa maju 10 detik
+      syncSlower: Lebih lambat
+      syncFaster: Lebih cepat
+      displaced: Tombol itu sebelumnya untuk "{0}", yang sekarang tidak punya tombol.
+      reserved: Tombol itu diperlukan untuk menjelajahi halaman, jadi pilih yang lain.
+      characterKeys: Pintasan satu tombol
+      characterKeysDetail: Huruf, angka, dan simbol saja. Matikan jika bentrok dengan pembaca layar atau kontrol suara; pintasan dengan Ctrl, Alt, atau Command tetap berfungsi.
+      resetAll: Reset semua
+      reset: Reset {0}
+      change: Ubah tombol untuk {0}, saat ini {1}
+      none: Tidak ada
+      pressKey: Tekan sebuah tombol…
+      editMove: Pindahkan sel yang dipilih
+      editResize: Ubah ukuran sel yang dipilih
+      editDelete: Hapus sel yang dipilih
+      editLeave: Batalkan penyeretan, atau keluar dari Edit Tata Letak
     autoLayoutTip: Tekan channel untuk mulai menonton menggunakan mode tataletak otomatis
     createLayoutTip: Membuat tataletak kreasimu sendiri dengan menambahkan kolom, atau menggunakan preset
     openToolbarTip: Buka bilah alat untuk mulai menggunakan multiview
     archiveSync: Sinkronisasi Arsip
+    chat: Chat
+    tl: TL
+    tlEmpty: Belum ada terjemahan.
+    addVideo: Tambah video
+    refresh: Segarkan
+    noRoom: Tidak ada ruang untuk sel lain. Ubah ukuran atau hapus salah satu dulu.
+    noVideos: Tidak ada yang bisa ditampilkan saat ini.
+    playerLoadFailed: Pemutar tidak bisa dimuat.
+    noVodChat: Twitch tidak punya putar ulang chat untuk siaran yang sudah lewat.
+    archiveBefore: Tampilkan video sebelum tanggal ini
+    fillEmptyCells: Isi sel kosong dengan video saat ini
+    clearAll: Kosongkan semua sel
+    collapseToolbar: Sembunyikan bilah alat
+    expandToolbar: Tampilkan bilah alat
+    tips:
+      siteMenu: Kembali ke Holodex
+      siteMenuDetail: Keluar dari MultiView
+      videoSource: Ganti organisasi untuk Akses Cepat
+      videoSourceDetail: Ubah Akses Cepat agar menampilkan organisasi lain atau saluran favoritmu. Kamu bahkan bisa menambah video lewat URL.
+      refresh: Klik untuk mengecek siaran baru
+      addVideo: Cari siaran atau tempelkan tautan, dan ia akan mendapat tempatnya sendiri di layar.
+      edit: Memungkinkanmu menyeret video, mengubah ukurannya, dan membuat sel baru dengan menyeret, sampai layarnya sesuai keinginanmu.
+      presets: Pilih susunan siap pakai atau atur bawaan tata letak otomatis.
+      addCell: Menambahkan sel kosong ke layar, yang bisa diisi video atau chat.
+      director: Menjadikan video terbesar sebagai layar utama, sehingga satu klik atau tombol angka bisa menukarnya dengan video lain.
+      mediaControls: Putar, jeda, dan atur volume semua video di satu tempat.
+      archiveSync: Menyejajarkan siaran lama di satu lini masa agar diputar serempak seperti saat live. Atur selisihnya supaya pas.
+      save: Menyimpan susunan ini dengan nama pilihanmu, siap dipilih lagi dari Preset.
+      clear: Mengosongkan layar untuk mulai dari awal. Tidak bisa diurungkan.
+      clearEditing: Mengosongkan layar untuk mulai dari awal. Urungkan akan mengembalikannya.
+      fullScreen: Membuat MultiView layar penuh dengan fungsi layar penuh di browsermu.
+      exitFullScreen: Kembali ke jendela browser biasa.
+      shortcuts: Daftar tombol yang mengendalikan MultiView. Kamu bisa mengubah dan menyesuaikannya.
+      permalink: Memberimu tautan ke tata letak ini persis beserta videonya, untuk dibagikan atau dibuka lagi nanti.
+      moreActions: Beberapa alat disembunyikan karena ukuran layar
+      collapseToolbar: Menciutkan bilah akses cepat ini. Panah kecil di sudut akan mengembalikannya.
+      expandToolbar: Mengembalikan bilah alat.
+      undo: Membatalkan perubahan terakhirmu pada tata letak.
+      redo: Mengembalikan perubahan yang baru saja kamu urungkan.
+      discard: Mengembalikan tata letak seperti saat kamu mulai mengedit.
+      done: Selesai mengedit dan simpan perubahan.
+    editHint: <b>Edit Tata Letak</b> memungkinkanmu menyeret sel untuk memindahkan atau menukarnya, mengubah ukuran dari tepi mana pun, dan menggambar sel baru
+    play: Putar
+    pause: Jeda
+    mute: Bisukan
+    unmute: Bunyikan
+    fastForward: Kecepatan ganda
+    volume: Volume
+    volumeAll: Volume semua siaran
+    playAll: Putar semua
+    pauseAll: Jeda semua
+    reloadAll: Muat ulang semua
+    syncAll: Kejar siaran live
+    tlMembersOnly: Video ini khusus member. Putar videonya untuk melihat TLdex dan terjemahan.
+    tlUnexpectedError: Terjadi kesalahan tak terduga.
+    tlBlockedCount: '{0} pesan diblokir'
+    tlLoadAll: Muat semua
+    tlBlock: Blokir saluran
+    tlUnblock: Buka blokir
+    tlEditBlocked: Edit daftar blokir
+    tlNothingBlocked: Tidak ada yang diblokir.
+    tlBack: Kembali
+    edit:
+      enter: Edit Tata Letak
+      hint: Seret untuk memindahkan • Letakkan di atas sel untuk menukar • Seret tepi untuk mengubah ukuran, mendorong apa pun yang bersentuhan • Seret di ruang kosong untuk menggambar sel
+      cellLabel: Sel, {0} kali {1}. Tombol panah memindahkannya, Shift dan tombol panah mengubah ukurannya, Delete menghapusnya.
+      undo: Urungkan
+      redo: Ulangi
+      discard: Buang perubahan
+      bind: Seret ke sebuah video untuk menautkan chat ini dengannya
+      replace: Pilih video lain
+      reload: Muat ulang
+      clear: Kosongkan sel ini
+      delete: Hapus sel ini
+    chatTarget:
+      change: Pilih chat ini untuk video yang mana
+      onGrid: Video di tata letak ini
+      offGrid: Tidak ditampilkan
+      offGridHint: '{0} bukan salah satu video di tata letak ini'
+      none: Tanpa video
+      auto: Otomatis
+      autoHint: Ikuti video yang belum punya chat
+      other: Siaran lain…
+      otherHint: Chat untuk siaran yang tidak ada di tata letak ini
+      previous: Video sebelumnya
+      next: Video berikutnya
+      waiting: Tambahkan video untuk melihat chatnya di sini, atau pilih siaran dari menu di atas.
+      pickTitle: Pilih siaran untuk chat ini
     preset:
+      none: Tidak ada
+      noCustom: Tata letak yang kamu simpan akan muncul di sini.
       shareOnDiscord: >-
         Punya usulan tataletak yang keren untuk dibagikan? Gunakan tombol buat tautan dan beritahu di <a href="https://discord.gg/jctkgHBt4b">Server Discord</a> kami!
       custom: Tataletak Saya
@@ -399,6 +814,7 @@ views:
       selectLive: Pilih Siaran Langsung
       addCustomVideo: Tambah Video Lain
     fullScreen: Layar Penuh
+    exitFullScreen: Keluar dari layar penuh
     mediaControls: Kontrol Media
     mediaControlsEmpty: Video yang diputar akan muncul disini
     editAutoLayout: Atur Tataletak Otomatis
@@ -406,13 +822,17 @@ views:
     done: Selesai
     hints: Petunjuk
     presetsHint: Buka menu preset untuk mengganti tataletak dan mengatur tataletak otomatis
-    mediaControlsHint1: Gunakan Kontrol Media untuk menyenyapkan dan menyinkronkan (
+    mediaControlsHint1: Gunakan <b>Kontrol Media</b> untuk membisukan dan menyinkronkan siaran live
     mediaControlsHint2: ) siaran langsung
     dragDropHint: Seret dan lepas siaran dari bilah alat ke kolom skema untuk mengatur siaran
     reorderHint: Gunakan menu Tata Ulang untuk mengganti posisi video/chat
     reorderLayout: Tata Ulang
     reorderLayoutDetail: Seret dan lepas ikon ke posisi yang diinginkan
     sync:
+      playbackRate: Kecepatan pemutaran
+      shareAtTime: Salin tautan pada waktu ini
+      offset: Selisih
+      seconds: dtk
       nothingToSync: >-
         Tidak ada apapun untuk disinkronkan, mohon buka dua arsip tumpang tindih (misalnya. stream kolaborasi)
       syncSettings: Pengaturan Sinkronisasi
@@ -438,6 +858,12 @@ views:
       three: Memperbaiki pembekakan memori dari kolom obrolan Youtube
       four: >-
         Memperbaiki flags eksperimental pada pemutar Youtube (Seperti menonaktifkan siaran multi, thumbnail ruang tunggu tidak tampil) dan masih banyak lagi!
+    raycast:
+      features:
+        - Tampilkan siaran yang sedang berlangsung
+        - Cari arsip
+        - Cari klip
+        - Cari saluran
   tlClient:
     menu:
       title: Menu
@@ -603,6 +1029,7 @@ about:
       contents:
         '0': >-
           Perangkat Server Hostingan kami sendiri memiliki 28-core disertai dengan 60GB RAM yang membutuhkan kisaran $60 USD (sekitar ±Rp 855.000) / bulan untuk tetap berjalan, dan kami ingin memperluas lebih banyak fitur-fitur yang akan kami sajikan nantinya, oleh karena itu kami membuka <a href="https://ko-fi.com/holodex">Ko-fi</a> untuk membantu biaya jalannya server. (Kami juga memiliki <a href="https://www.patreon.com/holodex">Patreon</a>, tapi kami lebih menyarankan Ko-fi.)<br /><br />Kamu juga dapat membantu Holodex dengan memberi kami pesan penyemangat dan saran pada twitter kami, membantu menerjemahkan via <a href="https://crwd.in/holodex">Crowdin</a>, atau dengan berkontribusi ke penyimpanan data lagu kami. bahkan dengan memberi timestamp pada stream aslinya untuk bagian yang menarik juga sangat membantu!
+  privacyPolicy: Kebijakan Privasi
   gdpr: GDPR dan data saya
   gdprContent: >-
     Cookie Google Analytics digunakan untuk melacak tampilan halaman untuk tujuan analitis kami. Setelah login, kami mengaitkan nama pengguna dan ID akun media sosial dengan favorit kamu. Data ini mungkin termasuk alamat Email (untuk Google), ID Discord, atau Twitter kamu.
@@ -622,22 +1049,888 @@ about:
       - Panduan Karya Turunan
   changelog:
     title: Log Perubahan
+    heading: Yang baru
+    full: Catatan perubahan lengkap
+    unavailable: Catatan perubahan tidak bisa dimuat.
   news:
     title: Berita
   bookmarklet:
     title: Bookmarklet
     description: >-
       Seret bookmarklet ini ke bilah penanda pada browser kamu untuk dapat menonton YouTube di Holodex secara mudah:
+    open: Buka di Holodex
+    openBeta: Buka di Holodex Beta
+    dragHint: Seret aku ke bilah markahmu
+    clickHint: Bookmarklet dijalankan dari bilah markah, jadi seret tombol ini ke sana, bukan diklik.
+  nav:
+    label: Di halaman ini
+    numbers: Statistik Basis Data
+    thanks: Terima kasih
+    pitchIn: Ikut membantu
+    extras: Tambahan
+    faq: FAQ
+    updates: Pembaruan
+    finePrint: Ketentuan
+  hero:
+    title: Dibuat oleh penggemar, untuk penggemar.
+    liveNow: '{n} talent dari {org} sedang live sekarang'
+    liveNowAll: '{n} talent sedang live sekarang'
+  general:
+    summary:
+      '1': Holodex menata klip dan kolaborasi menurut talent yang tampil, mendata lagu yang dibawakan di video dan siaran karaoke, mengelompokkan agensi dan grup menurut generasi dan cabang, menyediakan fitur personal untuk menyimpan favorit, serta menambah kenyamanan menonton siaran dengan alat takarir komunitas.
+      '2': Kami mematuhi Perjanjian Karya Turunan hololive production dan berusaha menunjukkan rasa hormat yang sama kepada organisasi lain. Platform kami beroperasi sesuai Ketentuan Layanan Data API dan Embed Player YouTube. Untuk pertanyaan tentang layanan kami, hubungi kami lewat Discord atau DM Twitter.
+    credits:
+      addRequest: (Kalau ingin menambahkan namamu ke daftar ini, colek kami di Discord!)
+  stats:
+    title: Di balik arsip
+    vtubers: VTuber
+    subbers: Clipper & subber
+    videos: Video
+    songs: Lagu yang ditandai
+    lastMonth: +{n} dalam sebulan terakhir
+    yesterday: +{n} kemarin
+    updated: Dihitung {time}
+    updatedNow: Baru saja dihitung
+    orgs: Mencakup {n} organisasi, dan banyak sekali indie.
+    unavailable: Angkanya sedang istirahat. Coba lagi sebentar lagi.
+  thanks:
+    title: Super terima kasih
+    description: Holodex adalah proyek hobi, servernya tinggal di ruang bawah tanah di atas sekotak rongsokan
+    sender: Holodex
+    amount: makasih
+    talents:
+      to: Untuk para talent
+      message: Alasan semua ini ada. Terima kasih untuk semua siarannya!
+    subbers:
+      to: Untuk para clipper & penerjemah
+    editors:
+      to: Untuk para editor kami
+      message: Lebih dari 100 dari kalian menandai topik, mencatat waktu lagu karaoke, dan membetulkan semua tautan kolaborasi yang salah. Tanpa kalian, semuanya bakal berantakan.
+    holotools:
+      to: Untuk HoloTools
+    translators:
+      to: Untuk para penerjemah kami
+      message: Holodex tersedia dalam {n} bahasa (beberapa di antaranya konyol), semuanya diterjemahkan oleh sukarelawan.
+    contributors:
+      to: Untuk semua yang mengirim perbaikan
+      message: Ratusan laporan bug, pull request, dan ide yang kalian kirimkan
+    crew: Tim kami
+    oshi: Oshi
+    translatorsTitle: Diterjemahkan oleh penggemar
+  roles:
+    creator: Pencipta
+    admin: Admin
+    developer: Pengembang
+    designer: Desainer
+    twitch: Dukungan Twitch
+    editor: Editor
+  pitchIn:
+    title: Ayo nongkrong bareng kami!
+    discord:
+      title: Nongkrong di Discord
+      body: Laporkan bug, usulkan fitur, atau keluhkan bug aneh di situs ini
+    translate:
+      title: Terjemahkan Holodex
+      body: Perbaiki terjemahan atau tambahkan yang belum ada di Crowdin.
+      action: Buka Crowdin
+    edit:
+      title: Catat waktu lagu & tandai siaran
+      body: Siapa pun yang punya akun bisa menambahkan lagu, topik, dan sebutan kolaborasi ke video mana pun.
+      action: Masuk untuk mulai mengedit
+      loggedIn: Buka menu video mana pun lalu pilih “Edit video”.
+    request:
+      title: Ada saluran yang belum ada?
+      body: Ajukan saluran VTuber atau clipper yang belum kami cantumkan.
+    github:
+      title: Kirim pull request
+      body: Situs yang sedang kamu lihat ini open source.
+    api:
+      title: Gunakan API
+      body: Holodex punya API publik untuk bot, ekstensi, dan situs penggemar. Ambil kuncinya dari halaman akunmu.
+    kofi:
+      title: Ikut patungan
+      body: Donasi Ko-fi membantu membayar server.
+  quicklink:
+    apiDocs: API
+  extensions:
+    heading: Maksimalkan Holodex
+    description: Alat-alat kecil yang membuat menonton sedikit lebih nyaman.
+    github: Pasang dari GitHub
+    raycast: Ekstensi Raycast (macOS)
+    raycastStore: Dapatkan di Raycast Store
+  faqGroups:
+    watching: Menonton & mengobrol
+    account: Akun & datamu
+    creators: Untuk clipper & subber
+    project: Tentang proyek ini
+  faqExtra:
+    copyLink: Salin tautan ke jawaban ini
+    linkCopied: Tautan disalin.
+    ytchatWhy: Karena Holodex bukan YouTube, browsermu menolak membagikan cookie masuk YouTube, sehingga kamu tampak belum masuk. Ini memengaruhi chat YouTube, riwayat tontonan, dan fitur personal lainnya.
+    ytchatQuickFix: Solusi cepat
+    ytchatLearnMore: Klik tautan “Pelajari lebih lanjut” yang muncul di sematan tepat setelah halaman disegarkan. Dengan begitu browsermu menganggap Holodex tepercaya, dan cookie YouTube akan berfungsi setelah disegarkan sekali lagi.
+    ytchatFirefox: Firefox
+    ytchatFirefoxSteps:
+      '0': Buka {0} di bilah alamat.
+      '1': Cari {0}.
+      '2': Setel nilainya ke {0}.
+    ytchatOther: Browser lain
+    autoplayHint: Kebanyakan browser menaruhnya di ikon pengaturan situs di bilah alamat, pada pengaturan bernama Putar otomatis atau Suara.
+  contact:
+    discord: Gabung ke Discord Holodex
+    twitter: Kirim DM ke kami di Twitter
+    issues: Laporkan bug di GitHub
+  finePrint:
+    title: Ketentuan
+    youtubeTos: Dengan memakai situs ini, kamu setuju untuk terikat oleh {0}.
+    youtubeTosLink: Persyaratan Layanan YouTube
+selection:
+  label: Pilihan video
+  start: Pilih video
+  startHere: Pilih video
+  done: Selesai memilih
+  count: '{count} dipilih'
+  selectVideo: Pilih {title}
+  deselectVideo: Batal pilih {title}
+  selectGroup: Pilih semua {count} perspektif
+  selectLoaded: Pilih {count} video
+  copyLinks: Salin tautan
+  review: Video yang dipilih
+  clear: Batal pilih semua
+  close: Tutup
+  remove: Batal pilih
+  limit: Kamu bisa memilih hingga {count} video.
+  actionLimit: Pilih maksimal {count} video untuk tindakan ini.
+playlists:
+  videos: Tidak ada video | 1 video | {count} video
+  updated: Diperbarui {time}
+  view: Lihat
+  play: Putar semua
+  playSelected: Putar di pemutar mini
+  nothingToPlay: Tidak satu pun bisa diputar di sini.
+  notPlayable: '{count} video dilewati karena tidak bisa diputar di sini.'
+  upNextCount: 'Berikutnya: tidak ada video | Berikutnya: 1 video | Berikutnya: {count} video'
+  logIn: Masuk untuk membuat playlist
+  logInHint: Playlist disimpan ke akun Holodexmu.
+  added: Ditambahkan ke {name} | {count} video ditambahkan ke {name}
+  alreadyIn: Sudah ada di {name} | Semua {count} video sudah ada di {name}
+  placeholdersOnly: Placeholder tidak bisa disimpan ke playlist.
+  removed: Dihapus dari {name} | {count} video dihapus dari {name}
+  saveFailed: Perubahanmu pada {name} tidak bisa disimpan.
+  saving: Menyimpan…
+  empty: Belum ada video
+  emptyLibrary: Belum ada playlist
+  findVideos: Cari video
+  filterLists: Filter playlist
+  noMatches: Tidak ada yang cocok dengan “{query}”.
+  notFound: Playlist ini tidak ada
+  notFoundHint: Mungkin sudah dihapus.
+  all: Semua playlist
+  copyLink: Salin tautan playlist
+  linkCopied: Tautan disalin. Siapa pun yang memilikinya bisa melihat playlist ini.
+  exportCsv: Ekspor sebagai CSV
+  exportFailed: Playlist ini tidak bisa dimuat.
+  saveCopy: Simpan salinan
+  name: Nama
+  withVideos: Dengan {count} video
+  nameTaken: Kamu sudah punya playlist dengan nama ini.
+  addInstead: Tambahkan ke sana saja
+  createFailed: Playlist tidak bisa dibuat. Coba lagi.
+  created: '{name} dibuat'
+  deleteTitle: Hapus {name}?
+  deleteHint: Ini tidak bisa diurungkan, dan tautan ke playlist ini tidak akan berfungsi lagi.
+  deleteFailed: Playlist tidak bisa dihapus. Coba lagi.
+  deleted: '{name} dihapus'
+  remove: Hapus dari playlist
+  unavailable: Tidak tersedia
+  removeUnavailable: Hapus {count} video yang tidak tersedia
+  sorted: Playlist diurutkan
+  sortTitle: Judul
+  sortChannel: Saluran
+  reorder: Pindahkan {title}. Gunakan tombol panah atas dan bawah.
+  moved: Dipindahkan ke {position} dari {total}
+  moveTop: Pindahkan ke paling atas
+  moveBottom: Pindahkan ke paling bawah
+  legacy: Kamu punya playlist yang belum disimpan dari Holodex lama, {name}, berisi {count} video.
+  legacySave: Simpan
+  legacyDismiss: Tutup
+curation:
+  topics:
+    title: Atur topik…
+    description: Pilih topik untuk video yang dipilih.
+    choose: Pilih topik…
+    clear: Hapus topik
+    empty: Tidak ada topik yang cocok.
+    loading: Memuat topik…
+    loadFailed: Topik tidak bisa dimuat. Coba muat ulang daftarnya.
+    userHint: Kamu bisa mengubah topik yang kamu tambahkan, atau menambahkan topik di video yang belum punya.
+    summary: Atur topik video ini menjadi “{topic}”. | Atur topik {count} video menjadi “{topic}”.
+    clearSummary: Hapus topik dari video ini. | Hapus topik dari {count} video.
+    running: Menyimpan topik…
+    checking: Memeriksa pembaruan…
+    stop: Hentikan
+    stopping: Menghentikan…
+    save: Simpan topik
+    done: Selesai
+    tryAgain: Coba lagi
+    checkAgain: Periksa lagi
+    editRemaining: Edit video yang tersisa
+    resultTopic: 'Topik: {topic}'
+    allUpdated: Topik diperbarui di {count} video.
+    allCleared: Topik dihapus dari {count} video.
+    partialUpdated: Topik diperbarui di {count} dari {total} video.
+    partialCleared: Topik dihapus dari {count} dari {total} video.
+    skippedReason: Video ini tidak tersedia atau kamu tidak punya izin untuk mengeditnya.
+    unconfirmedHint: Beberapa pembaruan tidak bisa dipastikan. Periksa lagi apakah sudah tersimpan.
+    cleared: Dihapus
+    states:
+      confirmed: Diperbarui
+      skipped: Tidak diperbarui
+      unverified: Tidak bisa dipastikan
+      failed: Tidak diperbarui
+      notAttempted: Tidak diperbarui
+    errors:
+      stopped: Berhenti sebelum menyimpan.
+      sessionChanged: Silakan masuk lagi untuk mengedit topik.
+      forbidden: Kamu tidak punya izin untuk mengedit topik ini.
+      rateLimited: Terlalu banyak permintaan. Tunggu sebentar sebelum mencoba lagi.
+      rejected: Topik tidak bisa disimpan. Periksa pilihanmu lalu coba lagi.
+  editVideos: Edit video
+  addMentions: Tambah sebutan…
+  description: Tambahkan peserta ke video ini. | Tambahkan peserta ke {count} video.
+  channels: Peserta
+  pickChannels: Cari talent…
+  limits: Hingga {videos} video, {channels} peserta, dan {requests} sebutan baru.
+  previewButton: Tinjau perubahan
+  preparing: Memuat peserta…
+  previewSummary: Tidak perlu sebutan baru. | Tambahkan 1 sebutan. | Tambahkan {count} sebutan.
+  mentionResult: Tidak ada sebutan yang ditambahkan. | 1 sebutan ditambahkan. | {count} sebutan ditambahkan.
+  runningProgress: Menambahkan sebutan…
+  back: Kembali
+  apply: Simpan perubahan
+  saveMentions: Tambah sebutan
+  stop: Hentikan
+  stopping: Menghentikan…
+  done: Selesai
+  tryAgain: Coba lagi
+  reviewRemaining: Edit video yang tersisa
+  preview:
+    add: Tambah peserta
+    existing: Sudah disebut
+    uploader: Sudah menjadi host
+    placeholder: Sebutan tidak tersedia
+  states:
+    pending: Menunggu
+    checking: Memeriksa…
+    confirmed: Ditambahkan
+    failed: Tidak ditambahkan
+    unknown: Tidak bisa dipastikan
+    notAttempted: Tidak ditambahkan
+  errors:
+    videoLimit: Pilih maksimal {count} video.
+    channelLimit: Pilih antara 1 dan {count} peserta.
+    operationLimit: Kamu bisa menambahkan hingga {count} sebutan sekaligus. Kurangi video atau peserta.
+    readFailed: Peserta tidak bisa dimuat. Coba lagi.
+    previewChanged: Peserta sudah berubah. Tinjau video ini lagi.
+    forbidden: Kamu tidak punya izin untuk menambahkan sebutan ini.
+    sessionChanged: Buka lagi editornya untuk melanjutkan dengan akunmu yang sekarang.
+    rateLimited: Terlalu banyak permintaan. Tunggu sebentar sebelum mencoba lagi.
+    rejected: Peserta ini tidak bisa ditambahkan. Periksa videonya lalu coba lagi.
+    unknown: Tidak bisa dipastikan apakah peserta ini sudah ditambahkan.
+    notApplied: Peserta ini tidak ditambahkan.
+  targetVideo: Video tujuan
+  otherVideo: Video lain…
+  videoIdOrUrl: ID video atau URL Holodex / YouTube
+  targetChannel: Peserta yang akan dihapus
+  chooseChannel: Pilih peserta yang disebut…
+  includePageVideo: Sertakan video halaman ini dalam grup
+  targetExcluded: Video yang dipilih tidak akan diedit.
+  noParticipants: Tidak ada talent yang ditemukan di video-video ini.
+  confirmRemoval: Ketik {count} untuk mengonfirmasi penghapusan semua sebutan dari video-video ini.
+  smartLimits: Pilih {minimum}–{maximum} video.
+  checkResults: Periksa lagi
+  reviewAgain: Edit video lagi
+  smartRunning: Menyimpan perubahan…
+  smartChecking: Memeriksa pembaruan…
+  updatedVideos: '{count} video diperbarui.'
+  partialUpdatedVideos: '{done} dari {total} video diperbarui.'
+  smartUnconfirmed: Beberapa pembaruan tidak bisa dipastikan. Periksa lagi apakah sudah tersimpan.
+  smart:
+    merge-participants: Gabungkan peserta
+    make-simulcast: Kelompokkan sebagai simulcast
+    make-refer: Tambah referensi
+    dissociate-video: Lepas tautan dari video…
+    dissociate-channel: Hapus peserta…
+    remove-mentions: Hapus semua sebutan
+  smartDescription:
+    merge-participants: Menambahkan talent dan host grup ini ke setiap video yang dipilih.
+    make-simulcast: Mengelompokkan siaran ini sebagai perspektif dari acara yang sama.
+    make-refer: Menandai setiap video yang dipilih sebagai referensi bagi yang lain.
+    dissociate-video: Menghapus tautan sumber, referensi, dan simulcast ke video yang dipilih, termasuk tautan simulcast video itu ke grup ini.
+    dissociate-channel: Menghapus satu peserta dari video yang dipilih. Host tetap sama.
+    remove-mentions: Menghapus semua sebutan peserta dari video yang dipilih. Host tetap sama.
+  smartSummary:
+    merge-participants: Bagikan peserta ke {count} video.
+    make-simulcast: Kelompokkan {count} siaran sebagai simulcast.
+    make-refer: Tambahkan referensi di antara {count} video.
+    dissociate-video: Lepas tautan video ini dari “{target}”. | Lepas tautan {count} video dari “{target}”.
+    dissociate-channel: Hapus “{target}” dari video ini. | Hapus “{target}” dari {count} video.
+    remove-mentions: Hapus semua sebutan dari video ini. | Hapus semua sebutan dari {count} video.
+  smartStates:
+    confirmed: Diperbarui
+    unverified: Tidak bisa dipastikan
+    failed: Tidak diperbarui
+    notAttempted: Tidak diperbarui
+  smartErrors:
+    tooFew: Pilih minimal {minimum} video untuk diedit.
+    tooMany: Pilih maksimal {maximum} video untuk tindakan ini.
+    streamsOnly: Hanya siaran yang bisa dikelompokkan sebagai simulcast.
+    noPlaceholders: Pengeditan ini tidak tersedia untuk video placeholder.
+    targetRequired: Masukkan ID video atau tautan Holodex / YouTube.
+    channelRequired: Pilih peserta yang akan dihapus.
+    participantTypeUnknown: Talent di video-video ini tidak bisa dikenali. Coba lagi.
+    videoMissing: Salah satu video tidak bisa dimuat. Periksa pilihanmu lalu coba lagi.
+    tooManyChanges: Ini akan menambahkan lebih dari 500 sebutan. Pilih lebih sedikit video.
+    previewChanged: Video-video ini sudah berubah. Tinjau lagi perubahannya sebelum menyimpan.
+    readFailed: Informasi video tidak bisa dimuat. Coba lagi.
+    stopped: Berhenti sebelum menyimpan.
+    sessionChanged: Buka lagi editornya untuk melanjutkan dengan akunmu yang sekarang.
+    forbidden: Kamu tidak punya izin untuk membuat perubahan ini.
+    rateLimited: Terlalu banyak permintaan. Tunggu sebentar sebelum mencoba lagi.
+    rejected: Perubahan ini tidak bisa disimpan. Periksa pilihanmu lalu coba lagi.
+    unknown: Tidak bisa dipastikan apakah perubahannya tersimpan.
+videoEdit:
+  undo: Urungkan
+  saved: Tersimpan
+  logIn: Masuk
+  quick:
+    menu: Edit cepat…
+    openEditor: Buka editor lengkap
+  tabs:
+    label: Yang diedit
+    details: Topik & peserta
+    music: Lagu
+  player:
+    failed: Video ini tidak bisa diputar di sini. Kamu tetap bisa mengetik waktunya.
+    keyboardLost: Pintasan dijeda · Klik untuk melanjutkan
+  queue:
+    start: Edit video ini | Edit satu per satu ({count})
+    position: '{index} dari {total}'
+    previous: Video sebelumnya
+    next: Berikutnya
+    finish: Selesai
+  topic:
+    title: Topik
+    none: Belum ada topik
+    cleared: Topik dihapus
+    loadFailed: Topik video ini tidak bisa dimuat.
+    locked: Topik ini diatur kontributor lain. Hanya dia atau editor yang bisa mengubahnya.
+    ownHint: Topik ini kamu yang atur, jadi kamu bisa mengubahnya. Hanya editor yang bisa menghapusnya.
+  mentions:
+    title: Peserta
+    host: Host
+    add: Tambah {name}
+    remove: Hapus {name}
+    removed: '{name} dihapus'
+    removeFailed: Peserta ini tidak bisa dihapus. Coba lagi.
+    notYours: Peserta ini ditambahkan orang lain. Hanya dia atau editor yang bisa menghapusnya.
+  songs:
+    count: Belum ada lagu | 1 lagu | {count} lagu
+    none: Belum ada lagu yang ditambahkan ke video ini.
+    add: Tambah lagu
+    addOne: Tambah {name}
+    addAll: Tambah {count} lagu
+    addedMany: '{count} lagu ditambahkan'
+    writtenAs: Tertulis “{text}”
+    useWritten: Pakai sesuai tulisan
+    untitled: Lagu tanpa judul
+    namePlaceholder: Cari lagu, atau ketik namanya
+    artistPlaceholder: Lagu ini oleh siapa
+    endLabel: Akhir
+    usePlayhead: Pakai posisi saat ini ({time})
+    hearStart: Dengar awalnya
+    hearEnd: Dengar akhirnya
+    onHolodex: Di Holodex
+    searchPartial: Tidak semua sumber musik bisa dihubungi. Coba lagi sebentar lagi.
+    noTracks: Tidak ada lagu yang cocok. Nama yang kamu ketik juga bisa dipakai.
+    markedForRemoval: Lagu ini akan dihapus saat kamu menyimpan.
+    restore: Pertahankan lagu
+    remove: Hapus
+    locked: Lagu ini ditambahkan kontributor lain. Hanya dia atau editor yang bisa mengubahnya.
+    didYouMean: Apakah salah satu dari ini?
+    commentsSay: 'Komentar di sekitar {time}:'
+    useThis: Pakai ini
+    endIsGuess: Akhirnya hanya perkiraan. Dengarkan untuk memastikan.
+    useTrackLength: Pakai durasi lagu ({time})
+    openTrack: Buka lagu di Apple Music
+    unlink: Lepas Info
+    unlinkHint: Namanya tetap, tapi gambar sampul lagu ini dihapus
+    lengthLabel: Durasi
+    done: Selesai
+    searchTracks: Cari lagu
+    enterKeeps: memakai yang kamu ketik
+    enterTakes: mengambil hasil pertama
+    swap: Tukar
+    swapHint: Menukar nama dan artis, kalau posisinya terbalik.
+    playingNow: Video sedang memutar lagu ini
+    removedOne: “{name}” dihapus
+    goToOther: Buka
+    fixes:
+      length: Jadikan {time}
+      videoEnd: Akhiri bersama video ({time})
+      beforeNext: Akhiri saat lagu berikutnya mulai ({time})
+      afterPrevious: Mulai saat lagu sebelumnya selesai ({time})
+    needsAttention: Perlu dicek
+    loadFailed: Lagu di video ini tidak bisa dimuat.
+    restored: '{count} perubahan yang belum disimpan dipulihkan.'
+    discard: Buang
+    states:
+      new: Baru
+      edited: Diedit
+      removed: Akan dihapus
+      checked: Sudah dicek
+    issues:
+      name: Perlu nama.
+      order: Akhir harus setelah awal.
+      short: Terlalu pendek untuk sebuah lagu. Minimal 13 detik.
+      pastEnd: Berakhir setelah videonya selesai.
+      overlap: Tumpang tindih dengan “{name}” selama {time}.
+    saveResults:
+      refused: Kamu tidak punya izin untuk mengubah lagu ini.
+      failed: Lagu ini tidak bisa disimpan.
+      unknown: Tidak bisa dipastikan sudah tersimpan. Simpan lagi untuk memastikan.
+    save:
+      action: Simpan {count} perubahan
+      saving: Menyimpan…
+      allSaved: Semua tersimpan
+      done: '{count} perubahan disimpan.'
+      partial: '{saved} dari {total} perubahan disimpan.'
+      blocked: '{count} lagu perlu diperbaiki sebelum bisa disimpan.'
+      show: Tampilkan
+      stopped:
+        session: Silakan masuk lagi untuk menyimpan.
+        rateLimited: Terlalu banyak permintaan. Tunggu sebentar, lalu simpan lagi.
+        connection: Koneksi terputus. Perubahanmu masih ada, jadi simpan lagi.
+  setlist:
+    tab: Komentar Setlist
+    commentsTab: Semua komentar ({count})
+    fromComment: Ganti ke komentar lain untuk mengambil setlist
+    fromDescription: Dari deskripsi
+    fromPaste: Ditempel
+    sourcePosition: '{label} ({index} dari {total})'
+    previousSource: Setlist sebelumnya
+    nextSource: Setlist berikutnya
+    allAdded: Semua ditambahkan
+    added: Sudah ditambahkan
+    playFrom: Putar dari sini
+    noText: Tidak ada deskripsi
+    noneFound: Belum ada setlist di komentar.
+    renew: Cek komentar baru
+    renewLimited: Komentar baru saja dicek. Coba lagi beberapa menit lagi.
+    renewFailed: Komentar baru tidak bisa dicek.
+    commentsFound: Tidak ada komentar dengan timestamp. | Ditemukan 1 komentar dengan timestamp. | Ditemukan {count} komentar dengan timestamp.
+    pasteTitle: Tempel setlist
+    pasteDescription: Satu lagu per baris, dengan waktu di setiap baris.
+    pasteFound: Belum ada lagu ditemukan | 1 lagu ditemukan | {count} lagu ditemukan
+    pasteUnread: '{count} baris tidak punya waktu, jadi dilewati.'
+    pasteUse: Pakai setlist ini
+    confirmNext: Sudah benar, lanjut
+    checkedProgress: '{checked} dari {total} dicek'
+    emptyList: Tambahkan setlist dari komentar, atau tekan S saat lagu dimulai.
+  time:
+    notATime: Bukan waktu
+    clamped: Video berakhir pada {time}
+    formats: 1:02:03, 3m20s, atau +30. Atur dengan ↑ ↓ atau gulir.
+    help:
+      title: Mengetik waktu
+      clock: Jam, menit, detik
+      words: Dengan kata, dalam bahasa apa pun (1時間2分3秒)
+      relative: Lebih lambat atau lebih awal dari sekarang
+      step: Geser 1 dtk
+      stepMore: Langkah 5 dtk
+      scroll: Roda mouse untuk mengubah nilai
+  keys:
+    title: Pintasan keyboard
+    description: Tombol untuk menambah dan mengecek lagu.
+    groups:
+      playback: Pemutaran
+      marking: Menandai lagu
+      list: Daftar
+    toggle: Putar atau jeda
+    back5: Mundur 5 detik
+    forward5: Maju 5 detik
+    back1: Mundur 1 detik
+    forward1: Maju 1 detik
+    back10: Mundur 10 detik
+    forward10: Maju 10 detik
+    nextHint: Lompat ke lagu berikutnya di komentar
+    markStart: Lagu mulai di sini
+    markEnd: Lagu berakhir di sini
+    hearStart: Dengar awalnya
+    hearEnd: Dengar akhirnya
+    startEarlier: Mulai 1 detik lebih awal
+    startLater: Mulai 1 detik lebih lambat
+    endEarlier: Akhiri 1 detik lebih awal
+    endLater: Akhiri 1 detik lebih lambat
+    previous: Lagu sebelumnya
+    next: Lagu berikutnya
+    confirm: Konfirmasi dan lanjut
+    cancel: Tutup
+    remove: Hapus lagu
+    search: Cari lagu
+    undo: Urungkan
+    redo: Ulangi
+    save: Simpan
+    help: Tampilkan daftar ini
+musicdex:
+  common:
+    bestOf: Terbaik dari
+    loadingMusic: Memuat musik
+    keepListening: Lanjut mendengarkan
+    playLabel: Putar {title}
+    pauseLabel: Jeda {title}
+    noPlayableSongs: Belum ada lagu yang bisa diputar di koleksi ini.
+    couldNotStart: Koleksi ini tidak bisa diputar.
+    loadingPlaylist: Memuat playlist
+    loadingRadio: Memuat radio
+    loadingLikedSongs: Memuat lagu yang disukai
+    loadingPopularSongs: Memuat lagu populer
+    loadingArtistCollections: Memuat koleksi artis
+    playAll: Putar semua
+    addToQueue: Tambahkan ke antrean
+    addedToQueue: '{count} lagu ditambahkan ke antrean'
+  format:
+    title:
+      artistRadio: Radio artis
+      trending: Lagu yang sedang tren
+      dailyMix: Mix Harian
+      dailyMixFor: 'Mix Harian: {name}'
+      weeklyMix: Mix Mingguan
+      orgWeeklyMix: Mix Mingguan {org}
+      myWeeklyMix: Mix Mingguanku
+      history: Baru diputar
+      latest: Lagu terbaru
+      orgLatest: Ikuti yang terbaru dari {org}
+      coversAndOriginals: Cover & lagu orisinal
+      orgBestOf: Terbaik dari {org}
+      orgRecentCovers: Cover & lagu orisinal terbaru {org}
+      singingStream: Siaran nyanyi
+      untitled: Playlist tanpa judul
+    kind:
+      artistRadio: Radio artis
+      singingSession: Sesi nyanyi
+      dailyMix: Mix harian
+      weeklyMix: Mix mingguan
+      coversAndOriginals: Cover & lagu orisinal
+      newDiscoveries: Temuan baru
+      community: Playlist komunitas
+      musicdexMix: Mix Musicdex
+    cover:
+      dailyMix: MIX HARIAN
+      weeklyMix: MIX MINGGUAN
+    description:
+      radio: Stasiun yang disusun di seputar {title}.
+      radioFallback: Stasiun yang disusun dari musik yang kamu suka.
+      video: Lagu-lagunya, sesuai urutan dinyanyikan.
+      mix: Cover, lagu orisinal, dan penampilan yang layak didengar lagi.
+  search:
+    formLabel: Pencarian Musicdex
+    inputLabel: Cari lagu dan artis di Musicdex
+    placeholder: Cari lagu dan artis
+    submitLabel: Cari musik
+    documentTitle: Pencarian Musik
+    sourceTitle: Pencarian musik
+    queryLabel: Cari musik
+    queryPlaceholder: Cari lagu atau artis
+    songName: Nama lagu
+    songPlaceholder: Judul lagunya
+    songChip: 'Lagu: {value}'
+    originalArtist: Penyanyi asli
+    artistPlaceholder: Yang menulis atau pertama menyanyikannya
+    artistChip: 'Artis: {value}'
+    channels: Saluran
+    channelPlaceholder: Ketik nama talent
+    organization: Organisasi
+    allOrganizations: Semua organisasi
+    subOrganizations: Sub-organisasi
+    anySubOrganization: Sub-organisasi apa pun
+    fromDate: Dari tanggal
+    toDate: Sampai tanggal
+    fromChip: Dari {date}
+    toChip: Sampai {date}
+    typeStream: Siaran
+    sortBy: Urutkan menurut
+    sort: Urutkan
+    sortLatest: Terbaru
+    clearAll: Hapus semua
+    searching: Mencari musik…
+    found: Lagu tidak ditemukan | 1 lagu ditemukan | {total} lagu ditemukan
+    noResults: Lagu tidak ditemukan
+    noResultsHint: Coba pencarian lain atau ubah filternya.
+    resultCap: Menampilkan {limit} hasil pertama. Persempit pencarian atau filter untuk menemukan lebih banyak lagu.
+  playlists:
+    addToPlaylist: Tambahkan ke playlist
+    addMenuLabel: Tambahkan ke playlist Musicdex
+    signInToAdd: Masuk untuk menambahkan lagu
+    loadingPlaylists: Memuat playlist…
+    loadPlaylistsFailed: Playlist tidak bisa dimuat
+    noPlaylists: Belum ada playlist
+    songAdded: Ditambahkan ke playlist
+    addFailed: Tidak bisa dipastikan lagunya sudah ditambahkan. Segarkan playlist sebelum mencoba lagi.
+  sidebar:
+    loading: Memuat…
+    loadFailed: Item tidak bisa dimuat
+    noItems: Belum ada apa-apa
+    openLibrary: Buka koleksi musik
+    searchMusic: Cari musik
+    likedSongs: Lagu yang disukai
+    radios: Radio
+    playlists: Playlist Musicdex
+  hero:
+    title: Music<span class="text-brand">dex</span> adalah tentang <span class="text-brand">{subject}</span>
+    yourOshis: para oshimu
+    description: Dengarkan dan susun playlist dari siaran nyanyi dan unggahan YouTube mereka, berkat penandaan dari komunitas.
+    favoritesDescription: Langsung ke penampilan yang kamu tandai, siaran karaoke tersimpan, dan lagu VTuber favoritmu.
+    queueSavedTracks: Antrekan Lagu Tersimpan
+    launchTalentRadio: Mulai Radio Talent
+    playSpotlightMix: Putar Mix Sorotan
+    indexingTracks: Mengindeks lagu...
+    searchVtubersOrMvs: Cari VTuber atau MV
+    manageLibrary: Kelola Koleksi
+    exploreRadios: Jelajahi Radio
+    featuredCollection: 'Koleksi unggulan: {title}'
+    yourNextFavorite: Favoritmu berikutnya
+    inTheSpotlight: SOROTAN
+  songList:
+    signInToLike: Masuk untuk menyukai lagu
+    likeFailed: Lagu yang disukai tidak bisa diperbarui
+    likeSong: Sukai lagu
+    unlikeSong: Batal sukai lagu
+    addedToQueue: Ditambahkan ke antrean
+    nowPlaying: Sedang diputar
+    musicVideo: Video musik
+    singingStream: Siaran nyanyi
+    openOnYoutube: Buka penampilan ini di YouTube
+    loadingSongs: Memuat lagu
+    noSongsFound: Lagu tidak ditemukan.
+    trackArtist: Lagu / Artis
+    performed: Dibawakan
+    time: Durasi
+    showMore: Tampilkan lebih banyak lagu ({shown} dari {total})
+  discovery:
+    seeAll: Lihat semua
+    explore: Jelajahi {title}
+    scrollLeft: Gulir {title} ke kiri
+    scrollRight: Gulir {title} ke kanan
+    oshiMixes: Mix Oshi
+    orgMixes: Mix {name}
+    oshiRadios: Radio Oshi
+    orgRadios: Radio {name}
+    freshFromStage: Baru dari panggung
+    freshFromStageDescription: Lagu terbaru
+    loading: Memuat rekomendasi musik
+    performances: '{count} penampilan'
+    community: Dari komunitas
+    communityDescription: Koleksi pilihan penggemar.
+    nextFavoriteVoice: Temui suara favoritmu berikutnya
+  channel:
+    popular: Populer
+    queueCount: Antrean ({count})
+    addedToQueue: '{count} lagu ditambahkan ke antrean'
+    showMore: Tampilkan lebih banyak
+    showLess: Tampilkan lebih sedikit
+    noMusicTitle: Belum ada musik yang diindeks
+    noMusicDescription: Penampilan {name} yang sudah diindeks akan muncul di sini.
+    latestStreams: Siaran terbaru
+    songCount: '{count} lagu'
+    performedOn: Dibawakan {date}
+    featuring: Menampilkan {name}
+    discoverMoreFrom: Temukan lagi dari {org}
+    discoverMoreArtists: Temukan artis lain
+    backToOverview: Kembali ke ringkasan musik
+    allSongs: Semua lagu
+    searchSongs: Cari lagu
+    seeAllSongs: Lihat semua lagu
+    indexedPerformances: 1 penampilan {name} yang diindeks. | {total} penampilan {name} yang diindeks.
+    songPages: Halaman lagu
+    previous: Sebelumnya
+    next: Berikutnya
+    page: Halaman {page}
+    pageOf: Halaman {page} dari {pages}
+  player:
+    videoFrame: Pemutar video musik
+    musicPlayer: Pemutar musik
+    unknownArtist: Artis tidak dikenal
+    from: Dari {title}
+    skipping: Tidak bisa diputar di sini. Melewati…
+    cannotPlay: Video ini tidak bisa diputar di sini.
+    autoplayBlocked: Pemutaran diblokir. Tekan putar untuk mencoba lagi.
+    youtubeLoadFailed: Pemutar YouTube tidak bisa dimuat.
+    tooManyFailures: Beberapa secara berturut-turut tidak bisa diputar.
+    radioEmpty: Tidak ada lagu radio lagi.
+    radioFailed: Lagu radio berikutnya tidak bisa dimuat.
+    retryRadio: Coba radio lagi
+    skip: Lewati
+    shuffle: Acak
+    repeatLabel: 'Ulangi: {mode}'
+    repeatNone: tidak
+    repeatAll: semua
+    repeatOne: satu
+    seek: Geser posisi
+    upNext: Berikutnya
+    upNextCount: 'Berikutnya: tidak ada lagu | Berikutnya: 1 lagu | Berikutnya: {count} lagu'
+    enterFullscreen: Masuk layar penuh
+    expandPlayer: Perbesar pemutar
+    collapsePlayer: Ciutkan pemutar
+    openListeningView: Buka tampilan mendengarkan
+    backToBrowsing: Kembali menjelajah
+    closePlayer: Tutup pemutar
+    onAirRadio: MENGUDARA / RADIO ARTIS
+    nowPlayingEyebrow: SEDANG DIPUTAR
+    clearQueue: Kosongkan
+    removeFromQueue: Hapus {name} dari antrean
+    emptyQueue: Agak sepi di sini.
+    emptyQueueHint: Tambahkan lagu dari koleksi mana pun.
+  library:
+    bannerTitle: Simpan semua yang kamu suka
+    bannerDescription: Buat mix untuk perjalanan, kumpulkan lagu seorang artis, atau simpan sebuah radio.
+    bannerAction: Masuk untuk mulai mengoleksi
+    artworkTitle: Koleksimu
+    playlistName: Nama playlist
+    description: Deskripsi
+    create: Buat
+    creating: Membuat…
+    cancel: Batal
+    newPlaylist: Playlist baru
+    playlistCreated: Playlist dibuat
+    createFailed: Tidak bisa dipastikan playlist sudah dibuat. Cek koleksimu sebelum mencoba lagi.
+    yourPlaylists: Playlistmu
+    playlistCount: '{count} playlist Musicdex di koleksimu.'
+    blankPage: Sekarang masih kosong, ayo buat satu!
+    loadMineFailed: Playlistmu tidak bisa dimuat.
+    loadingStarred: Memuat item berbintang…
+    loadStarredFailed: Item berbintang tidak bisa dimuat.
+    noPlaylists: Kamu belum membuat playlist.
+    savedPlaylists: Playlist & Radio Tersimpan
+    noStarred: Beri bintang pada playlist atau radio agar muncul di sini.
+  radio:
+    documentTitle: Radio Musik
+    couldNotLoad: Radio tidak bisa dimuat
+    startRadio: Mulai radio
+    moreSongs: Lagu bertambah selama kamu mendengarkan
+    songCount: '{count} lagu untuk memulai'
+  playlist:
+    documentTitle: Playlist Musik
+    couldNotLoad: Playlist tidak bisa dimuat
+    unavailableOrPrivate: Mungkin tidak tersedia atau bersifat privat.
+    playCollection: Putar koleksi
+    saveToLibrary: Simpan ke koleksi
+    saved: Tersimpan
+    edit: Edit playlist
+    deleteTitle: Hapus playlist?
+    deleteDescription: '{title} akan dihapus secara permanen.'
+    deleteConfirm: Hapus playlist
+    deleting: Menghapus...
+    deleted: Playlist dihapus
+    deleteFailed: Playlist tidak bisa dihapus
+    starFailed: Bintang tidak bisa diperbarui
+    starStatusFailed: Status bintang tidak bisa dimuat.
+    refreshFailed: Playlist ini tidak bisa disegarkan; menampilkan data yang dimuat sebelumnya.
+    noSongs: Belum ada lagu.
+    publicPlaylist: Playlist publik
+    onlyYou: Hanya kamu
+    durationHours: '{hours} jam'
+    durationMinutes: '{minutes} mnt'
+    songs: Lagu
+    noSongsEditor: Belum ada lagu di playlist ini. Tambahkan lagu dari daftar lagu.
+    moveUp: Naikkan {name}
+    moveDown: Turunkan {name}
+    removeSong: Hapus {name}
+    playlistSaved: Playlist disimpan
+    saveFailed: Playlist tidak bisa disimpan. Drafmu tetap ada.
+    sessionChanged: Sesimu berubah. Drafmu tetap ada.
+    changedSinceEdit: Playlist ini berubah sejak kamu mulai mengedit. Drafmu tetap ada; batalkan lalu buka lagi untuk melihat versi terbaru.
+    notOwner: Playlist ini bukan milikmu lagi. Drafmu tetap ada.
+    saveUnconfirmed: Penyimpanan sudah dikirim, tapi tidak bisa dipastikan. Drafmu tetap ada; cek playlist sebelum mencoba lagi.
+    serverMismatch: Server mengembalikan isi playlist yang berbeda. Drafmu tetap ada; segarkan playlist untuk meninjaunya.
+  home:
+    popularSongs: Lagu populer
+    popularSongsDescription: Lagu yang sedang tren menurut pendengar Musicdex.
+    trendingSongs: Lagu {org} yang sedang tren
+    noTrendingSongs: Tidak ada lagu yang sedang tren.
+    loadMoreFavorites: Muat lebih banyak saluran favorit
+    loadingFavoriteMusic: Memuat musik dari saluran favorit…
+    loadingFavorites: Memuat saluran favorit…
+    favoritesEmptyMusic: Tambahkan saluran ke favoritmu untuk melihat musiknya di sini.
+    favoritesEmptyRadios: Tambahkan saluran ke favoritmu untuk melihat radionya di sini.
+    signInTitle: Anggap saja rumah sendiri.
+    signInDescription: Masuk dengan akun Holodexmu untuk membawa saluran favoritmu ke ruang dengar.
+    signInAction: Masuk ke Holodex
+    signIn: Masuk
+    signInToSeeLiked: Masuk untuk melihat lagu yang kamu suka
+    favoritesArtworkTitle: Favoritmu
+    loadingLikedSongs: Memuat lagu yang disukai…
+    noLikedSongs: Belum ada lagu yang disukai.
+    noLikedSongsTitle: Belum ada lagu yang disukai
+    likedDocumentTitle: Lagu yang Disukai
+    playSongsOnPage: Putar lagu di halaman ini
+    addPageToQueue: Tambahkan halaman ke antrean
+    loadingSavedRadios: Memuat radio tersimpan…
+    savedRadios: Radio tersimpan
+    noSavedRadios: Kamu belum punya radio tersimpan.
+    loadingRadios: Memuat radio
+    loadingFavoriteChannels: Memuat saluran favorit
+    noRadiosForOrg: Tidak ada radio untuk {org}
+    noRadiosForFavorites: Tidak ada radio untuk saluran favoritmu
+    tuneIn: Dengarkan
+    communityPlaylists: Playlist komunitas
+    playlists: Playlist
+    browseDocumentTitle: '{title} {org}'
+    loadingPlaylists: Memuat playlist
+    noPlaylistsForOrg: Tidak ada playlist untuk {org}
 channelRequest:
   RequestType: 'Jenis Ajuan:'
   Types:
-    AddVtuber: Tambah Vtuber ▶️ ke Holodex untuk memantau channel dan klip.
+    AddVtuber: Tambahkan VTuber
     AddClipper: Tambah channel clipping/subbing ke Holodex
     ModifyExistingInfo: Ubah informasi channel yang sudah ada
     DeleteChannel: Hapus channel saya
+  typeHints:
+    AddVtuber: Lacak siarannya, dan klip-klip tentangnya.
+    AddClipper: Daftarkan saluran yang membuat klip atau menerjemahkan siaran VTuber.
+    ModifyExistingInfo: Perbaiki nama, grup, bahasa, atau tautan saluran yang sudah terdaftar.
+    DeleteChannel: Untuk pemilik saluran yang ingin salurannya dihapus dari Holodex.
+  ChannelLabel: Saluran YouTube
+  ChannelPlaceholder: youtube.com/@handle, atau nama saluran
+  ChannelHint: Tempelkan tautan YouTube saluran itu. Tidak yakin sudah ada atau belum? Ketik namanya dulu untuk mengecek.
+  ChannelPickPlaceholder: Cari nama, atau tempelkan tautan
+  ChannelPickHint: Cari salurannya berdasarkan nama, atau tempelkan tautan YouTube-nya.
+  finder:
+    clear: Kosongkan
+    checking: Memeriksa...
+    searching: Mencari...
+    matchesHeading: Sudah ada di Holodex?
+    pickHeading: Pilih salurannya
+    noMatches: Tidak ada di Holodex yang cocok dengan “{query}”.
+    pasteLink: Tidak ada di daftar? Tempelkan tautan YouTube saluran itu untuk mengajukannya.
+    listed: Sudah ada di Holodex
+    listedHint: Tidak perlu diajukan. Kalau ada yang salah pada saluran ini, ajukan perbaikan saja.
+    openChannel: Buka saluran
+    fixInstead: Perbaiki datanya saja
+    change: Ganti
+    notListed: Belum ada di Holodex, jadi kamu bisa mengajukannya.
+    notListedUpdate: Saluran ini tidak ada di Holodex
+    notListedRemove: Saluran ini tidak ada di Holodex
+    addVtuberInstead: Ajukan sebagai VTuber
+    addClipperInstead: Ajukan sebagai clipper
+    lookupFailed: Pencarian gagal, apa Holodex sedang down?
+    videoLink: Itu tautan video. Tolong tautan saluran saja.
+    vanityLink: Tautan dengan /c/ atau /user/ tidak bisa diperiksa. Pakai tautan @handle saluran itu atau tautan /channel/UC… miliknya.
+  ChannelURLErrorFeedback: Gunakan tautan seperti https://www.youtube.com/@handle atau https://www.youtube.com/channel/UC…
   DirectContactDisclaimer: >-
     Silahkan isi id discord, email atau twitter kamu. Jika kamu perlu dihubungi (info ini akan tetap terjaga kerahasiaannya) agar kami dapat memberikan masukan. Hanya admin holodex yang dapat melihat informasi ini.
   DirectContactLabel: Metode Kontak (opsional)
+  DirectContactRequiredLabel: Bagaimana kami bisa menghubungimu?
   TwitterHandle: Nama Pengguna Twitter Channel Ini (opsional)
   VtuberGroupLabel: Agensi / Grup Vtuber (opsional)
   VtuberGroupHint: Agensi / Grup mana vtuber ini berasal?
@@ -647,8 +1940,156 @@ channelRequest:
   EnglishNameLabel: Nama Channel dalam Bahasa Inggris
   Comments: Komentar
   CommentsHint: Komentar lain yang ingin kamu sampaikan pada kami.
-  ClipperRequirementText: >-
-    Untuk clipper, usia channel minimal 2 bulan dan mengunggah secara konsisten, atau mengunggah lebih dari 20 klip dalam satu bulan. Spam klip pendek setiap hari, hanya mengunggah klip pendek &lt;1 menit, atau menggunakan thumbnail yang tidak menarik semuanya akan diperhitungkan. Kualitas konten mungkin juga akan dinilai. <br /><br />Penting untuk diperhatikan bahwa clipper harus mengutip sumbernya dalam deskripsi video dengan tautan channel, mention channel @Youtube, dan tautan video. overciting (cth. Menautkan semua orang di Nijisanji) membuat pekerjaan lebih untuk editor Holodex, dan underciting (tidak ada tautan / tidak mengutip sama sekali) akan membuat klip disembunyikan. <br /><br /> Holodex berisi algoritme untuk mendeteksi overciting dan mengoreksinya secara otomatis, tetapi mungkin tidak selalu bekerja dengan sempurna. Clipper yang sering overcite akan dihapus dari platform untuk mengurangi noise.
+  UpdateCommentsHint: Jelaskan apa yang salah, dan seharusnya bagaimana.
+  VtuberRequirementText: VTuber independen butuh minimal 15 ribu subscriber. VTuber dari organisasi yang sudah ada di Holodex akan diterima.<br /><br />Organisasi baru ditambahkan berdasarkan rata-rata jumlah subscriber anggotanya.<br /><br />Streamer Twitch harus punya saluran YouTube resmi agar bisa didaftarkan.<br /><br /><strong>Pengajuan yang menyebut “kehidupan sebelumnya” atau identitas lain akan ditolak.</strong>
+  ClipperRequirementText: "Saluran harus berumur minimal 2 bulan dan cukup rutin mengunggah, atau masih baru tetapi sudah mengunggah lebih dari 10 klip dalam sebulan. Membanjiri klip pendek setiap hari, hanya mengunggah klip di bawah satu menit, dan thumbnail yang tidak pantas semuanya mengurangi penilaian.<br /><br />Klip harus mencantumkan sumbernya dengan tautan saluran, @mention, dan tautan video. Mencantumkan berlebihan (misalnya menautkan seluruh Nijisanji) merepotkan editor Holodex, sedangkan kurang mencantumkan (tanpa tautan) membuat klipnya tersembunyi.<br /><br />Holodex memperbaiki pencantuman berlebihan secara otomatis, tapi tidak sempurna, jadi clipper yang berlebihan bisa dihapus untuk mengurangi kekacauan.<br /><br /> <b style='text-decoration: underline;'>Tentang AI</b>: <i>Holodex tidak secara tegas melarang terjemahan AI di dalam klip</i>, tetapi akan langsung mencoret clipper mana pun yang menghasilkan <b>salah terjemahan berdampak besar</b>, terutama dengan terjemahan mesin. Kami tidak menerima clipper yang memakai thumbnail yang jelas-jelas buatan AI."
   DeletionRequirementText: >-
     Penghapusan channel hanya dapat diajukan jika kamu adalah (salah satu) pemilik channel tersebut, mohon isi informasi kontak sehingga kami dapat memverifikasi ini.
+  errors:
+    channelMissing: Tempelkan tautan YouTube saluran itu.
+    channelPick: Pilih saluran yang ada di Holodex.
+    langMissing: Pilih bahasa yang paling sering dipakai saluran ini.
+    twitterInvalid: Masukkan @handle atau tautan x.com.
+    contactMissing: Tinggalkan kontak agar kami bisa memastikan saluran ini milikmu.
+    nothingToChange: Beri tahu kami apa yang harus diubah.
+    commentsLong: Jangan lebih dari {max} karakter.
+    duplicate: Saluran ini sudah diajukan beberapa hari terakhir dan sedang menunggu moderator, jadi tidak perlu dikirim lagi.
+    failed: Pengajuan tidak bisa dikirim. Periksa koneksimu lalu coba lagi.
+  send: Kirim pengajuan
+  sent:
+    title: Pengajuan terkirim
+    body: Terima kasih! Moderator meninjau setiap pengajuan secara manual. Ini bisa makan waktu, dan tidak semua pengajuan diterima.
+    another: Kirim pengajuan lain
   PageTitle: Holodex Pengajuan Channel
+  intro: Peninjauan dilakukan manual, jadi kalau kamu ingin cepat, colek kami di Discord setelah mengirim formulir.
+tlClient:
+  title: Klien TL
+  tagline: Sistem penerjemahan siaran untuk menyiarkan TL ke pengguna Holodex dan chat YouTube. Bot pihak ketiga juga meneruskan terjemahannya ke Discord.
+  finding: Mencari siaran…
+  errors:
+    sendFailed: Ada baris yang gagal dikirim
+    editFailed: Baris tidak bisa diedit
+    deleteFailed: Baris tidak bisa dihapus
+    editMerged: Tidak ada yang perlu diedit. TLdex sudah menggabungkan baris ini dengan baris sama persis yang dikirim penerjemah lain pada saat bersamaan.
+    deleteMerged: TLdex sudah menggabungkan baris ini dengan baris sama persis yang dikirim penerjemah lain pada saat bersamaan.
+  setup:
+    streamLabel: Siaran
+    streamPlaceholder: Tautan YouTube atau Twitch, ID video, atau nama ruang kustom
+    choose: Pakai
+    language: Menerjemahkan ke
+    start: Mulai menerjemahkan
+    loginNeeded: Masuk untuk mengirim terjemahan. Kamu tetap bisa menyiapkan sesi dulu.
+    recent: Sesi terbaru
+    liveNow: Live dan akan datang
+    filter: Filter menurut judul atau saluran
+    noStreams: Tidak ada siaran live atau akan datang yang cocok.
+    customRoom: Holodex tidak mencantumkan siaran ini. Baris akan masuk ke ruang TLdex kustom bernama persis "{0}", tempat alat lain bisa menemukannya dengan nama itu.
+    collabs: Siaran kolaborasi
+    collabsHint: Setiap baris juga masuk ke ruang TLdex siaran-siaran ini, jadi penonton di POV mana pun mendapatkannya.
+    suggested: POV lain dari siaran ini
+    addCollab: Tambahkan siaran lain lewat tautan atau ID
+    add: Tambah
+    change: Ganti
+    remove: Hapus
+  layout:
+    resize: Ubah ukuran panel
+    player: Pemutar siaran
+    togglePlayer: Pemutar
+    toggleChat: Chat
+  chat:
+    title: Live chat
+    noExtension: Baris diketik ke chat oleh ekstensi Holodex+, yang tidak ditemukan. Pasang lalu muat ulang halaman ini untuk mengirim ke chat.
+  feed:
+    title: Ruang
+    live: Live
+    connecting: Menghubungkan…
+    roomClosed: Dibuka 15 menit sebelum siaran
+    translators: Tidak ada penerjemah lain | 1 penerjemah lain | {n} penerjemah lain
+    loadOlder: Muat baris sebelumnya
+    empty: Belum ada yang diterjemahkan. Barismu akan muncul di sini saat kamu mengirimnya.
+    newLines: Baris baru
+    you: Kamu
+    edited: (diedit)
+    tooLongForChat: Terlalu panjang untuk chat, jadi hanya dikirim ke TLdex
+    sending: Mengirim
+    failed: Tidak terkirim ke semua tempat
+    sent: Terkirim
+    edit: Edit
+    delete: Hapus
+    confirmDelete: Hapus?
+  composer:
+    label: Terjemahan
+    placeholder: Ketik terjemahan, lalu Enter
+    placeholderEditing: Ubah barisnya, lalu Enter untuk menyimpan
+    send: Kirim
+    save: Simpan
+    login: Masuk untuk mengirim
+    noDestinations: Nyalakan minimal satu tempat untuk mengirim.
+    editing: Mengedit barismu dari {0}
+    editingHint: Enter menyimpan, Esc membatalkan. Perbaikanmu memperbarui arsip TLdex. Sesi TLdex yang sedang live dan chat YouTube tidak akan diperbarui (maaf!)
+    stamp: Waktu diatur ke {0}. Klik untuk memakai waktu sekarang.
+    keyboardAwayPlayer: Keyboard sedang di pemutar.
+    keyboardAwayChat: Keyboard sedang di chat.
+    keyboardBack: Kembali menerjemahkan
+    tooLong: '{0} karakter melebihi batas chat {1}. Baris ini hanya akan dikirim ke TLdex.'
+    charsLeft: Sisa {0} untuk chat
+  speakers:
+    label: Pembicara
+    none: Tanpa pembicara
+    add: Tambah pembicara
+    namePlaceholder: Nama pembicara
+    edit: Edit pembicara
+    fromStream: Tambah peserta
+    fromStreamHint: Satu pembicara untuk setiap saluran di siaran ini
+    title: Pembicara
+    hint: Setiap pembicara otomatis memakai awalan & akhirannya sendiri. Tab dan Shift+Tab untuk berpindah pembicara. {0}+[1] untuk tanpa pembicara, dan {0}+[2~9] untuk pindah cepat
+    name: Nama
+    prefix: Awalan
+    suffix: Akhiran
+    moveUp: Naikkan
+    moveDown: Turunkan
+    empty: Belum ada pembicara. Tambahkan orang yang akan kamu terjemahkan, atau tag seperti ♪ untuk lirik.
+    replace: Pakai peserta
+    full: Maksimal 8 pembicara
+  destinations:
+    label: Dikirim ke
+    room: Ruang TLdex
+    customRoom: Ruang TLdex kustom
+    youtubeChat: Chat YouTube
+    twitchChat: Chat Twitch
+    connecting: Menghubungkan ke chat
+    off: Nonaktif untuk baris baru
+    chatTagHint: Salinan di chat diawali dengan {0}
+  header:
+    back: Keluar dari Klien TL
+    streams: Siaran
+    streamsTitle: Siaran di sesi ini
+    main: Utama
+    makeMain: Jadikan utama
+    newSession: Sesi baru
+    custom: Ruang kustom
+    live: Live
+    upcoming: Akan datang
+    ended: Berakhir
+    shortcuts: Pintasan keyboard
+    settings: Pengaturan Klien TL
+  shortcuts:
+    send: Kirim baris
+    nextSpeaker: Pembicara berikutnya
+    previousSpeaker: Pembicara sebelumnya
+    pickSpeaker: Pilih pembicara dengan nomornya
+    noSpeaker: Tanpa pembicara
+    editLast: Edit baris terakhirmu, dari kotak kosong
+    walkLines: Berpindah antar barismu saat mengedit
+    cancel: Batalkan pengeditan, atau kosongkan kotaknya
+    anywhere: Mengetik di mana pun di halaman akan masuk ke kotak
+  settings:
+    postingAs: Mengirim sebagai
+    chatTag: Tag chat
+    chatTagHint: Diletakkan di depan baris yang diketik ke chat, agar penonton dan TLdex tahu itu terjemahan. Kosongkan untuk mengikuti bahasanya.
+    stampOnType: Catat waktu baris dari ketikan pertama
+    stampOnTypeHint: Dengan begitu takarir arsip pas dengan saat diucapkan, bukan saat kamu selesai mengetik. Draf yang dibiarkan lebih dari semenit memakai waktu saat dikirim.
+    tabCycles: Tab mengganti pembicara
+    tabCyclesHint: Matikan agar Tab dipakai untuk berpindah antar kontrol.
+    fontSize: Ukuran teks ruang (px)
+    localTime: Tampilkan jam sebenarnya, bukan waktu siaran

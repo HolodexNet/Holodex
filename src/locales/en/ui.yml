@@ -256,6 +256,7 @@ component:
     scheduledEvent: Scheduled
     editorCredit: Event setup by Holodex editor {0}.
     creditTitleText: 'Credits:'
+    enlargeImage: Enlarge image
 views:
   channel:
     video: Videos
@@ -1270,6 +1271,63 @@ selection:
   remove: Deselect
   limit: 'You can select up to {count} videos.'
   actionLimit: 'Select at most {count} videos for this action.'
+playlists:
+  videos: 'No videos | 1 video | {count} videos'
+  updated: 'Updated {time}'
+  view: View
+  play: Play all
+  playSelected: Play in mini player
+  nothingToPlay: None of these can be played here.
+  notPlayable: "Skipped 1 video that can't be played here. | Skipped {count} videos that can't be played here."
+  upNextCount: 'Up next: no videos | Up next: 1 video | Up next: {count} videos'
+  logIn: Log in to make playlists
+  logInHint: Playlists are saved to your Holodex account.
+  added: 'Added to {name} | Added {count} videos to {name}'
+  alreadyIn: 'Already in {name} | All {count} videos are already in {name}'
+  duplicatesSkipped: '1 dupe was ignored. | {count} dupes were ignored.'
+  placeholdersSkipped: "1 placeholder can't be saved. | {count} placeholders can't be saved."
+  placeholdersOnly: Placeholders can't be saved to playlists.
+  removed: 'Removed from {name} | Removed {count} videos from {name}'
+  saveFailed: Couldn't save your changes to {name}.
+  saving: Saving…
+  empty: No videos yet
+  emptyHint: Open the menu on any video and choose “Add to playlist”, or select several and add them all at once.
+  emptyLibrary: No playlists yet
+  emptyLibraryHint: You can also create playlists by selecting a bunch of videos and creating a playlist from the selection.
+  findVideos: Find videos
+  filterLists: Filter playlists
+  noMatches: Nothing matches “{query}”.
+  notFound: This playlist doesn't exist
+  notFoundHint: It may have been deleted.
+  all: All playlists
+  copyLink: Copy playlist link
+  linkCopied: Link copied. Anyone with it can view this playlist.
+  exportCsv: Export as CSV
+  exportFailed: Couldn't load this playlist.
+  saveCopy: Save a copy
+  name: Name
+  withVideos: 'With 1 video | With {count} videos'
+  nameTaken: You already have a playlist with this name.
+  addInstead: Add to it instead
+  createFailed: Couldn't create the playlist. Try again.
+  created: 'Created {name}'
+  deleteTitle: 'Delete {name}?'
+  deleteHint: This can't be undone, and links to it will stop working.
+  deleteFailed: Couldn't delete the playlist. Try again.
+  deleted: 'Deleted {name}'
+  remove: Remove from playlist
+  unavailable: Unavailable
+  removeUnavailable: 'Remove 1 unavailable video | Remove {count} unavailable videos'
+  sorted: Playlist sorted
+  sortTitle: Title
+  sortChannel: Channel
+  reorder: 'Move {title}. Use the up and down arrow keys.'
+  moved: 'Moved to {position} of {total}'
+  moveTop: Move to top
+  moveBottom: Move to bottom
+  legacy: 'You have an unsaved playlist from the old Holodex, {name}, with 1 video. | You have an unsaved playlist from the old Holodex, {name}, with {count} videos.'
+  legacySave: Save it
+  legacyDismiss: Dismiss
 curation:
   topics:
     title: Set topic…
@@ -1782,7 +1840,7 @@ musicdex:
     cannotPlay: This video cannot be played here.
     autoplayBlocked: Playback was blocked. Press play to try again.
     youtubeLoadFailed: Could not load the YouTube player.
-    tooManyFailures: Several songs in a row could not be played.
+    tooManyFailures: Several in a row could not be played.
     radioEmpty: No more radio songs were returned.
     radioFailed: Could not load more radio songs.
     retryRadio: Retry radio

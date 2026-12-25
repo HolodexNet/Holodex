@@ -97,11 +97,19 @@ export interface Video {
 export interface SavedPlaylistSummary {
   id: number
   name: string
+  user_id: string | number
+  updated_at: string
+  /** Only the first four; `null` when the playlist is empty. */
   video_ids?: string[] | null
+  /** Older servers leave this out. */
+  video_count?: number
 }
 
-export interface SavedPlaylist extends SavedPlaylistSummary {
-  videos?: Video[]
+export interface SavedPlaylist {
+  id: number
+  name: string
+  user_id: string | number
+  videos: Video[]
 }
 
 export interface Org {

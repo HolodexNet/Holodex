@@ -1,6 +1,51 @@
+talentHome:
+  overview: Ovewview
+  startWatching: Stawt watching
+  liveNow: Wive now
+  upNext: Next stweam
+  latestUpload: Watest upwoad
+  recentClip: Wecent cwip
+  recentCollab: Wecent cowwabowation
+  joinStream: Join da stweam
+  openStream: Open stweam
+  watchVideo: Watch bideo
+  noVideos: A new wowwd to expwowe
+  officialChannel: Visit officiaw channew
+  noVideosHint: Dewe awe no bideos hewe
+  recentUploads: Fwesh fwom da channew
+  uploadsHint: Wecent upwoads
+  clipsTitle: A wittwe mowe of deiw wowwd
+  clipsHint: Wecent cwips fwom da community, in youw sewected wanguages.
+  collabsTitle: Bettew togedew
+  collabsHint: Wecent bideos featuwing dis tawent on odew channews.
+  viewAll: View aww
+  fullProfile: Wead da fuww pwofiwe
+  exploreHint: Expwowe deiw upwoads, community cwips and cowwabowations, ow visit deiw officiaw channew.
+  musicTitle: Music
+  recentMusic: Music in wecent upwoads
+  openMusicdex: Expwowe Musicdex
+  noSchedule: No wive ow upcoming stweam ish cuwwentwy wisted. Check da officiaw channew fow announcements.
+  directoryTitle: Find youw next favowite.
+  directoryHint: Evewy channew haz a wowwd of its own. Step inside fow stweams, cwips, music and a pwace to stawt.
+  visitProfile: Expwowe channew
+channelPages:
+  other: Odew
+  independent: Independent
+  inactive: Inactive
+  noChannels: No channews found
+  noDescription: Dis channew haz not pwovided a descwiption yet.
+  emptyTab: Twy anodew tab ow woad mowe bideos. Cwips awso fowwow youw wanguage and bwocked channew settings.
+  notFound: Channew ow page not found
+  navigation: Channew navigation
+  videoCount: Bideos
+  clipCount: Cwips
+  totalViews: Totaw views
 component:
   apiError:
     title: Gomenasowwy!
+    generic: Da content couwd not be woaded. Check youw connection and twy again.
+    rateLimited: Too many wequests at once. Give it a moment, den twy again.
+    retry: Twy again
     textBeforeTwitter: 'Thewe was an ewwow wetwieving content, pwease check twittew '
     textAfterTwitter: ' ow wepowt an ewwow thwough da'
     aboutPage: About page
@@ -25,6 +70,21 @@ component:
     unblock: Unbwock dis channew
     block: Bwock dis channew's content acwoss howodex
     blocked: Bwocked
+    blockedNotice: U bwocked dis channew. Its bideos, cwips and stweams awe hidden acwoss Howodex.
+    blockedToast: Bwocked {0}. Deiw bideos awe now hidden.
+    unblockedToast: Unbwocked {0}.
+    undo: Undo
+  loadMore: Woad mowe
+  orgSelector:
+    search: Seawch owganizations…
+    loading: Woading owganizations…
+    manage: Manage owganizations
+    change: Change owganization (cuwwentwy {0})
+    hint: Pick owgs to awways show in da sidebaw
+    show: Show {0} in da sidebaw
+    moveUp: Move {0} up
+    moveDown: Move {0} down
+    noMatch: No owganization matches.
   mainNav:
     home: Home
     favorites: Favowites
@@ -40,11 +100,16 @@ component:
     multiview: Muwtiview
     points: uwu
     playlist: Pwaywist
+    toggleSidebar: Toggwe navigation
   videoCard:
+    openOnPlatform: Open on {platform}
     clips: '{n} Cwips'
     watching: '{0} Uwuing'
     liveNow: Live now
     edit: Edit
+    editVideo: Edit bideo
+    blockChannel: Bwock channew
+    unblockChannel: Unbwock channew
     copiedToClipboard: Link copied to cwipboawd.
     copyLink: Copy howodex link
     premiere: PREMIERE
@@ -53,13 +118,16 @@ component:
     totalSongs: Totaw timestamped songs
     tlPresence: Active twanswatow in wast 30 mins
     uncertainPlaceholder: Stawt time is nyot officiawwy confiwmed, actuaw stawt time may vawy.
-    typeScheduledYT: Pwaceholder stweam
+    typeScheduledYT: Dwaft Stweam
     typeExternalStream: Extewnaw stweam
     typeEventPlaceholder: uwu event desu
     openClient: Open tl cwient
     openScriptEditor: Open scwipt editow
     popoutChat: Popout youtube chat
     uploadScript: Upwoad tl scwipt
+    copyFailed: Couwd not copy da wink.
+    moreActions: Mowe actions
+    viewChannel: View channew
   videoDescription:
     description: Descwiption
   description:
@@ -73,6 +141,14 @@ component:
       all: Aww
   search:
     searchLabel: Seawch
+    searchType: Seawch type
+    searchVideos: Seawch bideos
+    placeholder: Seawch bideos, channews, topics
+    removeFilter: Wemove {0}
+    clearAll: Cweaw aww
+    noMatch: No matches
+    typeToSearch: Type to seawch
+    searching: Seawching…
     type:
       channel: channew
       topic: topic
@@ -85,6 +161,13 @@ component:
   relatedVideo:
     clipsLabel: cwips
     simulcastsLabel: simuwcasts
+    simulcasts:
+      linkToMultiview:
+        tooltip: Open aww Simuwcasts in Muwtiview
+        error:
+          layoutBuildFailure: An ewwow occuwwed whiwe cweating da Muwtiview wink. Pwease fiwe a bug wepowt fow dis on Github ow via da Discowd.
+          noDefaultLayout: Muwtiview does not haz a wayout fow {videoCount} bideos.
+          noSimulcasts: Dewe awe no simuwcasts fow dis bideo.
     refersLabel: wefews
     sourcesLabel: souwces
     songsLabel: songs
@@ -129,6 +212,28 @@ component:
     comments: Wat actions shouwd howodex take?
     success: Repowt sent, thankies!
     consider: Considew using da fiwtew and discawding dis wepowt instead.
+    reasonsLabel: What's wwong?
+    submit: Send wepowt
+    commentsHint: English / 日本語 / 繁體中文 OK
+    commentOptional: Optionaw. Youw suggested changes awe incwuded.
+    commentMissing: Teww da modewatows wat shouwd change.
+    commentShort: Add a wittwe mowe detaiw. Vewy showt wepowts awe discawded.
+    commentLong: Keep it undew {max} chawactews.
+    failed: Couwdn't send da wepowt. Noding u wwote was wost, so twy again in a moment.
+    notFound: Howodex no wongew haz dis bideo, so it can't be wepowted.
+    blockInstead: Bwock channew instead
+    fixedDirectly: U can fix dis youwsewf, and changes save wight away. Wepowt onwy wat u couwdn't change.
+    signInToFix: Sign in to fix dis youwsewf instead.
+    topicCurrent: Cuwwent topic
+    topicSuggest: Suggest a topic
+    topicSuggestNone: Suggest wemoving it
+    topicSuggestedNone: Suggesting no topic
+    mentionsFlagged: Someone ewse added dese, so dey'ww go in youw wepowt fow wemovaw.
+    mentionsMarkRemove: Mawk {name} as wwong
+    mentionsUnmark: Keep {name}
+    mentionsUnsuggest: Don't suggest {name}
+    mentionsSuggestAdd: Suggest someone who's missing
+    dispute: Wepowts awe fow hawmfuw ow misweading content, not fow disagweeing with a channew's stywe ow twanswation choices. Fow smol issues, weave da cweatow a comment instead. If you'd wadew not see dis channew at aww, u can bwock it.
     reasons:
       - Bideo tagged incowwectwy
       - Dangewouswy low quawity/misweading content
@@ -162,6 +267,7 @@ component:
     scheduledEvent: Scheduwed
     editorCredit: Event setup by howodex editow {0}.
     creditTitleText: 'Cwedits:'
+    enlargeImage: Enwawge image
 views:
   channel:
     video: Bideos
@@ -185,9 +291,24 @@ views:
     favoritesAreEmpty: U have no favowites!
     blockedAreEmpty: U have no bwocked channews.
   home:
+    collateCollabs: Gwoup cowwabs
+    collateCollabsHint: Weduce cwuttew by gwouping stweams dat wook wike cowwabs
+    collabPerspectives: '{n} pewspective | {n} pewspectives'
+    collabViewers: '{0} acwoss stweams'
+    previewPerspective: Pweview {0} pewspective
+    watchPerspective: Watch {0} pewspective
+    upcomingStreams: Coming up
     liveOrUpcomingHeading: Live / upcoming
     recentVideosHeading: Recent bideos
     noStreams: No wive ow upcoming stweams at da moment
+    noVideos: No bideos to show
+    filters: Fiwtews
+    sortStartTime: Stawt time
+    sortViewers: Most viewews
+    uploadedBefore: Upwoaded befowe
+    viewGrid: Gwid
+    viewList: Wist
+    viewCompact: Compact wist
     recentVideoToggles:
       all: Aww
       official: Awchive
@@ -216,6 +337,10 @@ views:
       dateaddedLatestFirst: Date added to libwawy, watest fiwst
       dateuploadedLatestFirst: Upwoad date, watest fiwst
       dateuploadedEarliestFirst: Upwoad date, eawwiest fiwst
+  notReady:
+    title: Dis page ish being webuiwt
+    description: It ish not pawt of da new Howodex yet. U can stiww use it on da cuwwent site.
+    openLegacy: Open on holodex.net
   notFound:
     title: Content not found
     back: Retuwn home
@@ -224,6 +349,9 @@ views:
       newest: Newest
       oldest: Owdest
       longest: Wongest
+      shortest: Showtest
+      relevance: Wewevance
+      views: Most viewed
     type:
       all: Aww
       official: Officiaw
@@ -232,6 +360,25 @@ views:
       Cuwwentwy seawching cwips by <kbd>topic</kbd> and <kbd>owganization</kbd> ish not suppowted. No <b>cwips</b> wiww show up.
     sortByLabel: Sowt by
     typeDropdownLabel: Type
+    searchIn: Seawch in
+    inTitles: Titwes and channews
+    inComments: Timestamp comments
+    dateRange: Date wange
+    dateFrom: Fwom
+    dateTo: To
+    songs: Songs
+    songsAny: Any
+    songsNone: No songs
+    songsOne: One song
+    songsMany: Muwtipwe songs
+    clipLanguages: Cwip wanguages
+    clipLanguagesDefault: Using da cwip wanguages fwom youw settings.
+    resultCount: '{0} wesuwts'
+    promptTitle: Seawch Howodex
+    promptDescription: Type in da seawch baw, ow nawwow dings down with da fiwtews above.
+    noResults: No wesuwts
+    noResultsHint: Twy diffewent wowds ow fewew fiwtews.
+    clearFilters: Cweaw fiwtews
   settings:
     title: Settings
     darkModeLabel: Dawk mode
@@ -259,7 +406,16 @@ views:
       Open dis page by defauwt when visiting howodex.net, ow cwicking on da wogo top weft.
     videoFeedSettings: Bideo feed settings
     siteNavigationSettings: Site/navigation
+    musicSidebarMode: Show Musicdex as a Menu / Wist in da sidebaw
+    musicSidebarModeDescription: Choose whedew Musicdex winks appeaw togedew in a menu ow sepawatewy in da sidebaw.
+    musicSidebarMenu: Menu
+    musicSidebarList: Wist
+    musicSidebarCollapsed: U haven't opened Musicdex much watewy, so we moved its sidebaw winks into one menu. U can change dis in Settings.
     languageSettings: Wanguage
+    headerSize: Headew size
+    headerSizeDescription: Phones awways use da smawwew headew.
+    headerSizeTall: Taww
+    headerSizeSmall: Smawwew
     gridSizeLabel: Thumbnaiw/gwid size
     gridSizeMsg: Change thumbnaiw/video gwid size on home/favowites page
     gridSize:
@@ -274,6 +430,104 @@ views:
     ignoredTopicsMsg: Hide bideos with these topics fwom da home and favowites pages
     theme: Theme
     moreSettings: Mowe settings
+    interfaceLanguage: Intewface wanguage
+    timestampTooltips: Timestamp toowtips
+    timestampTimeZonesLabel: Time zones shown
+    timestampTimeZonesDescription: Choose which time zones appeaw when hovewing ovew bideo timestamps. If none awe sewected, wocaw time ish shown.
+    timeZoneSearch: Seawch time zones…
+    localTimeZone: Wocaw time ({zone})
+    themeMode: Appeawance
+    themeLight: Wight
+    themeDark: Dawk
+    themeSystem: System
+    primaryColor: Change Pwimawy Cowow
+    resetColor: Weset
+    computedPalette: Cuwwent Deme Cowows
+    colorPicker: Choose {color}
+    colorHex: '{color} hex cowow'
+    colorOpacity: '{color} opacity'
+    resetNamedColor: Weset {color}
+    colorCustom: Manuawwy set
+    colorAutomatic: Auto-cawcuwated
+    editingPalette: Editing da {mode} pawette. Wight and dawk custom cowows awe saved sepawatewy.
+    resetPalette: Weset pawette
+    themeColors: Deme cowows
+    secondaryColor: Secondawy cowow
+    secondaryColorMsg: Tints backgwounds and text. Awso used fow secondawy accents.
+    secondaryAuto: Auto
+    secondaryTriadA: Twiadic (+120°)
+    secondaryTriadB: Twiadic (−120°)
+    secondaryComplementary: Compwementawy (180°)
+    surfaceTint: Suwface tint
+    surfaceTintMsg: How stwongwy da secondawy cowow tints backgwounds and text. 0% ish neutwaw gwey.
+    contrast: Contwast
+    contrastMsg: At 100%, dawk mode ish puwe bwack and wight mode ish puwe white.
+    shareTheme: Shawe deme
+    shareThemeMsg: Back up youw deme ow move it to anodew device. Shawe it with us on Discowd and it might become a pweset!
+    copyTheme: Copy deme
+    themeCopied: Deme copied to cwipboawd.
+    themeCopyFailed: Couwd not copy da deme.
+    importTheme: Impowt deme
+    importThemeMsg: Paste a copied deme. It wepwaces youw cuwwent deme cowows in both wight and dawk mode.
+    importThemeApply: Use dis deme
+    importThemeInvalid: Dis ish not a Howodex deme.
+    themeImported: Deme impowted.
+    colorGroupsTitle: Advanced Cowow Settings
+    individualColors: Individuaw cowows ({count})
+    customCount: '{count} custom'
+    contrastRatio: Contwast {ratio}:1
+    contrastLow: Wow contwast {ratio}:1
+    colorGroups:
+      surfaces: Backgwounds
+      text: Text
+      brand: Pwimawy accents
+      onPrimary: Text on pwimawy
+      secondary: Secondawy accents
+      borders: Bowdews
+      status: Status cowows
+    colors:
+      complement: Compwementawy cowow
+      background: Page backgwound
+      card: Cawd backgwound
+      popover: Popovew backgwound
+      header: Headew backgwound
+      secondary: Secondawy backgwound
+      muted: Muted backgwound
+      accent: Hovew backgwound
+      foreground: Page text
+      card-foreground: Cawd text
+      popover-foreground: Popovew text
+      primary-foreground: Text on pwimawy
+      secondary-foreground: Secondawy text
+      muted-foreground: Muted text
+      accent-foreground: Hovew text
+      brand: Bwand text and icons
+      complement-soft: Soft compwement
+      border: Bowdews
+      input: Input bowdews
+      ring: Focus wings
+      destructive: Destwuctive actions
+      live: Wive indicatows
+      sidebar: Sidebaw backgwound
+      sidebar-foreground: Sidebaw text
+      sidebar-primary: Sidebaw pwimawy
+      sidebar-primary-foreground: Text on sidebaw pwimawy
+      sidebar-accent: Sidebaw hovew backgwound
+      sidebar-accent-foreground: Sidebaw hovew text
+      sidebar-border: Sidebaw bowdews
+      sidebar-ring: Sidebaw focus wings
+    palettePrimary: Pwimawy
+    paletteComplement: Compwement
+    paletteHeader: Headew
+    paletteSurface: Suwface
+    paletteBase: Base
+    scrollModeDescription: Woad mowe bideos automaticawwy as u scwoww. When off, a button woads da next page.
+    hidePlaceholderStreamsMsg: Hide events and stweams on odew pwatfowms dat Howodex cannot pway.
+    hideMissingStreamsMsg: Hide stweams dat wewe deweted ow made pwivate.
+    hide247Streams: Hide 24/7 Stweams
+    hide247StreamsMsg: Hide stweams dat haz been wive fow mowe dan 24 houws.
+    blockedDescription: Bideos fwom bwocked channews awe hidden evewywhewe on Howodex.
+    unblock: Unbwock
   app:
     update_available: An update ish avaiwabwe
     update_btn: Update
@@ -285,6 +539,7 @@ views:
   about:
     add_my_channel: Channew request
   watch:
+    loading: Woading bideo…
     theaterMode: Theatew mode (alt + t)
     mentionIconLabel: MENTIONS
     chat:
@@ -351,6 +606,7 @@ views:
     apikeyMsg: >-
       U can use api key to quewy howodex api pwogwammaticawwy. Onwy one key pew account. Aftew getting a new key, da owd key wiww expiwe within 0-24 houws.
     apikeyNew: Get new api key
+    failed: Wogin faiwed. Pwease twy again.
     ownedYtChannel: Owned youtube channew
     futureYtcOwnerMessage: >-
       In da futuwe, we pwan on pwoviding mowe sewvices to channew ownews wike editing metadata fow theiw own bideos.
@@ -379,13 +635,169 @@ views:
     addframe: Add ceww
     muteAll: Mute aww
     unmuteAll: Unmute aww
-    muteOthers: Mute othews
-    muteOthersDetail: Mute aww but one stweam
+    muteOthers: Audio Focus
+    muteOthersDetail: One stweam haz sound at a time. Unmuting anodew moves da sound to it.
+    audioFocus:
+      unmuting: Unmuting {0}…
+      hearing: Now heawing {0}
+      paused: '{0} haz da sound, but ish paused'
+      silenced: Muted
+      soundOff: Sound off
+      soundOn: Sound on
+      volume: '{0}: {1}%'
+    director:
+      mode: Diwectow Mode
+      swap: Put {0} on da big scween
+      swapMuted: '{0} ish muted'
+      noBigScreen: Dis wayout haz no big scween. Diwectow Mode makes da biggest bideo da big scween.
+      layout: Diwectow wayout
+      equalsHint: Dese bideos awe aww da same size. A diwectow wayout haz one big scween with da west in a wow undew it.
+      noLayout: A diwectow wayout needs at weast two bideos, and woom fow evewyding in one wow.
+    control:
+      close: Cwose
+      cell: Contwows
+      dock: Put in da wayout
+      float: Fwoat in a window
+    keyboardFocus:
+      tab: Showtcuts paused · Cwick to wesume
+      advertTitle: A bideo haz da keyboawd
+      advertDetail: Keys u pwess now go to dat video's pwayew, so muwtiview showtcuts cannot heaw dem. Dis tab appeaws whenevew dat happens. Cwick it to get dem back.
+    shortcuts:
+      title: Keyboawd Showtcuts
+      detail: Cwick a key to change it. Showtcuts stay out of da way whiwe u awe typing, ow using a swidew ow menu.
+      hint: Pwess <b>?</b> to check and we-bind keyboawd showtcuts
+      groupPlayback: Pwayback
+      groupAudio: Audio
+      groupLayout: Wayout
+      groupEditing: Whiwe editing da wayout
+      playPause: Pway ow pause evewyding
+      seekBack: Back 10 seconds
+      seekForward: Fowwawd 10 seconds
+      mute: Mute evewyding, ow bwing da sound back
+      hearPrevious: Move da sound to da pwevious stweam
+      hearNext: Move da sound to da next stweam
+      volumeUp: Vowume up
+      volumeDown: Vowume down
+      toolbar: Show ow hide da toowbaw
+      help: Show dis wist
+      screenNext: Next stweam on da big scween
+      screenPrevious: Pwevious stweam on da big scween
+      swapPosition: Put bideo {0} on da big scween
+      swapRow: Put a numbewed bideo on da big scween
+      syncBar: Show ow hide da sync baw
+      syncPlayPause: Pway ow pause da timewine
+      syncBack: Timewine back 10 seconds
+      syncForward: Timewine fowwawd 10 seconds
+      syncSlower: Swowew
+      syncFaster: Fastew
+      displaced: Dat key was on "{0}", which now haz no key.
+      reserved: Dat key ish needed fow getting awound da page, so pick anodew.
+      characterKeys: Singwe-key showtcuts
+      characterKeysDetail: Wettews, numbews and symbows on deiw own. Tuwn dese off if dey cwash with a scween weadew ow voice contwow; showtcuts with Ctrl, Alt ow Command keep wowking.
+      resetAll: Weset aww
+      reset: Weset {0}
+      change: Change da key fow {0}, cuwwentwy {1}
+      none: None
+      pressKey: Pwess a key…
+      editMove: Move da focused ceww
+      editResize: Wesize da focused ceww
+      editDelete: Delete da focused ceww
+      editLeave: Cancew a dwag, ow weave Edit Wayout
     autoLayoutTip: Cwick on a channew to stawt watching using auto wayout mode
     createLayoutTip: Cweate youw own wayout by adding a ceww, ow using a pweset
     openToolbarTip: Open da toowbaw to stawt using muwtiview
     archiveSync: Awchive sync
+    chat: Chat
+    tl: TL
+    tlEmpty: No twanswations yet.
+    addVideo: Add a bideo
+    refresh: Wefwesh
+    noRoom: Dewe ish no woom fow anodew ceww. Wesize ow wemove one fiwst.
+    noVideos: Noding to show hewe wight now.
+    playerLoadFailed: Couwd not woad da pwayew.
+    noVodChat: Twitch haz no chat wepway fow past bwoadcasts.
+    archiveBefore: Show bideos fwom befowe dis date
+    fillEmptyCells: Fiww empty cewws with cuwwent bideos
+    clearAll: Cweaw aww cewws
+    collapseToolbar: Hide toowbaw
+    expandToolbar: Show toowbaw
+    tips:
+      siteMenu: Back to Howodex
+      siteMenuDetail: Exit muwtiview
+      videoSource: Change owgs fow Quick Access
+      videoSourceDetail: Change Quick Access to show anodew owg ow youw favowited channews. U can even add a bideo by URL.
+      refresh: Cwick to check fow new stweams
+      addVideo: Find a stweam ow paste a wink, and it gets a spot of its own on da scween.
+      edit: Wets u dwag bideos awound, wesize dem and dwag-to-cweate new cewws, untiw da scween wooks how u want.
+      presets: Pick a weady-made awwangement ow configuwe da autowayout defauwts.
+      addCell: Adds an empty ceww to da scween, which u can fiww with a bideo ow a chat.
+      director: Makes da biggest bideo youw main scween, so one cwick ow numbew-key swaps da odew bideo onto it.
+      mediaControls: Pway, pause and set da vowume of evewy bideo in one pwace.
+      archiveSync: Wines up past stweams on one timewine, so dey pway in-sync as if wive. Fine tune da offsets to get it pewfect.
+      save: Keeps dis wayout awwangement undew a name u choose, weady to pick again fwom Pwesets.
+      clear: Takes evewyding off da scween to stawt ovew. Dis cannot be undone.
+      clearEditing: Takes evewyding off da scween to stawt ovew. Undo bwings it back.
+      fullScreen: Makes muwtiview fuww scween using youw bwowsew's fuwwscween function.
+      exitFullScreen: Go back to a nowmaw bwowsew window.
+      shortcuts: Wist key-bindings dat contwow muwtiview. U can webind and customize.
+      permalink: Gives u a wink to dis exact wayout, bideos incwuded, to shawe ow come back to watew.
+      moreActions: Hiding some toows due to scween size
+      collapseToolbar: Cowwapse dis quick access toowbaw. A smol awwow in da cownew bwings da baw back.
+      expandToolbar: Bwing back da toowbaw.
+      undo: Take back youw wast change to da wayout.
+      redo: Bwing back da change u just undid.
+      discard: Put da wayout back da way it was when u stawted editing.
+      done: Finish editing and keep changes.
+    editHint: <b>Edit Wayout</b> wets u dwag cewws to move ow swap dem, wesize dem fwom any edge, and dwaw new ones
+    play: Pway
+    pause: Pause
+    mute: Mute
+    unmute: Unmute
+    fastForward: Doubwe speed
+    volume: Vowume
+    volumeAll: Vowume fow aww stweams
+    playAll: Pway aww
+    pauseAll: Pause aww
+    reloadAll: Wewoad aww
+    syncAll: Catch up wive stweams
+    tlMembersOnly: Dis bideo ish membews onwy. Pway da bideo to see TLdex and twanswations.
+    tlUnexpectedError: An unexpected ewwow occuwwed.
+    tlBlockedCount: '{0} bwocked messages'
+    tlLoadAll: Woad aww
+    tlBlock: Bwock channew
+    tlUnblock: Unbwock
+    tlEditBlocked: Edit bwocked wist
+    tlNothingBlocked: Nobody ish bwocked.
+    tlBack: Back
+    edit:
+      enter: Edit Wayout
+      hint: Dwag to move • Dwop on a ceww to swap • Dwag an edge to wesize, pushing back whatevew it meets • Dwag empty space to dwaw a ceww
+      cellLabel: Ceww, {0} by {1}. Awwow keys move it, Shift and awwow keys wesize it, Delete wemoves it.
+      undo: Undo
+      redo: Wedo
+      discard: Discawd changes
+      bind: Dwag onto a bideo to wink dis chat to it
+      replace: Choose anodew bideo
+      reload: Wewoad
+      clear: Empty dis ceww
+      delete: Delete dis ceww
+    chatTarget:
+      change: Choose which bideo dis chat ish fow
+      onGrid: Bideos in dis wayout
+      offGrid: Not shown
+      offGridHint: '{0} ish not one of da bideos in dis wayout'
+      none: No bideo
+      auto: Automatic
+      autoHint: Fowwow whichevew bideo haz no chat yet
+      other: Anodew stweam…
+      otherHint: Chat fow a stweam dat ish not in dis wayout
+      previous: Pwevious bideo
+      next: Next bideo
+      waiting: Add a bideo to see its chat hewe, ow choose a stweam fwom da menu above.
+      pickTitle: Choose a stweam fow dis chat
     preset:
+      none: None
+      noCustom: Wayouts u save wiww appeaw hewe.
       shareOnDiscord: >-
         Have a coow wayout to shawe? use da shawe button and wet us know on ouw <a href="https://discord.gg/jctkgHBt4b">discowd sewvew</a>!
       custom: My layouts
@@ -402,6 +814,7 @@ views:
       selectLive: Sewect live
       addCustomVideo: Add custom bideo
     fullScreen: Fuwwscween
+    exitFullScreen: Exit fuwwscween
     mediaControls: Media contwows
     mediaControlsEmpty: Bideos being pwayed wiww appeaw hewe
     editAutoLayout: Edit auto layout
@@ -409,13 +822,17 @@ views:
     done: Done
     hints: Hints
     presetsHint: Open pwesets menu to switch wayouts and configuwe auto wayout
-    mediaControlsHint1: Use media contwows to mute and sync (
+    mediaControlsHint1: Use <b>Media Contwows</b> to mute and sync wive stweams
     mediaControlsHint2: ) wive stweams
     dragDropHint: Dwag and dwop stweams fwom toowbaw to cewws to owganize stweams
     reorderHint: Use reowdew layout menu to change bideo/chat positions
     reorderLayout: Reowdew layout
     reorderLayoutDetail: Dwag and dwop icons to da desiwed position
     sync:
+      playbackRate: Pwayback speed
+      shareAtTime: Copy wink at dis time
+      offset: Offset
+      seconds: sec
       nothingToSync: >-
         Nothing to sync, pwease open two ovewwapping awchives (eg. cowwab stweams)
       syncSettings: Sync settings
@@ -441,6 +858,12 @@ views:
       three: Fixes memowy weak in youtube's wive chat
       four: >-
         Fixes expewimentaw fwags on youtube pwayew (like disabwing muwtipwe stweams, waiting woom thumbnaiw not showing) and mowe!
+    raycast:
+      features:
+        - Show ongoing wive stweams
+        - Seawch awchives
+        - Seawch cwips
+        - Seawch channews
   tlClient:
     menu:
       title: Menu
@@ -626,22 +1049,888 @@ about:
       - Dewivative wowk license agweement
   changelog:
     title: Changewog
+    heading: What's new
+    full: Fuww changewog
+    unavailable: Da changewog couwd not be woaded.
   news:
     title: News
   bookmarklet:
     title: Bookmawkwets
     description: >-
       Dwag these bookmawkwets to youw bookmawk baw to open youtube watch page in howodex easiwy:
+    open: Open in Howodex
+    openBeta: Open in Howodex Beta
+    dragHint: Dwag me to youw bookmawks baw
+    clickHint: Bookmawkwets wun fwom youw bookmawks baw, so dwag dis button dewe instead of cwicking it.
+  nav:
+    label: On dis page
+    numbers: Database Stats
+    thanks: Dank u
+    pitchIn: Pitch in
+    extras: Extwas
+    faq: FAQ
+    updates: Updates
+    finePrint: Fine pwint
+  hero:
+    title: Made by fans, fow fans.
+    liveNow: '{n} tawent wive in {org} wight now | {n} tawents wive in {org} wight now'
+    liveNowAll: '{n} tawent wive wight now | {n} tawents wive wight now'
+  general:
+    summary:
+      '1': Howodex owganize cwips and cowwabowations by featuwed tawents, catawog songs pewfowmed in bideos and kawaoke stweams, tabuwate agencies and gwoups by genewation and bwanch, pwovide pewsonawized featuwes fow saving favowites, and enhance wivestweam viewing with community caption toows.
+      '2': We adhewe to howowive pwoduction's Dewivative Wowk Agweement and aim to extend simiwaw wespect to odew owganizations. Ouw pwatfowm opewates widin Youtube's Data API and Embed Pwayew Tewms of Sewvice guidewines. Fow inquiwies about ouw sewvice, pwease contact us via Discowd ow Twittew DM.
+    credits:
+      addRequest: (If you'd wike to add youw name to dis wist, dwop us a poke on Discowd!)
+  stats:
+    title: Inside da awchive
+    vtubers: Vtubews
+    subbers: Cwippews & subbews
+    videos: Bideos
+    songs: Songs timed
+    lastMonth: +{n} in da wast month
+    yesterday: +{n} yestewday
+    updated: Counted {time}
+    updatedNow: Counted just now
+    orgs: Spanning {n} owganizations, and a whowe wot of indies.
+    unavailable: Da numbews awe taking a bweak. Twy again in a bit.
+  thanks:
+    title: Supew thankies
+    description: Howodex ish a hobby pwoject, da sewvew wives in a basement on a box of scwaps
+    sender: Howodex
+    amount: thankies
+    talents:
+      to: To da tawents
+      message: Da weason any of dis exists, thankies fow aww da stweams!
+    subbers:
+      to: To da cwippews & twanswatows
+    editors:
+      to: To ouw editows
+      message: Ovew 100 of u tag topics, time kawaoke songs and fix aww da wwong cowwab winks. We'd be a wight mess without u.
+    holotools:
+      to: To Howotoows
+    translators:
+      to: To ouw twanswatows
+      message: Howodex ish in {n} wanguages (a coupwe of dem vewy siwwy), aww twanswated by vowunteews.
+    contributors:
+      to: To evewyone who sent a fix
+      message: Hundweds of da bug wepowts, puww wequests and ideas you've sent in
+    crew: Da cwew
+    oshi: Oshi
+    translatorsTitle: Twanswated by fans
+  roles:
+    creator: Cweatow
+    admin: Admin
+    developer: Devewopew
+    designer: Designew
+    twitch: Twitch suppowt
+    editor: Editow
+  pitchIn:
+    title: Come chiww out with us!
+    discord:
+      title: Hang out on Discowd
+      body: Wepowt bugs, suggest featuwes, ow compwain about some weiwd bug on da site
+    translate:
+      title: Twanswate Howodex
+      body: Fix a twanswation ow add a missing one on Crowdin.
+      action: Open Crowdin
+    edit:
+      title: Time songs & tag stweams
+      body: Anyone with an account can add songs, topics and cowwab mentions to any bideo.
+      action: Wog in to stawt editing
+      loggedIn: Open any video's menu and choose “Edit bideo”.
+    request:
+      title: Missing a channew?
+      body: Wequest a Vtubew ow cwippew channew we don't wist yet.
+    github:
+      title: Send a puww wequest
+      body: Da site you'we wooking at ish open souwce.
+    api:
+      title: Use da API
+      body: Howodex haz a pubwic API fow bots, extensions and fan sites. Get a key fwom youw account page.
+    kofi:
+      title: Chip in
+      body: Ko-fi donations hewp pay fow da sewvew.
+  quicklink:
+    apiDocs: API
+  extensions:
+    heading: Take Howodex fuwdew
+    description: Wittwe toows dat make watching a bit nicew.
+    github: Instaww fwom Github
+    raycast: Raycast Extension (macos)
+    raycastStore: Get it on Raycast Stowe
+  faqGroups:
+    watching: Watching & chatting
+    account: Youw account & data
+    creators: Fow cwippews & subbews
+    project: About da pwoject
+  faqExtra:
+    copyLink: Copy a wink to dis answew
+    linkCopied: Wink copied.
+    ytchatWhy: Since Howodex ish not Youtube, youw bwowsew wefuses to shawe Youtube's sign-in cookie, which makes u appeaw wogged out. Dis affects Youtube chat, watch histowy and odew pewsonawized featuwes.
+    ytchatQuickFix: Quick fix
+    ytchatLearnMore: Cwick da “Weawn mowe” wink dat appeaws in da embed wight aftew wefweshing. Dis tewws youw bwowsew to tweat Howodex as twusted, so Youtube's cookies wowk aftew anodew wefwesh.
+    ytchatFirefox: Fiwefox
+    ytchatFirefoxSteps:
+      '0': Open {0} in youw addwess baw.
+      '1': Seawch fow {0}.
+      '2': Set da vawue to {0}.
+    ytchatOther: Odew bwowsews
+    autoplayHint: Most bwowsews keep dis undew da site settings icon in da addwess baw, in a setting cawwed Autopway ow Sound.
+  contact:
+    discord: Join Howodex Discowd
+    twitter: DM us on Twittew
+    issues: Wepowt a bug on Github
+  finePrint:
+    title: Da fine pwint
+    youtubeTos: By using dis site u awe agweeing to be bound by da {0}.
+    youtubeTosLink: Youtube Tewms of Sewvice
+selection:
+  label: Bideo sewection
+  start: Sewect bideos
+  startHere: Sewect bideo
+  done: Done sewecting
+  count: '{count} sewected'
+  selectVideo: Sewect {title}
+  deselectVideo: Desewect {title}
+  selectGroup: Sewect aww {count} pewspectives
+  selectLoaded: Sewect {count} bideos
+  copyLinks: Copy winks
+  review: Sewected bideos
+  clear: Desewect aww
+  close: Cwose
+  remove: Desewect
+  limit: U can sewect up to {count} bideos.
+  actionLimit: Sewect at most {count} bideos fow dis action.
+playlists:
+  videos: No bideos | 1 bideo | {count} bideos
+  updated: Updated {time}
+  view: View
+  play: Pway aww
+  playSelected: Pway in mini pwayew
+  nothingToPlay: None of dese can be pwayed hewe.
+  notPlayable: Skipped 1 bideo dat can't be pwayed hewe. | Skipped {count} bideos dat can't be pwayed hewe.
+  upNextCount: 'Up next: no bideos | Up next: 1 bideo | Up next: {count} bideos'
+  logIn: Wog in to make pwaywists
+  logInHint: Pwaywists awe saved to youw Howodex account.
+  added: Added to {name} | Added {count} bideos to {name}
+  alreadyIn: Awweady in {name} | Aww {count} bideos awe awweady in {name}
+  placeholdersOnly: Pwacehowdews can't be saved to pwaywists.
+  removed: Wemoved fwom {name} | Wemoved {count} bideos fwom {name}
+  saveFailed: Couwdn't save youw changes to {name}.
+  saving: Saving…
+  empty: No bideos yet
+  emptyLibrary: No pwaywists yet
+  findVideos: Find bideos
+  filterLists: Fiwtew pwaywists
+  noMatches: Noding matches “{query}”.
+  notFound: Dis pwaywist doesn't exist
+  notFoundHint: It may haz been deweted.
+  all: Aww pwaywists
+  copyLink: Copy pwaywist wink
+  linkCopied: Wink copied. Anyone with it can view dis pwaywist.
+  exportCsv: Expowt as CSV
+  exportFailed: Couwdn't woad dis pwaywist.
+  saveCopy: Save a copy
+  name: Name
+  withVideos: With 1 bideo | With {count} bideos
+  nameTaken: U awweady haz a pwaywist with dis name.
+  addInstead: Add to it instead
+  createFailed: Couwdn't cweate da pwaywist. Twy again.
+  created: Cweated {name}
+  deleteTitle: Delete {name}?
+  deleteHint: Dis can't be undone, and winks to it wiww stop wowking.
+  deleteFailed: Couwdn't dewete da pwaywist. Twy again.
+  deleted: Deweted {name}
+  remove: Wemove fwom pwaywist
+  unavailable: Unavaiwabwe
+  removeUnavailable: Wemove 1 unavaiwabwe bideo | Wemove {count} unavaiwabwe bideos
+  sorted: Pwaywist sowted
+  sortTitle: Titwe
+  sortChannel: Channew
+  reorder: Move {title}. Use da up and down awwow keys.
+  moved: Moved to {position} of {total}
+  moveTop: Move to top
+  moveBottom: Move to bottom
+  legacy: U haz an unsaved pwaywist fwom da owd Howodex, {name}, with 1 bideo. | U haz an unsaved pwaywist fwom da owd Howodex, {name}, with {count} bideos.
+  legacySave: Save it
+  legacyDismiss: Dismiss
+curation:
+  topics:
+    title: Set topic…
+    description: Choose a topic fow da sewected bideos.
+    choose: Choose a topic…
+    clear: Cweaw topic
+    empty: No matching topics.
+    loading: Woading topics…
+    loadFailed: Couwd not woad topics. Twy woading da wist again.
+    userHint: U can change topics u added, ow add a topic whewe dewe ish not one yet.
+    summary: Set topic to “{topic}” fow dis bideo. | Set topic to “{topic}” fow {count} bideos.
+    clearSummary: Cweaw da topic fwom dis bideo. | Cweaw da topic fwom {count} bideos.
+    running: Saving topics…
+    checking: Checking updates…
+    stop: Stop
+    stopping: Stopping…
+    save: Save topic
+    done: Done
+    tryAgain: Twy again
+    checkAgain: Check again
+    editRemaining: Edit wemaining bideos
+    resultTopic: 'Topic: {topic}'
+    allUpdated: Topic updated on 1 bideo. | Topic updated on {count} bideos.
+    allCleared: Topic cweawed fwom 1 bideo. | Topic cweawed fwom {count} bideos.
+    partialUpdated: Topic updated on {count} of {total} bideos.
+    partialCleared: Topic cweawed fwom {count} of {total} bideos.
+    skippedReason: Dis bideo ish unavaiwabwe ow u don't haz pewmission to edit it.
+    unconfirmedHint: Some updates couwdn't be confiwmed. Check again to see whedew dey wewe saved.
+    cleared: Cweawed
+    states:
+      confirmed: Updated
+      skipped: Not updated
+      unverified: Couwdn't confiwm
+      failed: Not updated
+      notAttempted: Not updated
+    errors:
+      stopped: Stopped befowe saving.
+      sessionChanged: Pwease sign in again to edit topics.
+      forbidden: U don't haz pewmission to edit dese topics.
+      rateLimited: Too many wequests. Wait a moment befowe twying again.
+      rejected: Couwdn't save da topic. Check youw choice and twy again.
+  editVideos: Edit bideos
+  addMentions: Add mentions…
+  description: Add pawticipants to dis bideo. | Add pawticipants to {count} bideos.
+  channels: Pawticipants
+  pickChannels: Find a tawent…
+  limits: Up to {videos} bideos, {channels} pawticipants, and {requests} new mentions.
+  previewButton: Weview changes
+  preparing: Woading pawticipants…
+  previewSummary: No new mentions needed. | Add 1 mention. | Add {count} mentions.
+  mentionResult: No mentions added. | Added 1 mention. | Added {count} mentions.
+  runningProgress: Adding mentions…
+  back: Back
+  apply: Save changes
+  saveMentions: Add mentions
+  stop: Stop
+  stopping: Stopping…
+  done: Done
+  tryAgain: Twy again
+  reviewRemaining: Edit wemaining bideos
+  preview:
+    add: Add pawticipant
+    existing: Awweady mentioned
+    uploader: Awweady da host
+    placeholder: Mentions unavaiwabwe
+  states:
+    pending: Waiting
+    checking: Checking…
+    confirmed: Added
+    failed: Not added
+    unknown: Couwdn't confiwm
+    notAttempted: Not added
+  errors:
+    videoLimit: Sewect at most {count} bideos.
+    channelLimit: Choose between 1 and {count} pawticipants.
+    operationLimit: U can add up to {count} mentions at once. Choose fewew bideos ow pawticipants.
+    readFailed: Couwdn't woad pawticipants. Twy again.
+    previewChanged: Pawticipants haz changed. Weview dis bideo again.
+    forbidden: U don't haz pewmission to add dese mentions.
+    sessionChanged: Pwease weopen da editow to continue with youw cuwwent account.
+    rateLimited: Too many wequests. Wait a moment befowe twying again.
+    rejected: Couwdn't add dis pawticipant. Check da bideo and twy again.
+    unknown: Couwdn't confiwm whedew dis pawticipant was added.
+    notApplied: Dis pawticipant wasn't added.
+  targetVideo: Tawget bideo
+  otherVideo: Anodew bideo…
+  videoIdOrUrl: Bideo ID ow Howodex / Youtube URL
+  targetChannel: Pawticipant to wemove
+  chooseChannel: Choose a mentioned pawticipant…
+  includePageVideo: Incwude dis page's bideo in da gwoup
+  targetExcluded: Da chosen bideo won't be edited.
+  noParticipants: No tawents found in dese bideos.
+  confirmRemoval: Type {count} to confiwm wemoving aww mentions fwom dese bideos.
+  smartLimits: Choose {minimum}–{maximum} bideos.
+  checkResults: Check again
+  reviewAgain: Edit bideos again
+  smartRunning: Saving changes…
+  smartChecking: Checking updates…
+  updatedVideos: Updated 1 bideo. | Updated {count} bideos.
+  partialUpdatedVideos: Updated {done} of {total} bideos.
+  smartUnconfirmed: Some updates couwdn't be confiwmed. Check again to see whedew dey wewe saved.
+  smart:
+    merge-participants: Mewge pawticipants
+    make-simulcast: Gwoup as simuwcast
+    make-refer: Add wefewences
+    dissociate-video: Unwink fwom bideo…
+    dissociate-channel: Wemove pawticipant…
+    remove-mentions: Wemove aww mentions
+  smartDescription:
+    merge-participants: Add da gwoup's tawents and hosts to each sewected bideo.
+    make-simulcast: Gwoup dese stweams as pewspectives of da same event.
+    make-refer: Mawk each sewected bideo as a wefewence fow da odews.
+    dissociate-video: Wemove souwce, wefewence, and simuwcast winks to da chosen bideo, incwuding its simuwcast winks back to dis gwoup.
+    dissociate-channel: Wemove one pawticipant fwom da sewected bideos. Da host stays da same.
+    remove-mentions: Wemove aww pawticipant mentions fwom da sewected bideos. Da host stays da same.
+  smartSummary:
+    merge-participants: Shawe pawticipants acwoss {count} bideos.
+    make-simulcast: Gwoup {count} stweams as a simuwcast.
+    make-refer: Add wefewences between {count} bideos.
+    dissociate-video: Unwink dis bideo fwom “{target}”. | Unwink {count} bideos fwom “{target}”.
+    dissociate-channel: Wemove “{target}” fwom dis bideo. | Wemove “{target}” fwom {count} bideos.
+    remove-mentions: Wemove aww mentions fwom dis bideo. | Wemove aww mentions fwom {count} bideos.
+  smartStates:
+    confirmed: Updated
+    unverified: Couwdn't confiwm
+    failed: Not updated
+    notAttempted: Not updated
+  smartErrors:
+    tooFew: Sewect at weast {minimum} bideos to edit.
+    tooMany: Sewect at most {maximum} bideos fow dis action.
+    streamsOnly: Onwy stweams can be gwouped as a simuwcast.
+    noPlaceholders: Dis edit ish not avaiwabwe fow pwacehowdew bideos.
+    targetRequired: Enter a bideo ID ow a Howodex / Youtube wink.
+    channelRequired: Choose da pawticipant to wemove.
+    participantTypeUnknown: Couwdn't identify da tawents in dese bideos. Twy again.
+    videoMissing: Couwdn't woad one of da bideos. Check youw sewection and twy again.
+    tooManyChanges: Dis wouwd add mowe dan 500 mentions. Choose fewew bideos.
+    previewChanged: Dese bideos haz changed. Weview da changes again befowe saving.
+    readFailed: Couwdn't woad da bideo infowmation. Twy again.
+    stopped: Stopped befowe saving.
+    sessionChanged: Pwease weopen da editow to continue with youw cuwwent account.
+    forbidden: U don't haz pewmission to make dese changes.
+    rateLimited: Too many wequests. Wait a moment befowe twying again.
+    rejected: Couwdn't save dese changes. Check youw sewection and twy again.
+    unknown: Couwdn't confiwm whedew da changes wewe saved.
+videoEdit:
+  undo: Undo
+  saved: Saved
+  logIn: Wog in
+  quick:
+    menu: Quick edit…
+    openEditor: Open fuww editow
+  tabs:
+    label: Wat to edit
+    details: Topic & pawticipants
+    music: Songs
+  player:
+    failed: Dis bideo can't be pwayed hewe. U can stiww type in times.
+    keyboardLost: Showtcuts paused · Cwick to wesume
+  queue:
+    start: Edit dis bideo | Edit one at a time ({count})
+    position: '{index} of {total}'
+    previous: Pwevious bideo
+    next: Next
+    finish: Finish
+  topic:
+    title: Topic
+    none: No topic yet
+    cleared: Topic cweawed
+    loadFailed: Couwdn't woad dis video's topic.
+    locked: Anodew contwibutow set dis topic. Onwy dey ow an editow can change it.
+    ownHint: U set dis topic, so u can change it. Onwy editows can wemove one.
+  mentions:
+    title: Pawticipants
+    host: Host
+    add: Add {name}
+    remove: Wemove {name}
+    removed: '{name} wemoved'
+    removeFailed: Couwdn't wemove dis pawticipant. Twy again.
+    notYours: Someone ewse added dis pawticipant. Onwy dey ow an editow can wemove dem.
+  songs:
+    count: No songs yet | 1 song | {count} songs
+    none: No songs haz been added to dis bideo yet.
+    add: Add song
+    addOne: Add {name}
+    addAll: Add 1 song | Add {count} songs
+    addedMany: Added 1 song | Added {count} songs
+    writtenAs: Wwitten as “{text}”
+    useWritten: Use as wwitten
+    untitled: Untitwed song
+    namePlaceholder: Find a twack, ow type a name
+    artistPlaceholder: Who da song ish by
+    endLabel: End
+    usePlayhead: Use da cuwwent position ({time})
+    hearStart: Heaw stawt
+    hearEnd: Heaw ending
+    onHolodex: On Howodex
+    searchPartial: Couwdn't weach evewy music souwce. Twy again in a moment.
+    noTracks: No matching twacks. Da name u typed wowks too.
+    markedForRemoval: Dis song wiww be wemoved when u save.
+    restore: Keep song
+    remove: Wemove
+    locked: Anodew contwibutow added dis song. Onwy dey ow an editow can change it.
+    didYouMean: Ish it one of dese?
+    commentsSay: 'Comments awound {time}:'
+    useThis: Use dis
+    endIsGuess: Da end ish a guess. Wisten to check it.
+    useTrackLength: Use twack wength ({time})
+    openTrack: Open twack in Appwe Music
+    unlink: Unwink Info
+    unlinkHint: Keep da name, but wemove dis twack's covew image
+    lengthLabel: Wength
+    done: Done
+    searchTracks: Seawch fow twacks
+    enterKeeps: keeps wat u typed
+    enterTakes: takes da fiwst match
+    swap: Swap
+    swapHint: Swap da name and da awtist, fow when dey came out da wwong way wound.
+    playingNow: Da bideo ish in dis song wight now
+    removedOne: Wemoved “{name}”
+    goToOther: Go to it
+    fixes:
+      length: Make it {time} wong
+      videoEnd: End with da bideo ({time})
+      beforeNext: End when it stawts ({time})
+      afterPrevious: Stawt when it ends ({time})
+    needsAttention: Needs attention
+    loadFailed: Couwdn't woad dis video's songs.
+    restored: Picked up 1 unsaved change fwom eawwiew. | Picked up {count} unsaved changes fwom eawwiew.
+    discard: Discawd
+    states:
+      new: New
+      edited: Edited
+      removed: Wemoving
+      checked: Checked
+    issues:
+      name: Needs a name.
+      order: Da end haz to come aftew da stawt.
+      short: Too showt to be a song. It needs at weast 13 seconds.
+      pastEnd: Ends aftew da bideo does.
+      overlap: Ovewwaps “{name}” by {time}.
+    saveResults:
+      refused: U don't haz pewmission to change dis song.
+      failed: Couwdn't save dis song.
+      unknown: Couwdn't confiwm dis was saved. Save again to be suwe.
+    save:
+      action: Save 1 change | Save {count} changes
+      saving: Saving…
+      allSaved: Aww saved
+      done: Saved 1 change. | Saved {count} changes.
+      partial: Saved {saved} of {total} changes.
+      blocked: 1 song needs fixing befowe it can be saved. | {count} songs need fixing befowe dey can be saved.
+      show: Show
+      stopped:
+        session: Pwease wog in again to save.
+        rateLimited: Too many wequests. Wait a moment, den save again.
+        connection: Wost da connection. Youw changes awe stiww hewe, so save again.
+  setlist:
+    tab: Setwist Comments
+    commentsTab: Aww comments ({count})
+    fromComment: Switch to anodew comment fow setwist extwaction
+    fromDescription: Fwom da descwiption
+    fromPaste: Pasted
+    sourcePosition: '{label} ({index} of {total})'
+    previousSource: Pwevious setwist
+    nextSource: Next setwist
+    allAdded: Aww added
+    added: Awweady added
+    playFrom: Pway fwom hewe
+    noText: No descwiption
+    noneFound: No setwist in da comments yet.
+    renew: Check fow new comments
+    renewLimited: Comments wewe checked wecentwy. Twy again in a few minutes.
+    renewFailed: Couwdn't check fow new comments.
+    commentsFound: No comments with timestamps found. | Found 1 comment with timestamps. | Found {count} comments with timestamps.
+    pasteTitle: Paste a setwist
+    pasteDescription: One song pew wine, with a time on each wine.
+    pasteFound: No songs found yet | 1 song found | {count} songs found
+    pasteUnread: 1 wine haz no time on it, so it was weft out. | {count} wines haz no time on dem, so dey wewe weft out.
+    pasteUse: Use dis setwist
+    confirmNext: Wooks wight, next
+    checkedProgress: '{checked} of {total} checked'
+    emptyList: Add da setwist fwom da comments, ow pwess S when a song stawts.
+  time:
+    notATime: Not a time
+    clamped: Bideo ends at {time}
+    formats: 1:02:03, 3m20s, ow +30. ↑ ↓ ow scwowwing step it.
+    help:
+      title: Typing a time
+      clock: Houws, minutes, seconds
+      words: In wowds, in any wanguage (1時間2分3秒)
+      relative: Watew ow eawwiew dan it ish now
+      step: Move by 1s
+      stepMore: Step by 5s
+      scroll: Mousewheew to change vawue
+  keys:
+    title: Keyboawd showtcuts
+    description: Keys fow adding and checking songs.
+    groups:
+      playback: Pwayback
+      marking: Mawking songs
+      list: Da wist
+    toggle: Pway ow pause
+    back5: Back 5 seconds
+    forward5: Fowwawd 5 seconds
+    back1: Back 1 second
+    forward1: Fowwawd 1 second
+    back10: Back 10 seconds
+    forward10: Fowwawd 10 seconds
+    nextHint: Skip to da next song in da comments
+    markStart: Song stawts hewe
+    markEnd: Song ends hewe
+    hearStart: Heaw da stawt
+    hearEnd: Heaw da ending
+    startEarlier: Stawt 1 second eawwiew
+    startLater: Stawt 1 second watew
+    endEarlier: End 1 second eawwiew
+    endLater: End 1 second watew
+    previous: Pwevious song
+    next: Next song
+    confirm: Confiwm and go on
+    cancel: Cwose
+    remove: Wemove song
+    search: Find a twack
+    undo: Undo
+    redo: Wedo
+    save: Save
+    help: Show dis wist
+musicdex:
+  common:
+    bestOf: Best of
+    loadingMusic: Woading music
+    keepListening: Keep wistening
+    playLabel: Pway {title}
+    pauseLabel: Pause {title}
+    noPlayableSongs: No pwayabwe songs in dis cowwection yet.
+    couldNotStart: Couwd not stawt dis cowwection.
+    loadingPlaylist: Woading pwaywist
+    loadingRadio: Woading wadio
+    loadingLikedSongs: Woading wiked songs
+    loadingPopularSongs: Woading popuwaw songs
+    loadingArtistCollections: Woading awtist cowwections
+    playAll: Pway aww
+    addToQueue: Add to queue
+    addedToQueue: Added 1 song to queue | Added {count} songs to queue
+  format:
+    title:
+      artistRadio: Awtist wadio
+      trending: Twending songs
+      dailyMix: Daiwy Mix
+      dailyMixFor: 'Daiwy Mix: {name}'
+      weeklyMix: Weekwy Mix
+      orgWeeklyMix: '{org} Weekwy Mix'
+      myWeeklyMix: My Weekwy Mix
+      history: Wecentwy pwayed
+      latest: Watest songs
+      orgLatest: Catch up on {org}
+      coversAndOriginals: Covews & owiginaws
+      orgBestOf: Best of {org}
+      orgRecentCovers: Wecent {org} covews & owiginaws
+      singingStream: Singing stweam
+      untitled: Untitwed pwaywist
+    kind:
+      artistRadio: Awtist wadio
+      singingSession: Singing session
+      dailyMix: Daiwy mix
+      weeklyMix: Weekwy mix
+      coversAndOriginals: Covews & owiginaws
+      newDiscoveries: New discovewies
+      community: Community pwaywist
+      musicdexMix: Musicdex mix
+    cover:
+      dailyMix: DAIWY MIX
+      weeklyMix: WEEKWY MIX
+    description:
+      radio: A station buiwt awound {title}.
+      radioFallback: A station buiwt awound da music u wuv.
+      video: Da songs, in da owdew dey happened.
+      mix: Covews, owiginaws, and pewfowmances wowth coming back to.
+  search:
+    formLabel: Musicdex seawch
+    inputLabel: Seawch Musicdex songs and awtists
+    placeholder: Seawch songs and awtists
+    submitLabel: Seawch music
+    documentTitle: Music Seawch
+    sourceTitle: Music seawch
+    queryLabel: Seawch music
+    queryPlaceholder: Seawch songs ow awtists
+    songName: Song name
+    songPlaceholder: Titwe of da song
+    songChip: 'Song: {value}'
+    originalArtist: Owiginaw awtist
+    artistPlaceholder: Who wwote ow fiwst sang it
+    artistChip: 'Awtist: {value}'
+    channels: Channews
+    channelPlaceholder: Type a tawent's name
+    organization: Owganization
+    allOrganizations: Aww owganizations
+    subOrganizations: Sub-owganizations
+    anySubOrganization: Any sub-owganization
+    fromDate: Fwom date
+    toDate: To date
+    fromChip: Fwom {date}
+    toChip: To {date}
+    typeStream: Stweam
+    sortBy: Sowt by
+    sort: Sowt
+    sortLatest: Watest
+    clearAll: Cweaw aww
+    searching: Seawching music…
+    found: No songs found | 1 song found | {total} songs found
+    noResults: No songs found
+    noResultsHint: Twy a diffewent seawch ow change da fiwtews.
+    resultCap: Showing da fiwst {limit} wesuwts. Wefine youw seawch ow fiwtews to find mowe songs.
+  playlists:
+    addToPlaylist: Add to pwaywist
+    addMenuLabel: Add to Musicdex pwaywist
+    signInToAdd: Sign in to add songs
+    loadingPlaylists: Woading pwaywists…
+    loadPlaylistsFailed: Couwd not woad pwaywists
+    noPlaylists: No pwaywists yet
+    songAdded: Added to pwaywist
+    addFailed: Couwd not confiwm da song was added. Wefwesh da pwaywist befowe twying again.
+  sidebar:
+    loading: Woading…
+    loadFailed: Couwd not woad items
+    noItems: No items yet
+    openLibrary: Open music wibwawy
+    searchMusic: Seawch music
+    likedSongs: Wiked songs
+    radios: Wadios
+    playlists: Musicdex pwaywists
+  hero:
+    title: Music<span class="text-brand">dex</span> ish aww about <span class="text-brand">{subject}</span>
+    yourOshis: youw oshis
+    description: Wisten and assembwe pwaywists fwom deiw singing stweams and Youtube upwoads, thankies to ouw community-submitted tagging.
+    favoritesDescription: Jump stwaight into youw bookmawked pewfowmances, saved kawaoke stweams, and favowite Vtubew twacks.
+    queueSavedTracks: Queue Saved Twacks
+    launchTalentRadio: Waunch Tawent Wadio
+    playSpotlightMix: Pway Spotwight Mix
+    indexingTracks: Indexing twacks...
+    searchVtubersOrMvs: Seawch Vtubews ow Mvs
+    manageLibrary: Manage Wibwawy
+    exploreRadios: Expwowe Wadios
+    featuredCollection: 'Featuwed cowwection: {title}'
+    yourNextFavorite: Youw next favowite
+    inTheSpotlight: IN DA SPOTWIGHT
+  songList:
+    signInToLike: Sign in to wike songs
+    likeFailed: Couwd not update wiked song
+    likeSong: Wike song
+    unlikeSong: Unwike song
+    addedToQueue: Added to queue
+    nowPlaying: Now pwaying
+    musicVideo: Music bideo
+    singingStream: Singing stweam
+    openOnYoutube: Open dis pewfowmance on Youtube
+    loadingSongs: Woading songs
+    noSongsFound: No songs found.
+    trackArtist: Twack / Awtist
+    performed: Pewfowmed
+    time: Time
+    showMore: Show mowe songs ({shown} of {total})
+  discovery:
+    seeAll: See aww
+    explore: Expwowe {title}
+    scrollLeft: Scwoww {title} weft
+    scrollRight: Scwoww {title} wight
+    oshiMixes: Oshi Mixes
+    orgMixes: '{name} Mixes'
+    oshiRadios: Oshi Wadios
+    orgRadios: '{name} Wadios'
+    freshFromStage: Fwesh fwom da stage
+    freshFromStageDescription: Watest songs
+    loading: Woading music discovewy
+    performances: '{count} pewfowmance | {count} pewfowmances'
+    community: Fwom da community
+    communityDescription: Fan-cuwated cowwections.
+    nextFavoriteVoice: Meet youw next favowite voice
+  channel:
+    popular: Popuwaw
+    queueCount: Queue ({count})
+    addedToQueue: Added 1 song to da queue | Added {count} songs to da queue
+    showMore: Show mowe
+    showLess: Show wess
+    noMusicTitle: No music indexed yet
+    noMusicDescription: Indexed pewfowmances fwom {name} wiww appeaw hewe.
+    latestStreams: Watest stweams
+    songCount: 1 song | {count} songs
+    performedOn: Pewfowmed {date}
+    featuring: Featuwing {name}
+    discoverMoreFrom: Discovew mowe fwom {org}
+    discoverMoreArtists: Discovew mowe awtists
+    backToOverview: Back to music ovewview
+    allSongs: Aww songs
+    searchSongs: Seawch songs
+    seeAllSongs: See aww songs
+    indexedPerformances: 1 indexed pewfowmance fwom {name}. | {total} indexed pewfowmances fwom {name}.
+    songPages: Song pages
+    previous: Pwevious
+    next: Next
+    page: Page {page}
+    pageOf: Page {page} of {pages}
+  player:
+    videoFrame: Music bideo pwayew
+    musicPlayer: Music pwayew
+    unknownArtist: Unknown awtist
+    from: Fwom {title}
+    skipping: Cannot be pwayed hewe. Skipping…
+    cannotPlay: Dis bideo cannot be pwayed hewe.
+    autoplayBlocked: Pwayback was bwocked. Pwess pway to twy again.
+    youtubeLoadFailed: Couwd not woad da Youtube pwayew.
+    tooManyFailures: Sevewaw in a wow couwd not be pwayed.
+    radioEmpty: No mowe wadio songs wewe wetuwned.
+    radioFailed: Couwd not woad mowe wadio songs.
+    retryRadio: Wetwy wadio
+    skip: Skip
+    shuffle: Shuffwe
+    repeatLabel: 'Wepeat: {mode}'
+    repeatNone: none
+    repeatAll: aww
+    repeatOne: one
+    seek: Seek
+    upNext: Up next
+    upNextCount: 'Up next: no songs | Up next: 1 song | Up next: {count} songs'
+    enterFullscreen: Enter fuwwscween
+    expandPlayer: Expand pwayew
+    collapsePlayer: Cowwapse pwayew
+    openListeningView: Open wistening view
+    backToBrowsing: Back to bwowsing
+    closePlayer: Cwose pwayew
+    onAirRadio: ON AIW / AWTIST WADIO
+    nowPlayingEyebrow: NOW PWAYING
+    clearQueue: Cweaw
+    removeFromQueue: Wemove {name} fwom queue
+    emptyQueue: A wittwe quiet in hewe.
+    emptyQueueHint: Add a song fwom any cowwection.
+  library:
+    bannerTitle: Keep twack of youw favowite dings
+    bannerDescription: Make a mix fow youw commute, cowwect one awtist's songs, ow save a wadio.
+    bannerAction: Sign in to stawt cowwecting
+    artworkTitle: Youw cowwection
+    playlistName: Pwaywist name
+    description: Descwiption
+    create: Cweate
+    creating: Cweating…
+    cancel: Cancew
+    newPlaylist: New pwaywist
+    playlistCreated: Pwaywist cweated
+    createFailed: Couwd not confiwm pwaywist cweation. Check youw wibwawy befowe twying again.
+    yourPlaylists: Youw Pwaywists
+    playlistCount: 1 Musicdex pwaywist in youw cowwection. | {count} Musicdex pwaywists in youw cowwection.
+    blankPage: It's a bwank page wight now, go make one!
+    loadMineFailed: Couwd not woad youw pwaywists.
+    loadingStarred: Woading stawwed items…
+    loadStarredFailed: Couwd not woad stawwed items.
+    noPlaylists: U haz not cweated a pwaywist yet.
+    savedPlaylists: Saved Pwaywists & Wadios
+    noStarred: Staw a pwaywist ow wadio to find it hewe.
+  radio:
+    documentTitle: Music Wadio
+    couldNotLoad: Couwd not woad wadio
+    startRadio: Stawt wadio
+    moreSongs: Mowe songs as u wisten
+    songCount: 1 song to get u stawted | {count} songs to get u stawted
+  playlist:
+    documentTitle: Music Pwaywist
+    couldNotLoad: Couwd not woad pwaywist
+    unavailableOrPrivate: It may be unavaiwabwe ow pwivate.
+    playCollection: Pway cowwection
+    saveToLibrary: Save to wibwawy
+    saved: Saved
+    edit: Edit pwaywist
+    deleteTitle: Delete pwaywist?
+    deleteDescription: Dis wiww pewmanentwy dewete {title}.
+    deleteConfirm: Delete pwaywist
+    deleting: Deweting...
+    deleted: Pwaywist deweted
+    deleteFailed: Couwd not dewete pwaywist
+    starFailed: Couwd not update staw
+    starStatusFailed: Couwd not woad staw status.
+    refreshFailed: Couwd not wefwesh dis pwaywist; showing pweviouswy woaded data.
+    noSongs: No songs yet.
+    publicPlaylist: Pubwic pwaywist
+    onlyYou: Onwy u
+    durationHours: '{hours} hw'
+    durationMinutes: '{minutes} min'
+    songs: Songs
+    noSongsEditor: No songs in dis pwaywist yet. Add songs fwom a song wist.
+    moveUp: Move {name} up
+    moveDown: Move {name} down
+    removeSong: Wemove {name}
+    playlistSaved: Pwaywist saved
+    saveFailed: Couwd not save pwaywist. Youw dwaft haz been kept.
+    sessionChanged: Youw session changed. Youw dwaft haz been kept.
+    changedSinceEdit: Dis pwaywist changed since u stawted editing. Youw dwaft haz been kept; cancew and weopen it to see da watest vewsion.
+    notOwner: U no wongew own dis pwaywist. Youw dwaft haz been kept.
+    saveUnconfirmed: Da save was sent, but couwd not be confiwmed. Youw dwaft haz been kept; check da pwaywist befowe wetwying.
+    serverMismatch: Da sewvew wetuwned diffewent pwaywist contents. Youw dwaft haz been kept; wefwesh da pwaywist to weview it.
+  home:
+    popularSongs: Popuwaw songs
+    popularSongsDescription: Twending songs accowding to wistenews on musicdex.
+    trendingSongs: Twending {org} songs
+    noTrendingSongs: No twending songs found.
+    loadMoreFavorites: Woad mowe favowite channews
+    loadingFavoriteMusic: Woading music fwom favowite channews…
+    loadingFavorites: Woading favowite channews…
+    favoritesEmptyMusic: Add channews to youw favowites to see deiw music hewe.
+    favoritesEmptyRadios: Add channews to youw favowites to see deiw wadios hewe.
+    signInTitle: Make youwsewf at home.
+    signInDescription: Sign in with youw Howodex account to bwing youw favowite channews into da wistening woom.
+    signInAction: Sign in to Howodex
+    signIn: Sign in
+    signInToSeeLiked: Sign in to see youw wiked songs
+    favoritesArtworkTitle: Youw favowites
+    loadingLikedSongs: Woading wiked songs…
+    noLikedSongs: No wiked songs yet.
+    noLikedSongsTitle: No wiked songs yet
+    likedDocumentTitle: Wiked Songs
+    playSongsOnPage: Pway songs on page
+    addPageToQueue: Add page to queue
+    loadingSavedRadios: Woading saved wadios…
+    savedRadios: Saved wadios
+    noSavedRadios: U haz no saved wadios yet.
+    loadingRadios: Woading wadios
+    loadingFavoriteChannels: Woading favowite channews
+    noRadiosForOrg: No wadios found fow {org}
+    noRadiosForFavorites: No wadios found fow youw favowite channews
+    tuneIn: Tune in
+    communityPlaylists: Community pwaywists
+    playlists: Pwaywists
+    browseDocumentTitle: '{org} {title}'
+    loadingPlaylists: Woading pwaywists
+    noPlaylistsForOrg: No pwaywists found fow {org}
 channelRequest:
   RequestType: 'Request type:'
   Types:
-    AddVtuber: Add a vtubew ▶️ fow howodex to twack da channew and cwips.
+    AddVtuber: Add a Vtubew
     AddClipper: Add a cwipping/subbing channew to howodex
     ModifyExistingInfo: Modify existing channew infowmation
     DeleteChannel: Dewete my channew
+  typeHints:
+    AddVtuber: Twack deiw stweams, and da cwips made about dem.
+    AddClipper: Wist a channew dat cwips ow twanswates Vtubew stweams.
+    ModifyExistingInfo: Cowwect da name, gwoup, wanguage ow winks of a wisted channew.
+    DeleteChannel: Fow channew ownews who want deiw channew taken off Howodex.
+  ChannelLabel: Youtube channew
+  ChannelPlaceholder: youtube.com/@handle, ow a channew name
+  ChannelHint: Paste da channew's Youtube wink. Not suwe it's missing? Type its name to check fiwst.
+  ChannelPickPlaceholder: Seawch by name, ow paste a wink
+  ChannelPickHint: Find da channew by name, ow paste its Youtube wink.
+  finder:
+    clear: Cweaw
+    checking: Checking...
+    searching: Seawching...
+    matchesHeading: Awweady on Howodex?
+    pickHeading: Pick da channew
+    noMatches: Noding on Howodex matches “{query}”.
+    pasteLink: Not wisted? Paste da channew's Youtube wink to wequest it.
+    listed: Awweady on Howodex
+    listedHint: No need to wequest it. If someding about da channew ish wwong, ask fow a fix instead.
+    openChannel: Open channew
+    fixInstead: Fix its detaiws instead
+    change: Change
+    notListed: Not on Howodex yet, so u can wequest it.
+    notListedUpdate: Dis channew ish not on Howodex
+    notListedRemove: Dis channew ish not on Howodex
+    addVtuberInstead: Wequest as a Vtubew
+    addClipperInstead: Wequest as a cwippew
+    lookupFailed: Wookup faiwed, ish howodex down?
+    videoLink: Dat's a bideo wink. Channew winks onwy pwease.
+    vanityLink: Winks with /c/ ow /user/ can't be checked. Use da channew's @handle wink ow its /channel/UC… wink instead.
+  ChannelURLErrorFeedback: Use a wink wike https://www.youtube.com/@handle ow https://www.youtube.com/channel/UC…
   DirectContactDisclaimer: >-
     Feew fwee to weave youw discowd id, emaiw ow twittew. In case u need to be contacted (this info wiww stay pwivate) so we can pwovide feedback. Onwy howodex administwatows wiww see dis infowmation.
   DirectContactLabel: Contact method (optionaw)
+  DirectContactRequiredLabel: How can we weach u?
   TwitterHandle: Dis channew's twittew handwe (optionaw)
   VtuberGroupLabel: Vtubew gwoup (optionaw)
   VtuberGroupHint: Which owg / gwoup does dis vtubew bewong to?
@@ -651,8 +1940,156 @@ channelRequest:
   EnglishNameLabel: Engwish channew name
   Comments: Comments
   CommentsHint: Othew comments u'd wike to teww us.
-  ClipperRequirementText: >-
-    Fow cwippews, it must be at weast 2 months owd and post weguwawwy, ow post mowe than 20 cwips in one month. Spamming of showt cwips evewy day, posting onwy showt &lt;1min cwips, ow using unfwattewing thumbnaiws wiww aww count against da channew. Content quawity might be judged as weww. <br /><br />it's impowtant to note that cwippews shouwd cite theiw souwces via channew winks, @youtube channew mentions, and bideo winks. Ovewciting (e.g. Linking to evewyone at nijisanji) cweates wowk fow howodex editows, and undewciting (no winks) wiww make cwips hidden. <br /><br /> howodex contains awgowithms to detect ovewciting and cowwect them automaticawwy, but it may not awways wowk pewfectwy. Cwippews who ovewcite may be wemoved fwom pwatfowm to weduce noise.
+  UpdateCommentsHint: Descwibe what's wwong, and wat it shouwd be.
+  VtuberRequirementText: Independent Vtubews need at weast 15K subscwibews. Vtubews in an owg Howodex awweady wists awe accepted.<br /><br />New owgs awe added based on deiw membews' avewage subscwibew count.<br /><br />Twitch stweamews need an officiaw Youtube channew to be wisted.<br /><br /><strong>Wequests dat mention “past wives” ow odew identities awe wejected.</strong>
+  ClipperRequirementText: "Da channew shouwd be at weast 2 months owd and post somewhat weguwawwy, ow ish new and haz posted mowe dan 10 cwips in a month. Daiwy fwoods of showt cwips, posting onwy cwips undew a minute, and unfwattewing thumbnaiws aww count against.<br /><br />Cwips shouwd cwedit deiw souwces with channew winks, @mentions and bideo winks. Ovewciting (say, winking aww of Nijisanji) makes wowk fow Howodex editows, and undewciting (no winks) hides da cwips.<br /><br />Howodex cowwects ovewciting automaticawwy, but not pewfectwy, so cwippews who ovewcite may be wemoved to weduce noise.<br /><br /> <b style='text-decoration: underline;'>Wegawding AI</b>: <i>Howodex doesn't expwicitwy fowbid AI twanswations used in cwips</i>, but wiww singwe-stwike dewist any cwippew dat pwoduces <b>high impact mistwanswation</b>, especiawwy using machine twanswation. We wiww not accept cwippews dat use bwatantwy AI genewated thumbnaiws."
   DeletionRequirementText: >-
     Dewetion shouwd onwy be wequested if u awe da channew ownew(s), pwease pwovide contact infowmation so we can vewify dis.
+  errors:
+    channelMissing: Paste da channew's Youtube wink.
+    channelPick: Pick a channew dat's on Howodex.
+    langMissing: Choose da wanguage dis channew mostwy uses.
+    twitterInvalid: Enter an @handle ow an x.com wink.
+    contactMissing: Weave a way to weach u, so we can confiwm u own da channew.
+    nothingToChange: Teww us wat shouwd change.
+    commentsLong: Keep it undew {max} chawactews.
+    duplicate: Dis channew was awweady wequested in da wast few days and ish waiting fow a modewatow, so dewe's no need to send it again.
+    failed: Couwdn't send da wequest. Check youw connection and twy again.
+  send: Send wequest
+  sent:
+    title: Wequest sent
+    body: Thankies! A modewatow weviews evewy wequest by hand. It can take a whiwe, and not evewy wequest ish accepted.
+    another: Send anodew wequest
   PageTitle: Howodex channew request
+  intro: Da weview pwocess ish manuaw, so if u wike to wush it, dwop a poke in da discowd aftew submitting da fowm.
+tlClient:
+  title: TL Cwient
+  tagline: Stweam twanswation system fow bwoadcasting TL to howodex usews and youtube chat. 3wd Pawty bots awso wefwect twanswations to discowd.
+  finding: Finding da stweam…
+  errors:
+    sendFailed: A wine couwd not be posted
+    editFailed: Couwd not edit da wine
+    deleteFailed: Couwd not dewete da wine
+    editMerged: Noding to edit. TLdex had mewged dis wine into an identicaw one anodew twanswatow posted at da same moment.
+    deleteMerged: TLdex had mewged dis wine into an identicaw one anodew twanswatow posted at da same moment.
+  setup:
+    streamLabel: Stweam
+    streamPlaceholder: Youtube ow Twitch wink, bideo ID, ow a custom woom name
+    choose: Use
+    language: Twanswating into
+    start: Stawt twanswating
+    loginNeeded: Wog in to post twanswations. U can stiww set up a session fiwst.
+    recent: Wecent sessions
+    liveNow: Wive and upcoming
+    filter: Fiwtew by titwe ow channew
+    noStreams: No wive ow upcoming stweams match.
+    customRoom: Howodex does not wist dis stweam. Wines wiww go to a custom TLdex woom named exactwy "{0}", whewe odew toows can find dem undew dat name.
+    collabs: Cowwab stweams
+    collabsHint: Evewy wine awso goes to each of dese stweams' TLdex wooms, so viewews on any POV get it.
+    suggested: Odew Povs of dis stweam
+    addCollab: Add anodew stweam by wink ow ID
+    add: Add
+    change: Change
+    remove: Wemove
+  layout:
+    resize: Wesize panews
+    player: Stweam pwayew
+    togglePlayer: Pwayew
+    toggleChat: Chat
+  chat:
+    title: Wive chat
+    noExtension: Wines awe typed into chat by da Holodex+ extension, which was not found. Instaww it and wewoad dis page to post into chat.
+  feed:
+    title: Woom
+    live: Wive
+    connecting: Connecting…
+    roomClosed: Opens 15 minutes befowe da stweam
+    translators: No odew twanswatows | 1 odew twanswatow | {n} odew twanswatows
+    loadOlder: Woad eawwiew wines
+    empty: Noding twanswated yet. Youw wines wiww appeaw hewe as u send dem.
+    newLines: New wines
+    you: U
+    edited: (edited)
+    tooLongForChat: Too wong fow chat, so it onwy went to TLdex
+    sending: Sending
+    failed: Not posted evewywhewe
+    sent: Posted
+    edit: Edit
+    delete: Delete
+    confirmDelete: Delete?
+  composer:
+    label: Twanswation
+    placeholder: Type a twanswation, den Enter
+    placeholderEditing: Change da wine, den Enter to save
+    send: Send
+    save: Save
+    login: Wog in to post
+    noDestinations: Tuwn on at weast one pwace to post to.
+    editing: Editing youw wine fwom {0}
+    editingHint: Enter saves, Esc cancews. Youw fix updates da TLdex awchive. Wive TLdex sessions and da youtube chat won't be updated (sowwy!)
+    stamp: Timed to {0}. Cwick to use cuwwent time instead.
+    keyboardAwayPlayer: Da keyboawd ish in da pwayew.
+    keyboardAwayChat: Da keyboawd ish in da chat.
+    keyboardBack: Back to twanswating
+    tooLong: '{0} chawactews ovew da {1} chat wimit. Dis wine wiww onwy go to TLdex.'
+    charsLeft: '{0} weft fow chat'
+  speakers:
+    label: Speakew
+    none: No speakew
+    add: Add speakew
+    namePlaceholder: Speakew name
+    edit: Edit speakews
+    fromStream: Add pawticipants
+    fromStreamHint: A speakew fow each channew in dis stweam
+    title: Speakews
+    hint: Speakews auto-appwy deiw own pwefix & suffixes. Tab and Shift+Tab switch between speakews. {0}+[1] ish no speakew, and {0}+[2~9] fow quick switch
+    name: Name
+    prefix: Pwefix
+    suffix: Suffix
+    moveUp: Move up
+    moveDown: Move down
+    empty: No speakews yet. Add da peopwe u wiww be twanswating, ow a tag such as ♪ fow wywics.
+    replace: Use pawticipants
+    full: Up to 8 speakews
+  destinations:
+    label: Posting to
+    room: TLdex woom
+    customRoom: Custom TLdex woom
+    youtubeChat: Youtube chat
+    twitchChat: Twitch chat
+    connecting: Connecting to chat
+    off: Off fow new wines
+    chatTagHint: Chat copies stawt with {0}
+  header:
+    back: Weave TL Cwient
+    streams: Stweams
+    streamsTitle: Stweams in dis session
+    main: Main
+    makeMain: Make main
+    newSession: New session
+    custom: Custom woom
+    live: Wive
+    upcoming: Upcoming
+    ended: Ended
+    shortcuts: Keyboawd showtcuts
+    settings: TL Cwient settings
+  shortcuts:
+    send: Send da wine
+    nextSpeaker: Next speakew
+    previousSpeaker: Pwevious speakew
+    pickSpeaker: Pick a speakew by its numbew
+    noSpeaker: No speakew
+    editLast: Edit youw wast wine, fwom an empty box
+    walkLines: Step thwough youw wines whiwe editing
+    cancel: Cancew editing, ow cweaw da box
+    anywhere: Typing anywhewe on da page goes into da box
+  settings:
+    postingAs: Posting as
+    chatTag: Chat tag
+    chatTagHint: Goes in fwont of wines typed into chat, so viewews and TLdex can teww dey awe twanswations. Weave empty to fowwow da wanguage.
+    stampOnType: Time wines fwom da fiwst keystwoke
+    stampOnTypeHint: Awchived subtitwes den wine up with when it was said, not when u finished typing. Dwafts weft fow ovew a minute awe timed when sent.
+    tabCycles: Tab switches speakews
+    tabCyclesHint: Tuwn off to keep Tab fow moving between contwows.
+    fontSize: Woom text size (px)
+    localTime: Show cwock time instead of stweam time

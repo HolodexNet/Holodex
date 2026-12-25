@@ -1,4 +1,4 @@
-import { memo, useRef, useState, type MouseEvent, type ReactNode } from "react"
+import { memo, useState, type MouseEvent, type ReactNode } from "react"
 import { Link } from "react-router"
 import { cn } from "cn"
 
@@ -29,6 +29,7 @@ import {
 import { isVideoPlaceholder, videoSource } from "@/lib/video-source"
 import { useSettings } from "@/stores/settings"
 import { PlaceholderDialog } from "./placeholder-dialog"
+import { useRightClickMenu } from "./use-right-click-menu"
 import { VideoMenu } from "./video-menu"
 import { VideoTime } from "./video-time"
 import { Badge } from "@/components/ui/badge"
@@ -280,8 +281,7 @@ function VideoCardImpl({
   const redirectMode = useSettings((s) => s.redirectMode)
   const hideThumbnail = useSettings((s) => s.hideThumbnail)
   const [placeholderOpen, setPlaceholderOpen] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
-  const rightClicked = useRef(false)
+  const rightClickMenu = useRightClickMenu()
 
   const isPlaceholder = isVideoPlaceholder(video)
   const source = videoSource(video)
@@ -292,19 +292,6 @@ function VideoCardImpl({
   const watchHref = watchPath(video.id)
   const selection = useSelectableVideo(video)
   const uncertain = isPlaceholder && video.certainty !== "certain"
-
-  // First right-click opens the video menu; with it open, a second right-click
-  // falls through to the browser's native menu.
-  const openMenuOnContextMenu = (event: MouseEvent) => {
-    if (event.ctrlKey || event.shiftKey) return
-    if (rightClicked.current) {
-      rightClicked.current = false
-      return
-    }
-    rightClicked.current = true
-    event.preventDefault()
-    setMenuOpen(true)
-  }
 
   const openPlaceholder = (event: MouseEvent) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return
@@ -440,8 +427,8 @@ function VideoCardImpl({
   const menu = (
     <VideoMenu
       video={video}
-      open={menuOpen}
-      onOpenChange={setMenuOpen}
+      open={rightClickMenu.open}
+      onOpenChange={rightClickMenu.setOpen}
       className="-mr-1.5 shrink-0 text-muted-foreground reveal-on-hover"
     />
   )
@@ -454,7 +441,7 @@ function VideoCardImpl({
     return (
       <article
         {...selection.itemProps}
-        onContextMenu={openMenuOnContextMenu}
+        onContextMenu={rightClickMenu.onContextMenu}
         className={cn(
           "group/card group/reveal flex items-center gap-3 border-b selectable py-1.5 text-[13px] row-offscreen last:border-b-0",
           embedded && "px-2"
@@ -483,7 +470,7 @@ function VideoCardImpl({
   return (
     <article
       {...selection.itemProps}
-      onContextMenu={openMenuOnContextMenu}
+      onContextMenu={rightClickMenu.onContextMenu}
       className={cn(
         "group/card group/reveal relative flex min-w-0 selectable card-offscreen data-selected:rounded-xl",
         variant === "list" ? "flex-row gap-3" : "flex-col gap-2.5"

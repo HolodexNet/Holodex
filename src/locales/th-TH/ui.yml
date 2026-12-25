@@ -1,6 +1,51 @@
+talentHome:
+  overview: ภาพรวม
+  startWatching: เริ่มรับชม
+  liveNow: กำลังสด
+  upNext: สตรีมถัดไป
+  latestUpload: อัปโหลดล่าสุด
+  recentClip: คลิปล่าสุด
+  recentCollab: โคแลปล่าสุด
+  joinStream: เข้าร่วมสตรีม
+  openStream: เปิดสตรีม
+  watchVideo: ดูวิดีโอ
+  noVideos: โลกใบใหม่ให้สำรวจ
+  officialChannel: ไปที่ช่องทางการ
+  noVideosHint: ไม่มีวิดีโอที่นี่
+  recentUploads: มาใหม่จากช่องนี้
+  uploadsHint: อัปโหลดล่าสุด
+  clipsTitle: รู้จักโลกของพวกเขาอีกนิด
+  clipsHint: คลิปล่าสุดจากชุมชน ในภาษาที่คุณเลือก
+  collabsTitle: อยู่ด้วยกันสนุกกว่า
+  collabsHint: วิดีโอล่าสุดในช่องอื่นที่มีทาเลนต์คนนี้ร่วมแสดง
+  viewAll: ดูทั้งหมด
+  fullProfile: อ่านโปรไฟล์ฉบับเต็ม
+  exploreHint: สำรวจวิดีโอ คลิปจากชุมชน และโคแลป หรือไปที่ช่องทางการ
+  musicTitle: เพลง
+  recentMusic: เพลงในวิดีโอล่าสุด
+  openMusicdex: สำรวจ Musicdex
+  noSchedule: ขณะนี้ไม่มีสตรีมสดหรือสตรีมที่กำลังจะมาถึง โปรดดูประกาศที่ช่องทางการ
+  directoryTitle: ค้นหาคนโปรดคนต่อไปของคุณ
+  directoryHint: ทุกช่องมีโลกของตัวเอง เข้ามาชมสตรีม คลิป เพลง และจุดเริ่มต้นดี ๆ ได้เลย
+  visitProfile: สำรวจช่อง
+channelPages:
+  other: อื่น ๆ
+  independent: อิสระ
+  inactive: ไม่มีความเคลื่อนไหว
+  noChannels: ไม่พบช่อง
+  noDescription: ช่องนี้ยังไม่มีคำอธิบาย
+  emptyTab: ลองแท็บอื่นหรือโหลดวิดีโอเพิ่ม คลิปจะแสดงตามการตั้งค่าภาษาและช่องที่คุณบล็อกด้วย
+  notFound: ไม่พบช่องหรือหน้านี้
+  navigation: การนำทางของช่อง
+  videoCount: วิดีโอ
+  clipCount: คลิป
+  totalViews: ยอดดูทั้งหมด
 component:
   apiError:
     title: โกเมนาซอรี่!
+    generic: โหลดเนื้อหาไม่ได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
+    rateLimited: มีคำขอมากเกินไปในคราวเดียว รอสักครู่แล้วลองอีกครั้ง
+    retry: ลองอีกครั้ง
     textBeforeTwitter: 'เกิดข้อผิดพลาดในการดึงเนื้อหา โปรดตรวจสอบทวิตเตอร์ '
     textAfterTwitter: ' หรือแจ้งข้อผิดพลาดผ่าน'
     aboutPage: เกี่ยวกับเพจ
@@ -25,6 +70,21 @@ component:
     unblock: เลิกบล็อกช่องนี้
     block: บล็อกเนื้อหาของช่องนี้ใน Holodex
     blocked: บล็อก
+    blockedNotice: คุณบล็อกช่องนี้ไว้ วิดีโอ คลิป และสตรีมของช่องนี้จะถูกซ่อนทั่วทั้ง Holodex
+    blockedToast: บล็อก {0} แล้ว วิดีโอของช่องนี้ถูกซ่อนแล้ว
+    unblockedToast: เลิกบล็อก {0} แล้ว
+    undo: เลิกทำ
+  loadMore: โหลดเพิ่ม
+  orgSelector:
+    search: ค้นหาสังกัด…
+    loading: กำลังโหลดสังกัด…
+    manage: จัดการสังกัด
+    change: เปลี่ยนสังกัด (ปัจจุบัน {0})
+    hint: เลือกสังกัดที่จะแสดงในแถบด้านข้างเสมอ
+    show: แสดง {0} ในแถบด้านข้าง
+    moveUp: เลื่อน {0} ขึ้น
+    moveDown: เลื่อน {0} ลง
+    noMatch: ไม่มีสังกัดที่ตรงกัน
   mainNav:
     home: หน้าแรก
     favorites: รายการโปรด
@@ -40,11 +100,16 @@ component:
     multiview: MultiView
     points: แต้ม
     playlist: เพลย์ลิสต์
+    toggleSidebar: เปิด/ปิดแถบนำทาง
   videoCard:
+    openOnPlatform: เปิดบน {platform}
     clips: '{n} คลิป'
     watching: '{0} กำลังรับชม'
     liveNow: สด
     edit: แก้ไข
+    editVideo: แก้ไขวิดีโอ
+    blockChannel: บล็อกช่อง
+    unblockChannel: เลิกบล็อกช่อง
     copiedToClipboard: คัดลอกลิงก์ไปยังคลิปบอร์ดแล้ว
     copyLink: คัดลอกลิงก์ Holodex
     premiere: พรีเมียร์
@@ -53,17 +118,20 @@ component:
     totalSongs: เพลงที่ถูกบันทึกเวลาไว้ทั้งหมด
     tlPresence: นักแปลที่ใช้งานใน 30 นาทีที่ผ่านมา
     uncertainPlaceholder: เวลาเริ่มยังไม่ถูกยืนยันอย่างเป็นทางการ เวลาเริ่มจริงอาจแตกต่าง
-    typeScheduledYT: สตรีมที่ถูกกำหนดเวลาไว้
+    typeScheduledYT: สตรีมฉบับร่าง
     typeExternalStream: สตรีมภายนอก
     typeEventPlaceholder: กิจกรรมที่ถูกกำหนดเวลาไว้
     openClient: เปิดไคลเอนต์การแปล
     openScriptEditor: เปิดตัวแก้ไขสคริปต์
     popoutChat: ป๊อปเอาท์แชท YouTube
     uploadScript: อัปโหลดสคริปต์การแปล
+    copyFailed: คัดลอกลิงก์ไม่ได้
+    moreActions: การทำงานเพิ่มเติม
+    viewChannel: ดูช่อง
   videoDescription:
     description: คำอธิบาย
   video:
-    comment: { }
+    comment: {}
   description:
     showLess: แสดงน้อยลง
     showMore: แสดงมากขึ้น
@@ -75,6 +143,14 @@ component:
       all: ทั้งหมด
   search:
     searchLabel: ค้นหา
+    searchType: ประเภทการค้นหา
+    searchVideos: ค้นหาวิดีโอ
+    placeholder: ค้นหาวิดีโอ ช่อง หัวข้อ
+    removeFilter: นำ {0} ออก
+    clearAll: ล้างทั้งหมด
+    noMatch: ไม่มีรายการที่ตรงกัน
+    typeToSearch: พิมพ์เพื่อค้นหา
+    searching: กำลังค้นหา…
     type:
       channel: ช่อง
       topic: หัวข้อ
@@ -87,7 +163,14 @@ component:
   relatedVideo:
     clipsLabel: คลิป
     simulcastsLabel: ถ่ายทอดสดร่วม
-    refersLabel: refers
+    simulcasts:
+      linkToMultiview:
+        tooltip: เปิดการถ่ายทอดสดร่วมทั้งหมดใน MultiView
+        error:
+          layoutBuildFailure: เกิดข้อผิดพลาดขณะสร้างลิงก์ MultiView โปรดแจ้งบั๊กนี้บน GitHub หรือผ่าน Discord
+          noDefaultLayout: MultiView ไม่มีเลย์เอาต์สำหรับวิดีโอ {videoCount} รายการ
+          noSimulcasts: วิดีโอนี้ไม่มีการถ่ายทอดสดร่วม
+    refersLabel: อ้างอิง
     sourcesLabel: แหล่งที่มา
     songsLabel: เพลง
     recommendationsLabel: ที่แนะนำ
@@ -131,6 +214,28 @@ component:
     comments: Holodex ควรทำอย่างไร?
     success: ส่งรายงานแล้ว ขอบคุณ!
     consider: แนะนำให้ใช้ตัวกรองและยกเลิกการรายงานนี้
+    reasonsLabel: มีปัญหาอะไร?
+    submit: ส่งรายงาน
+    commentsHint: English / 日本語 / 繁體中文 OK
+    commentOptional: ไม่บังคับ การเปลี่ยนแปลงที่คุณแนะนำจะถูกแนบไปด้วย
+    commentMissing: บอกผู้ดูแลว่าควรเปลี่ยนอะไร
+    commentShort: เพิ่มรายละเอียดอีกเล็กน้อย รายงานที่สั้นมากจะถูกละทิ้ง
+    commentLong: เขียนไม่เกิน {max} ตัวอักษร
+    failed: ส่งรายงานไม่ได้ สิ่งที่คุณเขียนยังอยู่ครบ ลองอีกครั้งในอีกสักครู่
+    notFound: Holodex ไม่มีวิดีโอนี้แล้ว จึงรายงานไม่ได้
+    blockInstead: บล็อกช่องแทน
+    fixedDirectly: คุณแก้ไขสิ่งนี้เองได้ และการเปลี่ยนแปลงจะบันทึกทันที รายงานเฉพาะสิ่งที่คุณเปลี่ยนเองไม่ได้
+    signInToFix: เข้าสู่ระบบเพื่อแก้ไขเอง
+    topicCurrent: หัวข้อปัจจุบัน
+    topicSuggest: แนะนำหัวข้อ
+    topicSuggestNone: แนะนำให้นำออก
+    topicSuggestedNone: แนะนำให้ไม่มีหัวข้อ
+    mentionsFlagged: คนอื่นเป็นผู้เพิ่มรายการเหล่านี้ จึงจะถูกใส่ในรายงานของคุณเพื่อขอนำออก
+    mentionsMarkRemove: ทำเครื่องหมายว่า {name} ไม่ถูกต้อง
+    mentionsUnmark: คง {name} ไว้
+    mentionsUnsuggest: ไม่แนะนำ {name}
+    mentionsSuggestAdd: แนะนำคนที่ขาดไป
+    dispute: การรายงานมีไว้สำหรับเนื้อหาที่เป็นอันตรายหรือทำให้เข้าใจผิด ไม่ใช่เพราะไม่เห็นด้วยกับสไตล์หรือการเลือกคำแปลของช่อง หากเป็นปัญหาเล็กน้อย โปรดแสดงความคิดเห็นถึงผู้สร้างแทน หากไม่อยากเห็นช่องนี้เลย คุณสามารถบล็อกได้
     reasons:
       - วิดิโอได้รับการแท็กไม่ถูกต้อง
       - เนื้อหาคุณภาพต่ำ/ทำให้เข้าใจผิด
@@ -164,6 +269,7 @@ component:
     scheduledEvent: ถูกกำหนดเวลาไว้
     editorCredit: เตรียมกิจกรรมโดย Holodex editor {0}
     creditTitleText: 'เครดิต:'
+    enlargeImage: ขยายรูปภาพ
 views:
   channel:
     video: วีดีโอ
@@ -187,9 +293,24 @@ views:
     favoritesAreEmpty: คุณไม่มีรายการโปรด!
     blockedAreEmpty: คุณไม่มีช่องที่ถูกบล็อก
   home:
+    collateCollabs: จัดกลุ่มโคแลป
+    collateCollabsHint: ลดความรกด้วยการจัดกลุ่มสตรีมที่ดูเหมือนเป็นโคแลป
+    collabPerspectives: '{n} มุมมอง'
+    collabViewers: '{0} รวมทุกสตรีม'
+    previewPerspective: ดูตัวอย่างมุมมองของ {0}
+    watchPerspective: ดูมุมมองของ {0}
+    upcomingStreams: กำลังจะมา
     liveOrUpcomingHeading: สด / เร็ว ๆ นี้
     recentVideosHeading: วิดีโอล่าสุด
     noStreams: ไม่มีการถ่ายทอดสดหรือสตรีมที่กำลังจะมีขึ้นในขณะนี้
+    noVideos: ไม่มีวิดีโอที่จะแสดง
+    filters: ตัวกรอง
+    sortStartTime: เวลาเริ่ม
+    sortViewers: ผู้ชมมากที่สุด
+    uploadedBefore: อัปโหลดก่อนวันที่
+    viewGrid: ตาราง
+    viewList: รายการ
+    viewCompact: รายการแบบย่อ
     recentVideoToggles:
       all: ทั้งหมด
       official: สตรีมที่ผ่านมาแล้ว
@@ -218,6 +339,10 @@ views:
       dateaddedLatestFirst: วันที่เพิ่ม จากใหม่สุด
       dateuploadedLatestFirst: วันที่อัปโหลด จากใหม่สุด
       dateuploadedEarliestFirst: วันที่อัปโหลด จากเก่าสุด
+  notReady:
+    title: หน้านี้กำลังสร้างใหม่
+    description: หน้านี้ยังไม่อยู่ใน Holodex ใหม่ คุณยังใช้งานได้บนเว็บไซต์ปัจจุบัน
+    openLegacy: เปิดบน holodex.net
   notFound:
     title: ไม่พบเนื้อหา
     back: กลับหน้าหลัก
@@ -226,6 +351,9 @@ views:
       newest: ใหม่ล่าสุด
       oldest: เก่าที่สุด
       longest: นานที่สุด
+      shortest: สั้นที่สุด
+      relevance: ความเกี่ยวข้อง
+      views: ดูมากที่สุด
     type:
       all: ทั้งหมด
       official: ออฟฟิเชียล
@@ -234,6 +362,25 @@ views:
       ขณะนี้ไม่รองรับการค้นหาคลิปตาม <kbd>หัวข้อ</kbd> และ <kbd> สังกัด </kbd> ทำให้ไม่มี<b>คลิป</b>ปรากฏขึ้น
     sortByLabel: เรียงตาม
     typeDropdownLabel: ประเภท
+    searchIn: ค้นหาใน
+    inTitles: ชื่อและช่อง
+    inComments: ความคิดเห็นที่มีเวลากำกับ
+    dateRange: ช่วงวันที่
+    dateFrom: ตั้งแต่
+    dateTo: ถึง
+    songs: เพลง
+    songsAny: ใดก็ได้
+    songsNone: ไม่มีเพลง
+    songsOne: หนึ่งเพลง
+    songsMany: หลายเพลง
+    clipLanguages: ภาษาของคลิป
+    clipLanguagesDefault: ใช้ภาษาของคลิปจากการตั้งค่าของคุณ
+    resultCount: '{0} ผลลัพธ์'
+    promptTitle: ค้นหาใน Holodex
+    promptDescription: พิมพ์ในแถบค้นหา หรือจำกัดผลด้วยตัวกรองด้านบน
+    noResults: ไม่มีผลลัพธ์
+    noResultsHint: ลองใช้คำอื่นหรือลดตัวกรอง
+    clearFilters: ล้างตัวกรอง
   settings:
     title: การตั้งค่า
     darkModeLabel: โหมดมืด
@@ -261,7 +408,16 @@ views:
       เปิดหน้านี้โดยอัตโนมัติเมื่อไปที่ holodex.net หรือคลิกที่โลโก้ด้านบนซ้าย
     videoFeedSettings: การตั้งค่าฟีดวิดีโอ
     siteNavigationSettings: ไซต์/การนำทาง
+    musicSidebarMode: แสดง Musicdex เป็นเมนู / รายการในแถบด้านข้าง
+    musicSidebarModeDescription: เลือกว่าจะให้ลิงก์ Musicdex อยู่รวมกันในเมนูเดียวหรือแยกกันในแถบด้านข้าง
+    musicSidebarMenu: เมนู
+    musicSidebarList: รายการ
+    musicSidebarCollapsed: ช่วงนี้คุณไม่ค่อยได้เปิด Musicdex เราจึงรวมลิงก์ในแถบด้านข้างไว้ในเมนูเดียว คุณเปลี่ยนได้ในการตั้งค่า
     languageSettings: ภาษา
+    headerSize: ขนาดส่วนหัว
+    headerSizeDescription: โทรศัพท์จะใช้ส่วนหัวขนาดเล็กเสมอ
+    headerSizeTall: สูง
+    headerSizeSmall: เล็กลง
     gridSizeLabel: ภาพขนาดย่อ/ขนาดกริด
     gridSizeMsg: เปลี่ยนขนาดกริดภาพขนาดย่อ/ขนาดวิดีโอบนหน้าแรก/หน้ารายการโปรด
     gridSize:
@@ -276,6 +432,104 @@ views:
     ignoredTopicsMsg: ซ่อนวิดีโอที่มีหัวข้อเหล่านี้จากหน้าแรกและหน้ารายการโปรด
     theme: ธีม
     moreSettings: ตั้งค่าเพิ่มเติม
+    interfaceLanguage: ภาษาของอินเทอร์เฟซ
+    timestampTooltips: คำแนะนำเวลา
+    timestampTimeZonesLabel: เขตเวลาที่แสดง
+    timestampTimeZonesDescription: เลือกเขตเวลาที่จะแสดงเมื่อเลื่อนเมาส์ไปเหนือเวลาของวิดีโอ หากไม่เลือก จะแสดงเวลาท้องถิ่น
+    timeZoneSearch: ค้นหาเขตเวลา…
+    localTimeZone: เวลาท้องถิ่น ({zone})
+    themeMode: รูปลักษณ์
+    themeLight: สว่าง
+    themeDark: มืด
+    themeSystem: ตามระบบ
+    primaryColor: เปลี่ยนสีหลัก
+    resetColor: รีเซ็ต
+    computedPalette: สีธีมปัจจุบัน
+    colorPicker: เลือก{color}
+    colorHex: 'รหัสสี hex: {color}'
+    colorOpacity: 'ความทึบ: {color}'
+    resetNamedColor: รีเซ็ต{color}
+    colorCustom: ตั้งค่าเอง
+    colorAutomatic: คำนวณอัตโนมัติ
+    editingPalette: กำลังแก้ไขชุดสีโหมด{mode} สีที่กำหนดเองของโหมดสว่างและมืดจะบันทึกแยกกัน
+    resetPalette: รีเซ็ตชุดสี
+    themeColors: สีของธีม
+    secondaryColor: สีรอง
+    secondaryColorMsg: ใช้ย้อมพื้นหลังและข้อความ และใช้เป็นสีเน้นรองด้วย
+    secondaryAuto: อัตโนมัติ
+    secondaryTriadA: สามสี (+120°)
+    secondaryTriadB: สามสี (−120°)
+    secondaryComplementary: สีตรงข้าม (180°)
+    surfaceTint: การย้อมสีพื้นผิว
+    surfaceTintMsg: ความเข้มที่สีรองย้อมพื้นหลังและข้อความ 0% คือสีเทากลาง
+    contrast: คอนทราสต์
+    contrastMsg: ที่ 100% โหมดมืดจะเป็นสีดำสนิท และโหมดสว่างจะเป็นสีขาวล้วน
+    shareTheme: แชร์ธีม
+    shareThemeMsg: สำรองธีมของคุณหรือย้ายไปยังอุปกรณ์อื่น แชร์ให้เราบน Discord แล้วอาจได้กลายเป็นธีมสำเร็จรูป!
+    copyTheme: คัดลอกธีม
+    themeCopied: คัดลอกธีมไปยังคลิปบอร์ดแล้ว
+    themeCopyFailed: คัดลอกธีมไม่ได้
+    importTheme: นำเข้าธีม
+    importThemeMsg: วางธีมที่คัดลอกมา ธีมนี้จะแทนที่สีธีมปัจจุบันของคุณทั้งในโหมดสว่างและมืด
+    importThemeApply: ใช้ธีมนี้
+    importThemeInvalid: นี่ไม่ใช่ธีมของ Holodex
+    themeImported: นำเข้าธีมแล้ว
+    colorGroupsTitle: การตั้งค่าสีขั้นสูง
+    individualColors: สีแต่ละรายการ ({count})
+    customCount: กำหนดเอง {count}
+    contrastRatio: คอนทราสต์ {ratio}:1
+    contrastLow: คอนทราสต์ต่ำ {ratio}:1
+    colorGroups:
+      surfaces: พื้นหลัง
+      text: ข้อความ
+      brand: สีเน้นหลัก
+      onPrimary: ข้อความบนสีหลัก
+      secondary: สีเน้นรอง
+      borders: เส้นขอบ
+      status: สีสถานะ
+    colors:
+      complement: สีตรงข้าม
+      background: พื้นหลังของหน้า
+      card: พื้นหลังของการ์ด
+      popover: พื้นหลังของป๊อปโอเวอร์
+      header: พื้นหลังของส่วนหัว
+      secondary: พื้นหลังรอง
+      muted: พื้นหลังแบบจาง
+      accent: พื้นหลังเมื่อชี้
+      foreground: ข้อความของหน้า
+      card-foreground: ข้อความของการ์ด
+      popover-foreground: ข้อความของป๊อปโอเวอร์
+      primary-foreground: ข้อความบนสีหลัก
+      secondary-foreground: ข้อความรอง
+      muted-foreground: ข้อความแบบจาง
+      accent-foreground: ข้อความเมื่อชี้
+      brand: ข้อความและไอคอนของแบรนด์
+      complement-soft: สีตรงข้ามแบบอ่อน
+      border: เส้นขอบ
+      input: เส้นขอบช่องกรอก
+      ring: วงโฟกัส
+      destructive: การกระทำที่ย้อนกลับไม่ได้
+      live: ตัวบอกสถานะสด
+      sidebar: พื้นหลังแถบด้านข้าง
+      sidebar-foreground: ข้อความแถบด้านข้าง
+      sidebar-primary: สีหลักแถบด้านข้าง
+      sidebar-primary-foreground: ข้อความบนสีหลักแถบด้านข้าง
+      sidebar-accent: พื้นหลังแถบด้านข้างเมื่อชี้
+      sidebar-accent-foreground: ข้อความแถบด้านข้างเมื่อชี้
+      sidebar-border: เส้นขอบแถบด้านข้าง
+      sidebar-ring: วงโฟกัสแถบด้านข้าง
+    palettePrimary: หลัก
+    paletteComplement: ตรงข้าม
+    paletteHeader: ส่วนหัว
+    paletteSurface: พื้นผิว
+    paletteBase: พื้นฐาน
+    scrollModeDescription: โหลดวิดีโอเพิ่มโดยอัตโนมัติเมื่อคุณเลื่อน เมื่อปิดไว้ จะใช้ปุ่มเพื่อโหลดหน้าถัดไป
+    hidePlaceholderStreamsMsg: ซ่อนกิจกรรมและสตรีมบนแพลตฟอร์มอื่นที่ Holodex เล่นไม่ได้
+    hideMissingStreamsMsg: ซ่อนสตรีมที่ถูกลบหรือเปลี่ยนเป็นส่วนตัว
+    hide247Streams: ซ่อนสตรีม 24 ชั่วโมง
+    hide247StreamsMsg: ซ่อนสตรีมที่สดมานานกว่า 24 ชั่วโมง
+    blockedDescription: วิดีโอจากช่องที่ถูกบล็อกจะถูกซ่อนทุกที่บน Holodex
+    unblock: เลิกบล็อก
   app:
     update_available: มีการอัปเดตใหม่
     update_btn: อัปเดต
@@ -287,6 +541,7 @@ views:
   about:
     add_my_channel: คำขอช่อง
   watch:
+    loading: กำลังโหลดวิดีโอ…
     theaterMode: โหมดภาพยนตร์ (alt + t)
     mentionIconLabel: กล่าวถึง
     chat:
@@ -353,6 +608,7 @@ views:
     apikeyMsg: >-
       คุณสามารถใช้คีย์ API เพื่อใช้ Holodex API หนึ่งรหัสต่อบัญชีเท่านั้น หลังจากได้รับคีย์ใหม่ คีย์เก่าจะหมดอายุภายใน 0-24 ชั่วโมง
     apikeyNew: รับคีย์ API ใหม่
+    failed: เข้าสู่ระบบไม่สำเร็จ โปรดลองอีกครั้ง
     ownedYtChannel: ช่อง Youtube ที่เป็นเจ้าของ
     futureYtcOwnerMessage: >-
       ในอนาคต เราวางแผนที่จะให้บริการเพิ่มเติมแก่เจ้าของช่อง เช่น แก้ไขข้อมูล metadata สำหรับวิดีโอของตนเอง
@@ -366,7 +622,9 @@ views:
       - ลงชื่อใช้งานด้วย Twitter
     twitterMsg:
       - เนื่องจากการเปลี่ยนแปลงนโยบาย API ของทวิตเตอร์ทำให้การลงชื่อเข้าใช้ด้วยทวิตเตอร์อาจจะไม่สามารถใช้งานได้หลังวันที่ 9 กุมภาพันธ์
-      - "คุณกำลังลงชื่อเข้าใช้ด้วยทวิตเตอร์เท่านั้น เราแนะนำให้เชื่อมบัญชีกับการลงชื่อเข้าใช้ด้วยวิธีอื่นเพื่อหลีกเลี่ยงการไม่สามารถเข้าถึงบัญชีได้ (บนอุปกรณ์อื่น หรือหลังจากการล้างข้อมูล\nเบราว์เซอร์)"
+      - "คุณกำลังลงชื่อเข้าใช้ด้วยทวิตเตอร์เท่านั้น เราแนะนำให้เชื่อมบัญชีกับการลงชื่อเข้าใช้ด้วยวิธีอื่นเพื่อหลีกเลี่ยงการไม่สามารถเข้าถึงบัญชีได้ (บนอุปกรณ์อื่น หรือหลังจากการล้างข้อมูล
+
+        เบราว์เซอร์)"
       - หากคุณไม่สามารถลงชื่อเข้าใช้บัญชีของคุณด้วยทวิตเตอร์ได้ (และไม่ได้ทำการเชื่อมบัญชีกับการลงชื่อเข้าใช้ด้วยวิธีอื่นไว้) โปรดติดต่อเราบนทวิตเตอร์หรือดิสคอร์ด
     username: ชื่อผู้ใช้
     usernameBtn:
@@ -381,13 +639,169 @@ views:
     addframe: เพิ่มเซลล์
     muteAll: ปิดเสียงทั้งหมด
     unmuteAll: เปิดเสียงทั้งหมด
-    muteOthers: ปิดเสียงผู้อื่น
-    muteOthersDetail: ปิดเสียงทั้งหมดยกเว้นสตรีมเดียว
+    muteOthers: โฟกัสเสียง
+    muteOthersDetail: มีเสียงได้ทีละสตรีม การเปิดเสียงสตรีมอื่นจะย้ายเสียงไปที่สตรีมนั้น
+    audioFocus:
+      unmuting: กำลังเปิดเสียง {0}…
+      hearing: กำลังฟัง {0}
+      paused: เสียงอยู่ที่ {0} แต่หยุดชั่วคราวอยู่
+      silenced: ปิดเสียงแล้ว
+      soundOff: ปิดเสียง
+      soundOn: เปิดเสียง
+      volume: '{0}: {1}%'
+    director:
+      mode: โหมดผู้กำกับ
+      swap: นำ {0} ขึ้นจอใหญ่
+      swapMuted: '{0} ปิดเสียงอยู่'
+      noBigScreen: เลย์เอาต์นี้ไม่มีจอใหญ่ โหมดผู้กำกับจะทำให้วิดีโอที่ใหญ่ที่สุดเป็นจอใหญ่
+      layout: เลย์เอาต์ผู้กำกับ
+      equalsHint: วิดีโอเหล่านี้มีขนาดเท่ากันทั้งหมด เลย์เอาต์ผู้กำกับมีจอใหญ่หนึ่งจอและวิดีโอที่เหลือเรียงเป็นแถวด้านล่าง
+      noLayout: เลย์เอาต์ผู้กำกับต้องมีวิดีโออย่างน้อยสองรายการ และมีที่ว่างพอให้ทุกอย่างอยู่ในแถวเดียว
+    control:
+      close: ปิด
+      cell: ตัวควบคุม
+      dock: ใส่ในเลย์เอาต์
+      float: ลอยเป็นหน้าต่าง
+    keyboardFocus:
+      tab: หยุดทางลัดชั่วคราว · คลิกเพื่อใช้ต่อ
+      advertTitle: วิดีโอกำลังใช้แป้นพิมพ์อยู่
+      advertDetail: ปุ่มที่คุณกดตอนนี้จะไปที่เครื่องเล่นของวิดีโอนั้น ทางลัดของ MultiView จึงไม่ได้รับ แท็บนี้จะปรากฏทุกครั้งที่เกิดเหตุการณ์นี้ คลิกเพื่อนำกลับมา
+    shortcuts:
+      title: แป้นพิมพ์ลัด
+      detail: คลิกที่ปุ่มเพื่อเปลี่ยน ทางลัดจะไม่รบกวนขณะที่คุณพิมพ์ ใช้แถบเลื่อน หรือเมนู
+      hint: กด <b>?</b> เพื่อดูและกำหนดแป้นพิมพ์ลัดใหม่
+      groupPlayback: การเล่น
+      groupAudio: เสียง
+      groupLayout: เลย์เอาต์
+      groupEditing: ขณะแก้ไขเลย์เอาต์
+      playPause: เล่นหรือหยุดชั่วคราวทั้งหมด
+      seekBack: ย้อนกลับ 10 วินาที
+      seekForward: ไปข้างหน้า 10 วินาที
+      mute: ปิดเสียงทั้งหมด หรือเปิดเสียงกลับมา
+      hearPrevious: ย้ายเสียงไปสตรีมก่อนหน้า
+      hearNext: ย้ายเสียงไปสตรีมถัดไป
+      volumeUp: เพิ่มเสียง
+      volumeDown: ลดเสียง
+      toolbar: แสดงหรือซ่อนแถบเครื่องมือ
+      help: แสดงรายการนี้
+      screenNext: สตรีมถัดไปบนจอใหญ่
+      screenPrevious: สตรีมก่อนหน้าบนจอใหญ่
+      swapPosition: นำวิดีโอ {0} ขึ้นจอใหญ่
+      swapRow: นำวิดีโอตามหมายเลขขึ้นจอใหญ่
+      syncBar: แสดงหรือซ่อนแถบซิงค์
+      syncPlayPause: เล่นหรือหยุดไทม์ไลน์ชั่วคราว
+      syncBack: ไทม์ไลน์ย้อนกลับ 10 วินาที
+      syncForward: ไทม์ไลน์ไปข้างหน้า 10 วินาที
+      syncSlower: ช้าลง
+      syncFaster: เร็วขึ้น
+      displaced: ปุ่มนั้นเคยใช้กับ "{0}" ซึ่งตอนนี้ไม่มีปุ่มแล้ว
+      reserved: ปุ่มนั้นจำเป็นสำหรับการเลื่อนไปมาในหน้า โปรดเลือกปุ่มอื่น
+      characterKeys: ทางลัดแบบปุ่มเดียว
+      characterKeysDetail: ตัวอักษร ตัวเลข และสัญลักษณ์เดี่ยว ๆ ปิดได้หากขัดกับโปรแกรมอ่านหน้าจอหรือการควบคุมด้วยเสียง ทางลัดที่ใช้ Ctrl, Alt หรือ Command จะยังใช้งานได้
+      resetAll: รีเซ็ตทั้งหมด
+      reset: รีเซ็ต {0}
+      change: เปลี่ยนปุ่มสำหรับ {0} ปัจจุบันคือ {1}
+      none: ไม่มี
+      pressKey: กดปุ่ม…
+      editMove: ย้ายเซลล์ที่เลือก
+      editResize: ปรับขนาดเซลล์ที่เลือก
+      editDelete: ลบเซลล์ที่เลือก
+      editLeave: ยกเลิกการลาก หรือออกจากแก้ไขเลย์เอาต์
     autoLayoutTip: คลิกที่ช่องเพื่อเริ่มรับชมโดยใช้โหมดการจัดวางอัตโนมัติ
     createLayoutTip: สร้างเลย์เอาต์ของคุณเองด้วยการเพิ่มเซลล์หรือใช้ค่าที่ตั้งไว้
     openToolbarTip: เปิดแถบเครื่องมือเพื่อเริ่มใช้ multiview
     archiveSync: ซิงค์เวลา
+    chat: แชท
+    tl: TL
+    tlEmpty: ยังไม่มีคำแปล
+    addVideo: เพิ่มวิดีโอ
+    refresh: รีเฟรช
+    noRoom: ไม่มีที่ว่างสำหรับเซลล์อื่น โปรดปรับขนาดหรือลบสักเซลล์ก่อน
+    noVideos: ตอนนี้ไม่มีอะไรจะแสดงที่นี่
+    playerLoadFailed: โหลดเครื่องเล่นไม่ได้
+    noVodChat: Twitch ไม่มีแชทย้อนหลังสำหรับการถ่ายทอดที่ผ่านมาแล้ว
+    archiveBefore: แสดงวิดีโอก่อนวันที่นี้
+    fillEmptyCells: เติมเซลล์ว่างด้วยวิดีโอปัจจุบัน
+    clearAll: ล้างทุกเซลล์
+    collapseToolbar: ซ่อนแถบเครื่องมือ
+    expandToolbar: แสดงแถบเครื่องมือ
+    tips:
+      siteMenu: กลับไปที่ Holodex
+      siteMenuDetail: ออกจาก MultiView
+      videoSource: เปลี่ยนสังกัดของการเข้าถึงด่วน
+      videoSourceDetail: เปลี่ยนการเข้าถึงด่วนให้แสดงสังกัดอื่นหรือช่องโปรดของคุณ และยังเพิ่มวิดีโอด้วย URL ได้
+      refresh: คลิกเพื่อตรวจหาสตรีมใหม่
+      addVideo: ค้นหาสตรีมหรือวางลิงก์ แล้วจะได้ที่ของตัวเองบนหน้าจอ
+      edit: ให้คุณลากวิดีโอไปมา ปรับขนาด และลากเพื่อสร้างเซลล์ใหม่ จนหน้าจอเป็นแบบที่คุณต้องการ
+      presets: เลือกการจัดวางสำเร็จรูปหรือตั้งค่าเริ่มต้นของเลย์เอาต์อัตโนมัติ
+      addCell: เพิ่มเซลล์ว่างบนหน้าจอ ซึ่งใส่วิดีโอหรือแชทได้
+      director: ทำให้วิดีโอที่ใหญ่ที่สุดเป็นจอหลัก คลิกครั้งเดียวหรือกดปุ่มตัวเลขก็สลับวิดีโออื่นขึ้นมาแทนได้
+      mediaControls: เล่น หยุดชั่วคราว และปรับระดับเสียงของทุกวิดีโอในที่เดียว
+      archiveSync: จัดเรียงสตรีมที่ผ่านมาบนไทม์ไลน์เดียวกันให้เล่นพร้อมกันเหมือนดูสด ปรับค่าชดเชยอย่างละเอียดให้ตรงกันพอดี
+      save: เก็บการจัดวางนี้ไว้ในชื่อที่คุณเลือก พร้อมเลือกใช้อีกครั้งจากค่าที่ตั้งไว้
+      clear: นำทุกอย่างออกจากหน้าจอเพื่อเริ่มใหม่ เลิกทำไม่ได้
+      clearEditing: นำทุกอย่างออกจากหน้าจอเพื่อเริ่มใหม่ กดเลิกทำเพื่อนำกลับมาได้
+      fullScreen: ทำให้ MultiView เต็มจอด้วยฟังก์ชันเต็มจอของเบราว์เซอร์
+      exitFullScreen: กลับสู่หน้าต่างเบราว์เซอร์ปกติ
+      shortcuts: รายการปุ่มที่ควบคุม MultiView คุณกำหนดใหม่และปรับแต่งได้
+      permalink: ให้ลิงก์ไปยังเลย์เอาต์นี้แบบเดียวกันทุกอย่างรวมถึงวิดีโอ เพื่อแชร์หรือกลับมาดูภายหลัง
+      moreActions: ซ่อนเครื่องมือบางส่วนเนื่องจากขนาดหน้าจอ
+      collapseToolbar: ย่อแถบเข้าถึงด่วนนี้ ลูกศรเล็ก ๆ ที่มุมจะนำแถบกลับมา
+      expandToolbar: นำแถบเครื่องมือกลับมา
+      undo: ย้อนการเปลี่ยนแปลงล่าสุดของเลย์เอาต์
+      redo: นำการเปลี่ยนแปลงที่เพิ่งเลิกทำกลับมา
+      discard: คืนเลย์เอาต์ให้เป็นเหมือนตอนที่คุณเริ่มแก้ไข
+      done: แก้ไขเสร็จและเก็บการเปลี่ยนแปลงไว้
+    editHint: <b>แก้ไขเลย์เอาต์</b> ให้คุณลากเซลล์เพื่อย้ายหรือสลับ ปรับขนาดจากขอบใดก็ได้ และวาดเซลล์ใหม่
+    play: เล่น
+    pause: หยุดชั่วคราว
+    mute: ปิดเสียง
+    unmute: เปิดเสียง
+    fastForward: ความเร็วสองเท่า
+    volume: ระดับเสียง
+    volumeAll: ระดับเสียงของทุกสตรีม
+    playAll: เล่นทั้งหมด
+    pauseAll: หยุดทั้งหมดชั่วคราว
+    reloadAll: โหลดใหม่ทั้งหมด
+    syncAll: ตามสตรีมสดให้ทัน
+    tlMembersOnly: วิดีโอนี้สำหรับสมาชิกเท่านั้น เล่นวิดีโอเพื่อดู TLdex และคำแปล
+    tlUnexpectedError: เกิดข้อผิดพลาดที่ไม่คาดคิด
+    tlBlockedCount: ข้อความที่ถูกบล็อก {0} รายการ
+    tlLoadAll: โหลดทั้งหมด
+    tlBlock: บล็อกช่อง
+    tlUnblock: เลิกบล็อก
+    tlEditBlocked: แก้ไขรายการที่บล็อก
+    tlNothingBlocked: ไม่มีใครถูกบล็อก
+    tlBack: กลับ
+    edit:
+      enter: แก้ไขเลย์เอาต์
+      hint: ลากเพื่อย้าย • วางบนเซลล์เพื่อสลับ • ลากขอบเพื่อปรับขนาด โดยจะดันสิ่งที่ชนออกไป • ลากบนที่ว่างเพื่อวาดเซลล์
+      cellLabel: เซลล์ {0} คูณ {1} ปุ่มลูกศรใช้ย้าย Shift และปุ่มลูกศรใช้ปรับขนาด Delete ใช้ลบ
+      undo: เลิกทำ
+      redo: ทำซ้ำ
+      discard: ละทิ้งการเปลี่ยนแปลง
+      bind: ลากไปบนวิดีโอเพื่อเชื่อมแชทนี้กับวิดีโอนั้น
+      replace: เลือกวิดีโออื่น
+      reload: โหลดใหม่
+      clear: ทำให้เซลล์นี้ว่าง
+      delete: ลบเซลล์นี้
+    chatTarget:
+      change: เลือกว่าแชทนี้เป็นของวิดีโอใด
+      onGrid: วิดีโอในเลย์เอาต์นี้
+      offGrid: ไม่ได้แสดง
+      offGridHint: '{0} ไม่ใช่วิดีโอในเลย์เอาต์นี้'
+      none: ไม่มีวิดีโอ
+      auto: อัตโนมัติ
+      autoHint: ตามวิดีโอที่ยังไม่มีแชท
+      other: สตรีมอื่น…
+      otherHint: แชทของสตรีมที่ไม่ได้อยู่ในเลย์เอาต์นี้
+      previous: วิดีโอก่อนหน้า
+      next: วิดีโอถัดไป
+      waiting: เพิ่มวิดีโอเพื่อดูแชทที่นี่ หรือเลือกสตรีมจากเมนูด้านบน
+      pickTitle: เลือกสตรีมสำหรับแชทนี้
     preset:
+      none: ไม่มี
+      noCustom: เลย์เอาต์ที่คุณบันทึกจะแสดงที่นี่
       shareOnDiscord: >-
         มีเลย์เอาต์เจ๋งๆ มาแชร์ไหม ใช้ปุ่มแชร์และแจ้งให้เราทราบใน <a href="https://discord.gg/jctkgHBt4b">เซิร์ฟเวอร์ Discord</a> ของเรา!
       custom: เลย์เอาต์ของฉัน
@@ -404,6 +818,7 @@ views:
       selectLive: เลือกสตรีม
       addCustomVideo: เพิ่มวิดีโอที่กำหนดเอง
     fullScreen: เต็มจอ
+    exitFullScreen: ออกจากโหมดเต็มจอ
     mediaControls: ตัวควบคุมสื่อ
     mediaControlsEmpty: วิดีโอที่กำลังเล่นจะปรากฏที่นี่
     editAutoLayout: แก้ไขเลย์เอาต์อัตโนมัติ
@@ -411,13 +826,17 @@ views:
     done: เสร็จสิ้น
     hints: เคล็ดลับ
     presetsHint: เปิดเมนูพรีเซ็ทเพื่อเปลี่ยนเลย์เอาต์และแก้ไขเลย์เอาต์อัตโนมัติ
-    mediaControlsHint1: ใช้ตัวควบคุมสื่อเพื่อปิดเสียงและซิงค์ (
+    mediaControlsHint1: ใช้<b>ตัวควบคุมสื่อ</b>เพื่อปิดเสียงและซิงค์สตรีมสด
     mediaControlsHint2: ) สตรีม
     dragDropHint: ลากและวางสตรีมจากแถบเครื่องมือมายังเซลล์เพื่อจัดเรียงสตรีม
     reorderHint: ใช้เมนูจัดเรียงเลย์เอาต์ใหม่เพื่อเปลี่ยนตำแหน่งวิดิโอ/แชท
     reorderLayout: จัดเรียงเลย์เอาต์ใหม่
     reorderLayoutDetail: ลากและวางไอคอนไปยังตำแหน่งที่ต้องการ
     sync:
+      playbackRate: ความเร็วการเล่น
+      shareAtTime: คัดลอกลิงก์ ณ เวลานี้
+      offset: ค่าชดเชย
+      seconds: วินาที
       nothingToSync: >-
         ไม่มีสิ่งที่จะซิงค์ โปรดเปิดวิดิโอสองวิดิโอที่ทับกัน (เช่นสตรีมโคแลป)
       syncSettings: ตั้งค่าการซิงค์
@@ -443,6 +862,12 @@ views:
       three: แก้ไขปัญหา memory leak ในแชทสด Youtube
       four: >-
         แก้ไขปัญหาบน player ของ Youtube (เช่น การปิดสตรีมอื่น ๆ, ภาพปกสตรีมไม่แสดง) และอื่น ๆ
+    raycast:
+      features:
+        - แสดงสตรีมที่กำลังสดอยู่
+        - ค้นหาคลิปย้อนหลัง
+        - ค้นหาคลิป
+        - ค้นหาช่อง
   tlClient:
     menu:
       title: เมนู
@@ -628,22 +1053,887 @@ about:
       - สัญญาอนุญาตทำงานดัดแปลง
   changelog:
     title: บันทึกการเปลี่ยนแปลง
+    heading: มีอะไรใหม่
+    full: บันทึกการเปลี่ยนแปลงทั้งหมด
+    unavailable: โหลดบันทึกการเปลี่ยนแปลงไม่ได้
   news:
     title: ข่าวสาร
   bookmarklet:
     title: บุ๊กมาร์กย่อย
     description: >-
       ลากบุ๊กมาร์กย่อยไปยังแถบบุ๊กมาร์กของคุณเพื่อเปิดหน้าดู YouTube ใน Holodex ได้อย่างง่ายดาย:
+    open: เปิดใน Holodex
+    openBeta: เปิดใน Holodex Beta
+    dragHint: ลากฉันไปที่แถบบุ๊กมาร์กของคุณ
+    clickHint: บุ๊กมาร์กเล็ตทำงานจากแถบบุ๊กมาร์ก โปรดลากปุ่มนี้ไปไว้ที่นั่นแทนการคลิก
+  nav:
+    label: ในหน้านี้
+    numbers: สถิติฐานข้อมูล
+    thanks: ขอบคุณ
+    pitchIn: ร่วมด้วยช่วยกัน
+    extras: ของเสริม
+    faq: คำถามที่พบบ่อย
+    updates: อัปเดต
+    finePrint: ข้อกำหนดเพิ่มเติม
+  hero:
+    title: สร้างโดยแฟน ๆ เพื่อแฟน ๆ
+    liveNow: ตอนนี้มีทาเลนต์ {n} คนใน {org} กำลังสด
+    liveNowAll: ตอนนี้มีทาเลนต์ {n} คนกำลังสด
+  general:
+    summary:
+      '1': Holodex จัดระเบียบคลิปและโคแลปตามทาเลนต์ที่ร่วมแสดง รวบรวมเพลงที่ร้องในวิดีโอและสตรีมคาราโอเกะ จัดหมวดหมู่สังกัดและกลุ่มตามรุ่นและสาขา มีฟีเจอร์ส่วนตัวสำหรับบันทึกรายการโปรด และเสริมการรับชมไลฟ์สตรีมด้วยเครื่องมือคำบรรยายจากชุมชน
+      '2': เราปฏิบัติตามข้อตกลงงานดัดแปลงของ hololive production และตั้งใจให้ความเคารพเช่นเดียวกันกับสังกัดอื่น แพลตฟอร์มของเราดำเนินงานภายใต้ข้อกำหนดในการให้บริการของ Data API และเครื่องเล่นแบบฝังของ YouTube หากมีคำถามเกี่ยวกับบริการ โปรดติดต่อเราทาง Discord หรือ DM บน Twitter
+    credits:
+      addRequest: (หากอยากเพิ่มชื่อของคุณในรายการนี้ สะกิดเราบน Discord ได้เลย!)
+  stats:
+    title: ภายในคลังข้อมูล
+    vtubers: VTuber
+    subbers: คนทำคลิปและนักแปล
+    videos: วิดีโอ
+    songs: เพลงที่ระบุเวลาแล้ว
+    lastMonth: +{n} ในเดือนที่ผ่านมา
+    yesterday: +{n} เมื่อวาน
+    updated: นับเมื่อ {time}
+    updatedNow: เพิ่งนับเมื่อครู่
+    orgs: ครอบคลุม {n} สังกัด และผู้ที่เป็นอิสระอีกมากมาย
+    unavailable: ตัวเลขกำลังพักอยู่ ลองใหม่อีกครั้งในอีกสักครู่
+  thanks:
+    title: ขอบคุณเป็นพิเศษ
+    description: Holodex เป็นโปรเจกต์งานอดิเรก เซิร์ฟเวอร์อยู่ในห้องใต้ดินบนกล่องเศษเหล็ก
+    sender: Holodex
+    amount: ขอบคุณ
+    talents:
+      to: ถึงเหล่าทาเลนต์
+      message: เหตุผลที่ทั้งหมดนี้เกิดขึ้น ขอบคุณสำหรับทุกสตรีม!
+    subbers:
+      to: ถึงคนทำคลิปและนักแปล
+    editors:
+      to: ถึงผู้แก้ไขของเรา
+      message: พวกคุณกว่า 100 คนช่วยติดแท็กหัวข้อ ระบุเวลาเพลงคาราโอเกะ และแก้ลิงก์โคแลปที่ผิดทั้งหมด ถ้าไม่มีพวกคุณ ที่นี่คงเละเทะแน่ ๆ
+    holotools:
+      to: ถึง HoloTools
+    translators:
+      to: ถึงผู้แปลของเรา
+      message: Holodex มีให้ใช้ {n} ภาษา (บางภาษาก็ขี้เล่นมาก) ทั้งหมดแปลโดยอาสาสมัคร
+    contributors:
+      to: ถึงทุกคนที่ส่งการแก้ไขมา
+      message: รายงานบั๊ก pull request และไอเดียหลายร้อยรายการที่คุณส่งมา
+    crew: ทีมงาน
+    oshi: โอชิ
+    translatorsTitle: แปลโดยแฟน ๆ
+  roles:
+    creator: ผู้สร้าง
+    admin: ผู้ดูแลระบบ
+    developer: นักพัฒนา
+    designer: นักออกแบบ
+    twitch: ดูแลส่วน Twitch
+    editor: ผู้แก้ไข
+  pitchIn:
+    title: มาชิลกับพวกเราสิ!
+    discord:
+      title: พูดคุยกันบน Discord
+      body: แจ้งบั๊ก เสนอฟีเจอร์ หรือบ่นเรื่องบั๊กแปลก ๆ บนเว็บไซต์
+    translate:
+      title: แปล Holodex
+      body: แก้คำแปลหรือเพิ่มคำแปลที่ขาดบน Crowdin
+      action: เปิด Crowdin
+    edit:
+      title: ระบุเวลาเพลงและติดแท็กสตรีม
+      body: ใครที่มีบัญชีก็เพิ่มเพลง หัวข้อ และผู้ร่วมโคแลปในวิดีโอใดก็ได้
+      action: เข้าสู่ระบบเพื่อเริ่มแก้ไข
+      loggedIn: เปิดเมนูของวิดีโอใดก็ได้แล้วเลือก “แก้ไขวิดีโอ”
+    request:
+      title: มีช่องที่ขาดไปไหม?
+      body: ขอเพิ่มช่อง VTuber หรือช่องทำคลิปที่เรายังไม่มี
+    github:
+      title: ส่ง pull request
+      body: เว็บไซต์ที่คุณกำลังดูอยู่เป็นโอเพนซอร์ส
+    api:
+      title: ใช้ API
+      body: Holodex มี API สาธารณะสำหรับบอท ส่วนขยาย และเว็บแฟนคลับ รับคีย์ได้จากหน้าบัญชีของคุณ
+    kofi:
+      title: ร่วมสนับสนุน
+      body: เงินบริจาคผ่าน Ko-fi ช่วยจ่ายค่าเซิร์ฟเวอร์
+  quicklink:
+    apiDocs: API
+  extensions:
+    heading: ใช้ Holodex ให้มากกว่าเดิม
+    description: เครื่องมือเล็ก ๆ ที่ทำให้การรับชมดีขึ้นอีกนิด
+    github: ติดตั้งจาก GitHub
+    raycast: ส่วนขยาย Raycast (macOS)
+    raycastStore: ดาวน์โหลดบน Raycast Store
+  faqGroups:
+    watching: การรับชมและแชท
+    account: บัญชีและข้อมูลของคุณ
+    creators: สำหรับคนทำคลิปและนักแปล
+    project: เกี่ยวกับโปรเจกต์
+  faqExtra:
+    copyLink: คัดลอกลิงก์ไปยังคำตอบนี้
+    linkCopied: คัดลอกลิงก์แล้ว
+    ytchatWhy: เนื่องจาก Holodex ไม่ใช่ YouTube เบราว์เซอร์จึงไม่ยอมแชร์คุกกี้การเข้าสู่ระบบของ YouTube ทำให้ดูเหมือนคุณไม่ได้เข้าสู่ระบบ ซึ่งมีผลกับแชท YouTube ประวัติการดู และฟีเจอร์ส่วนตัวอื่น ๆ
+    ytchatQuickFix: วิธีแก้แบบเร็ว
+    ytchatLearnMore: คลิกลิงก์ “ดูข้อมูลเพิ่มเติม” ที่ปรากฏในกรอบฝังทันทีหลังรีเฟรช วิธีนี้จะบอกเบราว์เซอร์ให้เชื่อถือ Holodex และคุกกี้ของ YouTube จะใช้งานได้หลังรีเฟรชอีกครั้ง
+    ytchatFirefox: Firefox
+    ytchatFirefoxSteps:
+      '0': เปิด {0} ในแถบที่อยู่
+      '1': ค้นหา {0}
+      '2': ตั้งค่าเป็น {0}
+    ytchatOther: เบราว์เซอร์อื่น
+    autoplayHint: เบราว์เซอร์ส่วนใหญ่จะมีตัวเลือกนี้ในไอคอนการตั้งค่าเว็บไซต์บนแถบที่อยู่ ในชื่อเล่นอัตโนมัติหรือเสียง
+  contact:
+    discord: เข้าร่วม Discord ของ Holodex
+    twitter: DM หาเราบน Twitter
+    issues: แจ้งบั๊กบน GitHub
+  finePrint:
+    title: ข้อกำหนดเพิ่มเติม
+    youtubeTos: การใช้เว็บไซต์นี้ถือว่าคุณยอมรับ{0}
+    youtubeTosLink: ข้อกำหนดในการให้บริการของ YouTube
+selection:
+  label: การเลือกวิดีโอ
+  start: เลือกวิดีโอ
+  startHere: เลือกวิดีโอ
+  done: เลือกเสร็จแล้ว
+  count: เลือกแล้ว {count} รายการ
+  selectVideo: เลือก {title}
+  deselectVideo: ยกเลิกการเลือก {title}
+  selectGroup: เลือกทั้ง {count} มุมมอง
+  selectLoaded: เลือกวิดีโอ {count} รายการ
+  copyLinks: คัดลอกลิงก์
+  review: วิดีโอที่เลือก
+  clear: ยกเลิกการเลือกทั้งหมด
+  close: ปิด
+  remove: ยกเลิกการเลือก
+  limit: คุณเลือกวิดีโอได้สูงสุด {count} รายการ
+  actionLimit: เลือกวิดีโอได้ไม่เกิน {count} รายการสำหรับการทำงานนี้
+playlists:
+  videos: ไม่มีวิดีโอ | 1 วิดีโอ | {count} วิดีโอ
+  updated: อัปเดตเมื่อ {time}
+  view: ดู
+  play: เล่นทั้งหมด
+  playSelected: เล่นในเครื่องเล่นขนาดเล็ก
+  nothingToPlay: ไม่มีรายการใดเล่นที่นี่ได้
+  notPlayable: ข้ามวิดีโอ {count} รายการที่เล่นที่นี่ไม่ได้
+  upNextCount: 'ถัดไป: ไม่มีวิดีโอ | ถัดไป: 1 วิดีโอ | ถัดไป: {count} วิดีโอ'
+  logIn: เข้าสู่ระบบเพื่อสร้างเพลย์ลิสต์
+  logInHint: เพลย์ลิสต์จะบันทึกไว้ในบัญชี Holodex ของคุณ
+  added: เพิ่มลงใน {name} แล้ว | เพิ่มวิดีโอ {count} รายการลงใน {name} แล้ว
+  alreadyIn: มีอยู่ใน {name} แล้ว | วิดีโอทั้ง {count} รายการมีอยู่ใน {name} แล้ว
+  placeholdersOnly: บันทึกรายการชั่วคราวลงในเพลย์ลิสต์ไม่ได้
+  removed: นำออกจาก {name} แล้ว | นำวิดีโอ {count} รายการออกจาก {name} แล้ว
+  saveFailed: บันทึกการเปลี่ยนแปลงของ {name} ไม่ได้
+  saving: กำลังบันทึก…
+  empty: ยังไม่มีวิดีโอ
+  emptyLibrary: ยังไม่มีเพลย์ลิสต์
+  findVideos: ค้นหาวิดีโอ
+  filterLists: กรองเพลย์ลิสต์
+  noMatches: ไม่มีรายการที่ตรงกับ “{query}”
+  notFound: ไม่มีเพลย์ลิสต์นี้
+  notFoundHint: อาจถูกลบไปแล้ว
+  all: เพลย์ลิสต์ทั้งหมด
+  copyLink: คัดลอกลิงก์เพลย์ลิสต์
+  linkCopied: คัดลอกลิงก์แล้ว ใครก็ตามที่มีลิงก์จะดูเพลย์ลิสต์นี้ได้
+  exportCsv: ส่งออกเป็น CSV
+  exportFailed: โหลดเพลย์ลิสต์นี้ไม่ได้
+  saveCopy: บันทึกสำเนา
+  name: ชื่อ
+  withVideos: มีวิดีโอ {count} รายการ
+  nameTaken: คุณมีเพลย์ลิสต์ชื่อนี้อยู่แล้ว
+  addInstead: เพิ่มลงในเพลย์ลิสต์นั้นแทน
+  createFailed: สร้างเพลย์ลิสต์ไม่ได้ โปรดลองอีกครั้ง
+  created: สร้าง {name} แล้ว
+  deleteTitle: ลบ {name} ไหม?
+  deleteHint: เลิกทำไม่ได้ และลิงก์ไปยังเพลย์ลิสต์นี้จะใช้งานไม่ได้อีก
+  deleteFailed: ลบเพลย์ลิสต์ไม่ได้ โปรดลองอีกครั้ง
+  deleted: ลบ {name} แล้ว
+  remove: นำออกจากเพลย์ลิสต์
+  unavailable: ไม่พร้อมใช้งาน
+  removeUnavailable: นำวิดีโอที่ไม่พร้อมใช้งาน {count} รายการออก
+  sorted: จัดเรียงเพลย์ลิสต์แล้ว
+  sortTitle: ชื่อ
+  sortChannel: ช่อง
+  reorder: ย้าย {title} ใช้ปุ่มลูกศรขึ้นและลง
+  moved: ย้ายไปลำดับที่ {position} จาก {total}
+  moveTop: ย้ายไปบนสุด
+  moveBottom: ย้ายไปล่างสุด
+  legacy: คุณมีเพลย์ลิสต์ที่ยังไม่ได้บันทึกจาก Holodex เก่า ชื่อ {name} มีวิดีโอ {count} รายการ
+  legacySave: บันทึก
+  legacyDismiss: ปิด
+curation:
+  topics:
+    title: ตั้งหัวข้อ…
+    description: เลือกหัวข้อสำหรับวิดีโอที่เลือก
+    choose: เลือกหัวข้อ…
+    clear: ล้างหัวข้อ
+    empty: ไม่มีหัวข้อที่ตรงกัน
+    loading: กำลังโหลดหัวข้อ…
+    loadFailed: โหลดหัวข้อไม่ได้ ลองโหลดรายการอีกครั้ง
+    userHint: คุณเปลี่ยนหัวข้อที่คุณเพิ่มเองได้ หรือเพิ่มหัวข้อในที่ที่ยังไม่มี
+    summary: ตั้งหัวข้อของวิดีโอนี้เป็น “{topic}” | ตั้งหัวข้อของวิดีโอ {count} รายการเป็น “{topic}”
+    clearSummary: ล้างหัวข้อจากวิดีโอนี้ | ล้างหัวข้อจากวิดีโอ {count} รายการ
+    running: กำลังบันทึกหัวข้อ…
+    checking: กำลังตรวจสอบการอัปเดต…
+    stop: หยุด
+    stopping: กำลังหยุด…
+    save: บันทึกหัวข้อ
+    done: เสร็จสิ้น
+    tryAgain: ลองอีกครั้ง
+    checkAgain: ตรวจสอบอีกครั้ง
+    editRemaining: แก้ไขวิดีโอที่เหลือ
+    resultTopic: 'หัวข้อ: {topic}'
+    allUpdated: อัปเดตหัวข้อของวิดีโอ {count} รายการแล้ว
+    allCleared: ล้างหัวข้อของวิดีโอ {count} รายการแล้ว
+    partialUpdated: อัปเดตหัวข้อแล้ว {count} จาก {total} วิดีโอ
+    partialCleared: ล้างหัวข้อแล้ว {count} จาก {total} วิดีโอ
+    skippedReason: วิดีโอนี้ไม่พร้อมใช้งานหรือคุณไม่มีสิทธิ์แก้ไข
+    unconfirmedHint: ยืนยันการอัปเดตบางรายการไม่ได้ ตรวจสอบอีกครั้งว่าบันทึกแล้วหรือไม่
+    cleared: ล้างแล้ว
+    states:
+      confirmed: อัปเดตแล้ว
+      skipped: ไม่ได้อัปเดต
+      unverified: ยืนยันไม่ได้
+      failed: ไม่ได้อัปเดต
+      notAttempted: ไม่ได้อัปเดต
+    errors:
+      stopped: หยุดก่อนบันทึก
+      sessionChanged: โปรดเข้าสู่ระบบอีกครั้งเพื่อแก้ไขหัวข้อ
+      forbidden: คุณไม่มีสิทธิ์แก้ไขหัวข้อเหล่านี้
+      rateLimited: มีคำขอมากเกินไป รอสักครู่ก่อนลองอีกครั้ง
+      rejected: บันทึกหัวข้อไม่ได้ ตรวจสอบตัวเลือกของคุณแล้วลองอีกครั้ง
+  editVideos: แก้ไขวิดีโอ
+  addMentions: เพิ่มการกล่าวถึง…
+  description: เพิ่มผู้เข้าร่วมในวิดีโอนี้ | เพิ่มผู้เข้าร่วมในวิดีโอ {count} รายการ
+  channels: ผู้เข้าร่วม
+  pickChannels: ค้นหาทาเลนต์…
+  limits: สูงสุด {videos} วิดีโอ ผู้เข้าร่วม {channels} คน และการกล่าวถึงใหม่ {requests} รายการ
+  previewButton: ตรวจทานการเปลี่ยนแปลง
+  preparing: กำลังโหลดผู้เข้าร่วม…
+  previewSummary: ไม่ต้องเพิ่มการกล่าวถึงใหม่ | เพิ่มการกล่าวถึง 1 รายการ | เพิ่มการกล่าวถึง {count} รายการ
+  mentionResult: ไม่ได้เพิ่มการกล่าวถึง | เพิ่มการกล่าวถึง 1 รายการแล้ว | เพิ่มการกล่าวถึง {count} รายการแล้ว
+  runningProgress: กำลังเพิ่มการกล่าวถึง…
+  back: กลับ
+  apply: บันทึกการเปลี่ยนแปลง
+  saveMentions: เพิ่มการกล่าวถึง
+  stop: หยุด
+  stopping: กำลังหยุด…
+  done: เสร็จสิ้น
+  tryAgain: ลองอีกครั้ง
+  reviewRemaining: แก้ไขวิดีโอที่เหลือ
+  preview:
+    add: เพิ่มผู้เข้าร่วม
+    existing: กล่าวถึงแล้ว
+    uploader: เป็นโฮสต์อยู่แล้ว
+    placeholder: กล่าวถึงไม่ได้
+  states:
+    pending: กำลังรอ
+    checking: กำลังตรวจสอบ…
+    confirmed: เพิ่มแล้ว
+    failed: ไม่ได้เพิ่ม
+    unknown: ยืนยันไม่ได้
+    notAttempted: ไม่ได้เพิ่ม
+  errors:
+    videoLimit: เลือกวิดีโอได้ไม่เกิน {count} รายการ
+    channelLimit: เลือกผู้เข้าร่วมระหว่าง 1 ถึง {count} คน
+    operationLimit: คุณเพิ่มการกล่าวถึงได้ครั้งละไม่เกิน {count} รายการ โปรดเลือกวิดีโอหรือผู้เข้าร่วมให้น้อยลง
+    readFailed: โหลดผู้เข้าร่วมไม่ได้ โปรดลองอีกครั้ง
+    previewChanged: ผู้เข้าร่วมมีการเปลี่ยนแปลง โปรดตรวจทานวิดีโอนี้อีกครั้ง
+    forbidden: คุณไม่มีสิทธิ์เพิ่มการกล่าวถึงเหล่านี้
+    sessionChanged: โปรดเปิดตัวแก้ไขใหม่เพื่อทำต่อด้วยบัญชีปัจจุบันของคุณ
+    rateLimited: มีคำขอมากเกินไป รอสักครู่ก่อนลองอีกครั้ง
+    rejected: เพิ่มผู้เข้าร่วมคนนี้ไม่ได้ ตรวจสอบวิดีโอแล้วลองอีกครั้ง
+    unknown: ยืนยันไม่ได้ว่าเพิ่มผู้เข้าร่วมคนนี้แล้วหรือไม่
+    notApplied: ไม่ได้เพิ่มผู้เข้าร่วมคนนี้
+  targetVideo: วิดีโอเป้าหมาย
+  otherVideo: วิดีโออื่น…
+  videoIdOrUrl: ID วิดีโอ หรือ URL ของ Holodex / YouTube
+  targetChannel: ผู้เข้าร่วมที่จะนำออก
+  chooseChannel: เลือกผู้เข้าร่วมที่ถูกกล่าวถึง…
+  includePageVideo: รวมวิดีโอของหน้านี้ไว้ในกลุ่ม
+  targetExcluded: วิดีโอที่เลือกเป็นเป้าหมายจะไม่ถูกแก้ไข
+  noParticipants: ไม่พบทาเลนต์ในวิดีโอเหล่านี้
+  confirmRemoval: พิมพ์ {count} เพื่อยืนยันการนำการกล่าวถึงทั้งหมดออกจากวิดีโอเหล่านี้
+  smartLimits: เลือกวิดีโอ {minimum}–{maximum} รายการ
+  checkResults: ตรวจสอบอีกครั้ง
+  reviewAgain: แก้ไขวิดีโออีกครั้ง
+  smartRunning: กำลังบันทึกการเปลี่ยนแปลง…
+  smartChecking: กำลังตรวจสอบการอัปเดต…
+  updatedVideos: อัปเดตวิดีโอ {count} รายการแล้ว
+  partialUpdatedVideos: อัปเดตแล้ว {done} จาก {total} วิดีโอ
+  smartUnconfirmed: ยืนยันการอัปเดตบางรายการไม่ได้ ตรวจสอบอีกครั้งว่าบันทึกแล้วหรือไม่
+  smart:
+    merge-participants: รวมผู้เข้าร่วม
+    make-simulcast: จัดกลุ่มเป็นการถ่ายทอดสดร่วม
+    make-refer: เพิ่มการอ้างอิง
+    dissociate-video: ยกเลิกการเชื่อมกับวิดีโอ…
+    dissociate-channel: นำผู้เข้าร่วมออก…
+    remove-mentions: นำการกล่าวถึงทั้งหมดออก
+  smartDescription:
+    merge-participants: เพิ่มทาเลนต์และโฮสต์ของกลุ่มลงในวิดีโอที่เลือกทุกรายการ
+    make-simulcast: จัดกลุ่มสตรีมเหล่านี้เป็นมุมมองของกิจกรรมเดียวกัน
+    make-refer: ทำเครื่องหมายวิดีโอที่เลือกแต่ละรายการเป็นการอ้างอิงของรายการอื่น
+    dissociate-video: นำลิงก์ต้นทาง การอ้างอิง และการถ่ายทอดสดร่วมกับวิดีโอที่เลือกออก รวมถึงลิงก์การถ่ายทอดสดร่วมที่วิดีโอนั้นเชื่อมกลับมายังกลุ่มนี้
+    dissociate-channel: นำผู้เข้าร่วมหนึ่งคนออกจากวิดีโอที่เลือก โฮสต์ยังคงเหมือนเดิม
+    remove-mentions: นำการกล่าวถึงผู้เข้าร่วมทั้งหมดออกจากวิดีโอที่เลือก โฮสต์ยังคงเหมือนเดิม
+  smartSummary:
+    merge-participants: ใช้ผู้เข้าร่วมร่วมกันในวิดีโอ {count} รายการ
+    make-simulcast: จัดกลุ่มสตรีม {count} รายการเป็นการถ่ายทอดสดร่วม
+    make-refer: เพิ่มการอ้างอิงระหว่างวิดีโอ {count} รายการ
+    dissociate-video: ยกเลิกการเชื่อมวิดีโอนี้กับ “{target}” | ยกเลิกการเชื่อมวิดีโอ {count} รายการกับ “{target}”
+    dissociate-channel: นำ “{target}” ออกจากวิดีโอนี้ | นำ “{target}” ออกจากวิดีโอ {count} รายการ
+    remove-mentions: นำการกล่าวถึงทั้งหมดออกจากวิดีโอนี้ | นำการกล่าวถึงทั้งหมดออกจากวิดีโอ {count} รายการ
+  smartStates:
+    confirmed: อัปเดตแล้ว
+    unverified: ยืนยันไม่ได้
+    failed: ไม่ได้อัปเดต
+    notAttempted: ไม่ได้อัปเดต
+  smartErrors:
+    tooFew: เลือกวิดีโออย่างน้อย {minimum} รายการเพื่อแก้ไข
+    tooMany: เลือกวิดีโอได้ไม่เกิน {maximum} รายการสำหรับการทำงานนี้
+    streamsOnly: จัดกลุ่มเป็นการถ่ายทอดสดร่วมได้เฉพาะสตรีมเท่านั้น
+    noPlaceholders: การแก้ไขนี้ใช้กับวิดีโอชั่วคราวไม่ได้
+    targetRequired: ใส่ ID วิดีโอ หรือลิงก์ Holodex / YouTube
+    channelRequired: เลือกผู้เข้าร่วมที่จะนำออก
+    participantTypeUnknown: ระบุทาเลนต์ในวิดีโอเหล่านี้ไม่ได้ โปรดลองอีกครั้ง
+    videoMissing: โหลดวิดีโอหนึ่งรายการไม่ได้ ตรวจสอบสิ่งที่เลือกแล้วลองอีกครั้ง
+    tooManyChanges: การทำเช่นนี้จะเพิ่มการกล่าวถึงมากกว่า 500 รายการ โปรดเลือกวิดีโอให้น้อยลง
+    previewChanged: วิดีโอเหล่านี้มีการเปลี่ยนแปลง โปรดตรวจทานการเปลี่ยนแปลงอีกครั้งก่อนบันทึก
+    readFailed: โหลดข้อมูลวิดีโอไม่ได้ โปรดลองอีกครั้ง
+    stopped: หยุดก่อนบันทึก
+    sessionChanged: โปรดเปิดตัวแก้ไขใหม่เพื่อทำต่อด้วยบัญชีปัจจุบันของคุณ
+    forbidden: คุณไม่มีสิทธิ์ทำการเปลี่ยนแปลงเหล่านี้
+    rateLimited: มีคำขอมากเกินไป รอสักครู่ก่อนลองอีกครั้ง
+    rejected: บันทึกการเปลี่ยนแปลงเหล่านี้ไม่ได้ ตรวจสอบสิ่งที่เลือกแล้วลองอีกครั้ง
+    unknown: ยืนยันไม่ได้ว่าบันทึกการเปลี่ยนแปลงแล้วหรือไม่
+videoEdit:
+  undo: เลิกทำ
+  saved: บันทึกแล้ว
+  logIn: เข้าสู่ระบบ
+  quick:
+    menu: แก้ไขด่วน…
+    openEditor: เปิดตัวแก้ไขแบบเต็ม
+  tabs:
+    label: สิ่งที่จะแก้ไข
+    details: หัวข้อและผู้เข้าร่วม
+    music: เพลง
+  player:
+    failed: เล่นวิดีโอนี้ที่นี่ไม่ได้ แต่คุณยังพิมพ์เวลาได้
+    keyboardLost: หยุดทางลัดชั่วคราว · คลิกเพื่อใช้ต่อ
+  queue:
+    start: แก้ไขวิดีโอนี้ | แก้ไขทีละรายการ ({count})
+    position: '{index} จาก {total}'
+    previous: วิดีโอก่อนหน้า
+    next: ถัดไป
+    finish: เสร็จสิ้น
+  topic:
+    title: หัวข้อ
+    none: ยังไม่มีหัวข้อ
+    cleared: ล้างหัวข้อแล้ว
+    loadFailed: โหลดหัวข้อของวิดีโอนี้ไม่ได้
+    locked: ผู้ร่วมแก้ไขคนอื่นเป็นคนตั้งหัวข้อนี้ มีเพียงเขาหรือผู้แก้ไขเท่านั้นที่เปลี่ยนได้
+    ownHint: คุณเป็นคนตั้งหัวข้อนี้จึงเปลี่ยนได้ มีเพียงผู้แก้ไขเท่านั้นที่นำออกได้
+  mentions:
+    title: ผู้เข้าร่วม
+    host: โฮสต์
+    add: เพิ่ม {name}
+    remove: นำ {name} ออก
+    removed: นำ {name} ออกแล้ว
+    removeFailed: นำผู้เข้าร่วมคนนี้ออกไม่ได้ โปรดลองอีกครั้ง
+    notYours: คนอื่นเป็นผู้เพิ่มผู้เข้าร่วมคนนี้ มีเพียงเขาหรือผู้แก้ไขเท่านั้นที่นำออกได้
+  songs:
+    count: ยังไม่มีเพลง | 1 เพลง | {count} เพลง
+    none: ยังไม่มีการเพิ่มเพลงในวิดีโอนี้
+    add: เพิ่มเพลง
+    addOne: เพิ่ม {name}
+    addAll: เพิ่ม {count} เพลง
+    addedMany: เพิ่ม {count} เพลงแล้ว
+    writtenAs: เขียนว่า “{text}”
+    useWritten: ใช้ตามที่เขียน
+    untitled: เพลงไม่มีชื่อ
+    namePlaceholder: ค้นหาเพลง หรือพิมพ์ชื่อ
+    artistPlaceholder: เพลงนี้เป็นของใคร
+    endLabel: จบ
+    usePlayhead: ใช้ตำแหน่งปัจจุบัน ({time})
+    hearStart: ฟังช่วงเริ่ม
+    hearEnd: ฟังช่วงจบ
+    onHolodex: มีใน Holodex
+    searchPartial: เข้าถึงแหล่งเพลงบางแห่งไม่ได้ ลองอีกครั้งในอีกสักครู่
+    noTracks: ไม่มีเพลงที่ตรงกัน ใช้ชื่อที่คุณพิมพ์ก็ได้
+    markedForRemoval: เพลงนี้จะถูกนำออกเมื่อคุณบันทึก
+    restore: เก็บเพลงไว้
+    remove: นำออก
+    locked: ผู้ร่วมแก้ไขคนอื่นเป็นคนเพิ่มเพลงนี้ มีเพียงเขาหรือผู้แก้ไขเท่านั้นที่เปลี่ยนได้
+    didYouMean: ใช่เพลงใดเพลงหนึ่งในนี้ไหม?
+    commentsSay: 'ความคิดเห็นช่วง {time}:'
+    useThis: ใช้เพลงนี้
+    endIsGuess: เวลาจบเป็นการคาดเดา โปรดฟังเพื่อตรวจสอบ
+    useTrackLength: ใช้ความยาวเพลง ({time})
+    openTrack: เปิดเพลงใน Apple Music
+    unlink: ยกเลิกการเชื่อมข้อมูล
+    unlinkHint: เก็บชื่อไว้ แต่นำภาพปกของเพลงนี้ออก
+    lengthLabel: ความยาว
+    done: เสร็จสิ้น
+    searchTracks: ค้นหาเพลง
+    enterKeeps: ใช้สิ่งที่คุณพิมพ์
+    enterTakes: เลือกผลลัพธ์แรก
+    swap: สลับ
+    swapHint: สลับชื่อเพลงกับศิลปิน เมื่อใส่กลับกัน
+    playingNow: วิดีโออยู่ในช่วงเพลงนี้ตอนนี้
+    removedOne: นำ “{name}” ออกแล้ว
+    goToOther: ไปที่นั่น
+    fixes:
+      length: ทำให้ยาว {time}
+      videoEnd: จบพร้อมวิดีโอ ({time})
+      beforeNext: จบเมื่อเพลงถัดไปเริ่ม ({time})
+      afterPrevious: เริ่มเมื่อเพลงก่อนหน้าจบ ({time})
+    needsAttention: ต้องตรวจสอบ
+    loadFailed: โหลดเพลงของวิดีโอนี้ไม่ได้
+    restored: กู้คืนการเปลี่ยนแปลงที่ยังไม่ได้บันทึกก่อนหน้านี้ {count} รายการ
+    discard: ละทิ้ง
+    states:
+      new: ใหม่
+      edited: แก้ไขแล้ว
+      removed: จะนำออก
+      checked: ตรวจแล้ว
+    issues:
+      name: ต้องใส่ชื่อ
+      order: เวลาจบต้องอยู่หลังเวลาเริ่ม
+      short: สั้นเกินกว่าจะเป็นเพลง ต้องยาวอย่างน้อย 13 วินาที
+      pastEnd: จบหลังจากวิดีโอจบไปแล้ว
+      overlap: ซ้อนกับ “{name}” อยู่ {time}
+    saveResults:
+      refused: คุณไม่มีสิทธิ์เปลี่ยนเพลงนี้
+      failed: บันทึกเพลงนี้ไม่ได้
+      unknown: ยืนยันไม่ได้ว่าบันทึกแล้ว โปรดบันทึกอีกครั้งเพื่อความแน่ใจ
+    save:
+      action: บันทึกการเปลี่ยนแปลง {count} รายการ
+      saving: กำลังบันทึก…
+      allSaved: บันทึกทั้งหมดแล้ว
+      done: บันทึกการเปลี่ยนแปลง {count} รายการแล้ว
+      partial: บันทึกการเปลี่ยนแปลงแล้ว {saved} จาก {total} รายการ
+      blocked: ต้องแก้ไข {count} เพลงก่อนจึงจะบันทึกได้
+      show: แสดง
+      stopped:
+        session: โปรดเข้าสู่ระบบอีกครั้งเพื่อบันทึก
+        rateLimited: มีคำขอมากเกินไป รอสักครู่แล้วบันทึกอีกครั้ง
+        connection: การเชื่อมต่อขาดหาย การเปลี่ยนแปลงของคุณยังอยู่ โปรดบันทึกอีกครั้ง
+  setlist:
+    tab: ความคิดเห็นที่มีเซ็ตลิสต์
+    commentsTab: ความคิดเห็นทั้งหมด ({count})
+    fromComment: เปลี่ยนไปใช้ความคิดเห็นอื่นเพื่อดึงเซ็ตลิสต์
+    fromDescription: จากคำอธิบาย
+    fromPaste: วางแล้ว
+    sourcePosition: '{label} ({index} จาก {total})'
+    previousSource: เซ็ตลิสต์ก่อนหน้า
+    nextSource: เซ็ตลิสต์ถัดไป
+    allAdded: เพิ่มครบแล้ว
+    added: เพิ่มไว้แล้ว
+    playFrom: เล่นจากตรงนี้
+    noText: ไม่มีคำอธิบาย
+    noneFound: ยังไม่มีเซ็ตลิสต์ในความคิดเห็น
+    renew: ตรวจหาความคิดเห็นใหม่
+    renewLimited: เพิ่งตรวจความคิดเห็นไปเมื่อไม่นานนี้ ลองอีกครั้งในอีกไม่กี่นาที
+    renewFailed: ตรวจหาความคิดเห็นใหม่ไม่ได้
+    commentsFound: ไม่พบความคิดเห็นที่มีเวลากำกับ | พบความคิดเห็นที่มีเวลากำกับ 1 รายการ | พบความคิดเห็นที่มีเวลากำกับ {count} รายการ
+    pasteTitle: วางเซ็ตลิสต์
+    pasteDescription: หนึ่งเพลงต่อหนึ่งบรรทัด และใส่เวลาทุกบรรทัด
+    pasteFound: ยังไม่พบเพลง | พบ 1 เพลง | พบ {count} เพลง
+    pasteUnread: มี {count} บรรทัดที่ไม่มีเวลา จึงถูกข้ามไป
+    pasteUse: ใช้เซ็ตลิสต์นี้
+    confirmNext: ถูกต้อง ถัดไป
+    checkedProgress: ตรวจแล้ว {checked} จาก {total}
+    emptyList: เพิ่มเซ็ตลิสต์จากความคิดเห็น หรือกด S เมื่อเพลงเริ่ม
+  time:
+    notATime: ไม่ใช่เวลา
+    clamped: วิดีโอจบที่ {time}
+    formats: 1:02:03, 3m20s หรือ +30 ใช้ ↑ ↓ หรือเลื่อนเพื่อปรับ
+    help:
+      title: การพิมพ์เวลา
+      clock: ชั่วโมง นาที วินาที
+      words: เป็นคำ ในภาษาใดก็ได้ (1時間2分3秒)
+      relative: ช้ากว่าหรือเร็วกว่าตอนนี้
+      step: เลื่อนทีละ 1 วินาที
+      stepMore: เลื่อนทีละ 5 วินาที
+      scroll: ใช้ล้อเมาส์เพื่อเปลี่ยนค่า
+  keys:
+    title: แป้นพิมพ์ลัด
+    description: ปุ่มสำหรับเพิ่มและตรวจสอบเพลง
+    groups:
+      playback: การเล่น
+      marking: การกำหนดช่วงเพลง
+      list: รายการ
+    toggle: เล่นหรือหยุดชั่วคราว
+    back5: ย้อนกลับ 5 วินาที
+    forward5: ไปข้างหน้า 5 วินาที
+    back1: ย้อนกลับ 1 วินาที
+    forward1: ไปข้างหน้า 1 วินาที
+    back10: ย้อนกลับ 10 วินาที
+    forward10: ไปข้างหน้า 10 วินาที
+    nextHint: ข้ามไปเพลงถัดไปในความคิดเห็น
+    markStart: เพลงเริ่มตรงนี้
+    markEnd: เพลงจบตรงนี้
+    hearStart: ฟังช่วงเริ่ม
+    hearEnd: ฟังช่วงจบ
+    startEarlier: เริ่มเร็วขึ้น 1 วินาที
+    startLater: เริ่มช้าลง 1 วินาที
+    endEarlier: จบเร็วขึ้น 1 วินาที
+    endLater: จบช้าลง 1 วินาที
+    previous: เพลงก่อนหน้า
+    next: เพลงถัดไป
+    confirm: ยืนยันและไปต่อ
+    cancel: ปิด
+    remove: นำเพลงออก
+    search: ค้นหาเพลง
+    undo: เลิกทำ
+    redo: ทำซ้ำ
+    save: บันทึก
+    help: แสดงรายการนี้
+musicdex:
+  common:
+    bestOf: รวมเพลงเด่น
+    loadingMusic: กำลังโหลดเพลง
+    keepListening: ฟังต่อ
+    playLabel: เล่น {title}
+    pauseLabel: หยุด {title} ชั่วคราว
+    noPlayableSongs: ยังไม่มีเพลงที่เล่นได้ในคอลเลกชันนี้
+    couldNotStart: เริ่มเล่นคอลเลกชันนี้ไม่ได้
+    loadingPlaylist: กำลังโหลดเพลย์ลิสต์
+    loadingRadio: กำลังโหลดวิทยุ
+    loadingLikedSongs: กำลังโหลดเพลงที่ชอบ
+    loadingPopularSongs: กำลังโหลดเพลงยอดนิยม
+    loadingArtistCollections: กำลังโหลดคอลเลกชันของศิลปิน
+    playAll: เล่นทั้งหมด
+    addToQueue: เพิ่มลงในคิว
+    addedToQueue: เพิ่ม {count} เพลงลงในคิวแล้ว
+  format:
+    title:
+      artistRadio: วิทยุศิลปิน
+      trending: เพลงมาแรง
+      dailyMix: มิกซ์ประจำวัน
+      dailyMixFor: 'มิกซ์ประจำวัน: {name}'
+      weeklyMix: มิกซ์ประจำสัปดาห์
+      orgWeeklyMix: มิกซ์ประจำสัปดาห์ของ {org}
+      myWeeklyMix: มิกซ์ประจำสัปดาห์ของฉัน
+      history: เล่นล่าสุด
+      latest: เพลงล่าสุด
+      orgLatest: ตามให้ทัน {org}
+      coversAndOriginals: เพลงคัฟเวอร์และเพลงออริจินัล
+      orgBestOf: รวมเพลงเด่นของ {org}
+      orgRecentCovers: เพลงคัฟเวอร์และออริจินัลล่าสุดของ {org}
+      singingStream: สตรีมร้องเพลง
+      untitled: เพลย์ลิสต์ไม่มีชื่อ
+    kind:
+      artistRadio: วิทยุศิลปิน
+      singingSession: สตรีมร้องเพลง
+      dailyMix: มิกซ์ประจำวัน
+      weeklyMix: มิกซ์ประจำสัปดาห์
+      coversAndOriginals: เพลงคัฟเวอร์และเพลงออริจินัล
+      newDiscoveries: การค้นพบใหม่
+      community: เพลย์ลิสต์จากชุมชน
+      musicdexMix: มิกซ์ของ Musicdex
+    cover:
+      dailyMix: มิกซ์ประจำวัน
+      weeklyMix: มิกซ์ประจำสัปดาห์
+    description:
+      radio: สถานีที่สร้างขึ้นจาก {title}
+      radioFallback: สถานีที่สร้างขึ้นจากเพลงที่คุณรัก
+      video: เพลงตามลำดับที่ร้อง
+      mix: เพลงคัฟเวอร์ เพลงออริจินัล และการแสดงที่น่ากลับมาฟังอีก
+  search:
+    formLabel: การค้นหาของ Musicdex
+    inputLabel: ค้นหาเพลงและศิลปินใน Musicdex
+    placeholder: ค้นหาเพลงและศิลปิน
+    submitLabel: ค้นหาเพลง
+    documentTitle: ค้นหาเพลง
+    sourceTitle: ค้นหาเพลง
+    queryLabel: ค้นหาเพลง
+    queryPlaceholder: ค้นหาเพลงหรือศิลปิน
+    songName: ชื่อเพลง
+    songPlaceholder: ชื่อของเพลง
+    songChip: 'เพลง: {value}'
+    originalArtist: ศิลปินต้นฉบับ
+    artistPlaceholder: ผู้แต่งหรือผู้ที่ร้องเป็นคนแรก
+    artistChip: 'ศิลปิน: {value}'
+    channels: ช่อง
+    channelPlaceholder: พิมพ์ชื่อทาเลนต์
+    organization: สังกัด
+    allOrganizations: ทุกสังกัด
+    subOrganizations: สังกัดย่อย
+    anySubOrganization: สังกัดย่อยใดก็ได้
+    fromDate: ตั้งแต่วันที่
+    toDate: ถึงวันที่
+    fromChip: ตั้งแต่ {date}
+    toChip: ถึง {date}
+    typeStream: สตรีม
+    sortBy: จัดเรียงตาม
+    sort: จัดเรียง
+    sortLatest: ล่าสุด
+    clearAll: ล้างทั้งหมด
+    searching: กำลังค้นหาเพลง…
+    found: ไม่พบเพลง | พบ 1 เพลง | พบ {total} เพลง
+    noResults: ไม่พบเพลง
+    noResultsHint: ลองค้นหาแบบอื่นหรือเปลี่ยนตัวกรอง
+    resultCap: กำลังแสดง {limit} ผลลัพธ์แรก จำกัดการค้นหาหรือตัวกรองเพื่อหาเพลงเพิ่มเติม
+  playlists:
+    addToPlaylist: เพิ่มลงในเพลย์ลิสต์
+    addMenuLabel: เพิ่มลงในเพลย์ลิสต์ Musicdex
+    signInToAdd: เข้าสู่ระบบเพื่อเพิ่มเพลง
+    loadingPlaylists: กำลังโหลดเพลย์ลิสต์…
+    loadPlaylistsFailed: โหลดเพลย์ลิสต์ไม่ได้
+    noPlaylists: ยังไม่มีเพลย์ลิสต์
+    songAdded: เพิ่มลงในเพลย์ลิสต์แล้ว
+    addFailed: ยืนยันไม่ได้ว่าเพิ่มเพลงแล้ว รีเฟรชเพลย์ลิสต์ก่อนลองอีกครั้ง
+  sidebar:
+    loading: กำลังโหลด…
+    loadFailed: โหลดรายการไม่ได้
+    noItems: ยังไม่มีรายการ
+    openLibrary: เปิดคลังเพลง
+    searchMusic: ค้นหาเพลง
+    likedSongs: เพลงที่ชอบ
+    radios: วิทยุ
+    playlists: เพลย์ลิสต์ Musicdex
+  hero:
+    title: Music<span class="text-brand">dex</span> คือเรื่องของ<span class="text-brand">{subject}</span>
+    yourOshis: โอชิของคุณ
+    description: ฟังและสร้างเพลย์ลิสต์จากสตรีมร้องเพลงและวิดีโอ YouTube ของพวกเขา ด้วยแท็กที่ชุมชนช่วยกันส่งเข้ามา
+    favoritesDescription: ไปยังการแสดงที่บันทึกไว้ สตรีมคาราโอเกะที่เก็บไว้ และเพลง VTuber ที่ชอบได้ทันที
+    queueSavedTracks: เพิ่มเพลงที่บันทึกไว้ลงในคิว
+    launchTalentRadio: เปิดวิทยุทาเลนต์
+    playSpotlightMix: เล่นมิกซ์แนะนำ
+    indexingTracks: กำลังจัดทำดัชนีเพลง...
+    searchVtubersOrMvs: ค้นหา VTuber หรือ MV
+    manageLibrary: จัดการคลัง
+    exploreRadios: สำรวจวิทยุ
+    featuredCollection: 'คอลเลกชันแนะนำ: {title}'
+    yourNextFavorite: คนโปรดคนต่อไปของคุณ
+    inTheSpotlight: จับตามอง
+  songList:
+    signInToLike: เข้าสู่ระบบเพื่อกดชอบเพลง
+    likeFailed: อัปเดตเพลงที่ชอบไม่ได้
+    likeSong: ชอบเพลงนี้
+    unlikeSong: เลิกชอบเพลงนี้
+    addedToQueue: เพิ่มลงในคิวแล้ว
+    nowPlaying: กำลังเล่น
+    musicVideo: มิวสิกวิดีโอ
+    singingStream: สตรีมร้องเพลง
+    openOnYoutube: เปิดการแสดงนี้บน YouTube
+    loadingSongs: กำลังโหลดเพลง
+    noSongsFound: ไม่พบเพลง
+    trackArtist: เพลง / ศิลปิน
+    performed: แสดงเมื่อ
+    time: เวลา
+    showMore: แสดงเพลงเพิ่ม ({shown} จาก {total})
+  discovery:
+    seeAll: ดูทั้งหมด
+    explore: สำรวจ {title}
+    scrollLeft: เลื่อน {title} ไปทางซ้าย
+    scrollRight: เลื่อน {title} ไปทางขวา
+    oshiMixes: มิกซ์ของโอชิ
+    orgMixes: มิกซ์ของ {name}
+    oshiRadios: วิทยุของโอชิ
+    orgRadios: วิทยุของ {name}
+    freshFromStage: สดใหม่จากเวที
+    freshFromStageDescription: เพลงล่าสุด
+    loading: กำลังโหลดเพลงแนะนำ
+    performances: การแสดง {count} ครั้ง
+    community: จากชุมชน
+    communityDescription: คอลเลกชันที่แฟน ๆ คัดสรร
+    nextFavoriteVoice: พบเสียงโปรดเสียงต่อไปของคุณ
+  channel:
+    popular: ยอดนิยม
+    queueCount: คิว ({count})
+    addedToQueue: เพิ่ม {count} เพลงลงในคิวแล้ว
+    showMore: แสดงเพิ่ม
+    showLess: แสดงน้อยลง
+    noMusicTitle: ยังไม่มีเพลงในดัชนี
+    noMusicDescription: การแสดงของ {name} ที่อยู่ในดัชนีจะปรากฏที่นี่
+    latestStreams: สตรีมล่าสุด
+    songCount: '{count} เพลง'
+    performedOn: แสดงเมื่อ {date}
+    featuring: ร่วมกับ {name}
+    discoverMoreFrom: ดูเพิ่มเติมจาก {org}
+    discoverMoreArtists: ค้นพบศิลปินเพิ่มเติม
+    backToOverview: กลับไปที่ภาพรวมเพลง
+    allSongs: เพลงทั้งหมด
+    searchSongs: ค้นหาเพลง
+    seeAllSongs: ดูเพลงทั้งหมด
+    indexedPerformances: การแสดงของ {name} ในดัชนี 1 ครั้ง | การแสดงของ {name} ในดัชนี {total} ครั้ง
+    songPages: หน้าของเพลง
+    previous: ก่อนหน้า
+    next: ถัดไป
+    page: หน้า {page}
+    pageOf: หน้า {page} จาก {pages}
+  player:
+    videoFrame: เครื่องเล่นมิวสิกวิดีโอ
+    musicPlayer: เครื่องเล่นเพลง
+    unknownArtist: ไม่ทราบศิลปิน
+    from: จาก {title}
+    skipping: เล่นที่นี่ไม่ได้ กำลังข้าม…
+    cannotPlay: เล่นวิดีโอนี้ที่นี่ไม่ได้
+    autoplayBlocked: การเล่นถูกบล็อก กดเล่นเพื่อลองอีกครั้ง
+    youtubeLoadFailed: โหลดเครื่องเล่น YouTube ไม่ได้
+    tooManyFailures: เล่นไม่ได้หลายรายการติดต่อกัน
+    radioEmpty: ไม่มีเพลงวิทยุเพิ่มเติม
+    radioFailed: โหลดเพลงวิทยุเพิ่มไม่ได้
+    retryRadio: ลองเล่นวิทยุอีกครั้ง
+    skip: ข้าม
+    shuffle: สุ่ม
+    repeatLabel: 'เล่นซ้ำ: {mode}'
+    repeatNone: ไม่
+    repeatAll: ทั้งหมด
+    repeatOne: เพลงเดียว
+    seek: เลื่อนตำแหน่ง
+    upNext: ถัดไป
+    upNextCount: 'ถัดไป: ไม่มีเพลง | ถัดไป: 1 เพลง | ถัดไป: {count} เพลง'
+    enterFullscreen: เข้าสู่โหมดเต็มจอ
+    expandPlayer: ขยายเครื่องเล่น
+    collapsePlayer: ย่อเครื่องเล่น
+    openListeningView: เปิดมุมมองการฟัง
+    backToBrowsing: กลับไปเลือกดู
+    closePlayer: ปิดเครื่องเล่น
+    onAirRadio: กำลังออกอากาศ / วิทยุศิลปิน
+    nowPlayingEyebrow: กำลังเล่น
+    clearQueue: ล้าง
+    removeFromQueue: นำ {name} ออกจากคิว
+    emptyQueue: ตรงนี้เงียบไปหน่อยนะ
+    emptyQueueHint: เพิ่มเพลงจากคอลเลกชันใดก็ได้
+  library:
+    bannerTitle: เก็บสิ่งที่คุณชอบไว้ด้วยกัน
+    bannerDescription: ทำมิกซ์ไว้ฟังระหว่างเดินทาง รวมเพลงของศิลปินสักคน หรือบันทึกวิทยุ
+    bannerAction: เข้าสู่ระบบเพื่อเริ่มสะสม
+    artworkTitle: คอลเลกชันของคุณ
+    playlistName: ชื่อเพลย์ลิสต์
+    description: คำอธิบาย
+    create: สร้าง
+    creating: กำลังสร้าง…
+    cancel: ยกเลิก
+    newPlaylist: เพลย์ลิสต์ใหม่
+    playlistCreated: สร้างเพลย์ลิสต์แล้ว
+    createFailed: ยืนยันไม่ได้ว่าสร้างเพลย์ลิสต์แล้ว ตรวจสอบคลังของคุณก่อนลองอีกครั้ง
+    yourPlaylists: เพลย์ลิสต์ของคุณ
+    playlistCount: มีเพลย์ลิสต์ Musicdex {count} รายการในคอลเลกชันของคุณ
+    blankPage: ตอนนี้ยังว่างเปล่า ไปสร้างสักอันเลย!
+    loadMineFailed: โหลดเพลย์ลิสต์ของคุณไม่ได้
+    loadingStarred: กำลังโหลดรายการที่ติดดาว…
+    loadStarredFailed: โหลดรายการที่ติดดาวไม่ได้
+    noPlaylists: คุณยังไม่ได้สร้างเพลย์ลิสต์
+    savedPlaylists: เพลย์ลิสต์และวิทยุที่บันทึกไว้
+    noStarred: ติดดาวเพลย์ลิสต์หรือวิทยุเพื่อหาเจอที่นี่
+  radio:
+    documentTitle: วิทยุเพลง
+    couldNotLoad: โหลดวิทยุไม่ได้
+    startRadio: เริ่มวิทยุ
+    moreSongs: มีเพลงเพิ่มมาเรื่อย ๆ ขณะคุณฟัง
+    songCount: '{count} เพลงสำหรับเริ่มต้น'
+  playlist:
+    documentTitle: เพลย์ลิสต์เพลง
+    couldNotLoad: โหลดเพลย์ลิสต์ไม่ได้
+    unavailableOrPrivate: อาจไม่พร้อมใช้งานหรือเป็นแบบส่วนตัว
+    playCollection: เล่นคอลเลกชัน
+    saveToLibrary: บันทึกลงในคลัง
+    saved: บันทึกแล้ว
+    edit: แก้ไขเพลย์ลิสต์
+    deleteTitle: ลบเพลย์ลิสต์ไหม?
+    deleteDescription: การดำเนินการนี้จะลบ {title} อย่างถาวร
+    deleteConfirm: ลบเพลย์ลิสต์
+    deleting: กำลังลบ...
+    deleted: ลบเพลย์ลิสต์แล้ว
+    deleteFailed: ลบเพลย์ลิสต์ไม่ได้
+    starFailed: อัปเดตดาวไม่ได้
+    starStatusFailed: โหลดสถานะดาวไม่ได้
+    refreshFailed: รีเฟรชเพลย์ลิสต์นี้ไม่ได้ กำลังแสดงข้อมูลที่โหลดไว้ก่อนหน้า
+    noSongs: ยังไม่มีเพลง
+    publicPlaylist: เพลย์ลิสต์สาธารณะ
+    onlyYou: เฉพาะคุณ
+    durationHours: '{hours} ชม.'
+    durationMinutes: '{minutes} นาที'
+    songs: เพลง
+    noSongsEditor: ยังไม่มีเพลงในเพลย์ลิสต์นี้ เพิ่มเพลงได้จากรายการเพลง
+    moveUp: เลื่อน {name} ขึ้น
+    moveDown: เลื่อน {name} ลง
+    removeSong: นำ {name} ออก
+    playlistSaved: บันทึกเพลย์ลิสต์แล้ว
+    saveFailed: บันทึกเพลย์ลิสต์ไม่ได้ ฉบับร่างของคุณยังอยู่
+    sessionChanged: เซสชันของคุณเปลี่ยนไป ฉบับร่างของคุณยังอยู่
+    changedSinceEdit: เพลย์ลิสต์นี้มีการเปลี่ยนแปลงหลังจากที่คุณเริ่มแก้ไข ฉบับร่างของคุณยังอยู่ ยกเลิกแล้วเปิดใหม่เพื่อดูเวอร์ชันล่าสุด
+    notOwner: คุณไม่ได้เป็นเจ้าของเพลย์ลิสต์นี้แล้ว ฉบับร่างของคุณยังอยู่
+    saveUnconfirmed: ส่งคำขอบันทึกแล้วแต่ยืนยันไม่ได้ ฉบับร่างของคุณยังอยู่ ตรวจสอบเพลย์ลิสต์ก่อนลองอีกครั้ง
+    serverMismatch: เซิร์ฟเวอร์ส่งเนื้อหาเพลย์ลิสต์ที่ต่างออกไป ฉบับร่างของคุณยังอยู่ รีเฟรชเพลย์ลิสต์เพื่อตรวจทาน
+  home:
+    popularSongs: เพลงยอดนิยม
+    popularSongsDescription: เพลงมาแรงจากผู้ฟังบน Musicdex
+    trendingSongs: เพลงมาแรงของ {org}
+    noTrendingSongs: ไม่พบเพลงมาแรง
+    loadMoreFavorites: โหลดช่องโปรดเพิ่ม
+    loadingFavoriteMusic: กำลังโหลดเพลงจากช่องโปรด…
+    loadingFavorites: กำลังโหลดช่องโปรด…
+    favoritesEmptyMusic: เพิ่มช่องในรายการโปรดเพื่อดูเพลงของช่องที่นี่
+    favoritesEmptyRadios: เพิ่มช่องในรายการโปรดเพื่อดูวิทยุของช่องที่นี่
+    signInTitle: ทำตัวตามสบายเหมือนอยู่บ้าน
+    signInDescription: เข้าสู่ระบบด้วยบัญชี Holodex เพื่อพาช่องโปรดของคุณมายังห้องฟังเพลง
+    signInAction: เข้าสู่ระบบ Holodex
+    signIn: เข้าสู่ระบบ
+    signInToSeeLiked: เข้าสู่ระบบเพื่อดูเพลงที่คุณชอบ
+    favoritesArtworkTitle: รายการโปรดของคุณ
+    loadingLikedSongs: กำลังโหลดเพลงที่ชอบ…
+    noLikedSongs: ยังไม่มีเพลงที่ชอบ
+    noLikedSongsTitle: ยังไม่มีเพลงที่ชอบ
+    likedDocumentTitle: เพลงที่ชอบ
+    playSongsOnPage: เล่นเพลงในหน้านี้
+    addPageToQueue: เพิ่มทั้งหน้าลงในคิว
+    loadingSavedRadios: กำลังโหลดวิทยุที่บันทึกไว้…
+    savedRadios: วิทยุที่บันทึกไว้
+    noSavedRadios: คุณยังไม่มีวิทยุที่บันทึกไว้
+    loadingRadios: กำลังโหลดวิทยุ
+    loadingFavoriteChannels: กำลังโหลดช่องโปรด
+    noRadiosForOrg: ไม่พบวิทยุของ {org}
+    noRadiosForFavorites: ไม่พบวิทยุของช่องโปรดของคุณ
+    tuneIn: เปิดฟัง
+    communityPlaylists: เพลย์ลิสต์จากชุมชน
+    playlists: เพลย์ลิสต์
+    browseDocumentTitle: '{title}ของ {org}'
+    loadingPlaylists: กำลังโหลดเพลย์ลิสต์
+    noPlaylistsForOrg: ไม่พบเพลย์ลิสต์ของ {org}
 channelRequest:
   RequestType: 'ประเภทคำขอ'
   Types:
-    AddVtuber: เพิ่มวีทูบเบอร์ ▶️ เพื่อให้ Holodex ติดตามช่องและคลิป
+    AddVtuber: เพิ่ม VTuber
     AddClipper: เพิ่มช่องคลิป/แปลไปยัง Holodex
     ModifyExistingInfo: แก้ไขข้อมูลช่องที่มีอยู่
     DeleteChannel: ลบช่องของฉัน
+  typeHints:
+    AddVtuber: ติดตามสตรีมและคลิปที่เกี่ยวกับพวกเขา
+    AddClipper: เพิ่มช่องที่ทำคลิปหรือแปลสตรีมของ VTuber
+    ModifyExistingInfo: แก้ไขชื่อ กลุ่ม ภาษา หรือลิงก์ของช่องที่มีอยู่แล้ว
+    DeleteChannel: สำหรับเจ้าของช่องที่ต้องการนำช่องออกจาก Holodex
+  ChannelLabel: ช่อง YouTube
+  ChannelPlaceholder: youtube.com/@handle หรือชื่อช่อง
+  ChannelHint: วางลิงก์ YouTube ของช่อง ไม่แน่ใจว่ายังไม่มีหรือเปล่า? พิมพ์ชื่อเพื่อตรวจสอบก่อนได้
+  ChannelPickPlaceholder: ค้นหาด้วยชื่อ หรือวางลิงก์
+  ChannelPickHint: ค้นหาช่องด้วยชื่อ หรือวางลิงก์ YouTube ของช่อง
+  finder:
+    clear: ล้าง
+    checking: กำลังตรวจสอบ...
+    searching: กำลังค้นหา...
+    matchesHeading: มีบน Holodex แล้วหรือยัง?
+    pickHeading: เลือกช่อง
+    noMatches: ไม่มีรายการบน Holodex ที่ตรงกับ “{query}”
+    pasteLink: ไม่อยู่ในรายการ? วางลิงก์ YouTube ของช่องเพื่อส่งคำขอ
+    listed: มีบน Holodex แล้ว
+    listedHint: ไม่ต้องส่งคำขอ หากข้อมูลของช่องไม่ถูกต้อง ให้ขอแก้ไขแทน
+    openChannel: เปิดช่อง
+    fixInstead: แก้ไขรายละเอียดของช่องแทน
+    change: เปลี่ยน
+    notListed: ยังไม่มีบน Holodex คุณส่งคำขอได้
+    notListedUpdate: ช่องนี้ไม่มีบน Holodex
+    notListedRemove: ช่องนี้ไม่มีบน Holodex
+    addVtuberInstead: ส่งคำขอเป็น VTuber
+    addClipperInstead: ส่งคำขอเป็นช่องทำคลิป
+    lookupFailed: ค้นหาไม่สำเร็จ Holodex ล่มหรือเปล่านะ?
+    videoLink: นั่นคือลิงก์วิดีโอ โปรดใช้ลิงก์ช่องเท่านั้น
+    vanityLink: ตรวจสอบลิงก์ที่มี /c/ หรือ /user/ ไม่ได้ โปรดใช้ลิงก์ @handle หรือลิงก์ /channel/UC… ของช่องแทน
   DirectContactDisclaimer: >-
     คุณสามารถทิ้ง Discord ID, อีเมล์ หรือทวิตเตอร์ไว้ ในกรณีที่ต้องมีการติดต่อคุณ (ข้อมูลนี้จะไม่ถูกเปิดเผย) เพื่อที่เราสามารถตอบกลับคุณได้ เฉพาะผู้ดูแลของ Holodex ที่จะสามารถเห็นข้อมูลนี้ได้
   DirectContactLabel: ช่องทางการติดต่อ (ไม่บังคับ)
+  DirectContactRequiredLabel: เราจะติดต่อคุณได้อย่างไร?
   TwitterHandle: Twitter Handle ของช่อง (ไม่บังคับ)
   VtuberGroupLabel: สังกัดวีทูบเบอร์ (ไม่บังคับ)
   VtuberGroupHint: วีทูบเบอร์นี้อยู่ภายใต้สังกัดใด?
@@ -653,11 +1943,157 @@ channelRequest:
   EnglishNameLabel: ชื่อช่องภาษาอังกฤษ
   Comments: ข้อมูลเพิ่มเติม
   CommentsHint: ข้อมูลเพิ่มเติมที่คุณต้องการจะบอกเรา
-  VtuberRequirementText: >-
-    วีทูบเบอร์ที่ไม่มีสังกัดจะต้องมียอดผู้ติดตามมากกว่า 1.5 หมื่นผู้ใช้ วีทูบเบอร์ที่มีสังกัดที่มีอยู่ในระบบแล้วจะได้รับการอนุมัติ <br /><br />การเพิ่มสังกัดใหม่จะขึ้นอยู่กับยอดผู้ติดตามโดยเฉลี่ย<br /><br /> สตรีมเมอร์บน Twitch จำเป็นที่จะต้องมีช่อง YouTube เพื่อที่จะสามารถเพิ่มได้
-  ClipperRequirementText: >-
-    สำหรับช่องคลิปจะต้องมีอายุอย่างน้อย 2 เดือนและอัปโหลดคลิปอย่างสม่ำเสมอ หรืออัปโหลดคลิปอย่างน้อย 20 คลิปใน 1 เดือน การสแปมคลิปสั้นทุกวัน หรืออัปโหลดเฉพาะคลิปสั้น&lt;1นาที หรือใช้ภาพปกที่ไม่เหมาะสมจะไม่ถูกยอมรับ คุณภาพของเนื้อหาอาจถูกนำมาประกอบการตัดสินเช่นกัน <br /><br />ช่องคลิปจะต้องมีการให้แหล่งที่มาไม่ว่าจะเป็นลิ้งก์ช่อง การแท็กช่อง Youtube และลิ้งก์วิดิโอ การให้แหล่งที่มาที่มากเกินไป (เช่น การลิ้งก์ทุกคนใน Nijisanji) ทำให้ผู้แก้ไขของ Holodex ทำงานได้ยาก และการให้แหล่งที่มาที่น้อยเกินไป (ไม่มีลิ้งก์) จะทำให้คลิปถูกซ่อน <br /><br /> Holodex มีอัลกอริธึมที่จะตรวจสอบการให้แหล่งที่มาที่มากเกินไป และแก้ไขโดยอัตโนมัติ แต่มันอาจทำงานไม่สมบูรณ์ในบางครั้ง ช่องคลิปที่ให้แหล่งที่มาที่มากเกินไปสามารถถูกนำออกจากแพลตฟอร์มเพื่อลดการรบกวน
+  UpdateCommentsHint: อธิบายว่าอะไรผิด และที่ถูกควรเป็นอย่างไร
+  VtuberRequirementText: VTuber อิสระต้องมีผู้ติดตามอย่างน้อย 15,000 คน ส่วน VTuber ในสังกัดที่ Holodex มีอยู่แล้วจะได้รับการอนุมัติ<br /><br />สังกัดใหม่จะเพิ่มโดยพิจารณาจากจำนวนผู้ติดตามเฉลี่ยของสมาชิก<br /><br />สตรีมเมอร์ Twitch ต้องมีช่อง YouTube ทางการจึงจะเพิ่มได้<br /><br /><strong>คำขอที่กล่าวถึง “ชาติก่อน” หรือตัวตนอื่นจะถูกปฏิเสธ</strong>
+  ClipperRequirementText: "ช่องควรมีอายุอย่างน้อย 2 เดือนและโพสต์ค่อนข้างสม่ำเสมอ หรือเป็นช่องใหม่ที่โพสต์มากกว่า 10 คลิปในหนึ่งเดือน การลงคลิปสั้นถี่ ๆ ทุกวัน การโพสต์เฉพาะคลิปที่สั้นกว่าหนึ่งนาที และการใช้ภาพปกที่ไม่เหมาะสม ล้วนมีผลเสียต่อการพิจารณา<br /><br />คลิปควรให้เครดิตแหล่งที่มาด้วยลิงก์ช่อง @การกล่าวถึง และลิงก์วิดีโอ การใส่แหล่งที่มามากเกินไป (เช่น ลิงก์ไปทั้ง Nijisanji) สร้างงานให้ผู้แก้ไขของ Holodex ส่วนการใส่น้อยเกินไป (ไม่มีลิงก์) จะทำให้คลิปถูกซ่อน<br /><br />Holodex แก้ไขการใส่แหล่งที่มามากเกินไปโดยอัตโนมัติ แต่ไม่สมบูรณ์แบบ ดังนั้นช่องที่ใส่มากเกินไปอาจถูกนำออกเพื่อลดความสับสน<br /><br /> <b style='text-decoration: underline;'>เกี่ยวกับ AI</b>: <i>Holodex ไม่ได้ห้ามการใช้คำแปลจาก AI ในคลิปอย่างชัดเจน</i> แต่จะนำช่องออกทันทีตั้งแต่ครั้งแรกหากทำให้เกิด<b>การแปลผิดที่ส่งผลกระทบสูง</b> โดยเฉพาะจากการใช้โปรแกรมแปล เราไม่รับช่องที่ใช้ภาพปกที่เห็นได้ชัดว่าสร้างโดย AI"
   DeletionRequirementText: >-
     การลบจะสามารถส่งคำขอได้โดยเจ้าของช่อวเท่านั้น หากคุณเป็นเจ้าของช่อง โปรดให้ข้อมูลติดต่อเพื่อที่เราจะสามารถยืนยันได้
+  errors:
+    channelMissing: วางลิงก์ YouTube ของช่อง
+    channelPick: เลือกช่องที่อยู่บน Holodex
+    langMissing: เลือกภาษาที่ช่องนี้ใช้เป็นหลัก
+    twitterInvalid: ใส่ @handle หรือลิงก์ x.com
+    contactMissing: ทิ้งช่องทางติดต่อไว้ เพื่อให้เรายืนยันได้ว่าคุณเป็นเจ้าของช่อง
+    nothingToChange: บอกเราว่าควรเปลี่ยนอะไร
+    commentsLong: เขียนไม่เกิน {max} ตัวอักษร
+    duplicate: มีผู้ส่งคำขอช่องนี้แล้วในช่วงไม่กี่วันที่ผ่านมาและกำลังรอผู้ดูแล จึงไม่ต้องส่งอีก
+    failed: ส่งคำขอไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
+  send: ส่งคำขอ
+  sent:
+    title: ส่งคำขอแล้ว
+    body: ขอบคุณ! ผู้ดูแลจะตรวจทุกคำขอด้วยตนเอง อาจใช้เวลาสักระยะ และไม่ใช่ทุกคำขอจะได้รับการอนุมัติ
+    another: ส่งคำขออื่น
   PageTitle: คำขอช่อง Holodex
+  intro: การตรวจสอบทำด้วยคน หากต้องการความรวดเร็ว สะกิดเราบน Discord หลังส่งแบบฟอร์มได้เลย
   ChannelURLErrorFeedback: ต้องเป็น https://www.youtube.com/channel/UC_____ หรือ https://www.youtube.com/@_____
+tlClient:
+  title: โปรแกรม TL
+  tagline: ระบบแปลสตรีมสำหรับส่ง TL ไปยังผู้ใช้ Holodex และแชท YouTube บอทของบุคคลที่สามยังส่งต่อคำแปลไปยัง Discord ด้วย
+  finding: กำลังค้นหาสตรีม…
+  errors:
+    sendFailed: มีบรรทัดที่โพสต์ไม่ได้
+    editFailed: แก้ไขบรรทัดไม่ได้
+    deleteFailed: ลบบรรทัดไม่ได้
+    editMerged: ไม่มีอะไรให้แก้ไข TLdex ได้รวมบรรทัดนี้กับบรรทัดเดียวกันที่ผู้แปลคนอื่นโพสต์ในขณะเดียวกันแล้ว
+    deleteMerged: TLdex ได้รวมบรรทัดนี้กับบรรทัดเดียวกันที่ผู้แปลคนอื่นโพสต์ในขณะเดียวกันแล้ว
+  setup:
+    streamLabel: สตรีม
+    streamPlaceholder: ลิงก์ YouTube หรือ Twitch, ID วิดีโอ หรือชื่อห้องที่กำหนดเอง
+    choose: ใช้
+    language: แปลเป็นภาษา
+    start: เริ่มแปล
+    loginNeeded: เข้าสู่ระบบเพื่อโพสต์คำแปล คุณตั้งค่าเซสชันไว้ก่อนได้
+    recent: เซสชันล่าสุด
+    liveNow: สดและกำลังจะมา
+    filter: กรองตามชื่อหรือช่อง
+    noStreams: ไม่มีสตรีมสดหรือที่กำลังจะมาที่ตรงกัน
+    customRoom: Holodex ไม่มีสตรีมนี้ในรายการ บรรทัดต่าง ๆ จะไปที่ห้อง TLdex ที่กำหนดเองชื่อ "{0}" ซึ่งเครื่องมืออื่นค้นหาด้วยชื่อนั้นได้
+    collabs: สตรีมโคแลป
+    collabsHint: ทุกบรรทัดจะส่งไปยังห้อง TLdex ของสตรีมเหล่านี้ด้วย ผู้ชมทุกมุมมองจึงได้รับ
+    suggested: มุมมองอื่นของสตรีมนี้
+    addCollab: เพิ่มสตรีมอื่นด้วยลิงก์หรือ ID
+    add: เพิ่ม
+    change: เปลี่ยน
+    remove: นำออก
+  layout:
+    resize: ปรับขนาดแผง
+    player: เครื่องเล่นสตรีม
+    togglePlayer: เครื่องเล่น
+    toggleChat: แชท
+  chat:
+    title: แชทสด
+    noExtension: ส่วนขยาย Holodex+ เป็นตัวพิมพ์บรรทัดลงในแชท แต่ไม่พบส่วนขยายนี้ ติดตั้งแล้วโหลดหน้านี้ใหม่เพื่อโพสต์ลงแชท
+  feed:
+    title: ห้อง
+    live: สด
+    connecting: กำลังเชื่อมต่อ…
+    roomClosed: เปิด 15 นาทีก่อนสตรีม
+    translators: ไม่มีผู้แปลคนอื่น | ผู้แปลคนอื่น 1 คน | ผู้แปลคนอื่น {n} คน
+    loadOlder: โหลดบรรทัดก่อนหน้า
+    empty: ยังไม่มีคำแปล บรรทัดของคุณจะปรากฏที่นี่เมื่อส่ง
+    newLines: บรรทัดใหม่
+    you: คุณ
+    edited: (แก้ไขแล้ว)
+    tooLongForChat: ยาวเกินไปสำหรับแชท จึงส่งไปที่ TLdex เท่านั้น
+    sending: กำลังส่ง
+    failed: โพสต์ได้ไม่ครบทุกที่
+    sent: โพสต์แล้ว
+    edit: แก้ไข
+    delete: ลบ
+    confirmDelete: ลบไหม?
+  composer:
+    label: คำแปล
+    placeholder: พิมพ์คำแปล แล้วกด Enter
+    placeholderEditing: แก้ไขบรรทัด แล้วกด Enter เพื่อบันทึก
+    send: ส่ง
+    save: บันทึก
+    login: เข้าสู่ระบบเพื่อโพสต์
+    noDestinations: เปิดที่สำหรับโพสต์อย่างน้อยหนึ่งแห่ง
+    editing: กำลังแก้ไขบรรทัดของคุณเมื่อ {0}
+    editingHint: Enter บันทึก, Esc ยกเลิก การแก้ไขจะอัปเดตคลังของ TLdex แต่จะไม่อัปเดตเซสชัน TLdex ที่กำลังสดและแชท YouTube (ขออภัย!)
+    stamp: กำหนดเวลาไว้ที่ {0} คลิกเพื่อใช้เวลาปัจจุบันแทน
+    keyboardAwayPlayer: แป้นพิมพ์อยู่ที่เครื่องเล่น
+    keyboardAwayChat: แป้นพิมพ์อยู่ที่แชท
+    keyboardBack: กลับไปแปล
+    tooLong: เกินขีดจำกัดแชท {1} ตัวอักษรไป {0} ตัวอักษร บรรทัดนี้จะส่งไปที่ TLdex เท่านั้น
+    charsLeft: เหลือ {0} ตัวอักษรสำหรับแชท
+  speakers:
+    label: ผู้พูด
+    none: ไม่มีผู้พูด
+    add: เพิ่มผู้พูด
+    namePlaceholder: ชื่อผู้พูด
+    edit: แก้ไขผู้พูด
+    fromStream: เพิ่มผู้เข้าร่วม
+    fromStreamHint: ผู้พูดหนึ่งคนต่อหนึ่งช่องในสตรีมนี้
+    title: ผู้พูด
+    hint: ผู้พูดแต่ละคนจะใส่คำนำหน้าและคำต่อท้ายของตัวเองโดยอัตโนมัติ ใช้ Tab และ Shift+Tab เพื่อสลับผู้พูด {0}+[1] คือไม่มีผู้พูด และ {0}+[2~9] สำหรับสลับอย่างรวดเร็ว
+    name: ชื่อ
+    prefix: คำนำหน้า
+    suffix: คำต่อท้าย
+    moveUp: เลื่อนขึ้น
+    moveDown: เลื่อนลง
+    empty: ยังไม่มีผู้พูด เพิ่มคนที่คุณจะแปลให้ หรือแท็กอย่าง ♪ สำหรับเนื้อเพลง
+    replace: ใช้ผู้เข้าร่วม
+    full: ผู้พูดสูงสุด 8 คน
+  destinations:
+    label: โพสต์ไปที่
+    room: ห้อง TLdex
+    customRoom: ห้อง TLdex ที่กำหนดเอง
+    youtubeChat: แชท YouTube
+    twitchChat: แชท Twitch
+    connecting: กำลังเชื่อมต่อแชท
+    off: ปิดสำหรับบรรทัดใหม่
+    chatTagHint: ข้อความในแชทจะขึ้นต้นด้วย {0}
+  header:
+    back: ออกจากโปรแกรม TL
+    streams: สตรีม
+    streamsTitle: สตรีมในเซสชันนี้
+    main: หลัก
+    makeMain: ตั้งเป็นหลัก
+    newSession: เซสชันใหม่
+    custom: ห้องที่กำหนดเอง
+    live: สด
+    upcoming: กำลังจะมา
+    ended: จบแล้ว
+    shortcuts: แป้นพิมพ์ลัด
+    settings: การตั้งค่าโปรแกรม TL
+  shortcuts:
+    send: ส่งบรรทัด
+    nextSpeaker: ผู้พูดถัดไป
+    previousSpeaker: ผู้พูดก่อนหน้า
+    pickSpeaker: เลือกผู้พูดด้วยหมายเลข
+    noSpeaker: ไม่มีผู้พูด
+    editLast: แก้ไขบรรทัดล่าสุดของคุณ เมื่อช่องว่างอยู่
+    walkLines: เลื่อนไปตามบรรทัดของคุณขณะแก้ไข
+    cancel: ยกเลิกการแก้ไข หรือล้างช่อง
+    anywhere: พิมพ์ที่ใดก็ได้ในหน้าแล้วข้อความจะไปอยู่ในช่อง
+  settings:
+    postingAs: โพสต์ในชื่อ
+    chatTag: แท็กแชท
+    chatTagHint: อยู่หน้าบรรทัดที่พิมพ์ลงในแชท เพื่อให้ผู้ชมและ TLdex รู้ว่าเป็นคำแปล เว้นว่างไว้เพื่อใช้ตามภาษา
+    stampOnType: จับเวลาบรรทัดจากการกดปุ่มครั้งแรก
+    stampOnTypeHint: คำบรรยายในคลังจะตรงกับตอนที่พูด ไม่ใช่ตอนที่คุณพิมพ์เสร็จ ฉบับร่างที่ทิ้งไว้นานกว่าหนึ่งนาทีจะใช้เวลาตอนส่ง
+    tabCycles: Tab สลับผู้พูด
+    tabCyclesHint: ปิดเพื่อใช้ Tab เลื่อนระหว่างตัวควบคุมตามปกติ
+    fontSize: ขนาดข้อความในห้อง (px)
+    localTime: แสดงเวลาจริงแทนเวลาในสตรีม

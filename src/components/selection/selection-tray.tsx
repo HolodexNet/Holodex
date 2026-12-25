@@ -28,6 +28,7 @@ import { useSelection, useSelectionScopes } from "@/stores/selection"
 import { useSelectionAction } from "@/stores/selection-action"
 import { useSettings } from "@/stores/settings"
 import { useEditQueue } from "@/stores/video-edit"
+import { SelectionPlaylistMenu } from "./selection-playlist-menu"
 import { toastSelectionLimit } from "./use-selectable-video"
 
 export function SelectionTray() {
@@ -135,6 +136,7 @@ export function SelectionTray() {
             {t("selection.selectLoaded", { count: loaded.length })}
           </Button>
         )}
+        <SelectionPlaylistMenu entries={entries} />
         {actions
           .filter((action) => action.id === "copy-links")
           .map((action) => (

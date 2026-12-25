@@ -1,4 +1,4 @@
-import { Fragment } from "react"
+import { Fragment, type ReactNode } from "react"
 import { Link, useNavigate } from "react-router"
 import { toast } from "sonner"
 
@@ -13,10 +13,12 @@ import {
   LogoTwitchIcon,
   ArrowSquareOutIcon,
   NotePencilIcon,
+  PlaylistIcon,
   TrashIcon,
   UserIcon,
   SquaresFourIcon,
 } from "@/components/icons"
+import { PlaylistMenuItems } from "@/components/playlist/playlist-menu-items"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -31,6 +33,7 @@ import {
 import { useT } from "@/lib/i18n"
 import { singleVideoPath } from "@/lib/multiview/codec"
 import { toMultiviewVideo } from "@/lib/multiview/stream"
+import { isSavable } from "@/lib/playlists/edits"
 import {
   availableVideoActions,
   videoActionIssue,
@@ -74,11 +77,14 @@ function googleCalendarUrl(video: Video, title: string): string {
 
 export function VideoMenu({
   video,
+  children,
   className,
   open,
   onOpenChange,
 }: {
   video: Video
+  /** Items for where the video is shown, placed above the rest. */
+  children?: ReactNode
   className?: string
   /** Lets a parent (e.g. a right-click on the card) open the menu. */
   open?: boolean
@@ -140,6 +146,12 @@ export function VideoMenu({
         <DotsThreeVerticalIcon className="size-5" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={6} className={menuClassName}>
+        {children && (
+          <>
+            {children}
+            <DropdownMenuSeparator className="mx-1.5" />
+          </>
+        )}
         {!isPlaceholder && source.url && (
           <DropdownMenuItem
             render={
@@ -167,6 +179,21 @@ export function VideoMenu({
             <LinkIcon className="text-muted-foreground" />
             {t("component.videoCard.copyLink")}
           </DropdownMenuItem>
+        )}
+        {isSavable(video) && (
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger className="gap-2.5 [&>svg]:text-muted-foreground">
+              <PlaylistIcon />
+              {t("musicdex.playlists.addToPlaylist")}
+            </DropdownMenuSubTrigger>
+            <DropdownMenuSubContent
+              className={menuClassName}
+              sideOffset={6}
+              alignOffset={-6}
+            >
+              <PlaylistMenuItems videos={[video]} toggle />
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
         )}
         {video.status === "upcoming" && (
           <DropdownMenuItem

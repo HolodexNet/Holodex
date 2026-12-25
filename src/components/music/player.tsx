@@ -30,16 +30,26 @@ import {
   PreviousIcon,
   ShuffleIcon,
 } from "@/components/music/player/icons"
-import { canAutoSkip, useMusicPlayer } from "@/stores/music-player"
+import { canAutoSkip, useMusicPlayer, type Track } from "@/stores/music-player"
 import {
   loadYouTube,
   type YTEvent,
   type YTPlayer,
 } from "@/lib/player/youtube-api"
+import { formatDuration } from "@/lib/time"
 
 let trackedPlaybackId = -1
-const time = (seconds: number) =>
-  `${Math.floor(Math.max(0, seconds) / 60)}:${String(Math.floor(Math.max(0, seconds) % 60)).padStart(2, "0")}`
+const time = (seconds: number) => formatDuration(Math.max(0, seconds) * 1000)
+
+/** Whole videos name no start, so that live streams open at the live edge. */
+const loadOptions = (track: Track) =>
+  track.watchPath
+    ? { videoId: track.video_id }
+    : {
+        videoId: track.video_id,
+        startSeconds: Math.max(0, track.start || 0),
+        ...(track.end > track.start ? { endSeconds: track.end } : {}),
+      }
 
 /** Shared by every part of the player so they travel as one surface. */
 const PLAYER_TRANSITION = { type: "spring", duration: 0.45, bounce: 0 } as const
@@ -148,15 +158,10 @@ function MusicPlayerBar() {
               )
               const state = useMusicPlayer.getState()
               if (!state.current) return
-              const song = state.current
               loadedId.current = state.playbackId
               event.target.setVolume(state.volume)
               switching.current = true
-              event.target.loadVideoById({
-                videoId: song.video_id,
-                startSeconds: Math.max(0, song.start || 0),
-                ...(song.end > song.start ? { endSeconds: song.end } : {}),
-              })
+              event.target.loadVideoById(loadOptions(state.current))
               if (!state.playing) event.target.pauseVideo()
             },
             onStateChange: (event: YTEvent) => {
@@ -194,7 +199,8 @@ function MusicPlayerBar() {
                 switching.current = false
                 if (shouldRecord && trackedPlaybackId !== state.playbackId) {
                   trackedPlaybackId = state.playbackId
-                  void musicApi.trackSong(state.current.id).catch(() => {})
+                  if (!state.current.watchPath)
+                    void musicApi.trackSong(state.current.id).catch(() => {})
                 }
               } else if (
                 event.data === 2 &&
@@ -275,11 +281,7 @@ function MusicPlayerBar() {
     loadedId.current = playbackId
     finishedId.current = -1
     switching.current = true
-    p.loadVideoById({
-      videoId: current.video_id,
-      startSeconds: Math.max(0, current.start || 0),
-      ...(current.end > current.start ? { endSeconds: current.end } : {}),
-    })
+    p.loadVideoById(loadOptions(current))
   }, [current, playbackId])
   useEffect(() => {
     if (ready.current && player.current?.playVideo) {
@@ -352,8 +354,10 @@ function MusicPlayerBar() {
       const end = current.end > start ? current.end : p.getDuration() || 0
       setPosition(Math.max(0, now - start))
       setDuration(Math.max(0, end - start))
+      // A live stream is always at its end, so whole videos wait for YouTube.
       if (
         playing &&
+        !current.watchPath &&
         end > start &&
         now >= end - 0.1 &&
         finishedId.current !== playbackId
@@ -581,10 +585,21 @@ function MusicPlayerBar() {
                     : "text-[13px] tracking-[-0.015em] max-md:text-[12px]"
                 )}
               >
-                {shown.name}
+                {shown.watchPath ? (
+                  <Link
+                    to={shown.watchPath}
+                    title={shown.name}
+                    onClick={() => actions.setExpanded(false)}
+                    className="hover:text-brand"
+                  >
+                    {shown.name}
+                  </Link>
+                ) : (
+                  shown.name
+                )}
               </div>
               <Link
-                to={`/channel/${encodeURIComponent(shown.channel_id)}/music`}
+                to={`/channel/${encodeURIComponent(shown.channel_id)}${shown.watchPath ? "" : "/music"}`}
                 onClick={() => actions.setExpanded(false)}
                 className={cn(
                   "mt-1 block max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-muted-foreground hover:text-brand",
@@ -738,7 +753,9 @@ function MusicPlayerBar() {
               : "text-[9px] max-md:absolute max-md:-top-px max-md:left-0 max-md:h-1 max-md:gap-0"
           )}
         >
-          <span className={cn("w-7 shrink-0", !expanded && "max-md:hidden")}>
+          <span
+            className={cn("min-w-7 shrink-0", !expanded && "max-md:hidden")}
+          >
             {time(position)}
           </span>
           <input
@@ -760,7 +777,7 @@ function MusicPlayerBar() {
           />
           <span
             className={cn(
-              "w-7 shrink-0 text-right",
+              "min-w-7 shrink-0 text-right",
               !expanded && "max-md:hidden"
             )}
           >
@@ -803,7 +820,11 @@ function MusicPlayerBar() {
           {!expanded && (
             <Popover>
               <PopoverTrigger
-                aria-label={tc("musicdex.player.upNextCount", queue.length)}
+                aria-label={
+                  shown.watchPath
+                    ? tc("playlists.upNextCount", queue.length)
+                    : tc("musicdex.player.upNextCount", queue.length)
+                }
                 title={t("musicdex.player.upNext")}
                 render={
                   <Button
@@ -884,8 +905,17 @@ function MusicPlayerBar() {
           className="music-listening-heading pointer-events-none absolute top-6 left-12 flex items-center gap-9 max-[1101px]:left-7 max-md:top-5.75 max-md:left-5"
         >
           <span className="inline-flex items-center gap-2 text-[18px] font-[750] tracking-tighter max-[1101px]:text-[16px] max-md:mb-3.75">
-            <MusicNotesFillIcon className="size-4 text-brand" />
-            musicdex.
+            {shown.watchPath ? (
+              <>
+                <PlaylistIcon className="size-4 text-brand" />
+                {t("component.mainNav.playlist")}
+              </>
+            ) : (
+              <>
+                <MusicNotesFillIcon className="size-4 text-brand" />
+                musicdex.
+              </>
+            )}
           </span>
           <p className="music-eyebrow">
             {radio
@@ -924,6 +954,7 @@ function SkipCountdown() {
 
 function MusicQueue({ docked = false }: { docked?: boolean }) {
   const queue = useMusicPlayer((s) => s.queue)
+  const isMusic = useMusicPlayer((s) => !s.current?.watchPath)
   const english = useSettings((s) => s.useEnglishName)
   const { t } = useT()
   return (
@@ -1004,9 +1035,11 @@ function MusicQueue({ docked = false }: { docked?: boolean }) {
         <div className="flex flex-col items-start gap-3 py-7.5 text-[12px] text-muted-foreground">
           <PlaylistIcon className="size-7" />
           <p>{t("musicdex.player.emptyQueue")}</p>
-          <span className="text-[11px]">
-            {t("musicdex.player.emptyQueueHint")}
-          </span>
+          {isMusic && (
+            <span className="text-[11px]">
+              {t("musicdex.player.emptyQueueHint")}
+            </span>
+          )}
         </div>
       )}
     </div>

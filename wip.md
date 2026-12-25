@@ -14,7 +14,8 @@ i18n: all 20 existing locale files are used as they are; new strings went into e
 Things you should know
 The Vue app moved to legacy/ as git renames, for reference only. It is not runnable from there, because the locales stayed at src/locales for Crowdin.
 Channels: ported the directory and profiles from next to attempt-3-channels. Grouped grid/list organization browsing, subscriber/view sorting, favorite/block controls, profile banners, Videos/Clips/Collabs/About, Musicdex and social links. Supports /channel, /channels and /org/:org/channels. Related feeds resolve handles through canonical IDs. Missing imagery has themed/initial fallbacks and absent stats stay unknown. Two independent design branches are planned in dev-docs-handoff/channel-design-experiments.md.
-Unported routes (playlists, about, TL tools, and non-Twitch watch pages) show a stopgap page linking to the same path on holodex.net.
+Playlists: /playlist and /playlist/:id, plus "Add to playlist" in the video menu and the selection tray. They play in the Musicdex player bar; the watch page still has to pick up ?playlist=. See dev-docs-handoff/video-playlists.md. Not yet exercised in a browser.
+Unported routes (TL script tools, placeholder submission, and non-Twitch watch pages) show a stopgap page linking to the same path on holodex.net.
 Login page: a minimal one supports Google, Discord, and the Twitter return path. The user tried login and reported that it works.
 Existing users: first run imports settings, org, theme and login from the old holodex-v2 localStorage. Also untested against real old data.
 Comment search still uses v2/search/commentSearch (no v3 equivalent). That route times out on the local database after 30s, so I could not see results render.
