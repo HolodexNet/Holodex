@@ -47,6 +47,7 @@ import { useT } from "@/lib/i18n"
 import { musicApi } from "@/lib/musicdex/api"
 import type { Playlist, Song } from "@/lib/musicdex/types"
 import { useAuth } from "@/stores/auth"
+import { useHomePath } from "@/stores/home-path"
 import { useMusicPlayer } from "@/stores/music-player"
 
 function playlistSnapshot(playlist: Playlist) {
@@ -267,6 +268,7 @@ export function MusicPlaylistDetail({ radio = false }: { radio?: boolean }) {
   const [editingId, setEditingId] = useState<string | null>(null)
   const [deleteOpen, setDeleteOpen] = useState(false)
   const navigate = useNavigate()
+  const homePath = useHomePath((s) => s.homePath)
   const invalidate = useMusicInvalidation()
   const playSongs = useMusicPlayer((s) => s.playSongs)
   const active = useMusicPlayer((s) => s.source?.id === id && !!s.current)
@@ -312,7 +314,7 @@ export function MusicPlaylistDetail({ radio = false }: { radio?: boolean }) {
       await invalidate()
       toast.success(t("musicdex.playlist.deleted"))
       setDeleteOpen(false)
-      navigate("/#playlists")
+      navigate(`${homePath}#playlists`)
     },
     onError: () => toast.error(t("musicdex.playlist.deleteFailed")),
   })
@@ -373,7 +375,10 @@ export function MusicPlaylistDetail({ radio = false }: { radio?: boolean }) {
           />
         </div>
         <div className="relative min-w-0">
-          <Link to={radio ? "/#radio" : "/#music"} className="music-eyebrow">
+          <Link
+            to={`${homePath}${radio ? "#radio" : "#music"}`}
+            className="music-eyebrow"
+          >
             MUSICDEX
             <CaretRightIcon className="size-3" />
             {formatted.kind}

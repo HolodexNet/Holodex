@@ -1,4 +1,4 @@
-import { lazy, Suspense, useId, useMemo, useState } from "react"
+import { lazy, Suspense, useEffect, useId, useMemo, useState } from "react"
 import { Link, useLocation } from "react-router"
 
 import { FeedFilters, SwitchRow } from "@/components/common/feed-filters"
@@ -42,6 +42,7 @@ import {
 import type { Video } from "@/lib/types"
 import { createVideoFilter } from "@/lib/video"
 import { useAuth } from "@/stores/auth"
+import { useHomePath } from "@/stores/home-path"
 import { useOrgStore } from "@/stores/org"
 import { useSettings } from "@/stores/settings"
 
@@ -188,6 +189,10 @@ export function HomePage({ favorites = false }: { favorites?: boolean }) {
   const [liveSort, setLiveSort] = useState<LiveSort>("latest")
   const [before, setBefore] = useState("")
   const upcomingHeadingId = useId()
+
+  useEffect(() => {
+    useHomePath.setState({ homePath: favorites ? "/favorites" : "/" })
+  }, [favorites])
 
   const loggedIn = useAuth((s) => !!s.jwt)
   const orgName = useOrgStore((s) => s.currentOrg.name)

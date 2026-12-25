@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useT } from "@/lib/i18n"
+import { useHomePath } from "@/stores/home-path"
 
 export type HomeTab =
   "live" | "archive" | "clips" | "music" | "radio" | "playlists"
@@ -81,6 +82,7 @@ export function HomeTabsLayout({
   const { t } = useT()
   const location = useLocation()
   const navigate = useNavigate()
+  const homePath = useHomePath((s) => s.homePath)
   const toolbarRef = useRef<HTMLDivElement>(null)
   const tabListRef = useRef<HTMLDivElement>(null)
 
@@ -122,7 +124,7 @@ export function HomeTabsLayout({
       if (onHome) {
         void navigate({ search: location.search, hash }, { replace: true })
       } else {
-        void navigate({ pathname: "/", hash })
+        void navigate({ pathname: homePath, hash })
       }
     },
   })

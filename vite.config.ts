@@ -6,6 +6,8 @@ import { defineConfig, loadEnv, type Plugin } from "vite"
 import wasm from "vite-plugin-wasm"
 import { parse as parseYaml } from "yaml"
 
+import { keypurge } from "./scripts/vite-keypurge.ts"
+
 /** Locale files are YAML (Crowdin source format); expose them as JSON modules. */
 function yaml(): Plugin {
   return {
@@ -40,6 +42,7 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       yaml(),
+      keypurge(),
       // Only the dev-only icons page loads wasm (@ternlight/mini).
       wasm(),
       react({
