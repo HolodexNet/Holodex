@@ -97,13 +97,24 @@ export function resolveBaseHue(primary: Oklch, tuning: ThemeTuning): number {
   return secondary.c < ACHROMATIC ? COOL_ANCHOR : secondary.h
 }
 
-/** The complement as shown for a given hue and mode, as hex. */
+/** The secondary as shown for a given hue and mode, as hex. */
 export function complementHex(hue: number, mode: ResolvedMode): string {
-  return oklchToHex(autoComplement(hue, mode === "dark"))
+  return oklchToHex(autoSecondary(hue, mode === "dark"))
 }
 
-function autoComplement(hue: number, dark: boolean): Oklch {
-  return dark ? { l: 0.77, c: 0.115, h: hue } : { l: 0.5, c: 0.13, h: hue }
+function autoSecondary(hue: number, dark: boolean): Oklch {
+  return dark
+    ? { l: 0.77, c: 0.115, h: hue }
+    : { l: 0.6663, c: 0.1624, h: wrapHue(hue - 1.2) }
+}
+
+/** Light mode accents sit a step brighter and cooler than the secondary. */
+function lightAccent({ l, c, h }: Oklch): Oklch {
+  return {
+    l: Math.min(l + 0.043, 0.71),
+    c: Math.min(c + 0.003, 0.2),
+    h: wrapHue(h - 3.7),
+  }
 }
 
 /**
@@ -195,15 +206,15 @@ export function derivePalette(
     h: primary.h,
   }
 
-  // A chosen secondary keeps its own chroma; like --brand its lightness is
-  // only pulled as far as needed to stay readable on the page.
-  const complement: Oklch = secondary
-    ? {
-        l: dark ? Math.max(secondary.l, 0.7) : Math.min(secondary.l, 0.55),
-        c: Math.min(secondary.c, 0.2),
-        h: baseHue,
-      }
-    : autoComplement(baseHue, dark)
+  // A chosen secondary keeps its own chroma, within limits.
+  const seed: Oklch = secondary
+    ? { ...secondary, h: baseHue }
+    : autoSecondary(baseHue, dark)
+  const complement: Oklch = !dark
+    ? lightAccent(seed)
+    : secondary
+      ? { l: Math.max(seed.l, 0.7), c: Math.min(seed.c, 0.2), h: seed.h }
+      : seed
   const complementSoft: Oklch = dark
     ? { l: 0.36, c: 0.06 * tint, h: baseHue }
     : { l: 0.9, c: 0.045 * tint, h: baseHue }

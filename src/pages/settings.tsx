@@ -414,7 +414,7 @@ function SecondaryColorPicker() {
   const auto = tuning.secondary === undefined
   const autoHex = complementHex(deriveBaseHue(primary), mode)
   const presetSelected = (hue: number) =>
-    !auto && hueDistance(current, hue) < 1.5
+    !auto && hueDistance(current, hue) < 2.5
   const custom = !auto && !presets.some((preset) => presetSelected(preset.hue))
 
   return (

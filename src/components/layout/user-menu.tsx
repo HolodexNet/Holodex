@@ -59,7 +59,7 @@ export function UserMenu() {
           <Button
             variant="ghost"
             size="icon"
-            className="shrink-0"
+            className="shrink-0 border-0"
             aria-label={t("component.mainNav.accountSettings")}
           />
         }
@@ -68,7 +68,7 @@ export function UserMenu() {
           <img
             src={userAvatar(user.id)}
             alt=""
-            className="size-7 rounded-full bg-muted"
+            className="size-8 rounded-full bg-muted inset-1"
           />
         ) : (
           <UserCircleIcon className="size-6" />

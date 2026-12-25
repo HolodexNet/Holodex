@@ -24,6 +24,8 @@ const HOME_PATHS = {
   multiview: "/multiview",
 } as const
 
+const SELECTED = "text-brand hover:text-brand"
+
 function SearchControl({
   music,
   autoFocus,
@@ -35,14 +37,15 @@ function SearchControl({
 }) {
   const { t } = useT()
   return (
-    <div className="flex min-w-0 flex-1 items-center gap-1">
+    <div className="flex min-w-0 flex-1 items-center gap-2">
       <div
         role="group"
         aria-label={t("component.search.searchType")}
-        className="flex shrink-0 gap-0.5 rounded-2xl bg-muted p-0.5"
+        className="flex h-9 shrink-0 gap-0.5 rounded-2xl border border-input bg-background/60 p-px"
       >
         <Button
-          variant={music ? "ghost" : "secondary"}
+          variant="ghost"
+          className={music ? "text-muted-foreground" : SELECTED}
           size="icon-sm"
           nativeButton={false}
           render={
@@ -57,8 +60,10 @@ function SearchControl({
         >
           <PlayIcon />
         </Button>
+        <span aria-hidden className="my-2 w-px bg-foreground/20" />
         <Button
-          variant={music ? "secondary" : "ghost"}
+          variant="ghost"
+          className={music ? SELECTED : "text-muted-foreground"}
           size="icon-sm"
           nativeButton={false}
           render={
@@ -131,7 +136,7 @@ export function Header() {
               <Link
                 to={HOME_PATHS[defaultOpen]}
                 aria-label="holodex"
-                className="flex shrink-0 items-center gap-2 rounded-lg p-1 outline-none focus-ring"
+                className="flex shrink-0 items-center gap-2 rounded-lg p-1 focus-ring outline-none"
               >
                 <Logo />
                 <span className="hidden text-xl font-[750] tracking-tighter sm:inline">
