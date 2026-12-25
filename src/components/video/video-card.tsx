@@ -431,7 +431,11 @@ function VideoCardImpl({
       video={video}
       open={rightClickMenu.open}
       onOpenChange={rightClickMenu.setOpen}
-      className="-mr-1.5 shrink-0 text-muted-foreground reveal-on-hover"
+      // Outside the card's padding, content-visibility clips the button.
+      className={cn(
+        "shrink-0 text-muted-foreground reveal-on-hover",
+        embedded && "-mr-1.5"
+      )}
     />
   )
 
