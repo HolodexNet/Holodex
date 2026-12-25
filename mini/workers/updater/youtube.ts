@@ -49,7 +49,7 @@ export function channelsUrl(ids: string[], key: string): string {
 export function shouldRotateKey(status: number, body: string): boolean {
   if (status !== 400 && status !== 403) return false
   return /quotaExceeded|dailyLimitExceeded|rateLimitExceeded|keyInvalid|API key not valid|accessNotConfigured/.test(
-    body,
+    body
   )
 }
 

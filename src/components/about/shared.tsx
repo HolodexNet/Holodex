@@ -1,9 +1,4 @@
-import {
-  useEffect,
-  useState,
-  type ComponentProps,
-  type ReactNode,
-} from "react"
+import { useEffect, useState, type ComponentProps, type ReactNode } from "react"
 import { cn } from "cn"
 
 import { parseRichText, type RichNode } from "@/lib/rich-text"

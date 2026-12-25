@@ -92,7 +92,7 @@ const isObj = (v: unknown): v is Record<string, unknown> =>
 export function loadState(
   text: string | null,
   channelIds: ReadonlySet<string>,
-  now: number,
+  now: number
 ): State {
   let s: State
   try {
@@ -165,7 +165,7 @@ export function planFeedCount(o: {
 export function needsPhotoRefresh(
   state: State,
   channelIds: readonly string[],
-  now: number,
+  now: number
 ): boolean {
   const age = now - state.metaCheckedAt
   if (age < HOUR) return false
@@ -183,7 +183,9 @@ export function chunk<T>(items: readonly T[], size: number): T[][] {
 // ---- feed rotation ------------------------------------------------------
 
 function isDormantSkip(p: ChannelPoll | undefined, now: number): boolean {
-  return !!p && now - p.newest > DORMANT_AFTER && now - p.polledAt < DORMANT_POLL
+  return (
+    !!p && now - p.newest > DORMANT_AFTER && now - p.polledAt < DORMANT_POLL
+  )
 }
 
 /**
@@ -196,7 +198,7 @@ export function pickChannels(
   cursor: number,
   max: number,
   polls: Record<string, ChannelPoll>,
-  now: number,
+  now: number
 ): { picked: string[]; cursor: number } {
   const n = channelIds.length
   if (n === 0) return { picked: [], cursor: 0 }
@@ -216,7 +218,7 @@ export function applyFeed(
   state: State,
   channelId: string,
   entries: readonly FeedEntry[],
-  now: number,
+  now: number
 ): void {
   let newest = 0
   for (const e of entries) newest = Math.max(newest, e.published)
@@ -291,7 +293,7 @@ export function selectQueue(state: State, now: number, max: number): string[] {
 export function nextUpcomingCheck(
   scheduledAt: number | undefined,
   freeChat: boolean,
-  now: number,
+  now: number
 ): number | "drop" {
   if (scheduledAt === undefined) return now + 6 * HOUR
   const delta = scheduledAt - now
@@ -319,7 +321,7 @@ export function applyVideoResults(
   queried: readonly string[],
   items: readonly ApiVideo[],
   channelIds: ReadonlySet<string>,
-  now: number,
+  now: number
 ): ApplyStats {
   const byId = new Map<string, ApiVideo>()
   for (const it of items) if (it?.id) byId.set(it.id, it)
@@ -395,7 +397,7 @@ export function buildLiveData(
   state: State,
   now: number,
   intervalSec: number,
-  channels: Readonly<Record<string, { name: string; group: Group }>>,
+  channels: Readonly<Record<string, { name: string; group: Group }>>
 ): LiveData {
   const live: TrackedVideo[] = []
   const upcoming: TrackedVideo[] = []
@@ -415,7 +417,7 @@ export function buildLiveData(
   live.sort(
     (a, b) =>
       (b.viewers ?? -1) - (a.viewers ?? -1) ||
-      (a.startedAt ?? 0) - (b.startedAt ?? 0),
+      (a.startedAt ?? 0) - (b.startedAt ?? 0)
   )
   upcoming.sort((a, b) => a.scheduledAt! - b.scheduledAt!)
 

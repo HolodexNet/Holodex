@@ -63,7 +63,9 @@ export function MaintenanceNotice() {
         close()
       } else if (event.key === "Tab" && dialog.current) {
         // Keep focus inside; the page behind is inert to keyboard users.
-        const items = [...dialog.current.querySelectorAll<HTMLElement>(FOCUSABLE)]
+        const items = [
+          ...dialog.current.querySelectorAll<HTMLElement>(FOCUSABLE),
+        ]
         const first = items[0]
         const last = items[items.length - 1]
         if (!dialog.current.contains(document.activeElement)) {
@@ -117,16 +119,17 @@ export function MaintenanceNotice() {
         <div id="notice-body" class="notice-body">
           <p>
             Holodex is down for database upgrades and maintenance.
-            {showWindow && ` This is expected to take about 4 hours: ${formatWindow()} (shown in your local time).`}{" "}
-            While it's underway, this temporary page shows
-            hololive streams that are live or coming up, plus multiview.
-            Accounts, favorites, archives, clips, search, TLdex and everything
-            else will return once maintenance is finished. Thanks for your
-            patience!
+            {showWindow &&
+              ` This is expected to take about 4 hours: ${formatWindow()} (shown in your local time).`}{" "}
+            While it's underway, this temporary page shows hololive streams that
+            are live or coming up, plus multiview. Accounts, favorites,
+            archives, clips, search, TLdex and everything else will return once
+            maintenance is finished. Thanks for your patience!
           </p>
           <p lang="ja">
             現在、データベースのアップグレードおよびメンテナンスのため、Holodexは停止しています。
-            {showWindow && `所要時間は約4時間の見込みです（${formatWindow("ja-JP")}、お使いの現地時間で表示）。`}
+            {showWindow &&
+              `所要時間は約4時間の見込みです（${formatWindow("ja-JP")}、お使いの現地時間で表示）。`}
             作業中は、この臨時ページでホロライブの配信中・配信予定の枠とマルチビューをご利用いただけます。アカウント、お気に入り、アーカイブ、切り抜き、検索、TLdexなどの機能はメンテナンス終了後に再開します。ご不便をおかけして申し訳ありません。
           </p>
         </div>
@@ -135,7 +138,11 @@ export function MaintenanceNotice() {
           <a href="https://twitter.com/holodex" target="_blank" rel="noopener">
             X (@holodex)
           </a>
-          <a href="https://discord.gg/jctkgHBt4b" target="_blank" rel="noopener">
+          <a
+            href="https://discord.gg/jctkgHBt4b"
+            target="_blank"
+            rel="noopener"
+          >
             Discord
           </a>
         </p>

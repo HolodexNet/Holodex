@@ -47,10 +47,7 @@ import { useAuth } from "@/stores/auth"
 import { useSelectionAction } from "@/stores/selection-action"
 import { useSelection, useSelectionScopes } from "@/stores/selection"
 import { useSelectionScope } from "@/components/selection/selection-scope"
-import {
-  QuickEditItem,
-  canQuickEdit,
-} from "@/components/video-edit/quick-edit"
+import { QuickEditItem, canQuickEdit } from "@/components/video-edit/quick-edit"
 import { ReportItem } from "./report"
 
 /** `YYYYMMDDTHHmmssZ`, the UTC timestamp format calendar links expect. */
@@ -117,8 +114,7 @@ export function VideoMenu({
   const canSelect = scope && !selecting
   // One "Edit video" entry: a plain link to the editor when that's all there is,
   // otherwise a single submenu holding quick edit, the editor, and the rest.
-  const editSubmenu =
-    !!user && (canQuickEdit(user) || editActions.length > 0)
+  const editSubmenu = !!user && (canQuickEdit(user) || editActions.length > 0)
 
   const copyLink = async () => {
     try {

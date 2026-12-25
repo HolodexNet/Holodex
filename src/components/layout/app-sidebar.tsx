@@ -213,7 +213,7 @@ function FavoritesSection() {
       </Button>
     </div>
   ) : (
-    <SidebarMenu className="max-h-[30vh] overflow-y-auto overflow-x-hidden">
+    <SidebarMenu className="max-h-[30vh] overflow-x-hidden overflow-y-auto">
       {visible.map(({ channel, video, host }) => {
         const isLive = video?.status === "live"
         const name = channelName(channel, preferEnglish)

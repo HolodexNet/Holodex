@@ -42,7 +42,9 @@ function Avatar({ channel }: { channel?: LiveChannel }) {
 
 function badgeText(video: LiveVideo, now: number): string {
   if (video.status === "live") {
-    return video.viewers === undefined ? "LIVE" : `LIVE  ${formatViewers(video.viewers)}`
+    return video.viewers === undefined
+      ? "LIVE"
+      : `LIVE  ${formatViewers(video.viewers)}`
   }
   if (!video.scheduledAt) return "Waiting"
   const left = video.scheduledAt - now
@@ -56,7 +58,9 @@ function metaText(video: LiveVideo, now: number): string {
     const since = video.startedAt ?? video.scheduledAt
     return since ? `Started ${formatDuration(now - since)} ago` : "Live now"
   }
-  return video.scheduledAt ? formatClock(video.scheduledAt) : "Start time not set"
+  return video.scheduledAt
+    ? formatClock(video.scheduledAt)
+    : "Start time not set"
 }
 
 interface VideoCardProps {
@@ -67,7 +71,13 @@ interface VideoCardProps {
   onToggle: (id: string) => void
 }
 
-export function VideoCard({ video, channel, now, selected, onToggle }: VideoCardProps) {
+export function VideoCard({
+  video,
+  channel,
+  now,
+  selected,
+  onToggle,
+}: VideoCardProps) {
   const watch = `/watch/${video.id}`
   const live = video.status === "live"
   return (
@@ -83,7 +93,9 @@ export function VideoCard({ video, channel, now, selected, onToggle }: VideoCard
             decoding="async"
           />
         </a>
-        <span class={live ? "badge badge-live" : "badge"}>{badgeText(video, now)}</span>
+        <span class={live ? "badge badge-live" : "badge"}>
+          {badgeText(video, now)}
+        </span>
         <div class="vcard-actions">
           <a
             class="icon-button"

@@ -33,7 +33,9 @@ export function App() {
   return (
     <>
       {multiview ? (
-        <MultiviewPage layout={multiview[1] ? safeDecode(multiview[1]) : null} />
+        <MultiviewPage
+          layout={multiview[1] ? safeDecode(multiview[1]) : null}
+        />
       ) : (
         <HomePage />
       )}

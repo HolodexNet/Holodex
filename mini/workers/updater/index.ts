@@ -48,14 +48,14 @@ const CONCURRENCY = 6
 
 async function pool<T>(
   items: readonly T[],
-  fn: (item: T) => Promise<void>,
+  fn: (item: T) => Promise<void>
 ): Promise<void> {
   let next = 0
   const worker = async () => {
     while (next < items.length) await fn(items[next++])
   }
   await Promise.all(
-    Array.from({ length: Math.min(CONCURRENCY, items.length) }, worker),
+    Array.from({ length: Math.min(CONCURRENCY, items.length) }, worker)
   )
 }
 
@@ -78,7 +78,7 @@ async function run(env: Env, now: number): Promise<void> {
   /** Every external fetch goes through here so the budget can never be exceeded. */
   const subfetch = async (
     url: string,
-    init?: RequestInit,
+    init?: RequestInit
   ): Promise<Response | null> => {
     if (used >= budget) return null
     used++
@@ -99,7 +99,7 @@ async function run(env: Env, now: number): Promise<void> {
   let videoOk = 0
   /** One API GET with key fallback; null on any failure. */
   const api = async (
-    makeUrl: (key: string) => string,
+    makeUrl: (key: string) => string
   ): Promise<unknown | null> => {
     for (let tries = 0; tries < keys.length; tries++) {
       while (dead.has(keyIdx) && dead.size < keys.length) {
@@ -153,7 +153,7 @@ async function run(env: Env, now: number): Promise<void> {
     state.cursor,
     wanted,
     state.polls,
-    now,
+    now
   )
   state.cursor = cursor
   let rssOk = 0
@@ -216,7 +216,7 @@ async function run(env: Env, now: number): Promise<void> {
       `applied ${live} live/${upcoming} upcoming/${dropped} dropped, ` +
       `published ${nLive} live/${data.videos.length - nLive} upcoming` +
       `${publish ? "" : " (skipped)"}, tracked ${Object.keys(state.tracked).length}, ` +
-      `pending ${state.pending.length}, subrequests ${used}/${budget}`,
+      `pending ${state.pending.length}, subrequests ${used}/${budget}`
   )
 }
 

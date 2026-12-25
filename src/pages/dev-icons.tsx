@@ -82,7 +82,9 @@ async function buildIndex(onStatus: (s: Status) => void) {
     engine.engineInfo()
   )
   for (let i = 0; i < entries.length; i++) {
-    entries[i].vector ??= engine.embed("icon: " + entries[i].name.replace(/-/g, " "))
+    entries[i].vector ??= engine.embed(
+      "icon: " + entries[i].name.replace(/-/g, " ")
+    )
     if (i % 10 === 9 || i === entries.length - 1) {
       log(`embedded ${i + 1}/${entries.length}`)
       onStatus({ phase: "embedding", done: i + 1 })

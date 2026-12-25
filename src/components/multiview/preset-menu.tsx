@@ -78,7 +78,7 @@ function PresetCard({
       <button
         type="button"
         onClick={onClick}
-        className="flex flex-col items-center gap-1 rounded-lg p-1.5 outline-none hover:bg-muted focus-ring-sm"
+        className="flex flex-col items-center gap-1 rounded-lg p-1.5 focus-ring-sm outline-none hover:bg-muted"
       >
         <LayoutPreview
           slots={preset.slots}

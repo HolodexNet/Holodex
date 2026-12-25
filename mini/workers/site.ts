@@ -42,7 +42,8 @@ function ttlSeconds(metadata: Partial<LiveObjectMetadata> | undefined): number {
   const updatedAt = Number(metadata?.updatedAt)
   const intervalSec = Number(metadata?.intervalSec)
   if (!(updatedAt > 0) || !(intervalSec > 0)) return DEFAULT_TTL_S
-  const remaining = (updatedAt + intervalSec * 1000 + UPDATER_GRACE_MS - Date.now()) / 1000
+  const remaining =
+    (updatedAt + intervalSec * 1000 + UPDATER_GRACE_MS - Date.now()) / 1000
   const max = Math.min(Math.max(intervalSec, MIN_TTL_S), MAX_TTL_S)
   return Math.round(Math.min(Math.max(remaining, MIN_TTL_S), max))
 }
@@ -50,7 +51,7 @@ function ttlSeconds(metadata: Partial<LiveObjectMetadata> | undefined): number {
 function respond(
   source: Response,
   request: Request,
-  expiresAt: number,
+  expiresAt: number
 ): Response {
   const headers = new Headers(source.headers)
   headers.delete(EXPIRES_HEADER)
@@ -70,7 +71,7 @@ function respond(
 async function serveLive(
   request: Request,
   env: Env,
-  ctx: ExecutionContext,
+  ctx: ExecutionContext
 ): Promise<Response> {
   // A fixed key, so query strings cannot be used to force R2 reads.
   const key = new Request(new URL(request.url).origin + LIVE_PATH)

@@ -189,9 +189,7 @@ export function MusicLibraryTab() {
             )}
           </section>
           <section className="space-y-4">
-            <MusicSectionHeading
-              title={t("musicdex.library.savedPlaylists")}
-            />
+            <MusicSectionHeading title={t("musicdex.library.savedPlaylists")} />
             {starred.isLoading ? (
               <p>{t("musicdex.library.loadingStarred")}</p>
             ) : starred.isError ? (

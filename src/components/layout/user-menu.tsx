@@ -68,7 +68,7 @@ export function UserMenu() {
           <img
             src={userAvatar(user.id)}
             alt=""
-            className="size-8 rounded-full bg-muted inset-1"
+            className="inset-1 size-8 rounded-full bg-muted"
           />
         ) : (
           <UserCircleIcon className="size-6" />

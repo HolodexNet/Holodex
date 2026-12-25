@@ -341,7 +341,7 @@ function VideoRow({
       onDragStart={(event) => setDragVideo(event, video)}
       onClick={() => stream && onChoose(stream)}
       className={cn(
-        "flex gap-2 rounded-lg p-1 text-left outline-none hover:bg-muted focus-ring-sm disabled:opacity-40",
+        "flex gap-2 rounded-lg p-1 text-left focus-ring-sm outline-none hover:bg-muted disabled:opacity-40",
         onScreen && "opacity-60"
       )}
     >

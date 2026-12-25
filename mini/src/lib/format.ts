@@ -24,8 +24,15 @@ export function formatDuration(ms: number): string {
   return `${mins}m`
 }
 
-const clock = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" })
-const day = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric" })
+const clock = new Intl.DateTimeFormat(undefined, {
+  hour: "numeric",
+  minute: "2-digit",
+})
+const day = new Intl.DateTimeFormat(undefined, {
+  weekday: "short",
+  month: "short",
+  day: "numeric",
+})
 
 export const formatClock = (epochMs: number) => clock.format(epochMs)
 

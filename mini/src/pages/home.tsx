@@ -44,14 +44,14 @@ export function HomePage() {
 
   const counts = useMemo(
     () => (data ? countByBranch(data.videos, data.channels) : null),
-    [data],
+    [data]
   )
   // A saved branch with no streams right now is hidden, not forgotten: it is
   // only the stored choice that survives until the user picks another chip.
   const branch: Branch = counts && counts[saved] === 0 ? "all" : saved
   const videos = useMemo(
     () => (data ? filterByBranch(data.videos, data.channels, branch) : []),
-    [data, branch],
+    [data, branch]
   )
   const live = videos.filter((video) => video.status === "live")
   const upcoming = videos.filter((video) => video.status === "upcoming")
@@ -61,7 +61,7 @@ export function HomePage() {
 
   const toggle = (id: string) =>
     setSelected((ids) =>
-      ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id],
+      ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]
     )
   const pick = (next: Branch) => {
     setSaved(next)
@@ -91,25 +91,27 @@ export function HomePage() {
       <main class="home">
         <div class="toolbar">
           <div class="chips" role="group" aria-label="Filter by branch">
-            {BRANCHES.filter((b) => !counts || counts[b.id] > 0 || b.id === "all").map(
-              (b) => (
-                <button
-                  key={b.id}
-                  type="button"
-                  class="chip"
-                  aria-pressed={b.id === branch}
-                  onClick={() => pick(b.id)}
-                >
-                  {b.label}
-                  {counts && <span class="chip-count">{counts[b.id]}</span>}
-                </button>
-              ),
-            )}
+            {BRANCHES.filter(
+              (b) => !counts || counts[b.id] > 0 || b.id === "all"
+            ).map((b) => (
+              <button
+                key={b.id}
+                type="button"
+                class="chip"
+                aria-pressed={b.id === branch}
+                onClick={() => pick(b.id)}
+              >
+                {b.label}
+                {counts && <span class="chip-count">{counts[b.id]}</span>}
+              </button>
+            ))}
           </div>
           <div class="freshness">
             {data && (
               <span class={stale ? "stale" : undefined}>
-                {age < 60_000 ? "Updated just now" : `Updated ${formatDuration(age)} ago`}
+                {age < 60_000
+                  ? "Updated just now"
+                  : `Updated ${formatDuration(age)} ago`}
                 {stale && " (data may be stale)"}
               </span>
             )}
@@ -131,7 +133,11 @@ export function HomePage() {
         {!data && error && (
           <div class="state" role="alert">
             <p>Couldn't load streams ({error}).</p>
-            <button type="button" class="solid-button" onClick={() => void refresh()}>
+            <button
+              type="button"
+              class="solid-button"
+              onClick={() => void refresh()}
+            >
               Try again
             </button>
           </div>
@@ -180,13 +186,14 @@ export function HomePage() {
 
       {selected.length > 0 && (
         <div class="action-bar" role="region" aria-label="Multiview selection">
-          <a
-            class="solid-button"
-            href={`/multiview?add=${selected.join(",")}`}
-          >
+          <a class="solid-button" href={`/multiview?add=${selected.join(",")}`}>
             Open {selected.length} in multiview
           </a>
-          <button type="button" class="ghost-button" onClick={() => setSelected([])}>
+          <button
+            type="button"
+            class="ghost-button"
+            onClick={() => setSelected([])}
+          >
             Clear
           </button>
         </div>

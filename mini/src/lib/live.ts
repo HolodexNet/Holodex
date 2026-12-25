@@ -49,7 +49,10 @@ export function refreshLive(): Promise<void> {
       const data = (await response.json()) as LiveData
       setState({ data, error: null, loading: false, fetchedAt: Date.now() })
     } catch (error) {
-      setState({ error: (error as Error).message || "Network error", loading: false })
+      setState({
+        error: (error as Error).message || "Network error",
+        loading: false,
+      })
     } finally {
       inflight = null
       dueAt = Date.now() + AUTO_REFRESH_MS

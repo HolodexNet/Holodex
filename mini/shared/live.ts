@@ -24,7 +24,8 @@ export interface LiveObjectMetadata {
 }
 
 /** Display branch of a channel; the home page filters on it. */
-export type Group = "jp" | "en" | "id" | "devis" | "stars" | "stars_en" | "official"
+export type Group =
+  "jp" | "en" | "id" | "devis" | "stars" | "stars_en" | "official"
 
 export interface LiveChannel {
   /** YouTube channel id (UC...). */
