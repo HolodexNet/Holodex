@@ -399,8 +399,6 @@ views:
     autoplayVideoMsg: Dayakan main semula video secara automatik
     scrollModeLabel: Mod Tatal
     scrollModeMsg: Selak laman dengan menatal atau menekan butang
-    resetAllSettings: Tetapkan Semula Kesemua Tetapan/Data
-    resetAllSettingsWarning: Semua data anda akan hilang. Teruskan?
     clipLanguageSelection: 'Paparkan sedutan yang berbahasa:'
     tlLanguageSelection: Paparkan terjemahan sembang langsung yang berbahasa
     defaultPage: Laman Lalai

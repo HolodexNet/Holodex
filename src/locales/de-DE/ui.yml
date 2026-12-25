@@ -397,8 +397,6 @@ views:
     autoplayVideoMsg: Automatische Wiedergabe von Videos aktivieren
     scrollModeLabel: Scroll-Modus
     scrollModeMsg: Blättern/Tippen zum Umblättern der Seiten verwenden
-    resetAllSettings: Alle Einstellungen/Daten zurücksetzen
-    resetAllSettingsWarning: Du wirst all deine Daten verlieren. Fortfahren?
     clipLanguageSelection: 'Clips in diesen Sprachen anzeigen:'
     tlLanguageSelection: Live-Chat-Übersetzungen in diesen Sprachen anzeigen
     defaultPage: Standardseite

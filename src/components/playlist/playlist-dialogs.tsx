@@ -213,7 +213,6 @@ function DeleteDialog({
           <DialogTitle className="pr-8 leading-snug wrap-anywhere">
             {t("playlists.deleteTitle", { name: playlist.name })}
           </DialogTitle>
-          <DialogDescription>{t("playlists.deleteHint")}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <DialogClose render={<Button variant="outline" disabled={busy} />}>

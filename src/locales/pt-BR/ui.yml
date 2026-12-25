@@ -396,8 +396,6 @@ views:
     autoplayVideoMsg: Liga a reprodução automática de vídeos
     scrollModeLabel: Modo de Rolagem
     scrollModeMsg: Use rolar/tocar para navegar nas páginas
-    resetAllSettings: Redefinir todas as configurações/dados
-    resetAllSettingsWarning: Perderás todos os dados. Continuar?
     clipLanguageSelection: 'Mostrar clipes nestes idiomas:'
     tlLanguageSelection: Ver Traduções no Chat nestes idiomas
     defaultPage: Página Padrão

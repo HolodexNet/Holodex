@@ -399,8 +399,6 @@ views:
     autoplayVideoMsg: 启用视频自动播放
     scrollModeLabel: 滚动模式
     scrollModeMsg: 选择列表要使用分页/无限卷轴模式
-    resetAllSettings: 重置所有设置/资料
-    resetAllSettingsWarning: 所有数据将会丢失，是否继续？
     clipLanguageSelection: '显示以下语言的剪辑视频：'
     tlLanguageSelection: 在聊天窗口中显示以下语言的实时翻译
     defaultPage: 默认页面

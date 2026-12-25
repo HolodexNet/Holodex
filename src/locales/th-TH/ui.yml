@@ -399,8 +399,6 @@ views:
     autoplayVideoMsg: เปิดใช้งานการเล่นวิดีโออัตโนมัติ
     scrollModeLabel: โหมดเลื่อน
     scrollModeMsg: ใช้การเลื่อน/แตะเพื่อเปลี่ยนหน้า
-    resetAllSettings: รีเซ็ตการตั้งค่า/ข้อมูลทั้งหมด
-    resetAllSettingsWarning: คุณจะสูญเสียข้อมูลทั้งหมด ดำเนินการต่อ?
     clipLanguageSelection: 'ดูคลิปในภาษาเหล่านี้:'
     tlLanguageSelection: ดูการแปลแบบสดในภาษาเหล่านี้
     defaultPage: หน้าเริ่มต้น

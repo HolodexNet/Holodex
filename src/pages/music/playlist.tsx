@@ -34,7 +34,6 @@ import {
   Dialog,
   DialogClose,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -42,6 +41,7 @@ import {
 } from "@/components/ui/dialog"
 import { useDocumentTitle } from "@/hooks/use-document-title"
 import { Input } from "@/components/ui/input"
+import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 import { useT } from "@/lib/i18n"
 import { musicApi } from "@/lib/musicdex/api"
@@ -498,12 +498,9 @@ export function MusicPlaylistDetail({ radio = false }: { radio?: boolean }) {
                   </DialogTrigger>
                   <DialogContent>
                     <DialogHeader>
-                      <DialogTitle>
-                        {t("musicdex.playlist.deleteTitle")}
+                      <DialogTitle className="pr-8 leading-snug wrap-anywhere">
+                        {t("playlists.deleteTitle", { name: title })}
                       </DialogTitle>
-                      <DialogDescription>
-                        {t("musicdex.playlist.deleteDescription", { title })}
-                      </DialogDescription>
                     </DialogHeader>
                     <DialogFooter>
                       <DialogClose
@@ -514,16 +511,15 @@ export function MusicPlaylistDetail({ radio = false }: { radio?: boolean }) {
                           />
                         }
                       >
-                        {t("musicdex.library.cancel")}
+                        {t("views.library.deleteConfirmationCancel")}
                       </DialogClose>
                       <Button
                         variant="destructive"
                         disabled={remove.isPending}
                         onClick={() => remove.mutate()}
                       >
-                        {remove.isPending
-                          ? t("musicdex.playlist.deleting")
-                          : t("musicdex.playlist.deleteConfirm")}
+                        {remove.isPending && <Spinner />}
+                        {t("views.library.deleteConfirmationOK")}
                       </Button>
                     </DialogFooter>
                   </DialogContent>

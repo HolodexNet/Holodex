@@ -397,8 +397,6 @@ views:
     autoplayVideoMsg: Bật tự động phát lại các video
     scrollModeLabel: Chế độ Cuộn
     scrollModeMsg: Sử dụng thanh cuộn/nhấn để sang trang
-    resetAllSettings: Đặt lại tất cả Cài đặt/Dữ liệu
-    resetAllSettingsWarning: Bạn sẽ mất toàn bộ dữ liệu. Tiếp tục?
     clipLanguageSelection: 'Hiển thị những clip trong các ngôn ngữ sau:'
     tlLanguageSelection: Hiển thị bản dịch trực tiếp trong các ngôn ngữ sau
     defaultPage: Trang mặc định

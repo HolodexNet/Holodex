@@ -409,8 +409,8 @@ views:
     autoplayVideoMsg: Enable automatic playback of videos
     scrollModeLabel: Scroll Mode
     scrollModeMsg: Use scroll/tap to turn pages
-    resetAllSettings: Reset All Settings/Data
-    resetAllSettingsWarning: You will lose all data. Continue?
+    resetAllSettings: Reset All Settings
+    resetAllSettingsWarning: You will lose all locally stored data (but if you're logged in the info stored remotely like Playlists and Favorites, as well as musicdex playlists will be retained). Continue?
     clipLanguageSelection: 'See Clips in these Languages:'
     tlLanguageSelection: See live-chat TL in these languages
     defaultPage: Default Page
@@ -1337,7 +1337,6 @@ playlists:
   createFailed: Couldn't create the playlist. Try again.
   created: 'Created {name}'
   deleteTitle: 'Delete {name}?'
-  deleteHint: This can't be undone, and links to it will stop working.
   deleteFailed: Couldn't delete the playlist. Try again.
   deleted: 'Deleted {name}'
   remove: Remove from playlist
@@ -1926,10 +1925,6 @@ musicdex:
     saveToLibrary: Save to library
     saved: Saved
     edit: Edit playlist
-    deleteTitle: Delete playlist?
-    deleteDescription: This will permanently delete {title}.
-    deleteConfirm: Delete playlist
-    deleting: Deleting...
     deleted: Playlist deleted
     deleteFailed: Could not delete playlist
     starFailed: Could not update star

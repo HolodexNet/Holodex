@@ -399,8 +399,6 @@ views:
     autoplayVideoMsg: 點擊影片後自動開始播放。
     scrollModeLabel: 瀑布流設計
     scrollModeMsg: 選擇列表要使用分頁/無限捲軸模式。
-    resetAllSettings: 重設所有設定/資料
-    resetAllSettingsWarning: 未儲存的變更將會遺失，確定要繼續嗎？
     clipLanguageSelection: '顯示以下語言的剪輯影片'
     tlLanguageSelection: 在翻譯聊天室中顯示下列語言
     defaultPage: 預設頁面

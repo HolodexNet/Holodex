@@ -377,8 +377,6 @@ views:
     autoplayVideoMsg: Video oto de purei suru
     scrollModeLabel: Sukurooru modo
     scrollModeMsg: Sukurooru/tappu de peeji mekuru
-    resetAllSettings: Settei/deeta zenbu risett
-    resetAllSettingsWarning: Deeta zenbu kieru peko. Ii no?
     clipLanguageSelection: 'Kirinuki miru ranguige:'
     tlLanguageSelection: Raibu chatto TL miru ranguige
     defaultPage: Saisho no peeji

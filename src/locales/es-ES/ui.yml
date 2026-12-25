@@ -392,8 +392,6 @@ views:
     autoplayVideoMsg: Activa la reproducción automática de vídeos
     scrollModeLabel: Modo de desplazamiento
     scrollModeMsg: Use el desplazamiento/toque para pasar las páginas
-    resetAllSettings: Restablecer por defecto todas las opciones
-    resetAllSettingsWarning: Perderás todos los datos. ¿Quieres continuar?
     clipLanguageSelection: 'Ver clips en estos idiomas:'
     tlLanguageSelection: Ver traducciones en directo en estos idiomas
     defaultPage: Página de inicio

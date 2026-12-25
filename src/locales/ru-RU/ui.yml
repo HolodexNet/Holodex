@@ -397,8 +397,6 @@ views:
     autoplayVideoMsg: Включить автоматическое воспроизведение видео
     scrollModeLabel: Режим прокрутки
     scrollModeMsg: Используйте прокрутку для переворачивания страниц
-    resetAllSettings: Сбросить все настройки/данные
-    resetAllSettingsWarning: Вы потеряете все данные. Продолжить?
     clipLanguageSelection: 'Посмотрите клипы на этих языках:'
     tlLanguageSelection: Языки для перевода трансляций
     defaultPage: Страница по умолчанию

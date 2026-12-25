@@ -396,8 +396,6 @@ views:
     autoplayVideoMsg: Activer la lecture automatique des vidéos
     scrollModeLabel: Mode défilement
     scrollModeMsg: Utilisez défiler ou toucher pour tourner les pages
-    resetAllSettings: Réinitialiser tous les paramètres/toutes les données
-    resetAllSettingsWarning: Vous perdrez toutes vos données. Continuer ?
     clipLanguageSelection: 'Voir des clips dans ces langues :'
     tlLanguageSelection: Voir la traduction en direct dans ces langues
     defaultPage: Page par défaut

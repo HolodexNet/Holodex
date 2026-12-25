@@ -397,8 +397,6 @@ views:
     autoplayVideoMsg: 動画を開くときに自動再生する
     scrollModeLabel: スクロールモード
     scrollModeMsg: スクロール/タップしてページをめくる
-    resetAllSettings: すべての設定やデータをリセット
-    resetAllSettingsWarning: 全てのデータが失われます。続行しますか？
     clipLanguageSelection: '次の言語で切り抜きを表示する'
     tlLanguageSelection: 次の言語でライブチャット翻訳を表示する
     defaultPage: デフォルトページ
