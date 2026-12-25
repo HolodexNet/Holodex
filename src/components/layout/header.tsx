@@ -8,7 +8,6 @@ import {
   MagnifyingGlassIcon,
   MusicNotesFillIcon,
   PlayIcon,
-  VideoCameraIcon,
 } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { useSidebar } from "@/components/ui/sidebar"

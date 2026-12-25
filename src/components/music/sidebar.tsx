@@ -8,14 +8,12 @@ import {
   MusicNotesIcon,
   PlaylistIcon,
   RadioIcon,
-  StarIcon,
 } from "@/components/icons"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import {
@@ -26,79 +24,9 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
-import {
-  playlistHref,
-  playlistTitle,
-  useMusicLibrary,
-} from "@/components/music/playlists/shared"
 import { useT } from "@/lib/i18n"
-import type { PlaylistStub } from "@/lib/musicdex/types"
 import { isMusicLocation } from "@/lib/music-route"
 import { useSettings } from "@/stores/settings"
-
-function LibraryMenu({
-  label,
-  items,
-  loading,
-  error,
-}: {
-  label: string
-  items: PlaylistStub[]
-  loading: boolean
-  error: boolean
-}) {
-  const { t } = useT()
-  const { setOpenMobile } = useSidebar()
-  return (
-    <SidebarMenuItem>
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<SidebarMenuButton tooltip={label} />}>
-          <StarIcon />
-          <span>{label}</span>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent side="right" align="start" className="w-64">
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>{label}</DropdownMenuLabel>
-            {loading ? (
-              <DropdownMenuItem disabled>
-                {t("musicdex.sidebar.loading")}
-              </DropdownMenuItem>
-            ) : error ? (
-              <DropdownMenuItem disabled>
-                {t("musicdex.sidebar.loadFailed")}
-              </DropdownMenuItem>
-            ) : !items.length ? (
-              <DropdownMenuItem disabled>
-                {t("musicdex.sidebar.noItems")}
-              </DropdownMenuItem>
-            ) : (
-              items.map((item) => (
-                <DropdownMenuItem
-                  key={item.id}
-                  render={
-                    <Link
-                      to={playlistHref(t, item)}
-                      onClick={() => setOpenMobile(false)}
-                    />
-                  }
-                >
-                  {playlistTitle(t, item)}
-                </DropdownMenuItem>
-              ))
-            )}
-            <DropdownMenuItem
-              render={
-                <Link to="/#playlists" onClick={() => setOpenMobile(false)} />
-              }
-            >
-              {t("musicdex.sidebar.openLibrary")}
-            </DropdownMenuItem>
-          </DropdownMenuGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </SidebarMenuItem>
-  )
-}
 
 export function MusicSidebar() {
   const { t } = useT()

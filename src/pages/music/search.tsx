@@ -39,16 +39,6 @@ type Filters = Record<FilterKey, string>
 
 /** Fields typed by hand; these wait for a pause before searching. */
 const textFields = ["q", "song", "artist", "from", "to"] as const
-const advancedFields = [
-  "song",
-  "artist",
-  "channelId",
-  "org",
-  "suborg",
-  "type",
-  "from",
-  "to",
-] as const
 const TYPING_DELAY = 500
 const SORT_KEY = "musicdex-sort"
 
@@ -93,7 +83,6 @@ export default function MusicSearch() {
     209,
     Math.max(1, Number.parseInt(url.get("page") || "1", 10) || 1)
   )
-  const activeAdvanced = advancedFields.filter((field) => selected[field])
   const result = useMusicSearch({
     ...selected,
     type,

@@ -1,5 +1,4 @@
 import {
-  FastForwardIcon,
   GridFourIcon,
   KeyboardIcon,
   PencilSimpleIcon,

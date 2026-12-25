@@ -5,7 +5,6 @@ import { cn } from "cn"
 import { ChannelAvatar } from "@/components/common/channel-avatar"
 import { LogoOutline } from "@/components/common/logo"
 import {
-  HeartFillIcon,
   LogoDiscordIcon,
   QuestionIcon,
   SparkleIcon,
