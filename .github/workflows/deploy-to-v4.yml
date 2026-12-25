@@ -36,3 +36,15 @@ jobs:
         rsync -az --no-owner --no-group --chmod=D755,F644 --delete-delay --delay-updates \
           -e "ssh -i $HOME/.ssh/deploy_key -o StrictHostKeyChecking=accept-new" \
           dist/ "$USERNAME@$HOST:/var/www/html/v4.holodex.net/"
+    - name: Purge Cloudflare cache
+      env:
+        ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        AUTH_KEY: ${{ secrets.CLOUDFLARE_PURGE_KEY }}
+        AUTH_EMAIL: ${{ secrets.CLOUDFLARE_AUTH_EMAIL }}
+      run: |
+        curl --silent --show-error --fail-with-body --retry 3 --max-time 10 \
+          "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/purge_cache" \
+          -H "X-Auth-Key: $AUTH_KEY" \
+          -H "X-Auth-Email: $AUTH_EMAIL" \
+          -H "Content-Type: application/json" \
+          --data '{"files":["https://v4.holodex.net/index.html","https://v4.holodex.net/sw.js"]}'

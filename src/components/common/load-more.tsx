@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { useT } from "@/lib/i18n"
+import { useBackend } from "@/stores/backend"
 
 interface LoadMoreProps {
   hasMore: boolean
@@ -26,6 +27,8 @@ export function LoadMore({
   const { t } = useT()
   const ref = useRef<HTMLDivElement>(null)
   const callback = useRef(onLoadMore)
+  // Every failure would set it off again, so in an outage only a click loads.
+  const automatic = useBackend((s) => !s.offline) && auto
 
   useEffect(() => {
     callback.current = onLoadMore
@@ -33,7 +36,7 @@ export function LoadMore({
 
   useEffect(() => {
     const el = ref.current
-    if (!el || !auto || !hasMore || loading) return
+    if (!el || !automatic || !hasMore || loading) return
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) callback.current()
@@ -42,7 +45,7 @@ export function LoadMore({
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [auto, hasMore, loading])
+  }, [automatic, hasMore, loading])
 
   if (!hasMore) return null
 

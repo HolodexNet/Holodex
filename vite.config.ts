@@ -3,6 +3,7 @@ import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
 import { visualizer } from "rollup-plugin-visualizer"
 import { defineConfig, loadEnv, type Plugin } from "vite"
+import { VitePWA } from "vite-plugin-pwa"
 import wasm from "vite-plugin-wasm"
 import { parse as parseYaml } from "yaml"
 
@@ -21,6 +22,8 @@ function yaml(): Plugin {
     },
   }
 }
+
+const LATIN_FONT = "assets/inter-latin-wght-normal-*.woff2"
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
@@ -49,6 +52,73 @@ export default defineConfig(({ mode }) => {
         compiler: true,
       }),
       tailwindcss(),
+      VitePWA({
+        // Must stay sw.js: it takes over from the previous UI's worker, and
+        // both the deploy's cache purge and mini/ know it by that name.
+        filename: "sw.js",
+        // Registered by src/lib/service-worker.ts, which never forces a reload.
+        injectRegister: false,
+        manifest: {
+          id: "/",
+          name: "Holodex",
+          short_name: "Holodex",
+          description:
+            "Watch VTuber streams, clips and music, several at once in MultiView.",
+          start_url: "/",
+          scope: "/",
+          display: "standalone",
+          theme_color: "#090f14",
+          background_color: "#090f14",
+          icons: [
+            {
+              src: "/img/icons/android-chrome-192x192.png",
+              sizes: "192x192",
+              type: "image/png",
+            },
+            {
+              src: "/img/icons/android-chrome-512x512.png",
+              sizes: "512x512",
+              type: "image/png",
+            },
+            {
+              src: "/img/icons/maskable-512x512.png",
+              sizes: "512x512",
+              type: "image/png",
+              purpose: "maskable",
+            },
+          ],
+          shortcuts: [
+            { name: "MultiView", url: "/multiview" },
+            { name: "Favorites", url: "/favorites" },
+            { name: "Musicdex", url: "/#music" },
+          ],
+        },
+        workbox: {
+          globPatterns: ["index.html", "assets/*.{js,css,svg}", LATIN_FONT],
+          globIgnores: ["assets/locale-*"],
+          // Hashed names; anything else is refetched when its content changes.
+          dontCacheBustURLsMatching: /^assets\//,
+          navigateFallback: "/index.html",
+          // Addresses the backend or the web server answers, not the app.
+          navigateFallbackDenylist: [
+            /^\/(api|statics|assets|img|layoutImage)\//,
+            /^\/channel\/@/,
+            /^\/[^/?]+\.(ics|json|txt|xml|js|webmanifest|html)$/,
+          ],
+          runtimeCaching: [
+            {
+              // The languages and alphabets left out of the precache.
+              urlPattern: /\/assets\/[^/]+\.(js|woff2)$/,
+              handler: "CacheFirst",
+              options: {
+                cacheName: "holodex-assets",
+                expiration: { maxEntries: 30 },
+                cacheableResponse: { statuses: [200] },
+              },
+            },
+          ],
+        },
+      }),
       visualizer({
         filename: "stats.html",
         gzipSize: true,
@@ -73,6 +143,13 @@ export default defineConfig(({ mode }) => {
         },
         output: {
           codeSplitting: true,
+          // Tells languages apart from code, so that only code is precached.
+          chunkFileNames: ({ facadeModuleId }) => {
+            const locale = /\/locales\/([^/]+)\/ui\.yml$/.exec(
+              facadeModuleId ?? ""
+            )
+            return `assets/${locale ? `locale-${locale[1]}` : "[name]"}-[hash].js`
+          },
           // Keep the React Refresh preamble ahead of shared app chunks in bundledDev.
           // https://github.com/vitejs/vite-plugin-react/issues/1191
           strictExecutionOrder: true,

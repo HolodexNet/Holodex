@@ -1,6 +1,7 @@
 import { ApiError } from "@/lib/api"
 import { apiRequestBudget } from "@/lib/api-rate-limit"
 import { getJwt } from "@/stores/auth"
+import { apiFetch } from "@/stores/backend"
 import type { SongPayload } from "@/lib/video-edit/songs"
 import type {
   MusicDiscovery,
@@ -33,7 +34,7 @@ async function request<T>(
   for (const [key, value] of Object.entries(query ?? {}))
     if (value !== undefined) params.set(key, String(value))
   await apiRequestBudget.acquire(signal)
-  const response = await fetch(
+  const response = await apiFetch(
     `/api/v2${path}${params.size ? `?${params}` : ""}`,
     {
       method,

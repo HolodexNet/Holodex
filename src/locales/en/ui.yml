@@ -46,6 +46,31 @@ component:
     generic: The content could not be loaded. Check your connection and try again.
     rateLimited: Too many requests at once. Give it a moment, then try again.
     retry: Try again
+  offline:
+    title: Holodex is currently offline
+    description: >-
+      Our servers are not responding, so streams and music can't be loaded or
+      refreshed right now. Anything still shown on this page may be out of date.
+    multiviewWorks: >-
+      MultiView still works. Open it and paste YouTube or Twitch links to keep
+      watching.
+    openMultiview: Open MultiView
+    updates: Updates on Twitter
+    checkNow: Check now
+    lastChecked: Last checked at {time}. We check again every 5 minutes.
+    moreInfo: Visit the {home} or {twitter} for more information.
+    mainPage: main page
+    loadsLater: This will load by itself once Holodex is back.
+    backOnline: Holodex is back online
+  installPrompt:
+    title: Install Holodex
+    callToAction: Watching videos on Holodex works best when added to home screen
+    notNowBtn: Not Now
+    installBtn: Install
+    iOS:
+      popup: Install Holodex on iOS
+      afterExportIcon: then 'Add to Home Screen'
+      beforeExportIcon: Tap
   channelList:
     signInToFavorite: Sign in to favorite
     unfavoriteAllInGroup: Unfavorite all in group

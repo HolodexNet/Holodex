@@ -175,8 +175,10 @@ function ThumbnailOverlay({
   let duration: ReactNode = null
   if (isLive && video.start_actual) {
     duration = <LiveTimer start={video.start_actual} />
-  } else if (video.status === "upcoming" && video.duration) {
-    duration = t("component.videoCard.premiere")
+  } else if (video.status === "upcoming") {
+    // Elsewhere an upcoming duration is only the planned length.
+    if (video.duration && source.provider === "youtube")
+      duration = t("component.videoCard.premiere")
   } else if (video.duration && video.duration > 0) {
     duration = formatDuration(video.duration * 1000)
   }

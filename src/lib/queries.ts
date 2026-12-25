@@ -1,5 +1,6 @@
 import {
   keepPreviousData,
+  QueryCache,
   QueryClient,
   useInfiniteQuery,
   useQueries,
@@ -9,21 +10,52 @@ import {
 import { api, ApiError, type VideoListQuery } from "@/lib/api"
 import type { FavoriteChannel, StaticChannel, Video } from "@/lib/types"
 import { useAuth } from "@/stores/auth"
+import { useBackend } from "@/stores/backend"
+
+const isOffline = () => useBackend.getState().offline
+
+/** The server or the way to it failed, whatever it was that was asked for. */
+const isOutage = (error: unknown) =>
+  error instanceof ApiError ? error.status >= 500 : error instanceof TypeError
 
 export const queryClient = new QueryClient({
+  queryCache: new QueryCache({
+    // Many pages give way to an error message as soon as their query has an
+    // error. A refresh that fails in an outage must not cost anyone the page
+    // they have open, so the query keeps what it had, still marked stale.
+    onError: (error, query) => {
+      if (query.state.data === undefined || !isOutage(error)) return
+      if (query.state.fetchMeta?.fetchMore) return
+      query.setState({ status: "success", error: null })
+    },
+  }),
   defaultOptions: {
     queries: {
       staleTime: 60_000,
       // Validation, permission and rate-limit failures will not fix themselves.
       retry: (failureCount, error) =>
+        !isOffline() &&
         !(
           error instanceof ApiError &&
           error.status >= 400 &&
           error.status < 500
-        ) && failureCount < 2,
+        ) &&
+        failureCount < 2,
     },
   },
 })
+
+// Fills in whatever the outage kept from loading, on the page as it stands.
+useBackend.subscribe((state, previous) => {
+  if (state.offline || !previous.offline) return
+  void queryClient.refetchQueries({
+    type: "active",
+    predicate: (query) => query.state.status === "error" || query.isStale(),
+  })
+})
+
+/** A `refetchInterval` that rests during an outage; the monitor polls then. */
+export const pollEvery = (ms: number) => () => (isOffline() ? false : ms)
 
 /** The live route is cached for 120s server-side; polling faster is wasted. */
 const LIVE_REFRESH = 2 * 60_000
@@ -61,7 +93,7 @@ export function useOrgLive(org: string, enabled = true) {
     queryFn: ({ signal }) => api.live(org, signal),
     enabled,
     staleTime: LIVE_REFRESH,
-    refetchInterval: LIVE_REFRESH,
+    refetchInterval: pollEvery(LIVE_REFRESH),
     // Keep the previous cards on screen while a refresh is in flight.
     placeholderData: keepPreviousData,
   })
@@ -88,7 +120,7 @@ export function useFavoritesLive(enabled = true) {
     queryFn: ({ signal }) => api.favoritesLive(signal),
     enabled: enabled && userId !== null,
     staleTime: LIVE_REFRESH,
-    refetchInterval: LIVE_REFRESH,
+    refetchInterval: pollEvery(LIVE_REFRESH),
     placeholderData: keepPreviousData,
   })
 }

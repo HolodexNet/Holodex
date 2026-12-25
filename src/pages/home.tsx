@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router"
 
 import { FeedFilters, SwitchRow } from "@/components/common/feed-filters"
 import { LoadMore } from "@/components/common/load-more"
+import { OfflineNotice } from "@/components/common/offline-notice"
 import { SimpleSelect } from "@/components/common/simple-select"
 import { ErrorMessage, StateMessage } from "@/components/common/state-message"
 import {
@@ -42,6 +43,7 @@ import {
 import type { Video } from "@/lib/types"
 import { createVideoFilter } from "@/lib/video"
 import { useAuth } from "@/stores/auth"
+import { useBackend } from "@/stores/backend"
 import { useHomePath } from "@/stores/home-path"
 import { useOrgStore } from "@/stores/org"
 import { useSettings } from "@/stores/settings"
@@ -194,6 +196,7 @@ export function HomePage({ favorites = false }: { favorites?: boolean }) {
     useHomePath.setState({ homePath: favorites ? "/favorites" : "/" })
   }, [favorites])
 
+  const offline = useBackend((s) => s.offline)
   const loggedIn = useAuth((s) => !!s.jwt)
   const orgName = useOrgStore((s) => s.currentOrg.name)
   const settings = useSettings()
@@ -349,6 +352,11 @@ export function HomePage({ favorites = false }: { favorites?: boolean }) {
         )}
       </Suspense>
     )
+  } else if (
+    offline &&
+    (tab === "live" ? liveVideos.all : feedVideos).length === 0
+  ) {
+    content = null
   } else if (favorites && !loggedIn) {
     content = (
       <StateMessage
@@ -481,6 +489,7 @@ export function HomePage({ favorites = false }: { favorites?: boolean }) {
       upcomingCount={live.data ? liveVideos.upcoming.length : undefined}
       controls={controls}
     >
+      <OfflineNotice />
       {content}
     </HomeTabsLayout>
   )

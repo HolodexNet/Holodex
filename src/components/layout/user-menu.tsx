@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router"
 
 import {
+  DownloadSimpleIcon,
   GearSixIcon,
   MonitorIcon,
   MoonIcon,
@@ -28,6 +29,7 @@ import { useT } from "@/lib/i18n"
 import { can } from "@/lib/permissions"
 import { queryClient } from "@/lib/queries"
 import { useAuth } from "@/stores/auth"
+import { useCanInstall, usePwa } from "@/stores/pwa"
 import { useSettings, type ThemeMode } from "@/stores/settings"
 
 /** Generated avatar; Holodex accounts have no profile picture of their own. */
@@ -41,6 +43,8 @@ export function UserMenu() {
   const logout = useAuth((s) => s.logout)
   const themeMode = useSettings((s) => s.themeMode)
   const setSetting = useSettings((s) => s.set)
+  const canInstall = useCanInstall()
+  const install = usePwa((s) => s.install)
 
   const signOut = () => {
     logout()
@@ -118,6 +122,12 @@ export function UserMenu() {
           <UserPlusIcon />
           {t("views.about.add_my_channel")}
         </DropdownMenuItem>
+        {canInstall && (
+          <DropdownMenuItem onClick={install}>
+            <DownloadSimpleIcon />
+            {t("component.installPrompt.title")}
+          </DropdownMenuItem>
+        )}
 
         <DropdownMenuSeparator />
         <DropdownMenuGroup>

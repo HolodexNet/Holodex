@@ -18,18 +18,20 @@ export function LogoOutline({ className }: { className?: string }) {
       strokeLinejoin="round"
       className={className}
     >
-      <path d={LOGO_BACK_PATH} className="stroke-complement" strokeWidth={1.6} />
-      <path d={LOGO_FRONT_PATH} className="stroke-primary" strokeWidth={1.6} />
+      <path d={LOGO_BACK_PATH} className="stroke-primary" strokeWidth={1.6} />
+      <path
+        d={LOGO_FRONT_PATH}
+        className="stroke-complement"
+        strokeWidth={1.6}
+      />
     </svg>
   )
 }
 
-/** The Holodex mark: a primary play-triangle in front of its complement. */
+/** The Holodex mark: the primary colour behind its computed complement. */
 export function Logo({ className }: { className?: string }) {
-  // Unique gradient ids so multiple logos on a page don't collide.
-  const id = "logo" + useId().replace(/[^a-zA-Z0-9_-]/g, "")
-  const front = `${id}-front`
-  const back = `${id}-back`
+  // Unique gradient id so multiple logos on a page don't collide.
+  const front = "logo" + useId().replace(/[^a-zA-Z0-9_-]/g, "")
   return (
     <svg
       viewBox="-2 -2 28 30"
@@ -46,22 +48,15 @@ export function Logo({ className }: { className?: string }) {
           y2="11.3"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="color-mix(in oklch, var(--primary), var(--primary-foreground) 30%)" />
-          <stop offset="1" stopColor="var(--primary)" stopOpacity=".8" />
-        </linearGradient>
-        <linearGradient
-          id={back}
-          x1=".2"
-          y1="2.8"
-          x2="19.3"
-          y2="18.5"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor="color-mix(in oklch, var(--complement), var(--complement-soft))" />
-          <stop offset="1" stopColor="var(--complement)" />
+          <stop stopColor="var(--complement)" />
+          <stop
+            offset="1"
+            stopColor="color-mix(in oklch, var(--complement), var(--primary) 35%)"
+            stopOpacity=".8"
+          />
         </linearGradient>
       </defs>
-      <path d={LOGO_BACK_PATH} fill={`url(#${back})`} />
+      <path d={LOGO_BACK_PATH} className="fill-primary" />
       <path d={LOGO_FRONT_PATH} fill={`url(#${front})`} />
     </svg>
   )

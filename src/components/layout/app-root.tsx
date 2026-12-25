@@ -11,6 +11,8 @@ import { ThemeSync } from "@/lib/theme/use-theme"
 import { useAuth } from "@/stores/auth"
 import { useMusicPlayer } from "@/stores/music-player"
 import { useSettings } from "@/stores/settings"
+import { useOfflineToast } from "./offline-toast"
+import { PwaHost } from "./pwa-host"
 
 /** Confirms a stored login is still valid and picks up role changes. */
 function useSessionRefresh() {
@@ -54,6 +56,7 @@ export function AppRoot() {
 
   useSessionRefresh()
   useMusicVisits()
+  useOfflineToast()
 
   useEffect(
     () =>
@@ -79,6 +82,7 @@ export function AppRoot() {
           bottom: `calc(${hasMusic ? "9rem" : "4.5rem"} + env(safe-area-inset-bottom,0px))`,
         }}
       />
+      <PwaHost />
       <ScrollRestoration />
     </TooltipProvider>
   )

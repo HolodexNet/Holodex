@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, Navigate, useParams } from "react-router"
 import { useInfiniteQuery, useQueries, useQuery } from "@tanstack/react-query"
+import { OfflineNotice } from "@/components/common/offline-notice"
 import { ErrorMessage, StateMessage } from "@/components/common/state-message"
 import {
   DiscoverySections,
@@ -27,6 +28,7 @@ import { musicApi } from "@/lib/musicdex/api"
 import { musicHomeQueryOptions } from "@/lib/musicdex/queries"
 import { useFavorites, useOrgs } from "@/lib/queries"
 import { useAuth } from "@/stores/auth"
+import { useBackend } from "@/stores/backend"
 import { useOrgStore } from "@/stores/org"
 import { useSettings } from "@/stores/settings"
 
@@ -50,9 +52,13 @@ export default function MusicOrgRedirect() {
   return <Navigate to="/#music" replace />
 }
 
+// In an outage each tab below shows only what it had loaded, if anything: the
+// home page explains why, with the OfflineNotice above them.
+
 /** The Musicdex discovery page, shown as a tab of the main home page. */
 export function MusicHomeTab() {
   const { t } = useT()
+  const offline = useBackend((s) => s.offline)
   const org = useOrgStore((s) => s.currentOrg.name)
   const blocked = useSettings((s) => s.blockedChannels)
   const queries = musicHomeQueryOptions(org)
@@ -62,6 +68,7 @@ export function MusicHomeTab() {
     trending.data?.filter(
       (song) => !blocked.some((channel) => channel.id === song.channel_id)
     ) ?? []
+  if (offline && !discovery.data && !trending.data) return null
   return (
     <div className="container mx-auto space-y-9 max-md:space-y-7">
       <MusicHero
@@ -233,6 +240,7 @@ function FavoritesSignIn() {
 /** Musicdex for favorited channels, shown as a tab of the favorites page. */
 export function MusicFavoritesTab() {
   const { t } = useT()
+  const offline = useBackend((s) => s.offline)
   const userId = useAuth((s) => s.user?.id ?? null)
   const blocked = useSettings((s) => s.blockedChannels)
   const {
@@ -249,6 +257,8 @@ export function MusicFavoritesTab() {
     queryFn: ({ signal }) => musicApi.likedSongs(1, signal),
     enabled: !!userId,
   })
+  const loaded = liked.data || playlists.length || streams.length
+  if (offline && (!userId || !loaded)) return null
   if (!userId) return <FavoritesSignIn />
   return (
     <div className="container mx-auto space-y-9 max-md:space-y-7">
@@ -334,6 +344,7 @@ export function MusicFavoritesTab() {
 export function MusicLiked() {
   const { t } = useT()
   useDocumentTitle(t("musicdex.home.likedDocumentTitle"))
+  const offline = useBackend((s) => s.offline)
   const userId = useAuth((s) => s.user?.id ?? null)
   const blocked = useSettings((s) => s.blockedChannels)
   const [page, setPage] = useState(1)
@@ -342,6 +353,7 @@ export function MusicLiked() {
     queryFn: ({ signal }) => musicApi.likedSongs(page, signal),
     enabled: !!userId,
   })
+  if (offline && !liked.data) return <OfflineNotice />
   if (!userId)
     return (
       <StateMessage title={t("musicdex.home.signInToSeeLiked")}>
@@ -358,6 +370,7 @@ export function MusicLiked() {
   const source = { id: "liked", title: t("musicdex.sidebar.likedSongs") }
   return (
     <div className="container mx-auto space-y-9 max-md:space-y-7">
+      <OfflineNotice />
       {liked.isPending ? (
         <MusicLikedSkeleton />
       ) : liked.isError ? (
@@ -412,6 +425,7 @@ export function MusicLiked() {
 
 function SavedRadios() {
   const { t } = useT()
+  const offline = useBackend((s) => s.offline)
   const userId = useAuth((s) => s.user?.id ?? null)
   const starred = useQuery({
     queryKey: ["musicdex", "starredPlaylists", userId],
@@ -425,6 +439,7 @@ function SavedRadios() {
         playlist.id.startsWith(":artist") ||
         playlist.id.startsWith(":hot")
     ) ?? []
+  if (offline && !starred.data) return null
   return (
     <section>
       {starred.isPending ? (
@@ -451,6 +466,7 @@ function SavedRadios() {
 
 function OrgRadios() {
   const { t } = useT()
+  const offline = useBackend((s) => s.offline)
   const org = useOrgStore((s) => s.currentOrg.name)
   const radios = useInfiniteQuery({
     queryKey: ["musicdex", "discovery", "playlists", org, "radio"],
@@ -464,6 +480,7 @@ function OrgRadios() {
         : undefined,
   })
   const items = radios.data?.pages.flatMap((page) => page.items) ?? []
+  if (offline && !radios.data) return null
   return (
     <section className="space-y-3">
       {radios.isPending ? (
@@ -507,6 +524,7 @@ function OrgRadios() {
 
 function FavoriteRadios() {
   const { t } = useT()
+  const offline = useBackend((s) => s.offline)
   const {
     favorites,
     favoriteChannels,
@@ -519,6 +537,7 @@ function FavoriteRadios() {
     playlist.type?.startsWith("radio")
   )
   const loading = discovery.some((item) => item.isPending)
+  if (offline && !radios.length) return null
   if (favorites.isPending)
     return <MusicLoading label={t("musicdex.home.loadingFavoriteChannels")} />
   if (favorites.isError)
@@ -558,7 +577,8 @@ function FavoriteRadios() {
 /** Saved radios plus the catalog for the home page's scope, as a home tab. */
 export function MusicRadiosTab({ favorites = false }: { favorites?: boolean }) {
   const loggedIn = useAuth((s) => !!s.user)
-  if (favorites && !loggedIn) return <FavoritesSignIn />
+  const offline = useBackend((s) => s.offline)
+  if (favorites && !loggedIn) return offline ? null : <FavoritesSignIn />
   return (
     <div className="container mx-auto space-y-9 max-md:space-y-7">
       {loggedIn && <SavedRadios />}
@@ -569,6 +589,7 @@ export function MusicRadiosTab({ favorites = false }: { favorites?: boolean }) {
 
 export function MusicBrowse() {
   const { t } = useT()
+  const offline = useBackend((s) => s.offline)
   const { type } = useParams()
   const org = useOrgStore((s) => s.currentOrg.name)
   const category = type === "ugp" ? "ugp" : "sgp"
@@ -588,8 +609,10 @@ export function MusicBrowse() {
     },
   })
   const items = listing.data?.pages.flatMap((page) => page.items) ?? []
+  if (offline && !listing.data) return <OfflineNotice />
   return (
     <div className="container mx-auto space-y-9 max-md:space-y-7">
+      <OfflineNotice />
       {listing.isPending ? (
         <MusicLoading label={t("musicdex.home.loadingPlaylists")} />
       ) : listing.isError && !listing.data ? (

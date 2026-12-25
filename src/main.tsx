@@ -12,6 +12,7 @@ import { MusicPageLayout } from "@/components/layout/home-tabs-layout"
 import { Spinner } from "@/components/ui/spinner"
 import { setLanguage } from "@/lib/i18n"
 import { queryClient } from "@/lib/queries"
+import { registerServiceWorker } from "@/lib/service-worker"
 import { applyTheme, systemMode } from "@/lib/theme/apply"
 import { themeConfig } from "@/lib/theme/use-theme"
 import { WatchPage } from "@/pages/watch"
@@ -22,6 +23,7 @@ import { LoginPage } from "@/pages/login"
 import { NotFoundPage, NotReadyPage } from "@/pages/not-ready"
 import { SearchPage } from "@/pages/search"
 import { SettingsPage } from "@/pages/settings"
+import { usePwa } from "@/stores/pwa"
 import { useSettings } from "@/stores/settings"
 
 const settings = useSettings.getState()
@@ -226,3 +228,8 @@ createRoot(document.getElementById("root")!).render(
     </QueryClientProvider>
   </StrictMode>
 )
+
+// After loading, so that filling its cache does not hold up the first page.
+window.addEventListener("load", () => {
+  void registerServiceWorker(() => usePwa.setState({ updateReady: true }))
+})

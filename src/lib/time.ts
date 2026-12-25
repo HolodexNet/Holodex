@@ -77,6 +77,11 @@ function clock(locale: string, date: Date): string {
   return dateFormat(locale, { hour: "numeric", minute: "2-digit" }).format(date)
 }
 
+/** The local time of day, as in `8:05 PM`. */
+export function formatClock(time: WireDate, lang: string): string {
+  return clock(intlLocale(lang), new Date(time))
+}
+
 function calendarDay(locale: string, date: Date, now: number): string {
   const sameYear = date.getFullYear() === new Date(now).getFullYear()
   return dateFormat(locale, {

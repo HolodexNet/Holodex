@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/empty"
 import { ApiError } from "@/lib/api"
 import { useT } from "@/lib/i18n"
+import { useBackend } from "@/stores/backend"
 
 interface StateMessageProps {
   icon?: ReactNode
@@ -47,16 +48,21 @@ export function ErrorMessage({
   onRetry?: () => void
 }) {
   const { t } = useT()
+  const offline = useBackend((s) => s.offline)
   const rateLimited = error instanceof ApiError && error.status === 429
 
   return (
     <StateMessage
       icon={<WarningIcon />}
-      title={t("component.apiError.title")}
+      title={t(
+        offline ? "component.offline.title" : "component.apiError.title"
+      )}
       description={
-        rateLimited
-          ? t("component.apiError.rateLimited")
-          : t("component.apiError.generic")
+        offline
+          ? t("component.offline.loadsLater")
+          : rateLimited
+            ? t("component.apiError.rateLimited")
+            : t("component.apiError.generic")
       }
     >
       {onRetry && (

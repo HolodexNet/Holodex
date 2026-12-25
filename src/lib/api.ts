@@ -35,6 +35,7 @@ import type {
 import type { TlWireMessage } from "@/lib/tldex/messages"
 import type { TlRoom } from "@/lib/tlclient/session"
 import { getJwt, useAuth } from "@/stores/auth"
+import { apiFetch } from "@/stores/backend"
 
 /**
  * Holodex API client. v3 routes are used wherever they exist (live, video
@@ -92,7 +93,8 @@ async function request<T>(
   options: RequestOptions = {}
 ): Promise<T> {
   const { method = "GET", query, body, auth, signal } = options
-  if (path.startsWith(API + "/")) await apiRequestBudget.acquire(signal)
+  const isApi = path.startsWith(API + "/")
+  if (isApi) await apiRequestBudget.acquire(signal)
   const headers: Record<string, string> = {}
   const requestJwt = auth ? getJwt() : null
   if (body !== undefined) headers["Content-Type"] = "application/json"
@@ -103,14 +105,13 @@ async function request<T>(
     else if (auth === "required") throw new ApiError(401, "Not logged in")
   }
 
-  const res = await fetch(`${path}${toQuery(query)}`, {
+  const res = await (isApi ? apiFetch : fetch)(`${path}${toQuery(query)}`, {
     method,
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
     signal,
   })
-  if (path.startsWith(API + "/"))
-    apiRequestBudget.observe(res.headers, res.status)
+  if (isApi) apiRequestBudget.observe(res.headers, res.status)
 
   // Responses are not uniformly JSON (plain-text errors, HTML fallbacks).
   const text = await res.text()

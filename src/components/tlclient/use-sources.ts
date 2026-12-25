@@ -2,6 +2,7 @@ import { useMemo } from "react"
 import { useQueries } from "@tanstack/react-query"
 
 import { api, ApiError } from "@/lib/api"
+import { pollEvery } from "@/lib/queries"
 import {
   parseSource,
   resolveSource,
@@ -44,7 +45,7 @@ export function useSources(raws: string[], refresh: boolean) {
       enabled: !!source.lookupId,
       staleTime: 30_000,
       // Status and start time drive the room and the clock; keep them fresh.
-      refetchInterval: refresh ? 60_000 : (false as const),
+      refetchInterval: refresh ? pollEvery(60_000) : (false as const),
       retry: 1,
     })),
   })

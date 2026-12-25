@@ -7,6 +7,7 @@ import {
   refreshable,
   type VideoDetails,
 } from "@/lib/multiview/stream"
+import { useBackend } from "@/stores/backend"
 import { useMultiview } from "@/stores/multiview"
 
 const CHANNEL_URL = /\/channel\/([\w-]+)/
@@ -15,8 +16,10 @@ const CHANNEL_URL = /\/channel\/([\w-]+)/
 async function lookUp(ids: string[]) {
   const fresh = new Map<string, VideoDetails>()
   const failed = new Set<string>()
-  const videos = await api.videosById(ids).catch(() => [])
-  for (const video of videos) fresh.set(video.id, video)
+  // Not being able to ask is no reason to write a video off as unknown.
+  const videos = await api.videosById(ids).catch(() => null)
+  const asked = videos !== null
+  for (const video of videos ?? []) fresh.set(video.id, video)
 
   await Promise.all(
     ids
@@ -31,10 +34,10 @@ async function lookUp(ids: string[]) {
               id: CHANNEL_URL.exec(data.author_url ?? "")?.[1],
             },
             // All there is to know; asking the catalog again would not help.
-            noData: true,
+            noData: asked,
           })
         } catch {
-          failed.add(id)
+          if (asked) failed.add(id)
         }
       })
   )
@@ -52,8 +55,14 @@ export function useVideoDetails({ refreshLive }: { refreshLive: boolean }) {
   const mergeVideoData = useMultiview((s) => s.mergeVideoData)
   const refreshedLive = useRef(!refreshLive)
   const asked = useRef(new Set<string>())
+  const offline = useBackend((s) => s.offline)
+  const wasOffline = useRef(offline)
 
   useEffect(() => {
+    // Once the catalog is back, it gets another go at whatever it missed.
+    if (wasOffline.current && !offline) asked.current.clear()
+    wasOffline.current = offline
+
     const ids = videosToLookUp(
       cells,
       (video) =>
@@ -64,5 +73,5 @@ export function useVideoDetails({ refreshLive }: { refreshLive: boolean }) {
 
     for (const id of ids) asked.current.add(id)
     void lookUp(ids).then(({ fresh, failed }) => mergeVideoData(fresh, failed))
-  }, [cells, mergeVideoData])
+  }, [cells, mergeVideoData, offline])
 }

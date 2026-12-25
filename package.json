@@ -61,7 +61,10 @@
     "typescript-eslint": "^8",
     "vectoriadb": "^2.3.4",
     "vite": "^8.3.5",
+    "vite-plugin-pwa": "^2.0.0",
     "vite-plugin-wasm": "^3.6.0",
+    "workbox-build": "^7.4.1",
+    "workbox-window": "^7.4.1",
     "yaml": "^2.9.1"
   }
 }

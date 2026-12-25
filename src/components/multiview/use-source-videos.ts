@@ -1,4 +1,4 @@
-import { useMemo } from "react"
+import { useMemo, useState } from "react"
 
 import { ALL_VTUBERS } from "@/lib/consts"
 import { isPlayableInMultiview } from "@/lib/multiview/stream"
@@ -6,6 +6,7 @@ import { useFavorites, useFavoritesLive, useOrgLive } from "@/lib/queries"
 import type { Org } from "@/lib/types"
 import { createVideoFilter } from "@/lib/video"
 import { useAuth } from "@/stores/auth"
+import { useBackend } from "@/stores/backend"
 import { useOrgStore } from "@/stores/org"
 import { useSettings } from "@/stores/settings"
 
@@ -15,10 +16,16 @@ export type VideoSourceChoice =
   | { kind: "playlist" }
   | { kind: "url"; provider: "youtube" | "twitch" }
 
-/** Starts on favorites when there are any to show, as the old picker did. */
+/**
+ * Starts on favorites when there are any to show, as the old picker did, or on
+ * pasted links when an outage leaves no feed to pick from.
+ */
 export function useDefaultSource(): VideoSourceChoice {
   const loggedIn = useAuth((s) => !!s.jwt)
   const org = useOrgStore((s) => s.currentOrg)
+  // Settled on arrival: an outage must not swap out a feed already in use.
+  const [offline] = useState(() => useBackend.getState().offline)
+  if (offline) return { kind: "url", provider: "youtube" }
   return loggedIn ? { kind: "favorites" } : { kind: "org", org }
 }
 

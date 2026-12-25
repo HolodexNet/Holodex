@@ -151,7 +151,7 @@ export function CollaborationCard({
           <div className="relative flex min-h-0 flex-1 flex-col">
             <div
               className={cn(
-                "collaboration-perspectives-list flex min-h-0 flex-col gap-1 overflow-y-auto overscroll-contain px-1.5",
+                "collaboration-perspectives-list isolate flex min-h-0 flex-col gap-1 overflow-y-auto overscroll-contain px-1.5",
                 multiviewPath ? "scroll-pb-14 pb-12" : "pb-1.5"
               )}
             >
