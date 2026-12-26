@@ -9,15 +9,10 @@ talentHome:
   joinStream: Unirse al stream
   openStream: Abrir stream
   watchVideo: Ver video
-  noVideos: Un mundo nuevo por explorar
   officialChannel: Visitar el canal oficial
   noVideosHint: Aquí no hay videos
-  recentUploads: Lo último del canal
   uploadsHint: Subidas recientes
-  clipsTitle: Un poco más de su mundo
-  clipsHint: Clips recientes de la comunidad, en los idiomas que has elegido.
   collabsTitle: Mejor en compañía
-  collabsHint: Videos recientes en los que aparece este talento en otros canales.
   viewAll: Ver todo
   fullProfile: Leer el perfil completo
   exploreHint: Explora sus videos, los clips de la comunidad y las colaboraciones, o visita su canal oficial.
@@ -389,8 +384,6 @@ views:
     useEnglishNameLabel: Usar nombre en inglés
     useEnglishNameMsg: Usa nombres localizados al Inglés para los canales de Vtubers
     hideVideoThumbnailsLabel: Ocultar miniaturas
-    hideVideoThumbnailsMsg: >-
-      Esconder miniaturas de videos, ayuda a acelerar el tiempo de carga y menos deslizar en mobiles
     pushNotificationLabel: Notificaciones emergentes
     pushNotificationMsg: Activar notificaciónes emergentes para canales favoritos
     autoplayVideoLabel: Reproducir vídeos automáticamente
@@ -400,28 +393,22 @@ views:
     clipLanguageSelection: 'Ver clips en estos idiomas'
     tlLanguageSelection: Ver traducciones en vivo en estos idiomas
     defaultPage: Página por defecto
-    defaultPageMsg: >-
-      Abre esta página por defecto cuando visite holodex.net, o presionando en el logo en la esquina superior izquierda.
     videoFeedSettings: Ajustes de la fuente de video
     siteNavigationSettings: Sitio/Navegación
     musicSidebarMode: Mostrar Musicdex como menú/lista en la barra lateral
-    musicSidebarModeDescription: Elige si los enlaces de Musicdex aparecen juntos en un menú o por separado en la barra lateral.
     musicSidebarMenu: Menú
     musicSidebarList: Lista
     musicSidebarCollapsed: Últimamente no has abierto mucho Musicdex, así que hemos reunido sus enlaces de la barra lateral en un solo menú. Puedes cambiarlo en Opciones.
     languageSettings: Idioma
     headerSize: Tamaño de la cabecera
-    headerSizeDescription: En los celulares siempre se usa la cabecera pequeña.
     headerSizeTall: Alta
     headerSizeSmall: Más pequeña
     gridSizeLabel: Miniatura/Tamaño de la cuadrícula
-    gridSizeMsg: Cambiar miniatura/tamaño de la cuadrícula del video en la página Inicio/Favoritos
     gridSize:
       - Grande
       - Mediano
       - Chico
     hideCollabStreamsLabel: Ocultar directos de colaboración
-    hideCollabStreamsMsg: Ocultar los directos de colaboracion de tu página de favoritos
     hidePlaceholderStreams: Ocultar directos de marcador de posición
     hideMissingStreams: Ocultar streams desaparecidos
     ignoredTopicsLabel: Temas Ignorados
@@ -457,9 +444,7 @@ views:
     secondaryTriadB: Triádico (−120°)
     secondaryComplementary: Complementario (180°)
     surfaceTint: Tinte de las superficies
-    surfaceTintMsg: Intensidad con la que el color secundario tiñe los fondos y el texto. Con 0 % queda un gris neutro.
     contrast: Contraste
-    contrastMsg: Al 100 %, el modo oscuro es negro puro y el modo claro es blanco puro.
     shareTheme: Compartir tema
     shareThemeMsg: Haz una copia de seguridad de tu tema o pásalo a otro dispositivo. ¡Compártelo en Discord y quizá acabe siendo una plantilla!
     copyTheme: Copiar tema
@@ -520,7 +505,6 @@ views:
     paletteSurface: Superficie
     paletteBase: Base
     scrollModeDescription: Carga más videos automáticamente al desplazarte. Si está desactivado, un botón carga la página siguiente.
-    hidePlaceholderStreamsMsg: Oculta los eventos y streams de otras plataformas que Holodex no puede reproducir.
     hideMissingStreamsMsg: Oculta los streams que se han eliminado o se han puesto en privado.
     hide247Streams: Ocultar streams 24/7
     hide247StreamsMsg: Oculta los streams que llevan más de 24 horas en vivo.
@@ -1418,7 +1402,6 @@ videoEdit:
     cleared: Tema quitado
     loadFailed: No se pudo cargar el tema de este video.
     locked: Otra persona asignó este tema. Solo ella o un editor pueden cambiarlo.
-    ownHint: Asignaste tú este tema, así que puedes cambiarlo. Solo los editores pueden quitarlo.
   mentions:
     title: Participantes
     host: Anfitrión

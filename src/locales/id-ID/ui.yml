@@ -9,15 +9,10 @@ talentHome:
   joinStream: Gabung ke siaran
   openStream: Buka siaran
   watchVideo: Tonton video
-  noVideos: Dunia baru untuk dijelajahi
   officialChannel: Kunjungi saluran resmi
   noVideosHint: Tidak ada video di sini
-  recentUploads: Terbaru dari saluran ini
   uploadsHint: Unggahan terbaru
-  clipsTitle: Lebih dekat dengan dunianya
-  clipsHint: Klip terbaru dari komunitas, dalam bahasa pilihanmu.
   collabsTitle: Lebih seru bersama
-  collabsHint: Video terbaru di saluran lain yang menampilkan talent ini.
   viewAll: Lihat semua
   fullProfile: Baca profil lengkap
   exploreHint: Jelajahi unggahan, klip komunitas, dan kolaborasinya, atau kunjungi saluran resminya.
@@ -389,8 +384,6 @@ views:
     useEnglishNameLabel: Menggunakan Nama Inggris
     useEnglishNameMsg: Menampilkan nama saluran VTuber dalam bahasa inggris
     hideVideoThumbnailsLabel: Sembunyikan Thumbnail Video
-    hideVideoThumbnailsMsg: >-
-      Menyembunyikan video thumbnail, membantu meningkatkan proses memuat halaman dan mempersingkat halaman pada tampilan hp
     pushNotificationLabel: Pemberitahuan notif (Akan Datang)
     pushNotificationMsg: Mengaktifkan notifikasi untuk saluran favorit
     autoplayVideoLabel: Video Putar Otomatis
@@ -400,28 +393,22 @@ views:
     clipLanguageSelection: 'Melihat Klip dalam bahasa berikut:'
     tlLanguageSelection: Melihat Terjemahan dalam bahasa ini
     defaultPage: Halaman Awal
-    defaultPageMsg: >-
-      Membuka halaman ini ketika kamu mengunjungi holodex.net, atau dengan menekan logo pada pojok kiri atas.
     videoFeedSettings: Pengaturan Mengenai Video
     siteNavigationSettings: Navigasi/Situs
     musicSidebarMode: Tampilkan Musicdex sebagai Menu / Daftar di bilah samping
-    musicSidebarModeDescription: Pilih apakah tautan Musicdex tampil bersama dalam satu menu atau terpisah di bilah samping.
     musicSidebarMenu: Menu
     musicSidebarList: Daftar
     musicSidebarCollapsed: Akhir-akhir ini kamu jarang membuka Musicdex, jadi tautannya kami kumpulkan ke dalam satu menu. Kamu bisa mengubahnya di Pengaturan.
     languageSettings: Bahasa
     headerSize: Ukuran header
-    headerSizeDescription: Ponsel selalu memakai header yang kecil.
     headerSizeTall: Tinggi
     headerSizeSmall: Lebih kecil
     gridSizeLabel: Ukuran Grid/Thumbnail
-    gridSizeMsg: Mengubah ukuran grid/thumbnail video pada halaman Beranda/Favorit
     gridSize:
       - Besar
       - Sedang
       - Kecil
     hideCollabStreamsLabel: Sembunyikan Siaran Kolaborasi
-    hideCollabStreamsMsg: Menyembunyikan siaran kolaborasi dari halaman favorit kamu
     hidePlaceholderStreams: Sembunyikan Jadwal Siaran Sementara
     hideMissingStreams: Sembunyikan Siaran Hilang
     ignoredTopicsLabel: Topik yang Diabaikan
@@ -457,9 +444,7 @@ views:
     secondaryTriadB: Triadik (−120°)
     secondaryComplementary: Komplementer (180°)
     surfaceTint: Rona permukaan
-    surfaceTintMsg: Seberapa kuat warna sekunder mewarnai latar dan teks. 0% berarti abu-abu netral.
     contrast: Kontras
-    contrastMsg: Pada 100%, mode gelap menjadi hitam pekat dan mode terang menjadi putih bersih.
     shareTheme: Bagikan tema
     shareThemeMsg: Cadangkan temamu atau pindahkan ke perangkat lain. Bagikan dengan kami di Discord, siapa tahu jadi preset!
     copyTheme: Salin tema
@@ -520,7 +505,6 @@ views:
     paletteSurface: Permukaan
     paletteBase: Dasar
     scrollModeDescription: Memuat lebih banyak video otomatis saat kamu menggulir. Jika dimatikan, halaman berikutnya dimuat lewat tombol.
-    hidePlaceholderStreamsMsg: Menyembunyikan acara dan siaran di platform lain yang tidak bisa diputar Holodex.
     hideMissingStreamsMsg: Menyembunyikan siaran yang sudah dihapus atau dijadikan privat.
     hide247Streams: Sembunyikan Siaran 24/7
     hide247StreamsMsg: Menyembunyikan siaran yang sudah live lebih dari 24 jam.
@@ -1423,7 +1407,6 @@ videoEdit:
     cleared: Topik dihapus
     loadFailed: Topik video ini tidak bisa dimuat.
     locked: Topik ini diatur kontributor lain. Hanya dia atau editor yang bisa mengubahnya.
-    ownHint: Topik ini kamu yang atur, jadi kamu bisa mengubahnya. Hanya editor yang bisa menghapusnya.
   mentions:
     title: Peserta
     host: Host

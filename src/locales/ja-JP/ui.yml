@@ -9,15 +9,10 @@ talentHome:
   joinStream: 配信を見に行く
   openStream: 配信を開く
   watchVideo: 動画を見る
-  noVideos: 新しい世界を見つけよう
   officialChannel: 公式チャンネルを見る
   noVideosHint: ここには動画がありません
-  recentUploads: チャンネルの新着
   uploadsHint: 最近の動画
-  clipsTitle: もっと深く知る
-  clipsHint: 選択した言語の、コミュニティによる最近の切り抜きです。
   collabsTitle: 一緒ならもっと楽しい
-  collabsHint: このタレントが出演している、他のチャンネルの最近の動画です。
   viewAll: すべて見る
   fullProfile: プロフィール全文を読む
   exploreHint: 動画や切り抜き、コラボをチェックしたり、公式チャンネルを訪れてみましょう。
@@ -389,8 +384,6 @@ views:
     useEnglishNameLabel: 英語名を使用する
     useEnglishNameMsg: 英語圏版のチャンネル名を表示します(一部のチャンネルは対応していません)
     hideVideoThumbnailsLabel: サムネイルを非表示にする
-    hideVideoThumbnailsMsg: >-
-      動画のサムネイルを非表示にすることで携帯での読み込み時間を短縮し、スクロールを減らします
     pushNotificationLabel: プッシュ通知（準備中）
     pushNotificationMsg: お気に入りのチャンネルのプッシュ通知を有効にする
     autoplayVideoLabel: 動画を自動再生する
@@ -400,28 +393,22 @@ views:
     clipLanguageSelection: '次の言語で切り抜きを表示する'
     tlLanguageSelection: 次の言語でライブチャット翻訳を表示する
     defaultPage: デフォルトページ
-    defaultPageMsg: >-
-      holodex.net にアクセスしたときやページ左上のロゴをクリックしたとき、デフォルトでこのページを開きます。
     videoFeedSettings: 動画フィードの設定
     siteNavigationSettings: サイトナビゲーション
     musicSidebarMode: サイドバーのMusicdexをメニュー/リストで表示
-    musicSidebarModeDescription: Musicdexのリンクを1つのメニューにまとめるか、サイドバーに個別に表示するかを選びます。
     musicSidebarMenu: メニュー
     musicSidebarList: リスト
     musicSidebarCollapsed: 最近Musicdexをあまり開いていないようなので、サイドバーのリンクを1つのメニューにまとめました。設定で変更できます。
     languageSettings: 言語
     headerSize: ヘッダーのサイズ
-    headerSizeDescription: スマートフォンでは常に小さいヘッダーが使われます。
     headerSizeTall: 大きめ
     headerSizeSmall: 小さめ
     gridSizeLabel: サムネイルのサイズを変更
-    gridSizeMsg: ホーム/お気に入り画面で表示されるサムネイルの大きさを変更します
     gridSize:
       - 大
       - 中
       - 小
     hideCollabStreamsLabel: コラボ配信を表示しない
-    hideCollabStreamsMsg: お気に入りページでコラボ配信を非表示にします
     hidePlaceholderStreams: プレースホルダーの配信を隠す
     hideMissingStreams: 欠落した配信を表示しない
     ignoredTopicsLabel: 除外するトピック
@@ -457,9 +444,7 @@ views:
     secondaryTriadB: トライアド (−120°)
     secondaryComplementary: 補色 (180°)
     surfaceTint: 背景の色味
-    surfaceTintMsg: サブカラーが背景と文字に影響する強さです。0%で無彩色のグレーになります。
     contrast: コントラスト
-    contrastMsg: 100%にすると、ダークモードは真っ黒、ライトモードは真っ白になります。
     shareTheme: テーマを共有
     shareThemeMsg: テーマをバックアップしたり、他の端末に移したりできます。Discordで共有すると、プリセットに採用されるかもしれません！
     copyTheme: テーマをコピー
@@ -520,7 +505,6 @@ views:
     paletteSurface: サーフェス
     paletteBase: ベース
     scrollModeDescription: スクロールに合わせて動画を自動で読み込みます。オフの場合はボタンで次のページを読み込みます。
-    hidePlaceholderStreamsMsg: Holodexで再生できない、他のプラットフォームのイベントや配信を非表示にします。
     hideMissingStreamsMsg: 削除または非公開になった配信を非表示にします。
     hide247Streams: 24時間配信を非表示
     hide247StreamsMsg: 24時間以上続いている配信を非表示にします。
@@ -1423,7 +1407,6 @@ videoEdit:
     cleared: トピックを消去しました
     loadFailed: この動画のトピックを読み込めませんでした。
     locked: このトピックは他の人が設定したものです。変更できるのは設定した本人か編集者だけです。
-    ownHint: 自分で設定したトピックなので変更できます。削除できるのは編集者だけです。
   mentions:
     title: 出演者
     host: 配信主

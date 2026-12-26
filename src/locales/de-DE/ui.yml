@@ -9,15 +9,10 @@ talentHome:
   joinStream: Zum Stream
   openStream: Stream öffnen
   watchVideo: Video ansehen
-  noVideos: Eine neue Welt zu entdecken
   officialChannel: Offiziellen Kanal besuchen
   noVideosHint: Hier gibt es keine Videos
-  recentUploads: Frisch vom Kanal
   uploadsHint: Neue Uploads
-  clipsTitle: Ein bisschen mehr aus dieser Welt
-  clipsHint: Neue Clips aus der Community in den von dir gewählten Sprachen.
   collabsTitle: Zusammen noch besser
-  collabsHint: Neue Videos auf anderen Kanälen, in denen dieses Talent dabei ist.
   viewAll: Alle ansehen
   fullProfile: Vollständiges Profil lesen
   exploreHint: Entdecke Uploads, Community-Clips und Collabs oder besuche den offiziellen Kanal.
@@ -389,8 +384,6 @@ views:
     useEnglishNameLabel: Englische Namen verwenden
     useEnglishNameMsg: Verwendet englisch lokalisierte Namen für VTuber-Kanäle
     hideVideoThumbnailsLabel: Thumbnails ausblenden
-    hideVideoThumbnailsMsg: >-
-      Video-Thumbnails ausblenden, beschleunigt die Ladezeit und verringert das Scrollen auf dem Handy
     pushNotificationLabel: Push-Benachrichtigungen (Bald verfügbar)
     pushNotificationMsg: Push-Benachrichtigung für favorisierte Kanäle aktivieren
     autoplayVideoLabel: Automatische Wiedergabe
@@ -400,28 +393,22 @@ views:
     clipLanguageSelection: 'Clips in diesen Sprachen anzeigen:'
     tlLanguageSelection: Live-Chat-Übersetzungen in diesen Sprachen anzeigen
     defaultPage: Standardseite
-    defaultPageMsg: >-
-      Öffne diese Seite standardmäßig, wenn du holodex.net besuchst oder auf das Logo oben links klickst.
     videoFeedSettings: Video-Feed Einstellungen
     siteNavigationSettings: Seite/Navigation
     musicSidebarMode: Musicdex als Menü / Liste in der Seitenleiste anzeigen
-    musicSidebarModeDescription: Wähle, ob die Musicdex-Links zusammen in einem Menü oder einzeln in der Seitenleiste stehen.
     musicSidebarMenu: Menü
     musicSidebarList: Liste
     musicSidebarCollapsed: Du hast Musicdex in letzter Zeit kaum geöffnet, deshalb haben wir die Links in ein Menü verschoben. Das kannst du in den Einstellungen ändern.
     languageSettings: Sprache
     headerSize: Größe der Kopfzeile
-    headerSizeDescription: Auf Handys wird immer die kleinere Kopfzeile verwendet.
     headerSizeTall: Hoch
     headerSizeSmall: Kleiner
     gridSizeLabel: Thumbnail/Rastergröße
-    gridSizeMsg: Ändere Thumbnail-/Videorastergröße auf Start- und Favoritenseite
     gridSize:
       - Groß
       - Mittel
       - Klein
     hideCollabStreamsLabel: Collab-Streams ausblenden
-    hideCollabStreamsMsg: Collab-Streams in deinem Favoriten-Feed ausblenden
     hidePlaceholderStreams: Platzhalter-Streams ausblenden
     hideMissingStreams: Fehlende Streams ausblenden
     ignoredTopicsLabel: Ignorierte Themen
@@ -457,9 +444,7 @@ views:
     secondaryTriadB: Triadisch (−120°)
     secondaryComplementary: Komplementär (180°)
     surfaceTint: Flächentönung
-    surfaceTintMsg: Wie stark die Sekundärfarbe Hintergründe und Text tönt. 0 % ist neutrales Grau.
     contrast: Kontrast
-    contrastMsg: Bei 100 % ist der dunkle Modus reines Schwarz und der helle Modus reines Weiß.
     shareTheme: Design teilen
     shareThemeMsg: Sichere dein Design oder übertrage es auf ein anderes Gerät. Teile es mit uns auf Discord, vielleicht wird es ja eine Vorlage!
     copyTheme: Design kopieren
@@ -520,7 +505,6 @@ views:
     paletteSurface: Fläche
     paletteBase: Basis
     scrollModeDescription: Lädt beim Scrollen automatisch weitere Videos. Wenn ausgeschaltet, lädt eine Schaltfläche die nächste Seite.
-    hidePlaceholderStreamsMsg: Blendet Events und Streams auf anderen Plattformen aus, die Holodex nicht abspielen kann.
     hideMissingStreamsMsg: Blendet Streams aus, die gelöscht oder auf privat gestellt wurden.
     hide247Streams: 24/7-Streams ausblenden
     hide247StreamsMsg: Blendet Streams aus, die seit mehr als 24 Stunden live sind.
@@ -1423,7 +1407,6 @@ videoEdit:
     cleared: Thema entfernt
     loadFailed: Das Thema dieses Videos konnte nicht geladen werden.
     locked: Dieses Thema hat jemand anderes festgelegt. Nur diese Person oder ein Editor kann es ändern.
-    ownHint: Du hast dieses Thema festgelegt und kannst es daher ändern. Entfernen können es nur Editoren.
   mentions:
     title: Teilnehmer
     host: Host

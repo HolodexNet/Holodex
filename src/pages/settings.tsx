@@ -467,6 +467,8 @@ function TuningSlider({
   max,
   step,
   defaultValue,
+  minLabel,
+  maxLabel,
   format,
   onChange,
 }: {
@@ -477,23 +479,30 @@ function TuningSlider({
   max: number
   step: number
   defaultValue: number
+  /** A word for each end of the track. */
+  minLabel: string
+  maxLabel: string
   format: (value: number) => string
   onChange: (value: number) => void
 }) {
   const { t } = useT()
   return (
-    <div className="flex items-center gap-3">
-      <input
-        id={id}
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        aria-valuetext={format(value)}
-        onChange={(event) => onChange(Number(event.target.value))}
-        className="h-9 w-full min-w-0 cursor-pointer accent-primary sm:w-48"
-      />
+    <div className="flex flex-wrap items-center gap-x-3">
+      <div className="flex w-full items-center gap-2 text-[13px] text-muted-foreground sm:w-auto">
+        <span className="min-w-14 shrink-0 text-end">{minLabel}</span>
+        <input
+          id={id}
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          value={value}
+          aria-valuetext={format(value)}
+          onChange={(event) => onChange(Number(event.target.value))}
+          className="h-9 w-full min-w-0 cursor-pointer accent-primary sm:w-48"
+        />
+        <span className="min-w-14 shrink-0">{maxLabel}</span>
+      </div>
       <output
         htmlFor={id}
         className="w-12 shrink-0 text-end text-sm text-muted-foreground tabular-nums"
@@ -534,14 +543,12 @@ function ThemeColors() {
         >
           <SecondaryColorPicker />
         </Row>
-        <Row
-          label={t("views.settings.surfaceTint")}
-          description={t("views.settings.surfaceTintMsg")}
-          htmlFor={ids.tint}
-        >
+        <Row label={t("views.settings.surfaceTint")} htmlFor={ids.tint}>
           <TuningSlider
             id={ids.tint}
             label={t("views.settings.surfaceTint")}
+            minLabel={t("views.settings.surfaceTintLow")}
+            maxLabel={t("views.settings.surfaceTintHigh")}
             value={tuning.tint}
             min={0}
             max={2}
@@ -551,14 +558,12 @@ function ThemeColors() {
             onChange={(tint) => update({ tint })}
           />
         </Row>
-        <Row
-          label={t("views.settings.contrast")}
-          description={t("views.settings.contrastMsg")}
-          htmlFor={ids.contrast}
-        >
+        <Row label={t("views.settings.contrast")} htmlFor={ids.contrast}>
           <TuningSlider
             id={ids.contrast}
             label={t("views.settings.contrast")}
+            minLabel={t("views.settings.contrastLower")}
+            maxLabel={t("views.settings.contrastHigher")}
             value={tuning.contrast}
             min={-1}
             max={1}
@@ -1101,10 +1106,7 @@ export function SettingsPage() {
         >
           <ThemeShare />
         </Row>
-        <Row
-          label={t("views.settings.headerSize")}
-          description={t("views.settings.headerSizeDescription")}
-        >
+        <Row label={t("views.settings.headerSize")}>
           <ToggleGroup
             variant="outline"
             spacing={0}
@@ -1122,11 +1124,7 @@ export function SettingsPage() {
             </ToggleGroupItem>
           </ToggleGroup>
         </Row>
-        <Row
-          label={t("views.settings.gridSizeLabel")}
-          description={t("views.settings.gridSizeMsg")}
-          htmlFor={ids.grid}
-        >
+        <Row label={t("views.settings.gridSizeLabel")} htmlFor={ids.grid}>
           <SimpleSelect<GridSize>
             id={ids.grid}
             className="w-full sm:w-40"
@@ -1158,10 +1156,7 @@ export function SettingsPage() {
             ]}
           />
         </Row>
-        <Row
-          label={t("views.settings.musicSidebarMode")}
-          description={t("views.settings.musicSidebarModeDescription")}
-        >
+        <Row label={t("views.settings.musicSidebarMode")}>
           <ToggleGroup
             variant="outline"
             spacing={0}
@@ -1186,14 +1181,13 @@ export function SettingsPage() {
           onChange={(v) => set("scrollMode", v)}
         />
         <SwitchRow
-          label={t("views.settings.redirectModeLabel")}
+          label={t("views.settings.redirectModeSettingLabel")}
           description={t("views.settings.redirectModeMsg")}
           checked={settings.redirectMode}
           onChange={(v) => set("redirectMode", v)}
         />
         <SwitchRow
           label={t("views.settings.hideVideoThumbnailsLabel")}
-          description={t("views.settings.hideVideoThumbnailsMsg")}
           checked={settings.hideThumbnail}
           onChange={(v) => set("hideThumbnail", v)}
         />

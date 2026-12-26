@@ -9,15 +9,10 @@ talentHome:
   joinStream: Rejoindre le stream
   openStream: Ouvrir le stream
   watchVideo: Regarder la vidéo
-  noVideos: Un nouveau monde à explorer
   officialChannel: Voir la chaine officielle
   noVideosHint: Il n'y a aucune vidéo ici
-  recentUploads: Du nouveau sur la chaine
   uploadsHint: Mises en ligne récentes
-  clipsTitle: Un peu plus de son univers
-  clipsHint: Clips récents de la communauté, dans les langues que vous avez choisies.
   collabsTitle: Encore mieux ensemble
-  collabsHint: Vidéos récentes où ce talent apparait sur d'autres chaines.
   viewAll: Tout voir
   fullProfile: Lire le profil complet
   exploreHint: Explorez ses vidéos, les clips de la communauté et les collaborations, ou visitez sa chaine officielle.
@@ -388,8 +383,6 @@ views:
     useEnglishNameLabel: Utiliser les noms romanisés
     useEnglishNameMsg: Utiliser les noms romanisés pour les chaînes des VTubers
     hideVideoThumbnailsLabel: Cacher les vignettes des vidéos
-    hideVideoThumbnailsMsg: >-
-      Cacher les vignettes des vidéos aide au temps de chargement et demande moins de défilement sur mobile
     pushNotificationLabel: Notifications Push ( Bientôt disponible )
     pushNotificationMsg: Activer les notifications push pour vos chaînes favorites
     autoplayVideoLabel: Lecture Automatique
@@ -399,28 +392,22 @@ views:
     clipLanguageSelection: 'Voir des clips dans ces langues :'
     tlLanguageSelection: Voir la traduction en direct dans ces langues
     defaultPage: Page par défaut
-    defaultPageMsg: >-
-      Ouvrir cette page par défaut lorsque vous êtes sur holodex.net, ou en cliquant sur le logo en haut à gauche.
     videoFeedSettings: Paramètres du flux vidéo
     siteNavigationSettings: Site/Navigation
     musicSidebarMode: Afficher Musicdex sous forme de menu / liste dans la barre latérale
-    musicSidebarModeDescription: Choisissez si les liens Musicdex apparaissent ensemble dans un menu ou séparément dans la barre latérale.
     musicSidebarMenu: Menu
     musicSidebarList: Liste
     musicSidebarCollapsed: Vous n'avez pas beaucoup ouvert Musicdex ces derniers temps, nous avons donc regroupé ses liens dans un seul menu. Vous pouvez changer cela dans les Paramètres.
     languageSettings: Langue
     headerSize: Taille de l'en-tête
-    headerSizeDescription: Les téléphones utilisent toujours le petit en-tête.
     headerSizeTall: Grand
     headerSizeSmall: Plus petit
     gridSizeLabel: Miniature/Taille de la Grille
-    gridSizeMsg: Change la taille des miniatures et de la grille de vidéo sur la page d'accueil et des favoris
     gridSize:
       - Grande
       - Moyenne
       - Petite
     hideCollabStreamsLabel: Masquer les streams en collaborations
-    hideCollabStreamsMsg: Masquer les streams en collaborations de vos favoris
     hidePlaceholderStreams: Masquer les streams provisoires
     hideMissingStreams: Masquer les streams manquants
     ignoredTopicsLabel: Sujets ignorés
@@ -456,9 +443,7 @@ views:
     secondaryTriadB: Triadique (−120°)
     secondaryComplementary: Complémentaire (180°)
     surfaceTint: Teinte des surfaces
-    surfaceTintMsg: Intensité avec laquelle la couleur secondaire teinte les arrière-plans et le texte. 0 % donne un gris neutre.
     contrast: Contraste
-    contrastMsg: À 100 %, le mode sombre est noir pur et le mode clair est blanc pur.
     shareTheme: Partager le thème
     shareThemeMsg: Sauvegardez votre thème ou transférez-le sur un autre appareil. Partagez-le avec nous sur Discord, il deviendra peut-être un préréglage !
     copyTheme: Copier le thème
@@ -519,7 +504,6 @@ views:
     paletteSurface: Surface
     paletteBase: Base
     scrollModeDescription: Charge automatiquement plus de vidéos au défilement. Si désactivé, un bouton charge la page suivante.
-    hidePlaceholderStreamsMsg: Masque les événements et les streams d'autres plateformes que Holodex ne peut pas lire.
     hideMissingStreamsMsg: Masque les streams supprimés ou passés en privé.
     hide247Streams: Masquer les streams 24h/24
     hide247StreamsMsg: Masque les streams en direct depuis plus de 24 heures.
@@ -1410,7 +1394,6 @@ videoEdit:
     cleared: Sujet retiré
     loadFailed: Impossible de charger le sujet de cette vidéo.
     locked: Un autre contributeur a défini ce sujet. Seul lui ou un éditeur peut le modifier.
-    ownHint: Vous avez défini ce sujet, vous pouvez donc le modifier. Seuls les éditeurs peuvent en retirer un.
   mentions:
     title: Participants
     host: Hôte

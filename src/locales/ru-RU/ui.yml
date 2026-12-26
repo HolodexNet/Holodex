@@ -9,15 +9,10 @@ talentHome:
   joinStream: Присоединиться к стриму
   openStream: Открыть стрим
   watchVideo: Смотреть видео
-  noVideos: Новый мир ждёт вас
   officialChannel: Перейти на официальный канал
   noVideosHint: Здесь нет видео
-  recentUploads: Свежее на канале
   uploadsHint: Недавние видео
-  clipsTitle: Ещё немного из их мира
-  clipsHint: Недавние клипы сообщества на выбранных вами языках.
   collabsTitle: Вместе веселее
-  collabsHint: Недавние видео с участием этого таланта на других каналах.
   viewAll: Показать все
   fullProfile: Читать полный профиль
   exploreHint: Смотрите видео, клипы сообщества и коллабы или загляните на официальный канал.
@@ -389,8 +384,6 @@ views:
     useEnglishNameLabel: Использовать английские имена
     useEnglishNameMsg: Использовать локализованные на английский имена для каналов витуберов
     hideVideoThumbnailsLabel: Скрыть миниатюры видео
-    hideVideoThumbnailsMsg: >-
-      Скрыть миниатюры видео — помогает сократить время загрузки и меньше листать на телефонах
     pushNotificationLabel: Пуш-уведомления (Скоро!)
     pushNotificationMsg: Включить пуш-уведомления для каналов в избранном
     autoplayVideoLabel: Автоматическое воспроизведение видео
@@ -400,28 +393,22 @@ views:
     clipLanguageSelection: 'Посмотрите клипы на этих языках:'
     tlLanguageSelection: Языки для перевода трансляций
     defaultPage: Страница по умолчанию
-    defaultPageMsg: >-
-      Открывать эту страницу по умолчанию при открытии holodex.net, или при нажатии на логотип сверху слева.
     videoFeedSettings: Настройки видеопотока
     siteNavigationSettings: Навигация по сайту
     musicSidebarMode: Показывать Musicdex на боковой панели как меню / список
-    musicSidebarModeDescription: Выберите, собрать ссылки Musicdex в одно меню или показывать их на боковой панели по отдельности.
     musicSidebarMenu: Меню
     musicSidebarList: Список
     musicSidebarCollapsed: В последнее время вы редко открывали Musicdex, поэтому мы собрали его ссылки в одно меню. Это можно изменить в настройках.
     languageSettings: Язык
     headerSize: Размер шапки
-    headerSizeDescription: На телефонах всегда используется маленькая шапка.
     headerSizeTall: Высокая
     headerSizeSmall: Поменьше
     gridSizeLabel: Размер миниатюр/сетки
-    gridSizeMsg: Изменить размер миниатюр/сетки видео на странице "Избранное"
     gridSize:
       - Крупный
       - Средний
       - Маленький
     hideCollabStreamsLabel: Скрыть коллабы
-    hideCollabStreamsMsg: Скрыть стримы-коллабы из вашего избранного
     hidePlaceholderStreams: Скрыть стримы без комнат ожидания
     hideMissingStreams: Скрыть пропавшие стримы
     ignoredTopicsLabel: Игнорируемые темы
@@ -457,9 +444,7 @@ views:
     secondaryTriadB: Триада (−120°)
     secondaryComplementary: Комплементарный (180°)
     surfaceTint: Оттенок поверхностей
-    surfaceTintMsg: Насколько сильно дополнительный цвет окрашивает фон и текст. 0% — нейтральный серый.
     contrast: Контраст
-    contrastMsg: При 100% тёмный режим становится чисто чёрным, а светлый — чисто белым.
     shareTheme: Поделиться темой
     shareThemeMsg: Сохраните тему или перенесите её на другое устройство. Поделитесь ею с нами в Discord — возможно, она станет пресетом!
     copyTheme: Скопировать тему
@@ -520,7 +505,6 @@ views:
     paletteSurface: Поверхность
     paletteBase: База
     scrollModeDescription: Автоматически загружает ещё видео при прокрутке. Если выключено, следующую страницу загружает кнопка.
-    hidePlaceholderStreamsMsg: Скрывает события и стримы на других платформах, которые Holodex не может воспроизвести.
     hideMissingStreamsMsg: Скрывает удалённые и закрытые стримы.
     hide247Streams: Скрыть стримы 24/7
     hide247StreamsMsg: Скрывает стримы, которые идут дольше 24 часов.
@@ -1417,7 +1401,6 @@ videoEdit:
     cleared: Тема убрана
     loadFailed: Не удалось загрузить тему этого видео.
     locked: Эту тему задал другой участник сообщества. Изменить её может только он или редактор.
-    ownHint: Эту тему задали вы, поэтому можете её изменить. Убирать темы могут только редакторы.
   mentions:
     title: Участники
     host: Ведущий

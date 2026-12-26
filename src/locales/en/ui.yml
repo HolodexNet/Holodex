@@ -9,15 +9,14 @@ talentHome:
   joinStream: Join the stream
   openStream: Open stream
   watchVideo: Watch video
-  noVideos: A new world to explore
+  noVideos: No videos yet
   officialChannel: Visit official channel
   noVideosHint: There are no videos here
-  recentUploads: Fresh from the channel
-  uploadsHint: Recent uploads
-  clipsTitle: A little more of their world
-  clipsHint: Recent clips from the community, in your selected languages.
+  recentUploads: Recent Uploads
+  clipsTitle: Recent clips
+  clipsHint: In your selected languages.
   collabsTitle: Better together
-  collabsHint: Recent videos featuring this talent on other channels.
+  collabsHint: Recent videos featuring this vtuber on other channels.
   viewAll: View all
   fullProfile: Read the full profile
   exploreHint: Explore their uploads, community clips and collaborations, or visit their official channel.
@@ -394,15 +393,13 @@ views:
     darkModeLabel: Dark Mode
     darkModeMsg: Changes the theme between light mode and dark mode
     redirectModeLabel: Open on Youtube
+    redirectModeSettingLabel: Default Watch on Youtube
     redirectModeMsg: >-
       Clicking on video thumbnail will open in Youtube, clicking the video
       title opens it on Holodex
     useEnglishNameLabel: Use English Name
     useEnglishNameMsg: Uses English localized names for VTuber channels
     hideVideoThumbnailsLabel: Hide Video Thumbnails
-    hideVideoThumbnailsMsg: >-
-      Hide video thumbnails - speed up loading time and less scrolling on
-      mobile
     pushNotificationLabel: Push Notifications (Coming Soon)
     pushNotificationMsg: Enable push notification for favorited channels
     autoplayVideoLabel: Autoplay Video
@@ -414,30 +411,25 @@ views:
     clipLanguageSelection: 'See Clips in these Languages:'
     tlLanguageSelection: See live-chat TL in these languages
     defaultPage: Default Page
-    defaultPageMsg: >-
-      Open this page by default when visiting holodex.net, or clicking on the
-      logo top left.
+    defaultPageMsg: Configure which page holodex.net and the top-left logo go to by default.
     videoFeedSettings: Video Feed Settings
     siteNavigationSettings: Site/Navigation
     musicSidebarMode: Show Musicdex as a Menu / List in the sidebar
-    musicSidebarModeDescription: Choose whether Musicdex links appear together in a menu or separately in the sidebar.
     musicSidebarMenu: Menu
     musicSidebarList: List
     musicSidebarCollapsed: >-
       You haven't opened Musicdex much lately, so we moved its sidebar links into one menu. You can change this in Settings.
     languageSettings: Language
     headerSize: Header size
-    headerSizeDescription: Phones always use the smaller header.
     headerSizeTall: Tall
     headerSizeSmall: Smaller
     gridSizeLabel: Thumbnail/Grid Size
-    gridSizeMsg: Change thumbnail/video grid size on Home/Favorites page
     gridSize:
       - Large
       - Medium
       - Small
     hideCollabStreamsLabel: Hide Collab Streams
-    hideCollabStreamsMsg: Hide collab streams from your favorites feed
+    hideCollabStreamsMsg: When toggled, your favorites feed will only show videos streamed by your oshis, and hide streams where your faves show up but is streamed by someone else.
     hidePlaceholderStreams: Hide Placeholder Streams
     hideMissingStreams: Hide Missing Streams
     ignoredTopicsLabel: Ignored Topics
@@ -473,9 +465,11 @@ views:
     secondaryTriadB: Triadic (−120°)
     secondaryComplementary: Complementary (180°)
     surfaceTint: Surface tint
-    surfaceTintMsg: How strongly the secondary color tints backgrounds and text. 0% is neutral grey.
+    surfaceTintLow: Neutral
+    surfaceTintHigh: Tinted
     contrast: Contrast
-    contrastMsg: At 100%, dark mode is pure black and light mode is pure white.
+    contrastLower: Soft
+    contrastHigher: Sharp
     shareTheme: Share theme
     shareThemeMsg: Back up your theme or move it to another device. Share it with us on Discord and it might become a preset!
     copyTheme: Copy theme
@@ -536,7 +530,7 @@ views:
     paletteSurface: Surface
     paletteBase: Base
     scrollModeDescription: Load more videos automatically as you scroll. When off, a button loads the next page.
-    hidePlaceholderStreamsMsg: Hide events and streams on other platforms that Holodex cannot play.
+    hidePlaceholderStreamsMsg: Placeholders track events and streams on non-tracked platforms (e.g. SPWN / bilibili), but are curated by editors manually and might contain inaccurate information.
     hideMissingStreamsMsg: Hide streams that were deleted or made private.
     hide247Streams: Hide 24/7 Streams
     hide247StreamsMsg: Hide streams that have been live for more than 24 hours.
@@ -1523,7 +1517,7 @@ videoEdit:
     cleared: Topic cleared
     loadFailed: Couldn't load this video's topic.
     locked: Another contributor set this topic. Only they or an editor can change it.
-    ownHint: You set this topic, so you can change it. Only editors can remove one.
+    ownHint: You set this topic, so you can change it. Only editors can unset a topic.
   mentions:
     title: Participants
     host: Host

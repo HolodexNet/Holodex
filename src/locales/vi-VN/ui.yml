@@ -9,15 +9,10 @@ talentHome:
   joinStream: Vào xem stream
   openStream: Mở stream
   watchVideo: Xem video
-  noVideos: Một thế giới mới để khám phá
   officialChannel: Đến kênh chính thức
   noVideosHint: Không có video nào ở đây
-  recentUploads: Mới nhất từ kênh
   uploadsHint: Video tải lên gần đây
-  clipsTitle: Thêm một chút về thế giới của họ
-  clipsHint: Clip gần đây từ cộng đồng, theo ngôn ngữ bạn đã chọn.
   collabsTitle: Cùng nhau vui hơn
-  collabsHint: Video gần đây có talent này trên các kênh khác.
   viewAll: Xem tất cả
   fullProfile: Đọc toàn bộ hồ sơ
   exploreHint: Khám phá video, clip cộng đồng và các buổi collab, hoặc ghé thăm kênh chính thức.
@@ -389,8 +384,6 @@ views:
     useEnglishNameLabel: Sử dụng tên tiếng Anh
     useEnglishNameMsg: Sử dụng tên tiếng Anh cho các kênh của VTuber
     hideVideoThumbnailsLabel: Ẩn hình thu nhỏ của video
-    hideVideoThumbnailsMsg: >-
-      Ẩn hình thu nhỏ của video để tăng tốc độ tải trang và lướt nhanh hơn trên điện thoại
     pushNotificationLabel: Thông báo (Sắp có)
     pushNotificationMsg: Bật thông báo cho những kênh yêu thích của bạn
     autoplayVideoLabel: Tự động phát video
@@ -400,28 +393,22 @@ views:
     clipLanguageSelection: 'Hiển thị những clip trong các ngôn ngữ sau:'
     tlLanguageSelection: Hiển thị bản dịch trực tiếp trong các ngôn ngữ sau
     defaultPage: Trang mặc định
-    defaultPageMsg: >-
-      Mặc định mở trang này khi truy cập holodex.net hoặc khi nhấn vào biểu tượng ở góc trái trên cùng.
     videoFeedSettings: Cài đặt trang Video
     siteNavigationSettings: Trang/Điều hướng
     musicSidebarMode: Hiện Musicdex dưới dạng Menu / Danh sách ở thanh bên
-    musicSidebarModeDescription: Chọn để các liên kết Musicdex xuất hiện cùng nhau trong một menu hay riêng lẻ ở thanh bên.
     musicSidebarMenu: Menu
     musicSidebarList: Danh sách
     musicSidebarCollapsed: Gần đây bạn ít mở Musicdex nên chúng tôi đã gom các liên kết của nó vào một menu. Bạn có thể đổi lại trong Cài đặt.
     languageSettings: Ngôn ngữ
     headerSize: Kích thước đầu trang
-    headerSizeDescription: Điện thoại luôn dùng đầu trang nhỏ.
     headerSizeTall: Cao
     headerSizeSmall: Nhỏ hơn
     gridSizeLabel: Kích cỡ của Hình thu nhỏ/Phân bố video
-    gridSizeMsg: Thay đổi kích cỡ của hình thu nhỏ/phân bố video trên Trang chủ/Yêu thích
     gridSize:
       - Lớn
       - Vừa
       - Nhỏ
     hideCollabStreamsLabel: Ẩn Stream Collab
-    hideCollabStreamsMsg: Ẩn những stream collab khỏi trang Yêu thích
     hidePlaceholderStreams: Ẩn các stream đã lên lịch
     hideMissingStreams: Ẩn stream bị thiếu
     ignoredTopicsLabel: Topic đã bỏ qua
@@ -457,9 +444,7 @@ views:
     secondaryTriadB: Bộ ba (−120°)
     secondaryComplementary: Bổ túc (180°)
     surfaceTint: Sắc nền
-    surfaceTintMsg: Mức độ màu phụ phủ lên nền và chữ. 0% là xám trung tính.
     contrast: Độ tương phản
-    contrastMsg: Ở mức 100%, chế độ tối là đen tuyền và chế độ sáng là trắng tinh.
     shareTheme: Chia sẻ giao diện
     shareThemeMsg: Sao lưu giao diện của bạn hoặc chuyển sang thiết bị khác. Hãy chia sẻ với chúng tôi trên Discord, biết đâu nó sẽ thành mẫu có sẵn!
     copyTheme: Sao chép giao diện
@@ -520,7 +505,6 @@ views:
     paletteSurface: Bề mặt
     paletteBase: Cơ sở
     scrollModeDescription: Tự động tải thêm video khi bạn cuộn. Khi tắt, trang tiếp theo được tải bằng nút bấm.
-    hidePlaceholderStreamsMsg: Ẩn các sự kiện và stream trên nền tảng khác mà Holodex không phát được.
     hideMissingStreamsMsg: Ẩn các stream đã bị xóa hoặc chuyển sang riêng tư.
     hide247Streams: Ẩn stream 24/7
     hide247StreamsMsg: Ẩn các stream đã phát trực tiếp hơn 24 giờ.
@@ -1418,7 +1402,6 @@ videoEdit:
     cleared: Đã xóa chủ đề
     loadFailed: Không thể tải chủ đề của video này.
     locked: Chủ đề này do người đóng góp khác đặt. Chỉ họ hoặc biên tập viên mới đổi được.
-    ownHint: Bạn đã đặt chủ đề này nên có thể đổi. Chỉ biên tập viên mới gỡ được chủ đề.
   mentions:
     title: Người tham gia
     host: Chủ kênh

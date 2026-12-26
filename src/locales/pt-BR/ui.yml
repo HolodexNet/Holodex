@@ -9,15 +9,10 @@ talentHome:
   joinStream: Entrar na live
   openStream: Abrir live
   watchVideo: Assistir ao vídeo
-  noVideos: Um novo mundo para explorar
   officialChannel: Visitar canal oficial
   noVideosHint: Não há vídeos aqui
-  recentUploads: Novidades do canal
   uploadsHint: Envios recentes
-  clipsTitle: Um pouco mais do mundo deles
-  clipsHint: Clipes recentes da comunidade, nos idiomas que você escolheu.
   collabsTitle: Melhor juntos
-  collabsHint: Vídeos recentes com este talento em outros canais.
   viewAll: Ver tudo
   fullProfile: Ler o perfil completo
   exploreHint: Explore os envios, os clipes da comunidade e as collabs, ou visite o canal oficial.
@@ -388,8 +383,6 @@ views:
     useEnglishNameLabel: Usar nomes em Inglês
     useEnglishNameMsg: Mostrar o nome dos VTubers em Inglês
     hideVideoThumbnailsLabel: Esconder Thumbnails
-    hideVideoThumbnailsMsg: >-
-      Esconde as thumbnails dos vídeo, molhora o carregamento da pagina e menos rolagem em celulares
     pushNotificationLabel: Push Notifications (Em Breve)
     pushNotificationMsg: Ativa push notification para seus canais favoritos
     autoplayVideoLabel: Reprodução automática de Videos
@@ -399,28 +392,22 @@ views:
     clipLanguageSelection: 'Mostrar clipes nestes idiomas:'
     tlLanguageSelection: Ver Traduções no Chat nestes idiomas
     defaultPage: Página Padrão
-    defaultPageMsg: >-
-      Abra esta página por padrão quando visitar holodex.net, ou clicar no logotipo no canto superior esquerdo.
     videoFeedSettings: Definições do feed de vídeos
     siteNavigationSettings: Navegação do site
     musicSidebarMode: Mostrar o Musicdex como menu / lista na barra lateral
-    musicSidebarModeDescription: Escolha se os links do Musicdex aparecem juntos em um menu ou separados na barra lateral.
     musicSidebarMenu: Menu
     musicSidebarList: Lista
     musicSidebarCollapsed: Você não tem aberto muito o Musicdex, então juntamos os links dele em um só menu. Você pode mudar isso nas Configurações.
     languageSettings: Idioma
     headerSize: Tamanho do cabeçalho
-    headerSizeDescription: Celulares sempre usam o cabeçalho menor.
     headerSizeTall: Alto
     headerSizeSmall: Menor
     gridSizeLabel: Miniatura/Tamanho da Grade
-    gridSizeMsg: Alterar tamanho da grade de miniaturas/vídeo na página Início/Favoritos
     gridSize:
       - Grande
       - Médio
       - Pequeno
     hideCollabStreamsLabel: Ocultar Collab Streams
-    hideCollabStreamsMsg: Ocultar Streams que são Collab do seus Favoritos
     hidePlaceholderStreams: Ocultar lives provisórias
     hideMissingStreams: Ocultar lives indisponíveis
     ignoredTopicsLabel: Tópicos Ignorados
@@ -456,9 +443,7 @@ views:
     secondaryTriadB: Triádica (−120°)
     secondaryComplementary: Complementar (180°)
     surfaceTint: Tom das superfícies
-    surfaceTintMsg: Intensidade com que a cor secundária tinge os fundos e o texto. 0% é cinza neutro.
     contrast: Contraste
-    contrastMsg: Em 100%, o modo escuro é preto puro e o modo claro é branco puro.
     shareTheme: Compartilhar tema
     shareThemeMsg: Faça backup do seu tema ou leve-o para outro dispositivo. Compartilhe com a gente no Discord e ele pode virar uma predefinição!
     copyTheme: Copiar tema
@@ -519,7 +504,6 @@ views:
     paletteSurface: Superfície
     paletteBase: Base
     scrollModeDescription: Carrega mais vídeos automaticamente ao rolar. Quando desativado, um botão carrega a próxima página.
-    hidePlaceholderStreamsMsg: Oculta eventos e lives em outras plataformas que o Holodex não consegue reproduzir.
     hideMissingStreamsMsg: Oculta lives que foram excluídas ou ficaram privadas.
     hide247Streams: Ocultar lives 24/7
     hide247StreamsMsg: Oculta lives que estão no ar há mais de 24 horas.
@@ -1397,7 +1381,6 @@ videoEdit:
     cleared: Tópico removido
     loadFailed: Não foi possível carregar o tópico deste vídeo.
     locked: Outro colaborador definiu este tópico. Só ele ou um editor pode mudá-lo.
-    ownHint: Você definiu este tópico, então pode mudá-lo. Só editores podem remover um.
   mentions:
     title: Participantes
     host: Anfitrião

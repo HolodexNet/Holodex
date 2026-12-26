@@ -9,15 +9,10 @@ talentHome:
   joinStream: เข้าร่วมสตรีม
   openStream: เปิดสตรีม
   watchVideo: ดูวิดีโอ
-  noVideos: โลกใบใหม่ให้สำรวจ
   officialChannel: ไปที่ช่องทางการ
   noVideosHint: ไม่มีวิดีโอที่นี่
-  recentUploads: มาใหม่จากช่องนี้
   uploadsHint: อัปโหลดล่าสุด
-  clipsTitle: รู้จักโลกของพวกเขาอีกนิด
-  clipsHint: คลิปล่าสุดจากชุมชน ในภาษาที่คุณเลือก
   collabsTitle: อยู่ด้วยกันสนุกกว่า
-  collabsHint: วิดีโอล่าสุดในช่องอื่นที่มีทาเลนต์คนนี้ร่วมแสดง
   viewAll: ดูทั้งหมด
   fullProfile: อ่านโปรไฟล์ฉบับเต็ม
   exploreHint: สำรวจวิดีโอ คลิปจากชุมชน และโคแลป หรือไปที่ช่องทางการ
@@ -391,8 +386,6 @@ views:
     useEnglishNameLabel: ใช้ชื่อภาษาอังกฤษ
     useEnglishNameMsg: ใช้ชื่อที่แปลเป็นภาษาอังกฤษสำหรับช่อง VTuber
     hideVideoThumbnailsLabel: ซ่อนภาพขนาดย่อของวิดีโอ
-    hideVideoThumbnailsMsg: >-
-      ซ่อนภาพขนาดย่อของวิดีโอ ช่วยให้โหลดเร็วขึ้นและใช้เวลาในการเลื่อนหาบนมือถือน้อยลง
     pushNotificationLabel: การแจ้งเตือนแบบพุช (เร็วๆ นี้)
     pushNotificationMsg: เปิดใช้งานการแจ้งเตือนแบบพุชสำหรับช่องโปรด
     autoplayVideoLabel: เล่นวิดีโออัตโนมัติ
@@ -402,28 +395,22 @@ views:
     clipLanguageSelection: 'ดูคลิปในภาษาเหล่านี้:'
     tlLanguageSelection: ดูการแปลแบบสดในภาษาเหล่านี้
     defaultPage: หน้าเริ่มต้น
-    defaultPageMsg: >-
-      เปิดหน้านี้โดยอัตโนมัติเมื่อไปที่ holodex.net หรือคลิกที่โลโก้ด้านบนซ้าย
     videoFeedSettings: การตั้งค่าฟีดวิดีโอ
     siteNavigationSettings: ไซต์/การนำทาง
     musicSidebarMode: แสดง Musicdex เป็นเมนู / รายการในแถบด้านข้าง
-    musicSidebarModeDescription: เลือกว่าจะให้ลิงก์ Musicdex อยู่รวมกันในเมนูเดียวหรือแยกกันในแถบด้านข้าง
     musicSidebarMenu: เมนู
     musicSidebarList: รายการ
     musicSidebarCollapsed: ช่วงนี้คุณไม่ค่อยได้เปิด Musicdex เราจึงรวมลิงก์ในแถบด้านข้างไว้ในเมนูเดียว คุณเปลี่ยนได้ในการตั้งค่า
     languageSettings: ภาษา
     headerSize: ขนาดส่วนหัว
-    headerSizeDescription: โทรศัพท์จะใช้ส่วนหัวขนาดเล็กเสมอ
     headerSizeTall: สูง
     headerSizeSmall: เล็กลง
     gridSizeLabel: ภาพขนาดย่อ/ขนาดกริด
-    gridSizeMsg: เปลี่ยนขนาดกริดภาพขนาดย่อ/ขนาดวิดีโอบนหน้าแรก/หน้ารายการโปรด
     gridSize:
       - ใหญ่
       - กลาง
       - เล็ก
     hideCollabStreamsLabel: ซ่อนสตรีมโคแลป
-    hideCollabStreamsMsg: ซ่อนการสตรีมโคแลปจากฟีดรายการโปรดของคุณ
     hidePlaceholderStreams: ซ่อนสตรีมที่ยังไม่ถูกสร้าง
     hideMissingStreams: ซ่อนสตรีมที่หายไป
     ignoredTopicsLabel: หัวข้อที่ถูกละเว้น
@@ -459,9 +446,7 @@ views:
     secondaryTriadB: สามสี (−120°)
     secondaryComplementary: สีตรงข้าม (180°)
     surfaceTint: การย้อมสีพื้นผิว
-    surfaceTintMsg: ความเข้มที่สีรองย้อมพื้นหลังและข้อความ 0% คือสีเทากลาง
     contrast: คอนทราสต์
-    contrastMsg: ที่ 100% โหมดมืดจะเป็นสีดำสนิท และโหมดสว่างจะเป็นสีขาวล้วน
     shareTheme: แชร์ธีม
     shareThemeMsg: สำรองธีมของคุณหรือย้ายไปยังอุปกรณ์อื่น แชร์ให้เราบน Discord แล้วอาจได้กลายเป็นธีมสำเร็จรูป!
     copyTheme: คัดลอกธีม
@@ -522,7 +507,6 @@ views:
     paletteSurface: พื้นผิว
     paletteBase: พื้นฐาน
     scrollModeDescription: โหลดวิดีโอเพิ่มโดยอัตโนมัติเมื่อคุณเลื่อน เมื่อปิดไว้ จะใช้ปุ่มเพื่อโหลดหน้าถัดไป
-    hidePlaceholderStreamsMsg: ซ่อนกิจกรรมและสตรีมบนแพลตฟอร์มอื่นที่ Holodex เล่นไม่ได้
     hideMissingStreamsMsg: ซ่อนสตรีมที่ถูกลบหรือเปลี่ยนเป็นส่วนตัว
     hide247Streams: ซ่อนสตรีม 24 ชั่วโมง
     hide247StreamsMsg: ซ่อนสตรีมที่สดมานานกว่า 24 ชั่วโมง
@@ -1427,7 +1411,6 @@ videoEdit:
     cleared: ล้างหัวข้อแล้ว
     loadFailed: โหลดหัวข้อของวิดีโอนี้ไม่ได้
     locked: ผู้ร่วมแก้ไขคนอื่นเป็นคนตั้งหัวข้อนี้ มีเพียงเขาหรือผู้แก้ไขเท่านั้นที่เปลี่ยนได้
-    ownHint: คุณเป็นคนตั้งหัวข้อนี้จึงเปลี่ยนได้ มีเพียงผู้แก้ไขเท่านั้นที่นำออกได้
   mentions:
     title: ผู้เข้าร่วม
     host: โฮสต์

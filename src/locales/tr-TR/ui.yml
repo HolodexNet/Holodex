@@ -9,15 +9,10 @@ talentHome:
   joinStream: Yayına katıl
   openStream: Yayını aç
   watchVideo: Videoyu izle
-  noVideos: Keşfedilecek yeni bir dünya
   officialChannel: Resmî kanala git
   noVideosHint: Burada video yok
-  recentUploads: Kanaldan taze taze
   uploadsHint: Son yüklemeler
-  clipsTitle: Dünyasından biraz daha
-  clipsHint: Topluluğun seçtiğiniz dillerdeki son klipleri.
   collabsTitle: Birlikte daha güzel
-  collabsHint: Bu yeteneğin başka kanallarda yer aldığı son videolar.
   viewAll: Tümünü gör
   fullProfile: Profilin tamamını oku
   exploreHint: Yüklemelerini, topluluk kliplerini ve collablarını keşfedin ya da resmî kanalını ziyaret edin.
@@ -389,8 +384,6 @@ views:
     useEnglishNameLabel: İngilizce isimleri kullan
     useEnglishNameMsg: VTuber kanalları için yerelleştirilmiş isimleri kullan
     hideVideoThumbnailsLabel: Video Küçük Resimlerini Sakla
-    hideVideoThumbnailsMsg: >-
-      Video küçük resimlerini saklar, yüklenme hızını arttırır ve mobil cihazlarda daha az kaydırma
     pushNotificationLabel: Push Bildirimler (Yakında)
     pushNotificationMsg: Favori kanallar için Push Bildirimleri etkinleştirir
     autoplayVideoLabel: Video Otomatik Oynat
@@ -400,28 +393,22 @@ views:
     clipLanguageSelection: 'Klipleri şu dillerde görüntüle:'
     tlLanguageSelection: Canlı-sohbet çevirilerini bu dilde görüntüle
     defaultPage: Varsayılan sayfa
-    defaultPageMsg: >-
-      Holodex.net'i ziyaret ederken veya sol-üst köşedeki Logoya tıklarken açılacak olan site
     videoFeedSettings: Video Akışı Ayaraları
     siteNavigationSettings: Site/Navigasyon
     musicSidebarMode: Musicdex'i kenar çubuğunda Menü / Liste olarak göster
-    musicSidebarModeDescription: Musicdex bağlantılarının tek bir menüde mi yoksa kenar çubuğunda ayrı ayrı mı görüneceğini seçin.
     musicSidebarMenu: Menü
     musicSidebarList: Liste
     musicSidebarCollapsed: Son zamanlarda Musicdex'i pek açmadınız, bu yüzden bağlantılarını tek bir menüde topladık. Bunu Ayarlar'dan değiştirebilirsiniz.
     languageSettings: Dil
     headerSize: Üst çubuk boyutu
-    headerSizeDescription: Telefonlarda her zaman küçük üst çubuk kullanılır.
     headerSizeTall: Yüksek
     headerSizeSmall: Daha küçük
     gridSizeLabel: Küçük Resim/Izgara Büyüklüğü
-    gridSizeMsg: Ana sayfa/favoriler sayfasında küçük resim/video ızgarası büyüklüğünü değiştir.
     gridSize:
       - Büyük
       - Orta
       - Küçük
     hideCollabStreamsLabel: Collab yayınları sakla
-    hideCollabStreamsMsg: Collab yayınları favoriler sayfanızdan saklar
     hidePlaceholderStreams: Yer Tutucu Yayınları Gizle
     hideMissingStreams: Kayıp Yayınları Gizle
     ignoredTopicsLabel: Yok Sayılan Konular
@@ -457,9 +444,7 @@ views:
     secondaryTriadB: Üçlü (−120°)
     secondaryComplementary: Tamamlayıcı (180°)
     surfaceTint: Yüzey tonu
-    surfaceTintMsg: İkincil rengin arka planları ve metni ne kadar güçlü renklendireceği. %0 nötr gridir.
     contrast: Kontrast
-    contrastMsg: "%100'de koyu mod tam siyah, açık mod tam beyaz olur."
     shareTheme: Temayı paylaş
     shareThemeMsg: Temanızı yedekleyin ya da başka bir cihaza taşıyın. Discord'da bizimle paylaşın, belki hazır bir temaya dönüşür!
     copyTheme: Temayı kopyala
@@ -520,7 +505,6 @@ views:
     paletteSurface: Yüzey
     paletteBase: Taban
     scrollModeDescription: Siz kaydırdıkça daha fazla videoyu otomatik yükler. Kapalıyken sonraki sayfa bir düğmeyle yüklenir.
-    hidePlaceholderStreamsMsg: Holodex'in oynatamadığı diğer platformlardaki etkinlik ve yayınları gizler.
     hideMissingStreamsMsg: Silinen ya da gizliye alınan yayınları gizler.
     hide247Streams: 7/24 Yayınları Gizle
     hide247StreamsMsg: 24 saatten uzun süredir canlı olan yayınları gizler.
@@ -1423,7 +1407,6 @@ videoEdit:
     cleared: Konu kaldırıldı
     loadFailed: Bu videonun konusu yüklenemedi.
     locked: Bu konuyu başka bir katkıcı belirledi. Yalnızca o kişi ya da bir editör değiştirebilir.
-    ownHint: Bu konuyu siz belirlediğiniz için değiştirebilirsiniz. Yalnızca editörler kaldırabilir.
   mentions:
     title: Katılımcılar
     host: Ev sahibi

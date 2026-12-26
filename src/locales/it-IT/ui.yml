@@ -9,15 +9,10 @@ talentHome:
   joinStream: Entra nella live
   openStream: Apri la live
   watchVideo: Guarda il video
-  noVideos: Un nuovo mondo da esplorare
   officialChannel: Visita il canale ufficiale
   noVideosHint: Qui non ci sono video
-  recentUploads: Novità dal canale
   uploadsHint: Caricamenti recenti
-  clipsTitle: Un altro po' del suo mondo
-  clipsHint: Clip recenti della community, nelle lingue che hai scelto.
   collabsTitle: Insieme è meglio
-  collabsHint: Video recenti su altri canali in cui compare questo talent.
   viewAll: Vedi tutto
   fullProfile: Leggi il profilo completo
   exploreHint: Esplora i suoi video, le clip della community e le collaborazioni, o visita il canale ufficiale.
@@ -389,8 +384,6 @@ views:
     useEnglishNameLabel: Utilizza Il Nome Inglese
     useEnglishNameMsg: Usa i nomi localizzati in inglese per i canali dei VTuber
     hideVideoThumbnailsLabel: Nascondi le Copertine dei Video
-    hideVideoThumbnailsMsg: >-
-      Nascondere le copertine dei video aiuta a velocizzare i tempi di caricamento e permette di scorrere meno sui dispositivi mobili
     pushNotificationLabel: Notifiche a comparsa (In arrivo prossimamente)
     pushNotificationMsg: Abilità le notifiche a comparsa per i canali preferiti
     autoplayVideoLabel: Riproduzione automatica dei Video
@@ -400,28 +393,22 @@ views:
     clipLanguageSelection: 'Vedi Clip in queste lingue:'
     tlLanguageSelection: Vedi la traduzione automatica "live-chat TL" in queste lingue
     defaultPage: Pagina Predefinita
-    defaultPageMsg: >-
-      Aprire questa pagina per impostazione predefinita quando si visita holodex.net, oppure facendo clic sul logo in alto a sinistra.
     videoFeedSettings: Impostazioni Video Feed
     siteNavigationSettings: Sito/Navigazione
     musicSidebarMode: Mostra Musicdex come menu / elenco nella barra laterale
-    musicSidebarModeDescription: Scegli se i link di Musicdex compaiono insieme in un menu o separati nella barra laterale.
     musicSidebarMenu: Menu
     musicSidebarList: Elenco
     musicSidebarCollapsed: Ultimamente non hai aperto spesso Musicdex, quindi abbiamo raccolto i suoi link in un unico menu. Puoi cambiarlo nelle Impostazioni.
     languageSettings: Lingua
     headerSize: Dimensione dell'intestazione
-    headerSizeDescription: Sui telefoni si usa sempre l'intestazione più piccola.
     headerSizeTall: Alta
     headerSizeSmall: Più piccola
     gridSizeLabel: Dimensione dell'Anteprima/Griglia
-    gridSizeMsg: Cambia la dimensione della griglia/anteprima nella pagina Home/Preferiti
     gridSize:
       - Largo
       - Medio
       - Piccolo
     hideCollabStreamsLabel: Nascondi Collaborazioni
-    hideCollabStreamsMsg: Nascondi collaborazioni dal feed dei tuoi Preferiti
     hidePlaceholderStreams: Nascondi live segnaposto
     hideMissingStreams: Nascondi live mancanti
     ignoredTopicsLabel: Argomenti Ignorati
@@ -457,9 +444,7 @@ views:
     secondaryTriadB: Triadico (−120°)
     secondaryComplementary: Complementare (180°)
     surfaceTint: Tinta delle superfici
-    surfaceTintMsg: Quanto il colore secondario tinge gli sfondi e il testo. 0% è grigio neutro.
     contrast: Contrasto
-    contrastMsg: Al 100% la modalità scura è nero puro e quella chiara è bianco puro.
     shareTheme: Condividi tema
     shareThemeMsg: 'Fai un backup del tuo tema o spostalo su un altro dispositivo. Condividilo con noi su Discord: potrebbe diventare un preset!'
     copyTheme: Copia tema
@@ -520,7 +505,6 @@ views:
     paletteSurface: Superficie
     paletteBase: Base
     scrollModeDescription: Carica automaticamente altri video mentre scorri. Se disattivato, un pulsante carica la pagina successiva.
-    hidePlaceholderStreamsMsg: Nasconde eventi e live su altre piattaforme che Holodex non può riprodurre.
     hideMissingStreamsMsg: Nasconde le live eliminate o rese private.
     hide247Streams: Nascondi live 24/7
     hide247StreamsMsg: Nasconde le live in corso da più di 24 ore.
@@ -1411,7 +1395,6 @@ videoEdit:
     cleared: Argomento rimosso
     loadFailed: Impossibile caricare l'argomento di questo video.
     locked: Questo argomento è stato impostato da un altro contributore. Solo lui o un editor può cambiarlo.
-    ownHint: Hai impostato tu questo argomento, quindi puoi cambiarlo. Solo gli editor possono rimuoverlo.
   mentions:
     title: Partecipanti
     host: Host

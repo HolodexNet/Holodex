@@ -9,15 +9,10 @@ talentHome:
   joinStream: 방송 보러 가기
   openStream: 방송 열기
   watchVideo: 동영상 보기
-  noVideos: 탐험할 새로운 세계
   officialChannel: 공식 채널 방문
   noVideosHint: 여기에는 동영상이 없습니다
-  recentUploads: 채널의 새 소식
   uploadsHint: 최근 업로드
-  clipsTitle: 조금 더 알아보기
-  clipsHint: 선택한 언어로 된 커뮤니티의 최근 키리누키입니다.
   collabsTitle: 함께라서 더 좋은
-  collabsHint: 이 탤런트가 출연한 다른 채널의 최근 동영상입니다.
   viewAll: 모두 보기
   fullProfile: 전체 프로필 읽기
   exploreHint: 업로드와 커뮤니티 키리누키, 콜라보를 둘러보거나 공식 채널을 방문해보세요.
@@ -391,8 +386,6 @@ views:
     useEnglishNameLabel: 영어 이름으로 표시하기
     useEnglishNameMsg: 채널명을 영어로 표시합니다
     hideVideoThumbnailsLabel: 미리보기 이미지 숨기기
-    hideVideoThumbnailsMsg: >-
-      동영상 미리보기 이미지를 숨기며, 로딩 시간이 빨라지고 모바일에서 더욱 쉽게 스크롤할 수 있습니다
     pushNotificationLabel: 푸시 알림 (지원 예정)
     pushNotificationMsg: 즐겨찾기한 채널의 푸시 알림을 활성화합니다
     autoplayVideoLabel: 동영상 자동 재생
@@ -402,28 +395,22 @@ views:
     clipLanguageSelection: '다음 언어로 된 클립 보기:'
     tlLanguageSelection: 해당 언어로 실시간 채팅 번역 보기
     defaultPage: 기본 페이지
-    defaultPageMsg: >-
-      holodex.net에 처음 접속할 때와 좌측 상단 로고를 클릭할 때 이 페이지를 엽니다.
     videoFeedSettings: 동영상 피드 설정
     siteNavigationSettings: 사이트/메뉴
     musicSidebarMode: 사이드바에 Musicdex를 메뉴/목록으로 표시
-    musicSidebarModeDescription: Musicdex 링크를 메뉴 하나로 묶을지, 사이드바에 따로 표시할지 선택하세요.
     musicSidebarMenu: 메뉴
     musicSidebarList: 목록
     musicSidebarCollapsed: 최근 Musicdex를 자주 열지 않으셔서 사이드바 링크를 메뉴 하나로 옮겼습니다. 설정에서 변경할 수 있습니다.
     languageSettings: 언어
     headerSize: 헤더 크기
-    headerSizeDescription: 휴대전화에서는 항상 작은 헤더를 사용합니다.
     headerSizeTall: 크게
     headerSizeSmall: 작게
     gridSizeLabel: 미리보기/그리드 크기
-    gridSizeMsg: 홈/즐겨찾기 페이지에 있는 미리보기/동영상 그리드 크기를 변경합니다
     gridSize:
       - 크게
       - 중간
       - 작게
     hideCollabStreamsLabel: 콜라보 방송 숨기기
-    hideCollabStreamsMsg: 즐겨찾기 피드에서 콜라보 방송을 숨깁니다
     hidePlaceholderStreams: 예약된 YouTube 방송만 표시하기
     hideMissingStreams: 사라진 방송 숨기기
     ignoredTopicsLabel: 무시된 주제
@@ -459,9 +446,7 @@ views:
     secondaryTriadB: 삼색 조화 (−120°)
     secondaryComplementary: 보색 (180°)
     surfaceTint: 표면 색조
-    surfaceTintMsg: 보조 색상이 배경과 글자에 얼마나 강하게 적용되는지 정합니다. 0%는 무채색 회색입니다.
     contrast: 대비
-    contrastMsg: 100%에서는 다크 모드가 완전한 검은색, 라이트 모드가 완전한 흰색이 됩니다.
     shareTheme: 테마 공유
     shareThemeMsg: 테마를 백업하거나 다른 기기로 옮기세요. Discord에서 공유해주시면 프리셋이 될지도 모릅니다!
     copyTheme: 테마 복사
@@ -522,7 +507,6 @@ views:
     paletteSurface: 표면
     paletteBase: 바탕
     scrollModeDescription: 스크롤하면 동영상을 자동으로 더 불러옵니다. 끄면 버튼을 눌러 다음 페이지를 불러옵니다.
-    hidePlaceholderStreamsMsg: Holodex에서 재생할 수 없는 다른 플랫폼의 이벤트와 방송을 숨깁니다.
     hideMissingStreamsMsg: 삭제되었거나 비공개로 전환된 방송을 숨깁니다.
     hide247Streams: 24시간 방송 숨기기
     hide247StreamsMsg: 24시간 넘게 계속되고 있는 방송을 숨깁니다.
@@ -1425,7 +1409,6 @@ videoEdit:
     cleared: 주제를 지웠습니다
     loadFailed: 이 동영상의 주제를 불러오지 못했습니다.
     locked: 다른 기여자가 설정한 주제입니다. 본인이나 편집자만 바꿀 수 있습니다.
-    ownHint: 직접 설정한 주제라서 바꿀 수 있습니다. 제거는 편집자만 할 수 있습니다.
   mentions:
     title: 참여자
     host: 호스트

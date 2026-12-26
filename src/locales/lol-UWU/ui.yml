@@ -9,15 +9,10 @@ talentHome:
   joinStream: Join da stweam
   openStream: Open stweam
   watchVideo: Watch bideo
-  noVideos: A new wowwd to expwowe
   officialChannel: Visit officiaw channew
   noVideosHint: Dewe awe no bideos hewe
-  recentUploads: Fwesh fwom da channew
   uploadsHint: Wecent upwoads
-  clipsTitle: A wittwe mowe of deiw wowwd
-  clipsHint: Wecent cwips fwom da community, in youw sewected wanguages.
   collabsTitle: Bettew togedew
-  collabsHint: Wecent bideos featuwing dis tawent on odew channews.
   viewAll: View aww
   fullProfile: Wead da fuww pwofiwe
   exploreHint: Expwowe deiw upwoads, community cwips and cowwabowations, ow visit deiw officiaw channew.
@@ -389,8 +384,6 @@ views:
     useEnglishNameLabel: Use engwish name
     useEnglishNameMsg: Uses engwish wocawized names fow vtubew channews
     hideVideoThumbnailsLabel: Hide bideo thumbnaiws
-    hideVideoThumbnailsMsg: >-
-      Hide bideo thumbnaiws, hewps speed up woading time and wess scwowwing on mobiwe
     pushNotificationLabel: Push notifications (coming soon)
     pushNotificationMsg: Enabwe push notification fow favowited channews
     autoplayVideoLabel: Autopway bideo
@@ -400,28 +393,22 @@ views:
     clipLanguageSelection: 'See cwips in these wanguages:'
     tlLanguageSelection: See wive-chat tl in these wanguages
     defaultPage: Defauwt page
-    defaultPageMsg: >-
-      Open dis page by defauwt when visiting howodex.net, ow cwicking on da wogo top weft.
     videoFeedSettings: Bideo feed settings
     siteNavigationSettings: Site/navigation
     musicSidebarMode: Show Musicdex as a Menu / Wist in da sidebaw
-    musicSidebarModeDescription: Choose whedew Musicdex winks appeaw togedew in a menu ow sepawatewy in da sidebaw.
     musicSidebarMenu: Menu
     musicSidebarList: Wist
     musicSidebarCollapsed: U haven't opened Musicdex much watewy, so we moved its sidebaw winks into one menu. U can change dis in Settings.
     languageSettings: Wanguage
     headerSize: Headew size
-    headerSizeDescription: Phones awways use da smawwew headew.
     headerSizeTall: Taww
     headerSizeSmall: Smawwew
     gridSizeLabel: Thumbnaiw/gwid size
-    gridSizeMsg: Change thumbnaiw/video gwid size on home/favowites page
     gridSize:
       - Lawge
       - Medium
       - Smaww
     hideCollabStreamsLabel: Hide cowwab stweams
-    hideCollabStreamsMsg: Hide cowwab stweams fwom youw favowites feed
     hidePlaceholderStreams: Hide pwacehowdew stweams
     hideMissingStreams: Hide Missing Stweams
     ignoredTopicsLabel: Ignowed topics
@@ -457,9 +444,7 @@ views:
     secondaryTriadB: Twiadic (−120°)
     secondaryComplementary: Compwementawy (180°)
     surfaceTint: Suwface tint
-    surfaceTintMsg: How stwongwy da secondawy cowow tints backgwounds and text. 0% ish neutwaw gwey.
     contrast: Contwast
-    contrastMsg: At 100%, dawk mode ish puwe bwack and wight mode ish puwe white.
     shareTheme: Shawe deme
     shareThemeMsg: Back up youw deme ow move it to anodew device. Shawe it with us on Discowd and it might become a pweset!
     copyTheme: Copy deme
@@ -520,7 +505,6 @@ views:
     paletteSurface: Suwface
     paletteBase: Base
     scrollModeDescription: Woad mowe bideos automaticawwy as u scwoww. When off, a button woads da next page.
-    hidePlaceholderStreamsMsg: Hide events and stweams on odew pwatfowms dat Howodex cannot pway.
     hideMissingStreamsMsg: Hide stweams dat wewe deweted ow made pwivate.
     hide247Streams: Hide 24/7 Stweams
     hide247StreamsMsg: Hide stweams dat haz been wive fow mowe dan 24 houws.
@@ -1423,7 +1407,6 @@ videoEdit:
     cleared: Topic cweawed
     loadFailed: Couwdn't woad dis video's topic.
     locked: Anodew contwibutow set dis topic. Onwy dey ow an editow can change it.
-    ownHint: U set dis topic, so u can change it. Onwy editows can wemove one.
   mentions:
     title: Pawticipants
     host: Host

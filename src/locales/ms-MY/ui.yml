@@ -9,15 +9,10 @@ talentHome:
   joinStream: Sertai siaran
   openStream: Buka siaran
   watchVideo: Tonton video
-  noVideos: Dunia baharu untuk diterokai
   officialChannel: Lawati saluran rasmi
   noVideosHint: Tiada video di sini
-  recentUploads: Terbaharu daripada saluran ini
   uploadsHint: Muat naik terbaharu
-  clipsTitle: Dekati lagi dunia mereka
-  clipsHint: Klip terbaharu daripada komuniti, dalam bahasa pilihan anda.
   collabsTitle: Lebih seronok bersama
-  collabsHint: Video terbaharu di saluran lain yang menampilkan bakat ini.
   viewAll: Lihat semua
   fullProfile: Baca profil penuh
   exploreHint: Terokai muat naik, klip komuniti dan siarsama mereka, atau lawati saluran rasmi.
@@ -391,8 +386,6 @@ views:
     useEnglishNameLabel: Gunakan Nama Inggeris
     useEnglishNameMsg: Gunakan nama Inggeris bagi nama saluran YouTube
     hideVideoThumbnailsLabel: Sembunyikan Lakaran Kecil (Gambar Kenit) Video
-    hideVideoThumbnailsMsg: >-
-      Gambar kenit disembunyikan agar mempercepat pemuatan dan mengurangkan tatalan pada peranti bimbit
     pushNotificationLabel: Pemberitahuan Segera (Akan Datang)
     pushNotificationMsg: Pemberitahuan segera akan diterima bagi saluran kegemaran
     autoplayVideoLabel: Automain Video
@@ -402,28 +395,22 @@ views:
     clipLanguageSelection: 'Paparkan sedutan yang berbahasa:'
     tlLanguageSelection: Paparkan terjemahan sembang langsung yang berbahasa
     defaultPage: Laman Lalai
-    defaultPageMsg: >-
-      Laman ini dijadikan sebagai laman yang dibuka setiap kali melawati holodex.net atau menekan lambang Holodex di sebelah kiri bahagian atas.
     videoFeedSettings: Tetapan Suapan Video
     siteNavigationSettings: Pandu Arah dan Rupa Laman
     musicSidebarMode: Paparkan Musicdex sebagai Menu / Senarai di bar sisi
-    musicSidebarModeDescription: Pilih sama ada pautan Musicdex dipaparkan bersama dalam satu menu atau berasingan di bar sisi.
     musicSidebarMenu: Menu
     musicSidebarList: Senarai
     musicSidebarCollapsed: Anda jarang membuka Musicdex kebelakangan ini, jadi kami kumpulkan pautannya dalam satu menu. Anda boleh mengubahnya di Tetapan.
     languageSettings: Bahasa
     headerSize: Saiz pengepala
-    headerSizeDescription: Telefon sentiasa menggunakan pengepala yang kecil.
     headerSizeTall: Tinggi
     headerSizeSmall: Lebih kecil
     gridSizeLabel: Ukuran Gambar Kenit Video
-    gridSizeMsg: Ubah ukuran gambar kenit video di Laman Utama dan Kegemaran
     gridSize:
       - Besar
       - Sederhana
       - Kecil
     hideCollabStreamsLabel: Sembunyikan Siarsama
-    hideCollabStreamsMsg: Sembunyikan siarsama di laman Kegemaran
     hidePlaceholderStreams: Sembunyikan Siaran Sementara
     hideMissingStreams: Siaran Tak Tersedia Disorok
     ignoredTopicsLabel: Topik Diketepikan
@@ -459,9 +446,7 @@ views:
     secondaryTriadB: Triadik (−120°)
     secondaryComplementary: Pelengkap (180°)
     surfaceTint: Rona permukaan
-    surfaceTintMsg: Sekuat mana warna sekunder merona latar dan teks. 0% ialah kelabu neutral.
     contrast: Kontras
-    contrastMsg: Pada 100%, mod gelap menjadi hitam pekat dan mod cerah menjadi putih bersih.
     shareTheme: Kongsi tema
     shareThemeMsg: Buat sandaran tema anda atau pindahkannya ke peranti lain. Kongsikannya dengan kami di Discord dan mungkin ia akan menjadi pratetap!
     copyTheme: Salin tema
@@ -522,7 +507,6 @@ views:
     paletteSurface: Permukaan
     paletteBase: Asas
     scrollModeDescription: Memuatkan lebih banyak video secara automatik semasa anda menatal. Apabila dimatikan, butang akan memuatkan laman seterusnya.
-    hidePlaceholderStreamsMsg: Sembunyikan acara dan siaran di platform lain yang tidak boleh dimainkan oleh Holodex.
     hideMissingStreamsMsg: Sembunyikan siaran yang telah dipadam atau dijadikan peribadi.
     hide247Streams: Sembunyikan Siaran 24/7
     hide247StreamsMsg: Sembunyikan siaran yang telah berlangsung lebih daripada 24 jam.
@@ -1425,7 +1409,6 @@ videoEdit:
     cleared: Topik telah dibuang
     loadFailed: Topik video ini tidak dapat dimuatkan.
     locked: Penyumbang lain telah menetapkan topik ini. Hanya dia atau penyunting boleh mengubahnya.
-    ownHint: Anda yang menetapkan topik ini, jadi anda boleh mengubahnya. Hanya penyunting boleh membuangnya.
   mentions:
     title: Peserta
     host: Hos

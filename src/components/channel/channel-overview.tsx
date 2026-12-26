@@ -266,7 +266,7 @@ export function ChannelOverview({ channel }: { channel: Channel }) {
           <div className="min-w-0 space-y-9">
             <Shelf
               title={t("talentHome.recentUploads")}
-              subtitle={t("talentHome.uploadsHint")}
+              subtitle=""
               videos={latest}
               href={`${base}/videos`}
             />

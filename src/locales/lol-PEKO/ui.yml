@@ -9,15 +9,10 @@ talentHome:
   joinStream: Raibu ni go
   openStream: Raibu open
   watchVideo: Video miru
-  noVideos: New warudo peko
   officialChannel: Ofisharu channeru go
   noVideosHint: Video nai peko
-  recentUploads: Channeru kara fresh
   uploadsHint: Saikin no appurodo
-  clipsTitle: Motto shiritai peko
-  clipsHint: Saikin no kirinuki from minna, omae no ranguige de peko.
   collabsTitle: Together is saikou
-  collabsHint: Kono tarento ga deteru other channeru no video peko.
   viewAll: Zenbu miru
   fullProfile: Purofairu zenbu yomu
   exploreHint: Video, kirinuki, corabo miru peko. Or ofisharu channeru go.
@@ -369,8 +364,6 @@ views:
     useEnglishNameLabel: Engish nemu use
     useEnglishNameMsg: VTuber chaneru use Engish nemu
     hideVideoThumbnailsLabel: Samune no show
-    hideVideoThumbnailsMsg: >-
-      Video samune no show, so smartphone load time short, no long scroll
     pushNotificationLabel: Pusshu tsuuchi (Mousugu peko)
     pushNotificationMsg: Feibaritto channeru no pusshu tsuuchi on
     autoplayVideoLabel: Video play auto
@@ -380,27 +373,22 @@ views:
     clipLanguageSelection: 'Kirinuki miru ranguige:'
     tlLanguageSelection: Raibu chatto TL miru ranguige
     defaultPage: Saisho no peeji
-    defaultPageMsg: holodex.net kita toki or hidari ue no rogo kurikku de deru peeji peko.
     videoFeedSettings: Video fiido settei
     siteNavigationSettings: Saito/Nabi
     musicSidebarMode: Musicdex wa menyuu / risuto de saidobaa ni show
-    musicSidebarModeDescription: Musicdex rinku, hitotsu no menyuu ni matomeru or betsubetsu, erabu peko.
     musicSidebarMenu: Menyuu
     musicSidebarList: Risuto
     musicSidebarCollapsed: Omae saikin Musicdex amari open shinai, dakara rinku hitotsu no menyuu ni matometa peko. Settei de change ok.
     languageSettings: Ranguige
     headerSize: Heddaa saizu
-    headerSizeDescription: Sumaho wa itsumo chiisai heddaa peko.
     headerSizeTall: Takai
     headerSizeSmall: Chiisai
     gridSizeLabel: Samune/Guriddo saizu
-    gridSizeMsg: Hoomu/Feibaritto no video guriddo saizu change
     gridSize:
       - Big
       - Not big, not small
       - Small
     hideCollabStreamsLabel: Corabo stream no show
-    hideCollabStreamsMsg: Feibaritto kara corabo raibu kakusu
     hidePlaceholderStreams: Yotei waku raibu no show
     hideMissingStreams: Kieta raibu no show
     ignoredTopicsLabel: No see
@@ -436,9 +424,7 @@ views:
     secondaryTriadB: Toraiado (−120°)
     secondaryComplementary: Hantai iro (180°)
     surfaceTint: Haikei no iro
-    surfaceTintMsg: Sabu karaa no tsuyosa peko. 0% wa tada no guree.
     contrast: Kontorasuto
-    contrastMsg: 100% de yami modo makkuro, raito modo masshiro peko.
     shareTheme: Tema shea
     shareThemeMsg: Tema bakkuappu or other divaisu ni hikkoshi peko. Discord de shea shitara purisett ni naru kamo!
     copyTheme: Tema kopii
@@ -499,7 +485,6 @@ views:
     paletteSurface: Hyoumen
     paletteBase: Beesu
     scrollModeDescription: Sukurooru shitara video oto roodo peko. Off nara botan de next peeji.
-    hidePlaceholderStreamsMsg: Holodex de purei dekinai gaibu no evento and raibu kakusu peko.
     hideMissingStreamsMsg: Kesareta or himitsu no raibu kakusu peko.
     hide247Streams: 24/7 raibu no show
     hide247StreamsMsg: 24 jikan ijou no raibu kakusu peko.
@@ -1366,7 +1351,6 @@ videoEdit:
     cleared: Topic cliar ok
     loadFailed: Kono video no topic roodo dame datta.
     locked: Ader hito ga settei shita topic peko. Sono hito or editaa dake change ok.
-    ownHint: Omae ga settei shita kara change ok. Rimubu wa editaa dake peko.
   mentions:
     title: Sankasha
     host: Hosuto

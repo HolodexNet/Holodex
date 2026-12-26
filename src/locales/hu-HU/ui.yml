@@ -9,15 +9,10 @@ talentHome:
   joinStream: Csatlakozás a streamhez
   openStream: Stream megnyitása
   watchVideo: Videó megnézése
-  noVideos: Egy új világ vár felfedezésre
   officialChannel: Hivatalos csatorna megnyitása
   noVideosHint: Itt nincsenek videók
-  recentUploads: Újdonságok a csatornáról
   uploadsHint: Friss feltöltések
-  clipsTitle: Még egy kicsit a világából
-  clipsHint: Friss klipek a közösségtől, az általad választott nyelveken.
   collabsTitle: Együtt jobb
-  collabsHint: Friss videók más csatornákon, amelyekben ez a talent is szerepel.
   viewAll: Összes megtekintése
   fullProfile: Teljes profil elolvasása
   exploreHint: Fedezd fel a feltöltéseit, a közösségi klipeket és a collabokat, vagy látogasd meg a hivatalos csatornáját.
@@ -391,8 +386,6 @@ views:
     useEnglishNameLabel: Angol vtuber nevek
     useEnglishNameMsg: A vtuberek csatornáinak nevei angolul lesznek megjelenítve
     hideVideoThumbnailsLabel: Videó indexképek elrejtése
-    hideVideoThumbnailsMsg: >-
-      Elrejti a indexképeket, gyorsabb betöltést eredményez és kevesebb tekerést mobilon.
     pushNotificationLabel: Értesítések (Hamarosan)
     pushNotificationMsg: Értesítések engedélyezése a kedvenc csatornáidtól
     autoplayVideoLabel: Videók automatikus lejátszása
@@ -402,28 +395,22 @@ views:
     clipLanguageSelection: 'Klipek megjelenítése az alábbi nyelveken:'
     tlLanguageSelection: Élő chatek fordítása az alábbi nyelveken
     defaultPage: Alapértelmezett oldal
-    defaultPageMsg: >-
-      Ennek az oldalnak megnyitása alapértelmezettként a Holodex.net meglátogatásakor, vagy a bal fenti logóra kattintáskor.
     videoFeedSettings: Videó beállítások
     siteNavigationSettings: Oldal navigáció
     musicSidebarMode: A Musicdex megjelenítése menüként / listaként az oldalsávban
-    musicSidebarModeDescription: Válaszd ki, hogy a Musicdex linkjei egy menüben vagy külön jelenjenek meg az oldalsávban.
     musicSidebarMenu: Menü
     musicSidebarList: Lista
     musicSidebarCollapsed: Mostanában ritkán nyitottad meg a Musicdexet, ezért a linkjeit egyetlen menübe gyűjtöttük. Ezt a Beállításokban módosíthatod.
     languageSettings: Nyelv
     headerSize: Fejléc mérete
-    headerSizeDescription: Telefonon mindig a kisebb fejléc jelenik meg.
     headerSizeTall: Magas
     headerSizeSmall: Kisebb
     gridSizeLabel: Indexkép mérete
-    gridSizeMsg: Az indexkép méretének változtatása a Főoldalon/Kedvenceknél
     gridSize:
       - Nagy
       - Közepes
       - Kicsi
     hideCollabStreamsLabel: Vendégkénti streamek elrejtése
-    hideCollabStreamsMsg: Vendégkénti streamek elrejtése a kedvencek közül
     hidePlaceholderStreams: Tervezett streamek elrejtése
     hideMissingStreams: Hiányzó streamek elrejtése
     ignoredTopicsLabel: Figyelmen kívül hagyott témák
@@ -459,9 +446,7 @@ views:
     secondaryTriadB: Triád (−120°)
     secondaryComplementary: Kiegészítő (180°)
     surfaceTint: Felületek árnyalása
-    surfaceTintMsg: Mennyire színezze a másodlagos szín a hátteret és a szöveget. 0%-on semleges szürke.
     contrast: Kontraszt
-    contrastMsg: 100%-on a sötét mód teljesen fekete, a világos mód teljesen fehér.
     shareTheme: Téma megosztása
     shareThemeMsg: Készíts biztonsági mentést a témádról, vagy vidd át másik eszközre. Oszd meg velünk Discordon, és talán előre beállított téma lesz belőle!
     copyTheme: Téma másolása
@@ -522,7 +507,6 @@ views:
     paletteSurface: Felület
     paletteBase: Alap
     scrollModeDescription: Görgetés közben automatikusan további videókat tölt be. Kikapcsolva egy gomb tölti be a következő oldalt.
-    hidePlaceholderStreamsMsg: Elrejti azokat a más platformokon futó eseményeket és streameket, amelyeket a Holodex nem tud lejátszani.
     hideMissingStreamsMsg: Elrejti a törölt vagy priváttá tett streameket.
     hide247Streams: 24/7 streamek elrejtése
     hide247StreamsMsg: Elrejti a több mint 24 órája élő streameket.
@@ -1425,7 +1409,6 @@ videoEdit:
     cleared: Téma törölve
     loadFailed: Nem sikerült betölteni a videó témáját.
     locked: Ezt a témát egy másik közreműködő állította be. Csak ő vagy egy szerkesztő módosíthatja.
-    ownHint: Ezt a témát te állítottad be, ezért módosíthatod. Eltávolítani csak a szerkesztők tudják.
   mentions:
     title: Résztvevők
     host: Házigazda

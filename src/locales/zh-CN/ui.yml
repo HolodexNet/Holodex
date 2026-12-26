@@ -9,15 +9,10 @@ talentHome:
   joinStream: 进入直播
   openStream: 打开直播
   watchVideo: 观看视频
-  noVideos: 等你探索的新世界
   officialChannel: 访问官方频道
   noVideosHint: 这里没有视频
-  recentUploads: 频道新内容
   uploadsHint: 最近上传
-  clipsTitle: 更多精彩内容
-  clipsHint: 社区制作的最新剪辑，按你选择的语言显示。
   collabsTitle: 一起更精彩
-  collabsHint: 该艺人在其他频道出镜的最近视频。
   viewAll: 查看全部
   fullProfile: 阅读完整简介
   exploreHint: 浏览TA的视频、社区剪辑和联动，或访问官方频道。
@@ -391,8 +386,6 @@ views:
     useEnglishNameLabel: 使用英文名称
     useEnglishNameMsg: 以英文显示VTuber的频道名称
     hideVideoThumbnailsLabel: 隐藏视频缩略图
-    hideVideoThumbnailsMsg: >-
-      隐藏视频缩略图可以加快读取速度并减少移动端的网页卷轴需求
     pushNotificationLabel: 推送通知（即将到来）
     pushNotificationMsg: 启收藏夹频道的推送通知
     autoplayVideoLabel: 自动播放视频
@@ -402,28 +395,22 @@ views:
     clipLanguageSelection: '显示以下语言的剪辑视频：'
     tlLanguageSelection: 在聊天窗口中显示以下语言的实时翻译
     defaultPage: 默认页面
-    defaultPageMsg: >-
-      进入 holodex.net 或是点击左上角网站logo时默认开启此页面。
     videoFeedSettings: 视频相关设置
     siteNavigationSettings: 全局设定
     musicSidebarMode: 在侧边栏中以菜单／列表形式显示Musicdex
-    musicSidebarModeDescription: 选择将Musicdex链接合并到一个菜单中，还是在侧边栏中分别显示。
     musicSidebarMenu: 菜单
     musicSidebarList: 列表
     musicSidebarCollapsed: 你最近不常打开Musicdex，所以我们把它的侧边栏链接收进了一个菜单。你可以在设置中更改。
     languageSettings: 语言设置
     headerSize: 页眉大小
-    headerSizeDescription: 手机始终使用较小的页眉。
     headerSizeTall: 较高
     headerSizeSmall: 较小
     gridSizeLabel: 缩略图/网格大小
-    gridSizeMsg: 设定首页和我的收藏页面的视频缩略图大小
     gridSize:
       - 大
       - 中
       - 小
     hideCollabStreamsLabel: 隐藏联动直播
-    hideCollabStreamsMsg: 隐藏与目前团体成员相关的联动直播
     hidePlaceholderStreams: 隐藏直播活动资讯
     hideMissingStreams: 隐藏缺失的直播
     ignoredTopicsLabel: 忽略以下标签
@@ -459,9 +446,7 @@ views:
     secondaryTriadB: 三等分色 (−120°)
     secondaryComplementary: 互补色 (180°)
     surfaceTint: 表面着色
-    surfaceTintMsg: 次要颜色对背景和文字着色的强度。0%为中性灰。
     contrast: 对比度
-    contrastMsg: 设为100%时，深色模式为纯黑，浅色模式为纯白。
     shareTheme: 分享主题
     shareThemeMsg: 备份你的主题，或转移到其他设备。在Discord上分享给我们，说不定会成为预设！
     copyTheme: 复制主题
@@ -522,7 +507,6 @@ views:
     paletteSurface: 表面
     paletteBase: 基底
     scrollModeDescription: 滚动时自动加载更多视频。关闭后，需点击按钮加载下一页。
-    hidePlaceholderStreamsMsg: 隐藏Holodex无法播放的其他平台活动和直播。
     hideMissingStreamsMsg: 隐藏已删除或设为私享的直播。
     hide247Streams: 隐藏24小时直播
     hide247StreamsMsg: 隐藏持续直播超过24小时的直播。
@@ -1427,7 +1411,6 @@ videoEdit:
     cleared: 标签已清除
     loadFailed: 无法加载此视频的标签。
     locked: 该标签由其他贡献者设置。只有本人或编辑可以更改。
-    ownHint: 该标签由你设置，因此你可以更改。只有编辑可以移除标签。
   mentions:
     title: 参与者
     host: 频道主
