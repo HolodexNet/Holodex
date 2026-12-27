@@ -87,7 +87,7 @@ export const watchPath = (id: string) => `/watch/${id}`
 const DAY_MS = 24 * 60 * 60 * 1000
 
 /** A stream that has been on air for over a day, i.e. a 24/7 channel. */
-function isAlwaysOnStream(video: Video): boolean {
+export function isAlwaysOnStream(video: Video): boolean {
   if (video.status !== "live" || !video.start_actual) return false
   const started = new Date(video.start_actual).getTime()
   return Number.isFinite(started) && Date.now() - started > DAY_MS

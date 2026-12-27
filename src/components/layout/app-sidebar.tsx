@@ -43,7 +43,7 @@ import { useT } from "@/lib/i18n"
 import { queryClient, useFavorites, useFavoritesLive } from "@/lib/queries"
 import { formatAbsolute, formatShortDistance } from "@/lib/time"
 import type { ChannelSummary, Video } from "@/lib/types"
-import { channelName } from "@/lib/video"
+import { channelName, isAlwaysOnStream } from "@/lib/video"
 import { useAuth } from "@/stores/auth"
 import { useOrgStore } from "@/stores/org"
 import { useSettings } from "@/stores/settings"
@@ -121,6 +121,7 @@ function useFavoriteEntries(now: number): FavoriteEntry[] {
   const { favorites } = useFavorites()
   const live = useFavoritesLive()
   const blocked = useSettings((s) => s.blockedChannels)
+  const hide247 = useSettings((s) => s.hide247)
   const preferEnglish = useSettings((s) => s.useEnglishName)
 
   return useMemo(() => {
@@ -129,9 +130,10 @@ function useFavoriteEntries(now: number): FavoriteEntry[] {
     const streaming = new Map<string, FavoriteEntry>()
     const videos = (live.data ?? []).filter(
       (video) =>
-        video.status === "live" ||
-        video.available_at == null ||
-        new Date(video.available_at).getTime() - now <= COUNTDOWN_WINDOW_MS
+        !(hide247 && isAlwaysOnStream(video)) &&
+        (video.status === "live" ||
+          video.available_at == null ||
+          new Date(video.available_at).getTime() - now <= COUNTDOWN_WINDOW_MS)
     )
 
     // The list is sorted by start time, so the first hit is the next stream.
@@ -168,7 +170,7 @@ function useFavoriteEntries(now: number): FavoriteEntry[] {
       .map((channel) => ({ channel }))
 
     return [...streaming.values(), ...idle]
-  }, [favorites, live.data, blocked, preferEnglish, now])
+  }, [favorites, live.data, blocked, hide247, preferEnglish, now])
 }
 
 const COLLAPSED_FAVORITES = 8

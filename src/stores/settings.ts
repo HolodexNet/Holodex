@@ -131,7 +131,7 @@ function defaults(): Settings {
     hidePlaceholder: false,
     hideMissing: false,
     hideCollabStreams: false,
-    hide247: false,
+    hide247: true,
     ignoredTopics: [],
     hiddenGroups: {},
     blockedChannels: [],
