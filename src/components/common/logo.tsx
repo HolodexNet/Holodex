@@ -7,8 +7,14 @@ export const LOGO_BACK_PATH =
 export const LOGO_FRONT_PATH =
   "M0 2A2 2 0 0 1 3 .3l15.5 9.3a2 2 0 0 1 0 3.5L3.1 22.4A2 2 0 0 1 0 20.7V2Z"
 
-/** Outline-only rendition of the mark, for decorative backdrops. */
-export function LogoOutline({ className }: { className?: string }) {
+/** Outline-only rendition of the mark. Past a `strokeWidth` of 4 it clips. */
+export function LogoOutline({
+  className,
+  strokeWidth = 1.6,
+}: {
+  className?: string
+  strokeWidth?: number
+}) {
   return (
     <svg
       viewBox="-2 -2 28 30"
@@ -16,14 +22,11 @@ export function LogoOutline({ className }: { className?: string }) {
       aria-hidden="true"
       fill="none"
       strokeLinejoin="round"
+      strokeWidth={strokeWidth}
       className={className}
     >
-      <path d={LOGO_BACK_PATH} className="stroke-primary" strokeWidth={1.6} />
-      <path
-        d={LOGO_FRONT_PATH}
-        className="stroke-complement"
-        strokeWidth={1.6}
-      />
+      <path d={LOGO_BACK_PATH} className="stroke-primary" />
+      <path d={LOGO_FRONT_PATH} className="stroke-complement" />
     </svg>
   )
 }

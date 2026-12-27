@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useId, useMemo, useState } from "react"
 import { Link, useLocation } from "react-router"
 
 import { LoadMore } from "@/components/common/load-more"
+import { LogoOutline } from "@/components/common/logo"
 import { OfflineNotice } from "@/components/common/offline-notice"
 import { ErrorMessage, StateMessage } from "@/components/common/state-message"
 import { SwitchRow } from "@/components/common/switch-row"
@@ -458,7 +459,12 @@ export function HomePage({ favorites = false }: { favorites?: boolean }) {
             />
           )}
           {liveVideos.live.length > 0 && liveVideos.upcoming.length > 0 && (
-            <Separator className="my-6" />
+            <div
+              role="separator"
+              className="my-4 flex items-center gap-4 before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border"
+            >
+              <LogoOutline className="size-5 opacity-30 [&_path]:stroke-muted-foreground" strokeWidth={2.4} />
+            </div>
           )}
           {liveVideos.upcoming.length > 0 && (
             <section

@@ -2,7 +2,8 @@ import { useEffect, useRef, type ReactNode } from "react"
 import { Link, Outlet, useLocation, useNavigate } from "react-router"
 import { cn } from "cn"
 
-import { BroadcastIcon, MagnifyingGlassIcon } from "@/components/icons"
+import { LogoOutline } from "@/components/common/logo"
+import { MagnifyingGlassIcon } from "@/components/icons"
 import { MusicdexLogo } from "@/components/music/page-header"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -148,7 +149,7 @@ export function HomeTabsLayout({
             className="h-11! w-full scrollbar-none justify-start gap-2 overflow-x-auto overflow-y-hidden pl-0 sm:w-fit sm:gap-3 md:h-16! md:gap-1 md:py-0 md:pl-0.75 md:transition-[height] md:duration-200 md:group-data-stuck/toolbar:h-11! md:motion-reduce:transition-none"
           >
             <TabsTrigger {...tabProps("live")}>
-              <BroadcastIcon className="size-4 text-brand" />
+              <LogoOutline className="size-4" strokeWidth={2.8} />
               {liveLabel ?? t("views.home.liveOrUpcomingHeading")}
               <CountBadge value={liveCount} live />
               {upcomingLabel}
