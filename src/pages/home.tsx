@@ -1,14 +1,14 @@
 import { lazy, Suspense, useEffect, useId, useMemo, useState } from "react"
 import { Link, useLocation } from "react-router"
 
-import { FeedFilters, SwitchRow } from "@/components/common/feed-filters"
 import { LoadMore } from "@/components/common/load-more"
 import { OfflineNotice } from "@/components/common/offline-notice"
-import { SimpleSelect } from "@/components/common/simple-select"
 import { ErrorMessage, StateMessage } from "@/components/common/state-message"
+import { SwitchRow } from "@/components/common/switch-row"
 import {
   HeartIcon,
   CalendarBlankIcon,
+  CaretDownIcon,
   SlidersHorizontalIcon,
   TelevisionSimpleIcon,
   UsersFourIcon,
@@ -20,6 +20,13 @@ import {
   type HomeTab,
 } from "@/components/layout/home-tabs-layout"
 import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import {
   Popover,
@@ -27,6 +34,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { Separator } from "@/components/ui/separator"
+import { Spinner } from "@/components/ui/spinner"
 import { VideoList, VideoListSkeleton } from "@/components/video/video-list"
 import { ViewMenu } from "@/components/video/view-menu"
 import { useDocumentTitle } from "@/hooks/use-document-title"
@@ -50,6 +58,11 @@ import { useSettings } from "@/stores/settings"
 
 type LiveSort = "latest" | "viewers"
 
+const FeedFilters = lazy(() =>
+  import("@/components/common/feed-filters").then((module) => ({
+    default: module.FeedFilters,
+  }))
+)
 const MusicHomeTab = lazy(() =>
   import("@/pages/music/home").then((module) => ({
     default: module.MusicHomeTab,
@@ -79,24 +92,41 @@ function LiveSortControl({
   onChange: (sort: LiveSort) => void
 }) {
   const { t } = useT()
-  const id = useId()
+  const labelId = useId()
+  const valueId = useId()
+  const labels: Record<LiveSort, string> = {
+    latest: t("views.home.sortStartTime"),
+    viewers: t("views.home.sortViewers"),
+  }
   return (
     <div className="flex items-center justify-between gap-2">
-      <label htmlFor={id} className="shrink-0 text-xs text-muted-foreground">
+      <span id={labelId} className="shrink-0 text-xs text-muted-foreground">
         {t("views.search.sortByLabel")}
-      </label>
-      <SimpleSelect<LiveSort>
-        id={id}
-        size="sm"
-        variant="text"
-        className="text-xs"
-        value={value}
-        onChange={onChange}
-        options={[
-          { value: "latest", label: t("views.home.sortStartTime") },
-          { value: "viewers", label: t("views.home.sortViewers") },
-        ]}
-      />
+      </span>
+      {/* Not a Select: menus are already part of the first load. */}
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          aria-labelledby={`${labelId} ${valueId}`}
+          render={
+            <Button variant="ghost" size="sm" className="text-xs font-normal" />
+          }
+        >
+          <span id={valueId}>{labels[value]}</span>
+          <CaretDownIcon className="text-muted-foreground" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-auto min-w-36">
+          <DropdownMenuRadioGroup
+            value={value}
+            onValueChange={(next: LiveSort) => onChange(next)}
+          >
+            {(["latest", "viewers"] as const).map((sort) => (
+              <DropdownMenuRadioItem key={sort} value={sort} closeOnClick>
+                {labels[sort]}
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </div>
   )
 }
@@ -168,7 +198,15 @@ function FilterPopover({
           </div>
         )}
         {tab !== "live" && <Separator />}
-        <FeedFilters />
+        <Suspense
+          fallback={
+            <div className="flex h-96 items-center justify-center">
+              <Spinner />
+            </div>
+          }
+        >
+          <FeedFilters />
+        </Suspense>
       </PopoverContent>
     </Popover>
   )

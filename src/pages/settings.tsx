@@ -4,9 +4,10 @@ import { toast } from "sonner"
 
 import { PageShell } from "@/components/layout/page-shell"
 import { ChannelAvatar } from "@/components/common/channel-avatar"
-import { FeedFilters, SwitchRow } from "@/components/common/feed-filters"
+import { FeedFilters } from "@/components/common/feed-filters"
 import { MultiCombobox } from "@/components/common/multi-combobox"
 import { SimpleSelect } from "@/components/common/simple-select"
+import { SwitchRow } from "@/components/common/switch-row"
 import {
   ArrowCounterClockwiseIcon,
   CaretRightIcon,
@@ -969,7 +970,7 @@ function ResetDialog() {
   )
 }
 
-export function SettingsPage() {
+export default function SettingsPage() {
   const { t, tl } = useT()
   const settings = useSettings()
   const { set } = settings

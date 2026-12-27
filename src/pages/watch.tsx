@@ -17,7 +17,7 @@ import { NotReadyPage } from "./not-ready"
  * Native Twitch playback; the rest of the watch experience is still pending.
  * TODO: play on through the playlist that links name in `?playlist=<id>`.
  */
-export function WatchPage() {
+export default function WatchPage() {
   const { id } = useParams()
   const { t } = useT()
   const preferEnglish = useSettings((s) => s.useEnglishName)

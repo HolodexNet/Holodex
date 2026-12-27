@@ -198,7 +198,7 @@ function BlockedNotice({ channel }: { channel: Channel }) {
   )
 }
 
-export function ChannelPage() {
+export default function ChannelPage() {
   const { id = "", tab: routeTab } = useParams()
   const query = useChannel(id)
   const { t, lang } = useT()

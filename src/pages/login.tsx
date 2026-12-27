@@ -118,7 +118,7 @@ function GoogleButton({
   return <div ref={ref} className="flex min-h-11 w-full justify-center" />
 }
 
-export function LoginPage() {
+export default function LoginPage() {
   const { t, tl } = useT()
   const navigate = useNavigate()
   const user = useAuth((s) => s.user)

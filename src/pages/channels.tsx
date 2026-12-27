@@ -150,7 +150,7 @@ export function ChannelCard({
   )
 }
 
-export function ChannelsPage() {
+export default function ChannelsPage() {
   const { t } = useT()
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()

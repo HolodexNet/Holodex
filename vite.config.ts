@@ -26,7 +26,7 @@ function yaml(): Plugin {
 const LATIN_FONT = "assets/inter-latin-wght-normal-*.woff2"
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode }) => {
   // .env is read without a prefix filter: these values only configure the dev
   // proxy and are never exposed to client code.
   const env = { ...loadEnv(mode, process.cwd(), ""), ...process.env }
@@ -152,7 +152,8 @@ export default defineConfig(({ mode }) => {
           },
           // Keep the React Refresh preamble ahead of shared app chunks in bundledDev.
           // https://github.com/vitejs/vite-plugin-react/issues/1191
-          strictExecutionOrder: true,
+          // Dev only: in builds it adds about 80 kB gzip to the first load.
+          strictExecutionOrder: command === "serve",
         },
       },
     },

@@ -5,7 +5,7 @@ import { cn } from "cn"
 import { toast } from "sonner"
 
 import { ChannelAvatar } from "@/components/common/channel-avatar"
-import { SwitchRow } from "@/components/common/feed-filters"
+import { SwitchRow } from "@/components/common/switch-row"
 import {
   ArrowCounterClockwiseIcon,
   EyeIcon,

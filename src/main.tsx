@@ -15,14 +15,8 @@ import { queryClient } from "@/lib/queries"
 import { registerServiceWorker } from "@/lib/service-worker"
 import { applyTheme, systemMode } from "@/lib/theme/apply"
 import { themeConfig } from "@/lib/theme/use-theme"
-import { WatchPage } from "@/pages/watch"
-import { ChannelPage } from "@/pages/channel"
-import { ChannelsPage } from "@/pages/channels"
 import { HomePage } from "@/pages/home"
-import { LoginPage } from "@/pages/login"
 import { NotFoundPage, NotReadyPage } from "@/pages/not-ready"
-import { SearchPage } from "@/pages/search"
-import { SettingsPage } from "@/pages/settings"
 import { usePwa } from "@/stores/pwa"
 import { useSettings } from "@/stores/settings"
 
@@ -84,18 +78,43 @@ const router = createBrowserRouter([
           { path: "/", element: <HomePage /> },
           { path: "/home", element: <Navigate to="/" replace /> },
           { path: "/favorites", element: <HomePage favorites /> },
-          { path: "/watch/:id?", element: <WatchPage /> },
+          {
+            path: "/watch/:id?",
+            lazy: async () => ({
+              Component: (await import("@/pages/watch")).default,
+            }),
+          },
           {
             path: "/tlclient",
             lazy: async () => ({
               Component: (await import("@/pages/tlclient")).default,
             }),
           },
-          { path: "/channel", element: <ChannelsPage /> },
+          {
+            path: "/channel",
+            lazy: async () => ({
+              Component: (await import("@/pages/channels")).default,
+            }),
+          },
           { path: "/channels", element: <Navigate to="/channel" replace /> },
-          { path: "/org/:org/channels", element: <ChannelsPage /> },
-          { path: "/channel/:id/:tab?", element: <ChannelPage /> },
-          { path: "/search", element: <SearchPage /> },
+          {
+            path: "/org/:org/channels",
+            lazy: async () => ({
+              Component: (await import("@/pages/channels")).default,
+            }),
+          },
+          {
+            path: "/channel/:id/:tab?",
+            lazy: async () => ({
+              Component: (await import("@/pages/channel")).default,
+            }),
+          },
+          {
+            path: "/search",
+            lazy: async () => ({
+              Component: (await import("@/pages/search")).default,
+            }),
+          },
           {
             path: "/playlist",
             lazy: async () => ({
@@ -208,8 +227,18 @@ const router = createBrowserRouter([
             : []),
           // Editors and admins only; the gate loads the pages on demand.
           { path: "/editor/*", element: <EditorGate /> },
-          { path: "/settings", element: <SettingsPage /> },
-          { path: "/login", element: <LoginPage /> },
+          {
+            path: "/settings",
+            lazy: async () => ({
+              Component: (await import("@/pages/settings")).default,
+            }),
+          },
+          {
+            path: "/login",
+            lazy: async () => ({
+              Component: (await import("@/pages/login")).default,
+            }),
+          },
           ...PENDING_ROUTES.map((path) => ({
             path,
             element: <NotReadyPage />,

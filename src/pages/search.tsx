@@ -322,7 +322,7 @@ const COMMENT_SORT: Partial<
   longest: "longest",
 }
 
-export function SearchPage() {
+export default function SearchPage() {
   const { t, lang } = useT()
   const [params, setParams] = useSearchParams()
   const state = useMemo(() => parseSearchParams(params), [params])
