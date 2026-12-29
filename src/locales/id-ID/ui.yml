@@ -150,7 +150,6 @@ component:
       org: org
       titledesc: judul/desk
       title: judul
-      description: deskripsi
       comments: Komen
       videourl: url video
   relatedVideo:
@@ -1615,35 +1614,20 @@ musicdex:
       video: Lagu-lagunya, sesuai urutan dinyanyikan.
       mix: Cover, lagu orisinal, dan penampilan yang layak didengar lagi.
   search:
-    formLabel: Pencarian Musicdex
     inputLabel: Cari lagu dan artis di Musicdex
     placeholder: Cari lagu dan artis
     submitLabel: Cari musik
     documentTitle: Pencarian Musik
     sourceTitle: Pencarian musik
-    queryLabel: Cari musik
     queryPlaceholder: Cari lagu atau artis
     songName: Nama lagu
     songPlaceholder: Judul lagunya
-    songChip: 'Lagu: {value}'
     originalArtist: Penyanyi asli
     artistPlaceholder: Yang menulis atau pertama menyanyikannya
-    artistChip: 'Artis: {value}'
-    channels: Saluran
-    channelPlaceholder: Ketik nama talent
-    organization: Organisasi
-    allOrganizations: Semua organisasi
     subOrganizations: Sub-organisasi
-    anySubOrganization: Sub-organisasi apa pun
-    fromDate: Dari tanggal
-    toDate: Sampai tanggal
-    fromChip: Dari {date}
-    toChip: Sampai {date}
     typeStream: Siaran
-    sortBy: Urutkan menurut
     sort: Urutkan
     sortLatest: Terbaru
-    clearAll: Hapus semua
     searching: Mencari musik…
     found: Lagu tidak ditemukan | 1 lagu ditemukan | {total} lagu ditemukan
     noResults: Lagu tidak ditemukan

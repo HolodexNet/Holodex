@@ -150,7 +150,6 @@ component:
       org: tổ chức
       titledesc: tiêu đề/mô tả
       title: tiêu đề
-      description: mô tả
       comments: bình luận
       videourl: url video
   relatedVideo:
@@ -1610,35 +1609,20 @@ musicdex:
       video: Các bài hát theo đúng thứ tự trình diễn.
       mix: Những bản cover, bài gốc và màn trình diễn đáng nghe lại.
   search:
-    formLabel: Tìm kiếm Musicdex
     inputLabel: Tìm bài hát và nghệ sĩ trên Musicdex
     placeholder: Tìm bài hát và nghệ sĩ
     submitLabel: Tìm nhạc
     documentTitle: Tìm kiếm âm nhạc
     sourceTitle: Tìm kiếm âm nhạc
-    queryLabel: Tìm nhạc
     queryPlaceholder: Tìm bài hát hoặc nghệ sĩ
     songName: Tên bài hát
     songPlaceholder: Tựa đề của bài hát
-    songChip: 'Bài hát: {value}'
     originalArtist: Nghệ sĩ gốc
     artistPlaceholder: Người sáng tác hoặc hát đầu tiên
-    artistChip: 'Nghệ sĩ: {value}'
-    channels: Kênh
-    channelPlaceholder: Nhập tên talent
-    organization: Tổ chức
-    allOrganizations: Tất cả tổ chức
     subOrganizations: Tổ chức con
-    anySubOrganization: Bất kỳ tổ chức con nào
-    fromDate: Từ ngày
-    toDate: Đến ngày
-    fromChip: Từ {date}
-    toChip: Đến {date}
     typeStream: Stream
-    sortBy: Sắp xếp theo
     sort: Sắp xếp
     sortLatest: Mới nhất
-    clearAll: Xóa tất cả
     searching: Đang tìm nhạc…
     found: Không tìm thấy bài hát | Tìm thấy 1 bài hát | Tìm thấy {total} bài hát
     noResults: Không tìm thấy bài hát

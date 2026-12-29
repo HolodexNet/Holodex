@@ -150,7 +150,6 @@ component:
       org: 所属
       titledesc: タイトル/動画概要
       title: 曲名
-      description: 説明
       comments: コメント
       videourl: 動画のURL
   relatedVideo:
@@ -1615,35 +1614,20 @@ musicdex:
       video: 歌われた順に並んだ曲です。
       mix: 何度でも聴きたいカバー、オリジナル曲、パフォーマンス。
   search:
-    formLabel: Musicdex検索
     inputLabel: Musicdexの歌とアーティストを検索
     placeholder: 歌とアーティストを検索
     submitLabel: 音楽を検索
     documentTitle: 音楽検索
     sourceTitle: 音楽検索
-    queryLabel: 音楽を検索
     queryPlaceholder: 歌やアーティストを検索
     songName: 曲名
     songPlaceholder: 歌のタイトル
-    songChip: '歌: {value}'
     originalArtist: 原曲アーティスト
     artistPlaceholder: 作った人、または最初に歌った人
-    artistChip: 'アーティスト: {value}'
-    channels: チャンネル
-    channelPlaceholder: タレントの名前を入力
-    organization: 所属
-    allOrganizations: すべての所属
     subOrganizations: グループ・世代
-    anySubOrganization: すべてのグループ・世代
-    fromDate: 開始日
-    toDate: 終了日
-    fromChip: '{date}以降'
-    toChip: '{date}以前'
     typeStream: 配信
-    sortBy: 並べ替え
     sort: 並べ替え
     sortLatest: 新しい順
-    clearAll: すべてクリア
     searching: 音楽を検索中…
     found: 歌が見つかりません | 1曲見つかりました | {total}曲見つかりました
     noResults: 歌が見つかりません

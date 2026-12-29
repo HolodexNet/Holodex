@@ -88,6 +88,7 @@ export { LogoYoutubeIcon } from "./logo-youtube-icon";
 export { MagnifyingGlassIcon } from "./magnifying-glass-icon";
 export { MagnifyingGlassMinusIcon } from "./magnifying-glass-minus-icon";
 export { MagnifyingGlassPlusIcon } from "./magnifying-glass-plus-icon";
+export { MicrophoneStageIcon } from "./microphone-stage-icon";
 export { MinusIcon } from "./minus-icon";
 export { MonitorIcon } from "./monitor-icon";
 export { MonitorPlayIcon } from "./monitor-play-icon";

@@ -152,7 +152,6 @@ component:
       org: org
       titledesc: cím/leírás
       title: cím
-      description: leírás
       comments: hozzászólások
       videourl: videó URL-címe
   relatedVideo:
@@ -1617,35 +1616,20 @@ musicdex:
       video: A dalok az elhangzás sorrendjében.
       mix: Feldolgozások, saját dalok és előadások, amelyekhez érdemes visszatérni.
   search:
-    formLabel: Musicdex kereső
     inputLabel: Dalok és előadók keresése a Musicdexen
     placeholder: Dalok és előadók keresése
     submitLabel: Zene keresése
     documentTitle: Zenekereső
     sourceTitle: Zenekereső
-    queryLabel: Zene keresése
     queryPlaceholder: Dalok vagy előadók keresése
     songName: Dal neve
     songPlaceholder: A dal címe
-    songChip: 'Dal: {value}'
     originalArtist: Eredeti előadó
     artistPlaceholder: Aki írta vagy először énekelte
-    artistChip: 'Előadó: {value}'
-    channels: Csatornák
-    channelPlaceholder: Írd be egy talent nevét
-    organization: Szervezet
-    allOrganizations: Minden szervezet
     subOrganizations: Alszervezetek
-    anySubOrganization: Bármely alszervezet
-    fromDate: Kezdő dátum
-    toDate: Záró dátum
-    fromChip: 'Ettől: {date}'
-    toChip: 'Eddig: {date}'
     typeStream: Stream
-    sortBy: Rendezés
     sort: Rendezés
     sortLatest: Legújabb
-    clearAll: Összes törlése
     searching: Zene keresése…
     found: Nem található dal | 1 dal található | {total} dal található
     noResults: Nem található dal

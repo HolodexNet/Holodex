@@ -150,7 +150,6 @@ component:
       org: агентство
       titledesc: название/описание
       title: название
-      description: описание
       comments: комментарии
       videourl: ссылка на видео
   relatedVideo:
@@ -1609,35 +1608,20 @@ musicdex:
       video: Песни в том порядке, в котором они прозвучали.
       mix: Каверы, оригиналы и выступления, к которым хочется вернуться.
   search:
-    formLabel: Поиск Musicdex
     inputLabel: Поиск песен и исполнителей в Musicdex
     placeholder: Поиск песен и исполнителей
     submitLabel: Искать музыку
     documentTitle: Поиск музыки
     sourceTitle: Поиск музыки
-    queryLabel: Искать музыку
     queryPlaceholder: Поиск песен или исполнителей
     songName: Название песни
     songPlaceholder: Как называется песня
-    songChip: 'Песня: {value}'
     originalArtist: Оригинальный исполнитель
     artistPlaceholder: Кто написал или впервые спел
-    artistChip: 'Исполнитель: {value}'
-    channels: Каналы
-    channelPlaceholder: Введите имя таланта
-    organization: Агентство
-    allOrganizations: Все агентства
     subOrganizations: Подразделения
-    anySubOrganization: Любое подразделение
-    fromDate: С даты
-    toDate: По дату
-    fromChip: С {date}
-    toChip: По {date}
     typeStream: Стрим
-    sortBy: Сортировать по
     sort: Сортировка
     sortLatest: Сначала новые
-    clearAll: Очистить всё
     searching: Поиск музыки…
     found: 'Песни не найдены | Найдена 1 песня | Найдено песен: {total}'
     noResults: Песни не найдены

@@ -150,7 +150,6 @@ component:
       org: organizasyon
       titledesc: başlık/açıklama
       title: başlık
-      description: açıklama
       comments: yorumlar
       videourl: video bağlantısı
   relatedVideo:
@@ -1615,35 +1614,20 @@ musicdex:
       video: Söylendikleri sırayla şarkılar.
       mix: Tekrar dinlemeye değer coverlar, özgün şarkılar ve performanslar.
   search:
-    formLabel: Musicdex araması
     inputLabel: Musicdex'te şarkı ve sanatçı ara
     placeholder: Şarkı ve sanatçı ara
     submitLabel: Müzik ara
     documentTitle: Müzik Araması
     sourceTitle: Müzik araması
-    queryLabel: Müzik ara
     queryPlaceholder: Şarkı ya da sanatçı ara
     songName: Şarkı adı
     songPlaceholder: Şarkının adı
-    songChip: 'Şarkı: {value}'
     originalArtist: Orijinal sanatçı
     artistPlaceholder: Yazan ya da ilk söyleyen
-    artistChip: 'Sanatçı: {value}'
-    channels: Kanallar
-    channelPlaceholder: Bir yeteneğin adını yazın
-    organization: Organizasyon
-    allOrganizations: Tüm organizasyonlar
     subOrganizations: Alt organizasyonlar
-    anySubOrganization: Herhangi bir alt organizasyon
-    fromDate: Başlangıç tarihi
-    toDate: Bitiş tarihi
-    fromChip: 'Başlangıç: {date}'
-    toChip: 'Bitiş: {date}'
     typeStream: Yayın
-    sortBy: Sıralama ölçütü
     sort: Sırala
     sortLatest: En yeni
-    clearAll: Tümünü temizle
     searching: Müzik aranıyor…
     found: Şarkı bulunamadı | 1 şarkı bulundu | {total} şarkı bulundu
     noResults: Şarkı bulunamadı

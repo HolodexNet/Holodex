@@ -1,7 +1,6 @@
 import type { ComponentType, SVGProps } from "react"
 
 import {
-  ArticleIcon,
   BuildingsIcon,
   CalendarBlankIcon,
   ChatTextIcon,
@@ -17,10 +16,10 @@ import { intlLocale, useT } from "@/lib/i18n"
 import { useChannelInfos } from "@/lib/queries"
 import { formatDay } from "@/lib/search-dates"
 import type { SearchState, SearchType } from "@/lib/search-query"
-import type {
-  SearchCategory,
-  SearchNames,
-  SearchToken,
+import {
+  SEARCH_CATEGORIES,
+  type SearchCategory,
+  type SearchToken,
 } from "@/lib/search-tokens"
 import { channelName } from "@/lib/video"
 import { useSettings } from "@/stores/settings"
@@ -37,7 +36,6 @@ export const CATEGORY_ICONS: Record<SearchCategory, IconType> = {
   to: CalendarBlankIcon,
   song: MusicNotesIcon,
   lang: TranslateIcon,
-  description: ArticleIcon,
   comments: ChatTextIcon,
 }
 
@@ -64,7 +62,7 @@ export const langLabel = (value: string) =>
 const sentenceCase = (text: string) =>
   text.charAt(0).toLocaleUpperCase() + text.slice(1)
 
-export function useSearchNames(): SearchNames {
+export function useSearchNames(): Record<SearchCategory, string> {
   const { t } = useT()
   return {
     search: t("component.search.searchLabel"),
@@ -76,8 +74,24 @@ export function useSearchNames(): SearchNames {
     to: t("views.search.dateTo"),
     song: t("views.search.songs"),
     lang: t("views.settings.languageSettings"),
-    description: sentenceCase(t("component.search.type.description")),
     comments: sentenceCase(t("component.search.type.comments")),
+  }
+}
+
+export function useSearchHints() {
+  const { t } = useT()
+  return Object.fromEntries(
+    SEARCH_CATEGORIES.map((x) => [x, t(`component.search.hints.${x}`)])
+  ) as Record<SearchCategory, string>
+}
+
+/** Channel names by id; the id itself until its name has loaded. */
+export function useChannelNames(ids: string[]) {
+  const preferEnglish = useSettings((s) => s.useEnglishName)
+  const channels = useChannelInfos(ids)
+  return (id: string) => {
+    const info = channels.get(id)
+    return info ? channelName(info, preferEnglish) : id
   }
 }
 
@@ -85,17 +99,14 @@ export function useSearchNames(): SearchNames {
 export function useTokenLabel(tokens: SearchToken[]) {
   const { t, lang } = useT()
   const names = useSearchNames()
-  const preferEnglish = useSettings((s) => s.useEnglishName)
-  const channels = useChannelInfos(
+  const nameOf = useChannelNames(
     tokens.filter((x) => x.category === "channel").map((x) => x.value)
   )
 
   return ({ category, value }: SearchToken): string => {
     switch (category) {
-      case "channel": {
-        const info = channels.get(value)
-        return info ? channelName(info, preferEnglish) : value
-      }
+      case "channel":
+        return nameOf(value)
       case "topic":
         return topicLabel(value)
       case "type":

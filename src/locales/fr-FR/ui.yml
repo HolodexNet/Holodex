@@ -150,7 +150,6 @@ component:
       org: org
       titledesc: titre/description
       title: titre
-      description: description
       comments: commentaires
       videourl: url de la vidéo
   relatedVideo:
@@ -1602,35 +1601,20 @@ musicdex:
       video: Les chansons, dans l'ordre où elles ont été chantées.
       mix: Des reprises, des originaux et des prestations qui méritent d'être réécoutés.
   search:
-    formLabel: Recherche Musicdex
     inputLabel: Rechercher des chansons et artistes sur Musicdex
     placeholder: Rechercher des chansons et des artistes
     submitLabel: Rechercher de la musique
     documentTitle: Recherche de musique
     sourceTitle: Recherche de musique
-    queryLabel: Rechercher de la musique
     queryPlaceholder: Rechercher des chansons ou des artistes
     songName: Nom de la chanson
     songPlaceholder: Titre de la chanson
-    songChip: 'Chanson : {value}'
     originalArtist: Artiste original
     artistPlaceholder: Qui l'a écrite ou chantée en premier
-    artistChip: 'Artiste : {value}'
-    channels: Chaines
-    channelPlaceholder: Saisissez le nom d'un talent
-    organization: Organisation
-    allOrganizations: Toutes les organisations
     subOrganizations: Sous-organisations
-    anySubOrganization: N'importe quelle sous-organisation
-    fromDate: Date de début
-    toDate: Date de fin
-    fromChip: À partir du {date}
-    toChip: Jusqu'au {date}
     typeStream: Stream
-    sortBy: Trier par
     sort: Trier
     sortLatest: Plus récentes
-    clearAll: Tout effacer
     searching: Recherche de musique…
     found: Aucune chanson trouvée | 1 chanson trouvée | {total} chansons trouvées
     noResults: Aucune chanson trouvée

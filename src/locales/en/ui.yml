@@ -183,7 +183,6 @@ component:
       to: On or before a date
       song: Number of songs tagged
       lang: Language of a clip
-      description: Words in the video description
       comments: Words in timestamp comments
     type:
       channel: channel
@@ -191,7 +190,6 @@ component:
       org: org
       titledesc: title/desc
       title: title
-      description: description
       comments: comments
       videourl: video url
   relatedVideo:
@@ -1745,35 +1743,26 @@ musicdex:
       video: The songs, in the order they happened.
       mix: Covers, originals, and performances worth coming back to.
   search:
-    formLabel: Musicdex search
     inputLabel: Search Musicdex songs and artists
     placeholder: Search songs and artists
     submitLabel: Search music
     documentTitle: Music Search
     sourceTitle: Music search
-    queryLabel: Search music
     queryPlaceholder: Search songs or artists
+    hints:
+      channel: Songs by a talent
+      org: Songs by talents from an organization
+      suborg: Songs from a group or generation
+      type: Music videos or singing streams
+    matchAny: Songs from any of these
     songName: Song name
     songPlaceholder: Title of the song
-    songChip: 'Song: {value}'
     originalArtist: Original artist
     artistPlaceholder: Who wrote or first sang it
-    artistChip: 'Artist: {value}'
-    channels: Channels
-    channelPlaceholder: Type a talent's name
-    organization: Organization
-    allOrganizations: All organizations
     subOrganizations: Sub-organizations
-    anySubOrganization: Any sub-organization
-    fromDate: From date
-    toDate: To date
-    fromChip: From {date}
-    toChip: To {date}
     typeStream: Stream
-    sortBy: Sort by
     sort: Sort
     sortLatest: Latest
-    clearAll: Clear all
     searching: Searching music…
     found: 'No songs found | 1 song found | {total} songs found'
     noResults: No songs found

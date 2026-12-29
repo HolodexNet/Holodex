@@ -150,7 +150,6 @@ component:
       org: Org
       titledesc: título/desc
       title: título
-      description: descrição
       comments: Comentários
       videourl: URL de Vídeo
   relatedVideo:
@@ -1589,35 +1588,20 @@ musicdex:
       video: As músicas, na ordem em que foram cantadas.
       mix: Covers, originais e apresentações que valem a pena ouvir de novo.
   search:
-    formLabel: Pesquisa do Musicdex
     inputLabel: Pesquisar músicas e artistas no Musicdex
     placeholder: Pesquisar músicas e artistas
     submitLabel: Pesquisar música
     documentTitle: Pesquisa de Música
     sourceTitle: Pesquisa de música
-    queryLabel: Pesquisar música
     queryPlaceholder: Pesquisar músicas ou artistas
     songName: Nome da música
     songPlaceholder: Título da música
-    songChip: 'Música: {value}'
     originalArtist: Artista original
     artistPlaceholder: Quem compôs ou cantou primeiro
-    artistChip: 'Artista: {value}'
-    channels: Canais
-    channelPlaceholder: Digite o nome de um talento
-    organization: Organização
-    allOrganizations: Todas as organizações
     subOrganizations: Suborganizações
-    anySubOrganization: Qualquer suborganização
-    fromDate: Data inicial
-    toDate: Data final
-    fromChip: De {date}
-    toChip: Até {date}
     typeStream: Live
-    sortBy: Ordenar por
     sort: Ordenar
     sortLatest: Mais recentes
-    clearAll: Limpar tudo
     searching: Pesquisando música…
     found: Nenhuma música encontrada | 1 música encontrada | {total} músicas encontradas
     noResults: Nenhuma música encontrada

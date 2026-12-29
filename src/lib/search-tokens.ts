@@ -1,3 +1,4 @@
+import { withoutReplaced, type Token, type TokenRules } from "./search-input.ts"
 import type { SearchState, SearchType } from "./search-query.ts"
 
 export const SEARCH_CATEGORIES = [
@@ -10,33 +11,16 @@ export const SEARCH_CATEGORIES = [
   "to",
   "song",
   "lang",
-  "description",
   "comments",
 ] as const
 
 export type SearchCategory = (typeof SEARCH_CATEGORIES)[number]
 
-/** One filter of a search, shown as a chip in the search bar. */
-export interface SearchToken {
-  category: SearchCategory
-  value: string
-}
+export type SearchToken = Token<SearchCategory>
 
 const REPEATABLE = new Set<SearchCategory>(["channel", "org", "topic", "lang"])
 /** Comment search can't be combined with any of these. */
-const VIDEO_ONLY = new Set<SearchCategory>([
-  "search",
-  "description",
-  "from",
-  "to",
-  "song",
-])
-const TEXT = new Set<SearchCategory>(["search", "description", "comments"])
-
-/** Categories whose value is whatever the viewer types. */
-export const isTextCategory = (category: SearchCategory) => TEXT.has(category)
-
-/** Prefixes that work in every language, next to the translated names. */
+const VIDEO_ONLY = new Set<SearchCategory>(["search", "from", "to", "song"])
 const ALIASES: [string, SearchCategory][] = [
   ["search", "search"],
   ["title", "search"],
@@ -54,63 +38,13 @@ const ALIASES: [string, SearchCategory][] = [
   ["has_song", "song"],
   ["lang", "lang"],
   ["language", "lang"],
-  ["description", "description"],
   ["comment", "comments"],
   ["comments", "comments"],
 ]
 
-export type SearchNames = Record<SearchCategory, string>
-
-const prefixes = (names: SearchNames): [string, SearchCategory][] => [
-  ...SEARCH_CATEGORIES.map((category): [string, SearchCategory] => [
-    names[category].toLowerCase(),
-    category,
-  ]),
-  ...ALIASES,
-]
-
-/** Splits `org: holo` into its category and value. */
-export function readInput(
-  text: string,
-  names: SearchNames
-): { category: SearchCategory | null; value: string } {
-  const match = /^([^:：]+)[:：](.*)$/s.exec(text)
-  if (match) {
-    const prefix = match[1].trim().toLowerCase()
-    const found = prefixes(names).find(([name]) => name === prefix)
-    if (found) return { category: found[1], value: match[2].trim() }
-  }
-  return { category: null, value: text.trim() }
-}
-
-/** Categories whose name starts with what was typed. */
-export function matchCategories(
-  typed: string,
-  names: SearchNames
-): SearchCategory[] {
-  const lower = typed.toLowerCase()
-  const found = new Set(
-    prefixes(names)
-      .filter(([name]) => name.startsWith(lower))
-      .map(([, category]) => category)
-  )
-  return SEARCH_CATEGORIES.filter((category) => found.has(category))
-}
-
-export const tokenKey = (token: SearchToken) =>
-  `${token.category}:${token.value}`
-
-/** Adds a filter, replacing or dropping the ones it can't sit next to. */
-export function addToken(
-  tokens: SearchToken[],
-  token: SearchToken
-): SearchToken[] {
+function addToken(tokens: SearchToken[], token: SearchToken): SearchToken[] {
   const { category, value } = token
-  let rest = tokens.filter((x) =>
-    REPEATABLE.has(category)
-      ? tokenKey(x) !== tokenKey(token)
-      : x.category !== category
-  )
+  let rest = withoutReplaced(tokens, token, REPEATABLE)
   if (category === "comments") {
     rest = rest.filter((x) => !VIDEO_ONLY.has(x.category))
   } else if (category === "search") {
@@ -128,20 +62,21 @@ export function addToken(
     ]
   if (category === "type" && value !== "clip")
     rest = rest.filter((x) => x.category !== "lang")
-  if (category === "from")
-    rest = rest.filter((x) => x.category !== "to" || x.value >= value)
-  if (category === "to")
-    rest = rest.filter((x) => x.category !== "from" || x.value <= value)
   return [...rest, token]
 }
 
-export function removeToken(
-  tokens: SearchToken[],
-  token: SearchToken
-): SearchToken[] {
+function removeToken(tokens: SearchToken[], token: SearchToken): SearchToken[] {
   return tokens.filter(
     (x) => x !== token && !(token.category === "type" && x.category === "lang")
   )
+}
+
+export const VIDEO_TOKENS: TokenRules<SearchCategory> = {
+  categories: SEARCH_CATEGORIES,
+  aliases: ALIASES,
+  text: new Set(["search", "comments"]),
+  add: addToken,
+  remove: removeToken,
 }
 
 /** The words come last, so Backspace reaches them first. */
@@ -158,7 +93,6 @@ export function tokensOf(state: SearchState): SearchToken[] {
   push("from", state.from)
   push("to", state.to)
   push("song", state.song)
-  push("description", state.description)
   push(state.mode === "comments" ? "comments" : "search", state.text)
   return tokens
 }
@@ -181,7 +115,6 @@ export function withTokens(
     ...base,
     mode: comments ? "comments" : "videos",
     text: comments || one("search"),
-    description: one("description"),
     channels: all("channel"),
     orgs: all("org"),
     topics: all("topic"),

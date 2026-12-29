@@ -150,7 +150,6 @@ component:
       org: Organisation
       titledesc: Titel/Beschreibung
       title: titel
-      description: beschreibung
       comments: Kommentare
       videourl: Video-URL
   relatedVideo:
@@ -1615,35 +1614,20 @@ musicdex:
       video: Die Songs in der Reihenfolge, in der sie gesungen wurden.
       mix: Cover, Originale und Auftritte, zu denen man gern zurückkehrt.
   search:
-    formLabel: Musicdex-Suche
     inputLabel: Songs und Interpreten auf Musicdex suchen
     placeholder: Songs und Interpreten suchen
     submitLabel: Musik suchen
     documentTitle: Musiksuche
     sourceTitle: Musiksuche
-    queryLabel: Musik suchen
     queryPlaceholder: Songs oder Interpreten suchen
     songName: Songname
     songPlaceholder: Titel des Songs
-    songChip: 'Song: {value}'
     originalArtist: Original-Interpret
     artistPlaceholder: Wer ihn geschrieben oder zuerst gesungen hat
-    artistChip: 'Interpret: {value}'
-    channels: Kanäle
-    channelPlaceholder: Name eines Talents eintippen
-    organization: Organisation
-    allOrganizations: Alle Organisationen
     subOrganizations: Unterorganisationen
-    anySubOrganization: Beliebige Unterorganisation
-    fromDate: Ab Datum
-    toDate: Bis Datum
-    fromChip: Ab {date}
-    toChip: Bis {date}
     typeStream: Stream
-    sortBy: Sortieren nach
     sort: Sortieren
     sortLatest: Neueste
-    clearAll: Alles löschen
     searching: Musik wird gesucht…
     found: Keine Songs gefunden | 1 Song gefunden | {total} Songs gefunden
     noResults: Keine Songs gefunden

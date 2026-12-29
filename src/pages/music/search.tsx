@@ -1,144 +1,172 @@
-import { useEffect, useState, type FormEvent } from "react"
+import { useState } from "react"
 import { useSearchParams } from "react-router"
-import { ErrorMessage, StateMessage } from "@/components/common/state-message"
+
 import { SimpleSelect } from "@/components/common/simple-select"
-import { ChannelPicker } from "@/components/common/channel-picker"
-import { MultiCombobox } from "@/components/common/multi-combobox"
+import { ErrorMessage, StateMessage } from "@/components/common/state-message"
+import { OrgIcon } from "@/components/layout/org-selector"
+import {
+  MUSIC_ICONS,
+  MUSIC_TYPE_LABELS,
+  musicOrgLabel,
+  useMusicHints,
+  useMusicNames,
+} from "@/components/music/search-categories"
 import { SongList } from "@/components/music/song-list"
-import { MagnifyingGlassIcon, XIcon } from "@/components/icons"
-import { Badge } from "@/components/ui/badge"
+import {
+  ChannelPill,
+  DatePill,
+  FilterRow,
+  ListPill,
+  SearchField,
+  TextPill,
+} from "@/components/search/filter-pills"
+import { matches } from "@/components/search/token-input"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { useDocumentTitle } from "@/hooks/use-document-title"
-import { useT } from "@/lib/i18n"
-import { useChannelInfos } from "@/lib/queries"
+import { intlLocale, useT } from "@/lib/i18n"
 import { useMusicSearch } from "@/lib/musicdex/queries"
+import {
+  hasMusicFilters,
+  NO_MUSIC_FILTERS,
+  parseMusicSearch,
+  toMusicSearchParams,
+  type MusicSearchState,
+} from "@/lib/musicdex/search-query"
 import {
   MUSIC_SEARCH_SORTS,
   MUSIC_SEARCH_TYPES,
+  type MusicSearchResult,
   type MusicSearchSort,
 } from "@/lib/musicdex/types"
-import { channelName } from "@/lib/video"
+import { useOrgs } from "@/lib/queries"
 import { useSettings } from "@/stores/settings"
 
-const fields = [
-  "q",
-  "song",
-  "artist",
-  "channelId",
-  "org",
-  "suborg",
-  "type",
-  "sort",
-  "from",
-  "to",
-] as const
-type FilterKey = (typeof fields)[number]
-type Filters = Record<FilterKey, string>
-
-/** Fields typed by hand; these wait for a pause before searching. */
-const textFields = ["q", "song", "artist", "from", "to"] as const
-const TYPING_DELAY = 500
 const SORT_KEY = "musicdex-sort"
-
-const list = (value: string) => value.split("\n").filter(Boolean)
-
-function fromParams(params: URLSearchParams): Filters {
-  return Object.fromEntries(
-    fields.map((field) => [field, params.get(field) ?? ""])
-  ) as Filters
-}
 
 function storedSort() {
   try {
-    return localStorage.getItem(SORT_KEY) ?? ""
+    const stored = localStorage.getItem(SORT_KEY)
+    return MUSIC_SEARCH_SORTS.find((sort) => sort === stored)
   } catch {
-    return ""
+    return undefined
   }
 }
 
-// URL and storage values are untrusted; anything unknown falls back to unset.
-const parseType = (value: string) =>
-  MUSIC_SEARCH_TYPES.find((option) => option === value)
-const parseSort = (value: string) =>
-  MUSIC_SEARCH_SORTS.find((option) => option === value)
+interface FilterProps {
+  state: MusicSearchState
+  update: (patch: Partial<MusicSearchState>) => void
+}
+
+function OrgPill({
+  state,
+  update,
+  orgs,
+}: FilterProps & { orgs: MusicSearchResult["orgs"] }) {
+  const { t, lang } = useT()
+  const names = useMusicNames()
+  const directory = useOrgs()
+  const [query, setQuery] = useState("")
+
+  const toOption = (name: string) => {
+    const org = directory.data?.find((x) => x.name === name) ?? { name }
+    const count = orgs?.find((x) => x.name === name)?.count
+    return {
+      value: name,
+      label: musicOrgLabel(name),
+      hint: count?.toLocaleString(intlLocale(lang)),
+      icon: <OrgIcon org={org} className="size-6" />,
+      name_jp: org.name_jp,
+    }
+  }
+
+  return (
+    <ListPill
+      single
+      icon={MUSIC_ICONS.org}
+      label={names.org}
+      empty={t(
+        orgs ? "component.search.noMatch" : "component.search.searching"
+      )}
+      selected={state.org ? [toOption(state.org)] : []}
+      options={(orgs ?? [])
+        .map((org) => toOption(org.name))
+        .filter((x) => matches(query.trim(), x.label, x.name_jp))}
+      query={query}
+      onQueryChange={setQuery}
+      onChange={([org = ""]) => update({ org, suborgs: [] })}
+    />
+  )
+}
+
+function SuborgPill({
+  state,
+  update,
+  suborgs,
+}: FilterProps & { suborgs: string[] | undefined }) {
+  const { t } = useT()
+  const names = useMusicNames()
+  const [query, setQuery] = useState("")
+  const toOption = (value: string) => ({ value, label: value })
+
+  return (
+    <ListPill
+      icon={MUSIC_ICONS.suborg}
+      label={names.suborg}
+      note={t("musicdex.search.matchAny")}
+      empty={t(
+        suborgs ? "component.search.noMatch" : "component.search.searching"
+      )}
+      selected={state.suborgs.map(toOption)}
+      options={(suborgs ?? [])
+        .filter((x) => matches(query.trim(), x))
+        .map(toOption)}
+      query={query}
+      onQueryChange={setQuery}
+      onChange={(next) => update({ suborgs: next })}
+    />
+  )
+}
 
 export default function MusicSearch() {
-  const { t, tc } = useT()
+  const { t, tc, lang } = useT()
   useDocumentTitle(t("musicdex.search.documentTitle"))
-  const [url, setUrl] = useSearchParams()
-  const [draft, setDraft] = useState(() => fromParams(url))
-  const [draftUrl, setDraftUrl] = useState(() => url.toString())
-  if (draftUrl !== url.toString()) {
-    setDraftUrl(url.toString())
-    setDraft(fromParams(url))
-  }
+  const names = useMusicNames()
+  const hints = useMusicHints()
+  const [params, setParams] = useSearchParams()
+  const state = parseMusicSearch(params)
   const blocked = useSettings((s) => s.blockedChannels)
-  const preferEnglish = useSettings((s) => s.useEnglishName)
-  const selected = fromParams(url)
-  const type = parseType(selected.type)
-  const sort = parseSort(selected.sort || storedSort()) ?? "relevance"
+  const sort = state.sort || (storedSort() ?? "relevance")
   const page = Math.min(
     209,
-    Math.max(1, Number.parseInt(url.get("page") || "1", 10) || 1)
+    Math.max(1, Number.parseInt(params.get("page") || "1", 10) || 1)
   )
   const result = useMusicSearch({
-    ...selected,
-    type,
+    q: state.q || "*",
+    song: state.song,
+    artist: state.artist,
+    channelId: state.channels.join("\n"),
+    org: state.org,
+    suborg: state.suborgs.join("\n"),
+    type: state.type || undefined,
+    from: state.from,
+    to: state.to,
     sort,
-    q: selected.q.trim() || "*",
     page,
     per_page: 24,
     blockedIds: blocked.map((channel) => channel.id),
   })
   const songs = result.data?.hits?.map((hit) => hit.document) ?? []
 
-  const channelIds = list(draft.channelId)
-  const suborgs = list(draft.suborg)
-  const channelInfos = useChannelInfos(list(selected.channelId))
-  // Filtering by channel makes the organization pickers redundant.
-  const showOrg = channelIds.length === 0
-  const showSuborg = showOrg && !!draft.org
+  // Leaves the page number out, so every change starts from the first page.
+  const update = (patch: Partial<MusicSearchState>) =>
+    setParams(toMusicSearchParams({ ...state, ...patch }), { replace: true })
 
-  /** Writes the draft, plus any change, to the URL and restarts paging. */
-  function commit(patch: Partial<Filters> = {}, replace = false) {
-    const merged = { ...draft, ...patch }
-    // Suborgs belong to an org, so they never outlive it.
-    if (!merged.org || merged.channelId) merged.suborg = ""
-    if (merged.channelId) merged.org = ""
-    const next = new URLSearchParams()
-    for (const field of fields)
-      if (merged[field].trim()) next.set(field, merged[field].trim())
-    setUrl(next, { replace })
-  }
-  function update(key: FilterKey, value: string) {
-    setDraft((previous) => ({ ...previous, [key]: value }))
-  }
-  function choose(patch: Partial<Filters>) {
-    setDraft((previous) => ({ ...previous, ...patch }))
-    commit(patch)
-  }
-
-  // Search as people type, once they pause.
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (textFields.some((field) => draft[field].trim() !== selected[field]))
-        commit({}, true)
-    }, TYPING_DELAY)
-    return () => clearTimeout(timer)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [draft])
-
-  function submit(event: FormEvent) {
-    event.preventDefault()
-    commit()
-  }
   function changePage(nextPage: number) {
-    const next = new URLSearchParams(url)
+    const next = new URLSearchParams(params)
     if (nextPage <= 1) next.delete("page")
     else next.set("page", String(nextPage))
-    setUrl(next)
+    setParams(next)
   }
   function changeSort(value: MusicSearchSort) {
     try {
@@ -146,242 +174,105 @@ export default function MusicSearch() {
     } catch {
       /* the preference is optional */
     }
-    commit({ sort: value })
+    update({ sort: value })
   }
-  function clearAll() {
-    setDraft(fromParams(new URLSearchParams()))
-    setUrl(new URLSearchParams())
-  }
-
-  const orgs = result.data?.orgs ?? []
-  const orgOptions = [
-    { value: "", label: t("musicdex.search.allOrganizations") },
-    ...orgs.map((org) => ({
-      value: org.name,
-      label: `${org.name.replace(/_/g, " ")} (${org.count.toLocaleString()})`,
-    })),
-    ...(draft.org && !orgs.some((org) => org.name === draft.org)
-      ? [{ value: draft.org, label: draft.org.replace(/_/g, " ") }]
-      : []),
-  ]
-
-  // What is currently applied, shown as removable chips.
-  const chips: { key: string; label: string; clear: () => void }[] = []
-  const chip = (key: string, label: string, patch: Partial<Filters>) =>
-    chips.push({ key, label, clear: () => choose(patch) })
-  if (selected.song)
-    chip("song", t("musicdex.search.songChip", { value: selected.song }), {
-      song: "",
-    })
-  if (selected.artist)
-    chip(
-      "artist",
-      t("musicdex.search.artistChip", { value: selected.artist }),
-      { artist: "" }
-    )
-  if (type)
-    chip(
-      "type",
-      type === "mv"
-        ? t("musicdex.songList.musicVideo")
-        : t("musicdex.search.typeStream"),
-      { type: "" }
-    )
-  if (selected.org)
-    chip("org", selected.org.replace(/_/g, " "), { org: "", suborg: "" })
-  for (const name of list(selected.suborg))
-    chip(`suborg:${name}`, name, {
-      suborg: list(selected.suborg)
-        .filter((value) => value !== name)
-        .join("\n"),
-    })
-  list(selected.channelId).forEach((id) => {
-    const info = channelInfos.get(id)
-    chip(`channel:${id}`, info ? channelName(info, preferEnglish) : id, {
-      channelId: list(selected.channelId)
-        .filter((value) => value !== id)
-        .join("\n"),
-    })
-  })
-  if (selected.from)
-    chip("from", t("musicdex.search.fromChip", { date: selected.from }), {
-      from: "",
-    })
-  if (selected.to)
-    chip("to", t("musicdex.search.toChip", { date: selected.to }), { to: "" })
 
   return (
-    <div className="container mx-auto space-y-9 max-md:space-y-7">
-      <form
-        onSubmit={submit}
-        className="rounded-[16px] border border-border bg-card/75 p-5 max-md:p-4"
-      >
-        <div className="flex gap-2.5">
-          <div className="relative flex-1">
-            <MagnifyingGlassIcon
-              aria-hidden
-              className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
-            />
-            <Input
-              aria-label={t("musicdex.search.queryLabel")}
-              placeholder={t("musicdex.search.queryPlaceholder")}
-              className="h-11 rounded-lg bg-background pr-4 pl-10"
-              autoFocus
-              value={draft.q}
-              onChange={(event) => update("q", event.target.value)}
-            />
-          </div>
-          <Button type="submit" className="h-11 px-6">
-            {t("component.search.searchLabel")}
-          </Button>
-        </div>
-
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="space-y-1.5 text-sm">
-            <span className="font-medium">
-              {t("views.search.typeDropdownLabel")}
-            </span>
-            <ToggleGroup
-              variant="outline"
-              spacing={0}
-              aria-label={t("views.search.typeDropdownLabel")}
-              value={selected.type ? [draft.type] : []}
-              onValueChange={(next) => choose({ type: next[0] ?? "" })}
-            >
-              <ToggleGroupItem value="mv">
-                {t("musicdex.songList.musicVideo")}
+    <div className="container mx-auto flex flex-col gap-4">
+      <div role="search" className="flex flex-col gap-3">
+        <SearchField
+          value={state.q}
+          onSave={(q) => update({ q })}
+          autoFocus={!state.q && !state.type && !hasMusicFilters(state)}
+          label={t("musicdex.search.queryPlaceholder")}
+        />
+        <FilterRow
+          onClear={
+            hasMusicFilters(state) ? () => update(NO_MUSIC_FILTERS) : undefined
+          }
+        >
+          <ToggleGroup
+            variant="outline"
+            size="sm"
+            spacing={0}
+            className="shrink-0"
+            aria-label={names.type}
+            value={[state.type || "all"]}
+            onValueChange={([next]) => {
+              if (next)
+                update({
+                  type: MUSIC_SEARCH_TYPES.find((type) => type === next) ?? "",
+                })
+            }}
+          >
+            <ToggleGroupItem value="all">
+              {t("views.search.type.all")}
+            </ToggleGroupItem>
+            {MUSIC_SEARCH_TYPES.map((type) => (
+              <ToggleGroupItem key={type} value={type}>
+                {t(MUSIC_TYPE_LABELS[type])}
               </ToggleGroupItem>
-              <ToggleGroupItem value="stream">
-                {t("musicdex.search.typeStream")}
-              </ToggleGroupItem>
-            </ToggleGroup>
-          </div>
-          <label className="space-y-1.5 text-sm">
-            <span className="font-medium">{t("musicdex.search.songName")}</span>
-            <Input
-              value={draft.song}
-              onChange={(event) => update("song", event.target.value)}
-              placeholder={t("musicdex.search.songPlaceholder")}
-            />
-          </label>
-          <label className="space-y-1.5 text-sm">
-            <span className="font-medium">
-              {t("musicdex.search.originalArtist")}
-            </span>
-            <Input
-              value={draft.artist}
-              onChange={(event) => update("artist", event.target.value)}
-              placeholder={t("musicdex.search.artistPlaceholder")}
-            />
-          </label>
-          <div className="space-y-1.5 text-sm sm:col-span-2 lg:col-span-3">
-            <label htmlFor="music-channel" className="font-medium">
-              {t("musicdex.search.channels")}
-            </label>
-            <ChannelPicker
-              id="music-channel"
-              placeholder={t("musicdex.search.channelPlaceholder")}
-              value={channelIds}
-              onChange={(ids) => choose({ channelId: ids.join("\n") })}
-            />
-          </div>
-          {showOrg && (
-            <div className="space-y-1.5 text-sm">
-              <label htmlFor="music-org" className="font-medium">
-                {t("musicdex.search.organization")}
-              </label>
-              <SimpleSelect
-                id="music-org"
-                className="w-full"
-                value={draft.org}
-                onChange={(value) => choose({ org: value, suborg: "" })}
-                options={orgOptions}
-              />
-            </div>
+            ))}
+          </ToggleGroup>
+          <TextPill
+            icon={MUSIC_ICONS.song}
+            label={names.song}
+            placeholder={hints.song}
+            value={state.song}
+            onSave={(song) => update({ song })}
+          />
+          <TextPill
+            icon={MUSIC_ICONS.artist}
+            label={names.artist}
+            placeholder={hints.artist}
+            value={state.artist}
+            onSave={(artist) => update({ artist })}
+          />
+          <ChannelPill
+            value={state.channels}
+            onChange={(channels) => update({ channels })}
+            note={t("musicdex.search.matchAny")}
+          />
+          {/* A channel already implies its organization. */}
+          {state.channels.length === 0 && (
+            <OrgPill state={state} update={update} orgs={result.data?.orgs} />
           )}
-          {showSuborg && (
-            <div className="space-y-1.5 text-sm sm:col-span-2">
-              <label htmlFor="music-suborg" className="font-medium">
-                {t("musicdex.search.subOrganizations")}
-              </label>
-              <MultiCombobox
-                id="music-suborg"
-                placeholder={t("musicdex.search.anySubOrganization")}
-                items={[
-                  ...new Set([...(result.data?.suborgs ?? []), ...suborgs]),
-                ]}
-                value={suborgs}
-                onChange={(values) => choose({ suborg: values.join("\n") })}
-              />
-            </div>
+          {state.org && (
+            <SuborgPill
+              state={state}
+              update={update}
+              suborgs={result.data?.suborgs}
+            />
           )}
-          <label className="space-y-1.5 text-sm">
-            <span className="font-medium">{t("musicdex.search.fromDate")}</span>
-            <Input
-              type="date"
-              value={draft.from}
-              max={draft.to || undefined}
-              onChange={(event) => update("from", event.target.value)}
-            />
-          </label>
-          <label className="space-y-1.5 text-sm">
-            <span className="font-medium">{t("musicdex.search.toDate")}</span>
-            <Input
-              type="date"
-              value={draft.to}
-              min={draft.from || undefined}
-              onChange={(event) => update("to", event.target.value)}
-            />
-          </label>
-        </div>
-      </form>
+          <DatePill value={state} onChange={update} />
+        </FilterRow>
+      </div>
 
       <section className="space-y-4">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <p className="text-sm text-muted-foreground" aria-live="polite">
+        <div className="flex min-h-9 items-center gap-1 border-t pt-3">
+          <p
+            className="mr-auto text-sm text-muted-foreground tabular-nums"
+            aria-live="polite"
+          >
             {result.data
               ? tc("musicdex.search.found", result.data.found, {
-                  total: result.data.found.toLocaleString(),
+                  total: result.data.found.toLocaleString(intlLocale(lang)),
                 })
-              : t("musicdex.search.searching")}
+              : result.isPending && t("musicdex.search.searching")}
           </p>
-          <div className="ml-auto flex items-center gap-2 text-sm">
-            <span className="text-muted-foreground">
-              {t("musicdex.search.sortBy")}
-            </span>
-            <SimpleSelect
-              aria-label={t("musicdex.search.sort")}
-              size="sm"
-              value={sort}
-              onChange={changeSort}
-              options={[
-                { value: "relevance", label: t("views.search.sort.relevance") },
-                { value: "latest", label: t("musicdex.search.sortLatest") },
-                { value: "oldest", label: t("views.search.sort.oldest") },
-              ]}
-            />
-          </div>
+          <SimpleSelect
+            size="sm"
+            variant="text"
+            aria-label={t("musicdex.search.sort")}
+            value={sort}
+            onChange={changeSort}
+            options={[
+              { value: "relevance", label: t("views.search.sort.relevance") },
+              { value: "latest", label: t("musicdex.search.sortLatest") },
+              { value: "oldest", label: t("views.search.sort.oldest") },
+            ]}
+          />
         </div>
-        {chips.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2">
-            {chips.map(({ key, label, clear }) => (
-              <Badge key={key} variant="secondary" className="h-6 gap-1 pr-1">
-                <span className="max-w-48 truncate">{label}</span>
-                <button
-                  type="button"
-                  aria-label={t("component.search.removeFilter", [label])}
-                  onClick={clear}
-                  className="rounded-full p-0.5 hover:bg-foreground/10"
-                >
-                  <XIcon />
-                </button>
-              </Badge>
-            ))}
-            <Button type="button" variant="ghost" size="xs" onClick={clearAll}>
-              {t("musicdex.search.clearAll")}
-            </Button>
-          </div>
-        )}
 
         {result.isPending ? null : result.isError ? (
           <ErrorMessage
@@ -400,7 +291,7 @@ export default function MusicSearch() {
               <SongList
                 songs={songs}
                 source={{
-                  id: `search:${url.toString()}`,
+                  id: `search:${params.toString()}`,
                   title: t("musicdex.search.sourceTitle"),
                 }}
               />

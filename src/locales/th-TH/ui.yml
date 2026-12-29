@@ -152,7 +152,6 @@ component:
       org: สังกัด
       titledesc: ชื่อวิดีโอ/รายละเอียด
       title: ชื่อ
-      description: คำอธิบาย
       comments: ความคิดเห็น
       videourl: URL ของวิดีโอ
   relatedVideo:
@@ -1619,35 +1618,20 @@ musicdex:
       video: เพลงตามลำดับที่ร้อง
       mix: เพลงคัฟเวอร์ เพลงออริจินัล และการแสดงที่น่ากลับมาฟังอีก
   search:
-    formLabel: การค้นหาของ Musicdex
     inputLabel: ค้นหาเพลงและศิลปินใน Musicdex
     placeholder: ค้นหาเพลงและศิลปิน
     submitLabel: ค้นหาเพลง
     documentTitle: ค้นหาเพลง
     sourceTitle: ค้นหาเพลง
-    queryLabel: ค้นหาเพลง
     queryPlaceholder: ค้นหาเพลงหรือศิลปิน
     songName: ชื่อเพลง
     songPlaceholder: ชื่อของเพลง
-    songChip: 'เพลง: {value}'
     originalArtist: ศิลปินต้นฉบับ
     artistPlaceholder: ผู้แต่งหรือผู้ที่ร้องเป็นคนแรก
-    artistChip: 'ศิลปิน: {value}'
-    channels: ช่อง
-    channelPlaceholder: พิมพ์ชื่อทาเลนต์
-    organization: สังกัด
-    allOrganizations: ทุกสังกัด
     subOrganizations: สังกัดย่อย
-    anySubOrganization: สังกัดย่อยใดก็ได้
-    fromDate: ตั้งแต่วันที่
-    toDate: ถึงวันที่
-    fromChip: ตั้งแต่ {date}
-    toChip: ถึง {date}
     typeStream: สตรีม
-    sortBy: จัดเรียงตาม
     sort: จัดเรียง
     sortLatest: ล่าสุด
-    clearAll: ล้างทั้งหมด
     searching: กำลังค้นหาเพลง…
     found: ไม่พบเพลง | พบ 1 เพลง | พบ {total} เพลง
     noResults: ไม่พบเพลง

@@ -152,7 +152,6 @@ component:
       org: 团体
       titledesc: 标题/描述
       title: 标题
-      description: 说明
       comments: 留言
       videourl: 视频链接
   relatedVideo:
@@ -1619,35 +1618,20 @@ musicdex:
       video: 按演唱顺序排列的歌曲。
       mix: 值得反复回味的翻唱、原创与演出。
   search:
-    formLabel: Musicdex搜索
     inputLabel: 搜索Musicdex中的歌曲和歌手
     placeholder: 搜索歌曲和歌手
     submitLabel: 搜索音乐
     documentTitle: 音乐搜索
     sourceTitle: 音乐搜索
-    queryLabel: 搜索音乐
     queryPlaceholder: 搜索歌曲或歌手
     songName: 歌名
     songPlaceholder: 歌曲标题
-    songChip: 歌曲：{value}
     originalArtist: 原唱
     artistPlaceholder: 创作者或首唱者
-    artistChip: 歌手：{value}
-    channels: 频道
-    channelPlaceholder: 输入艺人名字
-    organization: 团体
-    allOrganizations: 所有团体
     subOrganizations: 子团体
-    anySubOrganization: 任意子团体
-    fromDate: 开始日期
-    toDate: 结束日期
-    fromChip: 从{date}起
-    toChip: 至{date}
     typeStream: 直播
-    sortBy: 排序方式
     sort: 排序
     sortLatest: 最新
-    clearAll: 全部清除
     searching: 正在搜索音乐…
     found: 未找到歌曲 | 找到1首歌 | 找到{total}首歌
     noResults: 未找到歌曲

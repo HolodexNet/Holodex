@@ -37,7 +37,6 @@ There is no `paginated` option. Fetch the count once per set of filters, as desc
 | Parameter | Behavior |
 |---|---|
 | `q` | Up to 200 characters. Every word must match the title, or a name, channel id or org of a channel involved. `"quoted words"` must appear together; `-word` excludes |
-| `description` | Same syntax, but searches only descriptions. Combined with `q`, both must match |
 | `org`, `vtuber` | All of them must be involved. Repeat `org` for several, since names can contain commas. `vtuber` takes channel ids and can also be comma-separated |
 | `channel_id` | Uploader |
 | `type`, `status`, `topic`, `lang` | Any of these. `type` defaults to `stream,clip` |
@@ -52,6 +51,7 @@ Items are v2 list videos with `mentions` and live info. Differences from v3:
 - Placeholders only show up when `type` asks for them.
 - `has_song=none` and `sort=views` work. In v3, the first matched nothing and the second did not sort.
 - Japanese titles can't be found by romaji (`utawaku` for 歌枠). Talents can still be found by their English name.
+- Descriptions can't be searched.
 - No facets.
 - As in v3, hardly any stream has a `lang`, so filtering by it leaves out streams.
 

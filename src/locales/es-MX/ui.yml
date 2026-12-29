@@ -150,7 +150,6 @@ component:
       org: org
       titledesc: título/descripción
       title: titulo
-      description: descripción
       comments: comentarios
       videourl: link del vídeo
   relatedVideo:
@@ -1610,35 +1609,20 @@ musicdex:
       video: Las canciones, en el orden en que sonaron.
       mix: Covers, originales y actuaciones a las que merece la pena volver.
   search:
-    formLabel: Búsqueda de Musicdex
     inputLabel: Buscar canciones y artistas en Musicdex
     placeholder: Buscar canciones y artistas
     submitLabel: Buscar música
     documentTitle: Búsqueda de música
     sourceTitle: Búsqueda de música
-    queryLabel: Buscar música
     queryPlaceholder: Buscar canciones o artistas
     songName: Nombre de la canción
     songPlaceholder: Título de la canción
-    songChip: 'Canción: {value}'
     originalArtist: Artista original
     artistPlaceholder: Quién la compuso o la cantó primero
-    artistChip: 'Artista: {value}'
-    channels: Canales
-    channelPlaceholder: Escribe el nombre de un talento
-    organization: Organización
-    allOrganizations: Todas las organizaciones
     subOrganizations: Suborganizaciones
-    anySubOrganization: Cualquier suborganización
-    fromDate: Desde la fecha
-    toDate: Hasta la fecha
-    fromChip: Desde {date}
-    toChip: Hasta {date}
     typeStream: Stream
-    sortBy: Ordenar por
     sort: Ordenar
     sortLatest: Más recientes
-    clearAll: Borrar todo
     searching: Buscando música…
     found: No se encontraron canciones | 1 canción encontrada | {total} canciones encontradas
     noResults: No se encontraron canciones

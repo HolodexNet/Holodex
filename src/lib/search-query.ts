@@ -12,7 +12,6 @@ export type SearchMode = "videos" | "comments"
 
 export interface SearchState {
   text: string
-  description: string
   mode: SearchMode
   channels: string[]
   topics: string[]
@@ -53,7 +52,6 @@ const LEGACY_SORT: Record<string, SearchSort> = { newest: "latest" }
 
 export const emptySearch = (): SearchState => ({
   text: "",
-  description: "",
   mode: "videos",
   channels: [],
   topics: [],
@@ -129,8 +127,6 @@ export function parseSearchParams(params: URLSearchParams): SearchState {
   const song = params.get("song") as SearchState["song"]
   if ((SONGS as readonly string[]).includes(song)) state.song = song
 
-  state.description = params.get("desc")?.trim() ?? ""
-
   return state.mode === "comments" ? toCommentSearch(state) : state
 }
 
@@ -138,7 +134,6 @@ export function parseSearchParams(params: URLSearchParams): SearchState {
 function toCommentSearch(state: SearchState): SearchState {
   return {
     ...state,
-    description: "",
     from: "",
     to: "",
     song: "",
@@ -151,7 +146,6 @@ export function toSearchParams(state: SearchState): URLSearchParams {
   const params = new URLSearchParams()
   if (state.text) params.set("q", state.text)
   if (state.mode === "comments") params.set("in", "comments")
-  if (state.description) params.set("desc", state.description)
   state.channels.forEach((id) => params.append("ch", id))
   state.topics.forEach((id) => params.append("topic", id))
   state.orgs.forEach((name) => params.append("org", name))
@@ -175,7 +169,6 @@ export function hasCriteria(state: SearchState): boolean {
   if (state.mode === "comments") return state.text.length > 0
   return (
     state.text.length > 0 ||
-    state.description.length > 0 ||
     state.type !== "all" ||
     state.channels.length > 0 ||
     state.topics.length > 0 ||
@@ -188,7 +181,6 @@ export function hasCriteria(state: SearchState): boolean {
 
 /** Clears every refinement beyond the basic text / type / sort. */
 export const NO_FILTERS = {
-  description: "",
   channels: [],
   topics: [],
   orgs: [],
@@ -204,7 +196,7 @@ export function hasFilters(state: SearchState): boolean {
     state.topics.length > 0 ||
     state.orgs.length > 0 ||
     (state.type === "clip" && state.langs !== null) ||
-    !!(state.description || state.from || state.to || state.song)
+    !!(state.from || state.to || state.song)
   )
 }
 
@@ -230,7 +222,6 @@ export function toVideoSearchQuery(
   const langs = state.langs ?? clipLangs
   return {
     q: state.text.slice(0, MAX_TEXT_LENGTH),
-    description: state.description.slice(0, MAX_TEXT_LENGTH) || undefined,
     vtuber: state.channels.length ? state.channels : undefined,
     topic: state.topics.length ? state.topics : undefined,
     org: state.orgs.length ? state.orgs : undefined,

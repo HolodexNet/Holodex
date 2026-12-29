@@ -150,7 +150,6 @@ component:
       org: owg
       titledesc: titwe/desc
       title: titwe
-      description: descwiption
       comments: comments
       videourl: bideo uww
   relatedVideo:
@@ -1615,35 +1614,20 @@ musicdex:
       video: Da songs, in da owdew dey happened.
       mix: Covews, owiginaws, and pewfowmances wowth coming back to.
   search:
-    formLabel: Musicdex seawch
     inputLabel: Seawch Musicdex songs and awtists
     placeholder: Seawch songs and awtists
     submitLabel: Seawch music
     documentTitle: Music Seawch
     sourceTitle: Music seawch
-    queryLabel: Seawch music
     queryPlaceholder: Seawch songs ow awtists
     songName: Song name
     songPlaceholder: Titwe of da song
-    songChip: 'Song: {value}'
     originalArtist: Owiginaw awtist
     artistPlaceholder: Who wwote ow fiwst sang it
-    artistChip: 'Awtist: {value}'
-    channels: Channews
-    channelPlaceholder: Type a tawent's name
-    organization: Owganization
-    allOrganizations: Aww owganizations
     subOrganizations: Sub-owganizations
-    anySubOrganization: Any sub-owganization
-    fromDate: Fwom date
-    toDate: To date
-    fromChip: Fwom {date}
-    toChip: To {date}
     typeStream: Stweam
-    sortBy: Sowt by
     sort: Sowt
     sortLatest: Watest
-    clearAll: Cweaw aww
     searching: Seawching music…
     found: No songs found | 1 song found | {total} songs found
     noResults: No songs found

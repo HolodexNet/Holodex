@@ -1,19 +1,23 @@
 import assert from "node:assert/strict"
 import test from "node:test"
+import {
+  emptyMusicSearch,
+  MUSIC_TOKENS,
+  musicTokensOf,
+  parseMusicSearch,
+  toMusicSearchParams,
+  withMusicTokens,
+} from "../src/lib/musicdex/search-query.ts"
 import { suggestDates } from "../src/lib/search-dates.ts"
+import { matchCategories, readInput } from "../src/lib/search-input.ts"
 import {
   emptySearch,
   parseSearchParams,
   toSearchParams,
 } from "../src/lib/search-query.ts"
-import {
-  addToken,
-  matchCategories,
-  readInput,
-  removeToken,
-  tokensOf,
-  withTokens,
-} from "../src/lib/search-tokens.ts"
+import { tokensOf, VIDEO_TOKENS, withTokens } from "../src/lib/search-tokens.ts"
+
+const { add: addToken, remove: removeToken } = VIDEO_TOKENS
 
 const names = {
   search: "検索",
@@ -25,7 +29,6 @@ const names = {
   to: "終了日",
   song: "歌",
   lang: "言語",
-  description: "説明",
   comments: "コメント",
 }
 
@@ -35,8 +38,11 @@ const parse = (query) => parseSearchParams(new URLSearchParams(query))
 
 test("a prefix is read in the UI language, in English, and with either colon", () => {
   for (const text of ["所属: holo", "所属：holo", "org:holo", " ORG : holo "])
-    assert.deepEqual(readInput(text, names), { category: "org", value: "holo" })
-  assert.deepEqual(readInput("vtuber:", names), {
+    assert.deepEqual(readInput(text, VIDEO_TOKENS, names), {
+      category: "org",
+      value: "holo",
+    })
+  assert.deepEqual(readInput("vtuber:", VIDEO_TOKENS, names), {
     category: "channel",
     value: "",
   })
@@ -48,12 +54,15 @@ test("a colon in ordinary text or a link is not a prefix", () => {
     "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
     "constructor: x",
   ])
-    assert.deepEqual(readInput(text, names), { category: null, value: text })
+    assert.deepEqual(readInput(text, VIDEO_TOKENS, names), {
+      category: null,
+      value: text,
+    })
 })
 
 test("typing the start of a filter's name offers it once", () => {
-  assert.deepEqual(matchCategories("to", names), ["topic", "to"])
-  assert.deepEqual(matchCategories("コメ", names), ["comments"])
+  assert.deepEqual(matchCategories("to", VIDEO_TOKENS, names), ["topic", "to"])
+  assert.deepEqual(matchCategories("コメ", VIDEO_TOKENS, names), ["comments"])
 })
 
 test("single filters are replaced while channels, orgs and topics add up", () => {
@@ -114,7 +123,7 @@ test("a clip language brings the clip type along, and leaves with it", () => {
 
 test("filters survive the trip through chips and the URL", () => {
   for (const query of [
-    "q=karaoke&desc=setlist&ch=UC1&ch=UC2&topic=singing&org=Hololive&type=clip&lang=en&lang=ja&from=2024-01-01&to=2024-12-31&song=many&sort=views",
+    "q=karaoke&ch=UC1&ch=UC2&topic=singing&org=Hololive&type=clip&lang=en&lang=ja&from=2024-01-01&to=2024-12-31&song=many&sort=views",
     "q=encore&in=comments&ch=UC1&type=stream&sort=oldest",
     "type=clip&lang=",
   ]) {
@@ -127,7 +136,7 @@ test("filters survive the trip through chips and the URL", () => {
 
 test("a comment search link loses what comment search can't do", () => {
   const state = parse(
-    "q=encore&in=comments&from=2024-01-01&song=one&desc=x&type=placeholder&sort=views"
+    "q=encore&in=comments&from=2024-01-01&song=one&type=placeholder&sort=views"
   )
   assert.deepEqual(state, {
     ...emptySearch(),
@@ -159,4 +168,60 @@ test("dates can be written out in the UI language or in English", () => {
   assert.deepEqual(read("0", "en"), ["2026-05-31"])
   // Typing "2024" passes through "202", which is not 202 years ago.
   assert.ok(read("202", "en").every((date) => date >= "2000"))
+})
+
+const music = (query) => parseMusicSearch(new URLSearchParams(query))
+const buildMusic = (...tokens) => tokens.reduce(MUSIC_TOKENS.add, [])
+
+test("music takes one organization, and its sub-organizations go with it", () => {
+  const tokens = buildMusic(
+    token("org", "Hololive"),
+    token("suborg", "Gen 1"),
+    token("suborg", "Gen 2")
+  )
+  assert.equal(tokens.length, 3)
+  assert.deepEqual(MUSIC_TOKENS.add(tokens, token("org", "Nijisanji")), [
+    token("org", "Nijisanji"),
+  ])
+  assert.deepEqual(MUSIC_TOKENS.remove(tokens, tokens[0]), [])
+})
+
+test("a music channel and an organization replace each other", () => {
+  const org = buildMusic(
+    token("song", "Vampire"),
+    token("org", "Hololive"),
+    token("suborg", "Gen 1")
+  )
+  const channels = buildMusic(...org, token("channel", "UC1"))
+  assert.deepEqual(channels, [
+    token("song", "Vampire"),
+    token("channel", "UC1"),
+  ])
+  assert.deepEqual(MUSIC_TOKENS.add(channels, token("org", "Hololive")), [
+    token("song", "Vampire"),
+    token("org", "Hololive"),
+  ])
+})
+
+test("music filters survive the trip through chips and the URL", () => {
+  for (const query of [
+    "q=king&song=Vampire&artist=DECO*27&channelId=UC1%0AUC2&type=mv&sort=oldest&from=2024-01-01&to=2024-12-31",
+    "org=Hololive&suborg=Gen+1%0AGen+2&type=stream",
+  ]) {
+    const state = music(query)
+    assert.equal(
+      toMusicSearchParams(state).size,
+      [...new URLSearchParams(query)].length
+    )
+    const next = withMusicTokens(state, musicTokensOf(state))
+    assert.deepEqual(next, state)
+    assert.deepEqual(parseMusicSearch(toMusicSearchParams(next)), state)
+  }
+})
+
+test("a music link drops values that make no sense", () => {
+  assert.deepEqual(
+    music("type=karaoke&sort=random&from=yesterday&suborg=Gen+1&page=3"),
+    emptyMusicSearch()
+  )
 })

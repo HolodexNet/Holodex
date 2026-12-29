@@ -152,7 +152,6 @@ component:
       org: 團體
       titledesc: 標題/描述
       title: 曲名
-      description: 敘述
       comments: 留言
       videourl: 影片網址
   relatedVideo:
@@ -1617,35 +1616,20 @@ musicdex:
       video: 依演唱順序排列的歌曲。
       mix: 值得一再回味的翻唱、原創與演出。
   search:
-    formLabel: Musicdex搜尋
     inputLabel: 搜尋Musicdex的歌曲與歌手
     placeholder: 搜尋歌曲與歌手
     submitLabel: 搜尋音樂
     documentTitle: 音樂搜尋
     sourceTitle: 音樂搜尋
-    queryLabel: 搜尋音樂
     queryPlaceholder: 搜尋歌曲或歌手
     songName: 歌名
     songPlaceholder: 歌曲標題
-    songChip: 歌曲：{value}
     originalArtist: 原唱
     artistPlaceholder: 創作者或首唱者
-    artistChip: 歌手：{value}
-    channels: 頻道
-    channelPlaceholder: 輸入藝人名字
-    organization: 團體
-    allOrganizations: 所有團體
     subOrganizations: 子團體
-    anySubOrganization: 任何子團體
-    fromDate: 開始日期
-    toDate: 結束日期
-    fromChip: '{date}起'
-    toChip: 至{date}
     typeStream: 實況
-    sortBy: 排序方式
     sort: 排序
     sortLatest: 最新
-    clearAll: 全部清除
     searching: 正在搜尋音樂…
     found: 找不到歌曲 | 找到1首歌 | 找到{total}首歌
     noResults: 找不到歌曲

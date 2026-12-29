@@ -152,7 +152,6 @@ component:
       org: kumpulan
       titledesc: tajuk/perihalan
       title: judul
-      description: perihalan
       comments: ulasan
       videourl: url video
   relatedVideo:
@@ -1617,35 +1616,20 @@ musicdex:
       video: Lagu-lagunya, mengikut urutan nyanyian.
       mix: Lagu semula, lagu asli dan persembahan yang patut didengar lagi.
   search:
-    formLabel: Carian Musicdex
     inputLabel: Cari lagu dan artis di Musicdex
     placeholder: Cari lagu dan artis
     submitLabel: Cari muzik
     documentTitle: Carian Muzik
     sourceTitle: Carian muzik
-    queryLabel: Cari muzik
     queryPlaceholder: Cari lagu atau artis
     songName: Nama lagu
     songPlaceholder: Tajuk lagu
-    songChip: 'Lagu: {value}'
     originalArtist: Artis asal
     artistPlaceholder: Yang menulis atau mula-mula menyanyikannya
-    artistChip: 'Artis: {value}'
-    channels: Saluran
-    channelPlaceholder: Taip nama bakat
-    organization: Kumpulan
-    allOrganizations: Semua kumpulan
     subOrganizations: Subkumpulan
-    anySubOrganization: Mana-mana subkumpulan
-    fromDate: Dari tarikh
-    toDate: Hingga tarikh
-    fromChip: Dari {date}
-    toChip: Hingga {date}
     typeStream: Siaran
-    sortBy: Isih mengikut
     sort: Isih
     sortLatest: Terkini
-    clearAll: Kosongkan semua
     searching: Mencari muzik…
     found: Tiada lagu ditemui | 1 lagu ditemui | {total} lagu ditemui
     noResults: Tiada lagu ditemui

@@ -53,6 +53,17 @@ export function useMusicTrending(
 ) {
   return useQuery(musicTrendingOptions(params, enabled))
 }
+/** The sub-organizations of an organization that have songs. */
+export function useMusicSuborgs(org: string, enabled: boolean) {
+  return useQuery({
+    queryKey: ["musicdex", "suborgs", org],
+    queryFn: ({ signal }) =>
+      musicApi.search({ q: "*", org, page: 1, per_page: 1 }, signal),
+    select: (result) => result.suborgs ?? [],
+    staleTime: 60 * 60_000,
+    enabled: enabled && !!org,
+  })
+}
 export function useMusicSearch(params: MusicSearchParams) {
   return useQuery({
     queryKey: ["musicdex", "search", params],

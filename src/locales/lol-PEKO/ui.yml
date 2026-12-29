@@ -146,7 +146,6 @@ component:
       org: soshiki
       titledesc: titoru/setumei
       title: taitoru
-      description: setumei
       comments: komments
       videourl: video url
   relatedVideo:
@@ -1559,35 +1558,20 @@ musicdex:
       video: Utatta jun no songu.
       mix: Nankai mo kikitai cover, orijinaru, utawaku peko.
   search:
-    formLabel: Musicdex saach
     inputLabel: Musicdex no songu and artist saach
     placeholder: Songu and artist saach
     submitLabel: Musikku saach
     documentTitle: Musikku Saach
     sourceTitle: Musikku saach
-    queryLabel: Musikku saach
     queryPlaceholder: Songu or artist saach
     songName: Songu name
     songPlaceholder: Songu no taitoru
-    songChip: 'Songu: {value}'
     originalArtist: Originaru artist
     artistPlaceholder: Tsukutta or saisho ni utatta hito
-    artistChip: 'Artist: {value}'
-    channels: Channeru
-    channelPlaceholder: Tarento no name type
-    organization: Soshiki
-    allOrganizations: Soshiki zenbu
     subOrganizations: Chiisai soshiki
-    anySubOrganization: Chiisai soshiki nandemo
-    fromDate: Staato hizuke
-    toDate: Owari hizuke
-    fromChip: '{date} kara'
-    toChip: '{date} made'
     typeStream: Raibu
-    sortBy: Narabi
     sort: Narabi
     sortLatest: New jun
-    clearAll: Zenbu cliar
     searching: Musikku saach now…
     found: Songu nai peko | 1 songu mitsuketa | {total} songu mitsuketa
     noResults: Songu nai peko

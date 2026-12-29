@@ -279,8 +279,6 @@ export type SearchSort =
 export interface VideoSearchQuery {
   /** At most 200 characters. */
   q?: string
-  /** Same syntax and limit as `q`. */
-  description?: string
   org?: string[]
   vtuber?: string[]
   topic?: string[]
