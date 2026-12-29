@@ -23,6 +23,38 @@ All require API access. Optional JWT is attached only to v2 video/comment search
 | GET `/v2/comments/search` | Required `q`, `limit=25`, `offset=0` | `[{video_id,comment_key,message}]` | 400 `Missing query paramter (q)` |
 | GET `/v2/comments/renew/:videoId` | Required JWT | Numeric uploaded comment count | 400 plain text for throttle, non-stream, or crawl failure |
 
+## v4 video search
+
+Replaces `POST /v3/search/videoSearch`, without Elasticsearch. For autocomplete, keep using v3.
+
+| Method/path | Request | Success | Notes |
+|---|---|---|---|
+| GET `/v4/search/videos` | Filters, `sort`, `limit`, `offset` | `Video[]` | Cached for 60 seconds. Malformed parameters return 400 |
+| GET `/v4/search/videos/count` | The same filters. `sort`, `limit` and `offset` are ignored | `{total:number}` | Can be slightly out of date |
+
+There is no `paginated` option. Fetch the count once per set of filters, as described in [Counting](videos-and-live.md#counting).
+
+| Parameter | Behavior |
+|---|---|
+| `q` | Up to 200 characters. Every word must match the title, or a name, channel id or org of a channel involved. `"quoted words"` must appear together; `-word` excludes |
+| `description` | Same syntax, but searches only descriptions. Combined with `q`, both must match |
+| `org`, `vtuber` | All of them must be involved. Repeat `org` for several, since names can contain commas. `vtuber` takes channel ids and can also be comma-separated |
+| `channel_id` | Uploader |
+| `type`, `status`, `topic`, `lang` | Any of these. `type` defaults to `stream,clip` |
+| `from`, `to` | `from` is inclusive, `to` is exclusive. ISO 8601 or epoch milliseconds |
+| `has_song` | `none`, `one` or `many` |
+| `sort` | `latest` (default), `oldest`, `score`, `longest`, `shortest`, `views`. Ties are ordered by id |
+| `limit`, `offset` | At most 50 per page (default 25), and 10,000 results in all |
+
+Items are v2 list videos with `mentions` and live info. Differences from v3:
+
+- Clips that mention nobody, other videos without an org or mention, and hidden videos never show up.
+- Placeholders only show up when `type` asks for them.
+- `has_song=none` and `sort=views` work. In v3, the first matched nothing and the second did not sort.
+- Japanese titles can't be found by romaji (`utawaku` for 歌枠). Talents can still be found by their English name.
+- No facets.
+- As in v3, hardly any stream has a `lang`, so filtering by it leaves out streams.
+
 ## Data Models / DTOs
 ```typescript
 interface V2Search {

@@ -350,11 +350,19 @@ export default function SearchPage() {
     org: state.orgs,
     topic: state.topics,
   }
+  const videoFilters = toVideoSearchQuery(state, clipLangs)
   // Keyed on the filters alone, so paging and re-sorting never recount.
-  const commentCount = useQuery({
-    queryKey: ["search-count", commentFilters],
-    enabled: ready && state.mode === "comments",
-    queryFn: ({ signal }) => api.countComments(commentFilters, signal),
+  const count = useQuery({
+    queryKey: [
+      "search-count",
+      state.mode,
+      state.mode === "comments" ? commentFilters : videoFilters,
+    ],
+    enabled: ready,
+    queryFn: ({ signal }) =>
+      state.mode === "comments"
+        ? api.countComments(commentFilters, signal)
+        : api.countVideos(videoFilters, signal),
     staleTime: 3 * 60_000,
   })
 
@@ -375,22 +383,24 @@ export default function SearchPage() {
           (sum, video) => sum + (video.comments?.length ?? 0),
           0
         )
-        return { items, matches, total: undefined, totalExact: true }
+        return { items, matches }
       }
-      const page = await api.searchVideos(
-        toVideoSearchQuery(state, clipLangs),
+      const items = await api.searchVideos(
+        videoFilters,
         state.sort,
         pageParam,
         PAGE_SIZE,
         signal
       )
-      return { ...page, matches: page.items.length }
+      return { items, matches: items.length }
     },
     getNextPageParam: (last, _pages, offset) => {
       const next = offset + PAGE_SIZE
       if (last.matches < PAGE_SIZE) return undefined
-      const total = last.total ?? commentCount.data ?? Infinity
-      if (next >= Math.min(total, MAX_RESULTS - PAGE_SIZE)) return undefined
+      // The video count can be out of date, so it must not end the list.
+      const total = state.mode === "comments" ? count.data : undefined
+      if (next >= Math.min(total ?? Infinity, MAX_RESULTS - PAGE_SIZE))
+        return undefined
       return next
     },
     staleTime: 3 * 60_000,
@@ -400,8 +410,6 @@ export default function SearchPage() {
     () => flattenPages(results.data?.pages),
     [results.data]
   )
-  const first = results.data?.pages[0]
-  const total = state.mode === "comments" ? commentCount.data : first?.total
 
   const sortOptions = SEARCH_SORTS.filter(
     (sort) => state.mode === "videos" || sort in COMMENT_SORT
@@ -570,10 +578,10 @@ export default function SearchPage() {
     <div className="flex flex-1 flex-col gap-4 px-3 pt-4 pb-8 md:px-6">
       {toolbar}
       {filtersOpen && <FilterPanel state={state} update={update} />}
-      {ready && first && total !== undefined && (
+      {ready && results.data && count.data !== undefined && (
         <p className="text-sm text-muted-foreground" aria-live="polite">
           {t("views.search.resultCount", [
-            `${first.totalExact ? "" : "≥ "}${total.toLocaleString(intlLocale(lang))}`,
+            count.data.toLocaleString(intlLocale(lang)),
           ])}
         </p>
       )}

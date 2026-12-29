@@ -38,9 +38,9 @@ import { getJwt, useAuth } from "@/stores/auth"
 import { apiFetch } from "@/stores/backend"
 
 /**
- * Holodex API client. v3 routes are used wherever they exist (live, video
- * lists, search, autocomplete); account-scoped routes are v2 only.
- * Contracts: dev-docs-handoff/.
+ * Holodex API client. The newest route is used wherever there is one: v4 for
+ * video search, v3 for live, video lists and autocomplete. Account-scoped
+ * routes are v2 only. Contracts: dev-docs-handoff/.
  */
 
 const API = "/api"
@@ -66,14 +66,19 @@ export class ApiError extends Error {
   }
 }
 
-type Query = Record<string, string | number | boolean | undefined | null>
+/** Arrays are sent as repeated parameters. */
+type Query = Record<
+  string,
+  string | number | boolean | string[] | undefined | null
+>
 
 function toQuery(query?: Query): string {
   if (!query) return ""
   const params = new URLSearchParams()
   for (const [key, value] of Object.entries(query)) {
     if (value === undefined || value === null || value === "") continue
-    params.set(key, String(value))
+    if (Array.isArray(value)) value.forEach((item) => params.append(key, item))
+    else params.set(key, String(value))
   }
   const qs = params.toString()
   return qs ? `?${qs}` : ""
@@ -218,7 +223,8 @@ export type SearchSort =
   "latest" | "oldest" | "score" | "longest" | "shortest" | "views"
 
 export interface VideoSearchQuery {
-  search?: string
+  /** At most 200 characters. */
+  q?: string
   org?: string[]
   vtuber?: string[]
   topic?: string[]
@@ -227,22 +233,6 @@ export interface VideoSearchQuery {
   from?: string
   to?: string
   has_song?: "none" | "one" | "many"
-}
-
-interface EsHit {
-  _source: Video
-  sort?: unknown[]
-}
-
-interface EsResponse {
-  hits: { total?: { value: number; relation?: string }; hits: EsHit[] }
-}
-
-export interface SearchPage {
-  total: number
-  /** False when the total is a lower bound. */
-  totalExact: boolean
-  items: Video[]
 }
 
 export interface CommentSearchQuery {
@@ -534,22 +524,27 @@ export const api = {
     offset: number,
     limit: number,
     signal?: AbortSignal
-  ): Promise<SearchPage> {
-    const res = await request<EsResponse>(`${API}/v3/search/videoSearch`, {
-      method: "POST",
-      body: { q: { search: "", ...q }, sort, offset, limit },
+  ): Promise<Video[]> {
+    const res = await request<Video[]>(`${API}/v4/search/videos`, {
+      query: { ...q, sort, offset, limit },
       signal,
     })
-    return {
-      total: res.hits?.total?.value ?? 0,
-      totalExact: res.hits?.total?.relation !== "gte",
-      items: (res.hits?.hits ?? []).map((hit) =>
-        withMentionAdditions(hit._source)
-      ),
-    }
+    return res.map((video) => withMentionAdditions(video))
   },
 
-  /** Timestamp-comment search has no v3 equivalent yet. */
+  /** Total matching videos. The server caches it, so it can lag behind. */
+  async countVideos(
+    q: VideoSearchQuery,
+    signal?: AbortSignal
+  ): Promise<number> {
+    const res = await request<{ total: number }>(
+      `${API}/v4/search/videos/count`,
+      { query: { ...q }, signal }
+    )
+    return res.total
+  },
+
+  /** Timestamp-comment search only exists on v2. */
   async searchComments(
     params: CommentSearchQuery,
     offset: number,

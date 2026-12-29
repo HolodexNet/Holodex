@@ -31,6 +31,7 @@ export const SEARCH_SORTS: SearchSort[] = [
   "score",
   "longest",
   "shortest",
+  "views",
 ]
 
 const TYPES: SearchType[] = ["all", "stream", "clip"]
@@ -175,8 +176,11 @@ function dayStart(date: string, offsetDays = 0): string {
   return new Date(y, m - 1, d + offsetDays).toISOString()
 }
 
+/** The API rejects longer text. No title is this long anyway. */
+const MAX_TEXT_LENGTH = 200
+
 /**
- * Translates the page state into a v3 search query.
+ * Translates the page state into a v4 search query.
  *
  * Only clips carry a language, so a language filter would silently drop
  * every stream; it is therefore applied only when searching clips.
@@ -187,7 +191,7 @@ export function toVideoSearchQuery(
 ): VideoSearchQuery {
   const langs = state.langs ?? clipLangs
   return {
-    search: state.text,
+    q: state.text.slice(0, MAX_TEXT_LENGTH),
     vtuber: state.channels.length ? state.channels : undefined,
     topic: state.topics.length ? state.topics : undefined,
     org: state.orgs.length ? state.orgs : undefined,

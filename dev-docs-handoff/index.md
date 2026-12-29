@@ -11,7 +11,7 @@ Generated from the current local holoapi backend on 2026-10-08. This directory d
 | Channels | [channels.md](channels.md) | Directory, handles, uploads, clips, collaborations, recrawl |
 | Accounts and favorites | [auth-and-favorites.md](auth-and-favorites.md) | Provider login/linking, JWT refresh, keys, favorites and personalized schedules |
 | Saved video playlists | [video-playlists.md](video-playlists.md) | Create/save/delete, ordered videos and membership |
-| Search and comments | [search-and-comments.md](search-and-comments.md) | v2/v3 search, autocomplete, raw/connector search, saved comments and renew |
+| Search and comments | [search-and-comments.md](search-and-comments.md) | v2/v3/v4 search, autocomplete, raw/connector search, saved comments and renew |
 | Curation | [curation.md](curation.md) | Mentions, topics, approvals, smart relationship actions |
 | Placeholders | [placeholders.md](placeholders.md) | Events, external/scheduled streams, metadata and management auth |
 | Translations | [translations.md](translations.md) | Archived/live chat, script edits/uploads, migration and Socket.IO |
@@ -21,7 +21,7 @@ Generated from the current local holoapi backend on 2026-10-08. This directory d
 
 ## Route coverage
 
-140 explicit HTTP method/path registrations are covered below. Paths are relative to the API origin; trailing slashes are ignored. Auth/payload/response details belong to the linked feature document. Socket.IO subscriptions/events are covered by [translations.md](translations.md), separate from this HTTP inventory.
+142 explicit HTTP method/path registrations are covered below. Paths are relative to the API origin; trailing slashes are ignored. Auth/payload/response details belong to the linked feature document. Socket.IO subscriptions/events are covered by [translations.md](translations.md), separate from this HTTP inventory.
 
 | Method | Mounted path | Handoff |
 |---|---|---|
@@ -156,6 +156,8 @@ Generated from the current local holoapi backend on 2026-10-08. This directory d
 | GET | `/v3/videos` | [videos-and-live.md](videos-and-live.md) |
 | GET | `/v3/videos/:id` | [videos-and-live.md](videos-and-live.md) |
 | PUT | `/v3/videos/:id/script` | [translations.md](translations.md) |
+| GET | `/v4/search/videos` | [search-and-comments.md](search-and-comments.md) |
+| GET | `/v4/search/videos/count` | [search-and-comments.md](search-and-comments.md) |
 | GET | `/v3/live` | [videos-and-live.md](videos-and-live.md) |
 | POST | `/v3/smart/merge-participants` | [curation.md](curation.md) |
 | POST | `/v3/smart/make-simulcast` | [curation.md](curation.md) |

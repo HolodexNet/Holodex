@@ -37,14 +37,14 @@ function scan(file, prefix) {
   }
 }
 const base = path.join(root,'src/apps/client-api/routes');
-for (const [file,prefix] of [['calendar.ts',''],['statics/index.ts',''],['v2/index.ts','/v2'],['v3/index.ts','/v3'],['channel-redirect.ts','']]) scan(path.join(base,file),prefix);
+for (const [file,prefix] of [['calendar.ts',''],['statics/index.ts',''],['v2/index.ts','/v2'],['v3/index.ts','/v3'],['v4/index.ts','/v4'],['channel-redirect.ts','']]) scan(path.join(base,file),prefix);
 routes.push({method:'GET',path:'/clusterMetrics'});
 function documentFor(p) {
   if (p.startsWith('/v2/musicdex') || p.startsWith('/v2/songs')) return 'musicdex.md';
   if (/^\/v2\/videos\/placeholder/.test(p)) return 'placeholders.md';
   if (/chats|scripteditor|\/script$|^\/v2\/tlutil/.test(p)) return 'translations.md';
   if (/mentions|^\/v3\/smart|^\/v2\/topics|\/topic$/.test(p)) return 'curation.md';
-  if (/^\/v[23]\/search|^\/v2\/comments|\/comments$|^\/v2\/videos\/es/.test(p)) return 'search-and-comments.md';
+  if (/^\/v[234]\/search|^\/v2\/comments|\/comments$|^\/v2\/videos\/es/.test(p)) return 'search-and-comments.md';
   if (/^\/v2\/(playlist|video-playlist)|^\/v2\/users\/playlists/.test(p)) return 'video-playlists.md';
   if (/^\/v2\/user/.test(p)) return 'auth-and-favorites.md';
   if (/^\/v2\/channels/.test(p)) return 'channels.md';
