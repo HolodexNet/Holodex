@@ -1,4 +1,5 @@
 import { ALL_VTUBERS } from "@/lib/consts"
+import { compareLists, type Run, type Timing } from "@/lib/api-compare"
 import { apiRequestBudget } from "@/lib/api-rate-limit"
 import type { ChannelRequestBody } from "@/lib/channel-request"
 import type {
@@ -91,13 +92,15 @@ interface RequestOptions {
   /** Attach the login token. "required" rejects locally when logged out. */
   auth?: boolean | "required"
   signal?: AbortSignal
+  /** Filled in once the response is read. Also skips the browser's cache. */
+  timing?: Timing
 }
 
 async function request<T>(
   path: string,
   options: RequestOptions = {}
 ): Promise<T> {
-  const { method = "GET", query, body, auth, signal } = options
+  const { method = "GET", query, body, auth, signal, timing } = options
   const isApi = path.startsWith(API + "/")
   if (isApi) await apiRequestBudget.acquire(signal)
   const headers: Record<string, string> = {}
@@ -110,16 +113,23 @@ async function request<T>(
     else if (auth === "required") throw new ApiError(401, "Not logged in")
   }
 
+  const started = performance.now()
   const res = await (isApi ? apiFetch : fetch)(`${path}${toQuery(query)}`, {
     method,
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
     signal,
+    cache: timing ? "no-store" : undefined,
   })
   if (isApi) apiRequestBudget.observe(res.headers, res.status)
 
   // Responses are not uniformly JSON (plain-text errors, HTML fallbacks).
   const text = await res.text()
+  if (timing) {
+    timing.ms = performance.now() - started
+    timing.bytes = new Blob([text]).size
+    timing.cache = res.headers.get("X-Cache") ?? "none"
+  }
   let data: unknown = text
   if (res.headers.get("content-type")?.includes("json")) {
     try {
@@ -205,6 +215,50 @@ const roomQuery = (room: TlRoom): Query =>
 
 /** v3 has no "All Vtubers" pseudo-org; the filter is simply omitted. */
 const orgParam = (org: string) => (org === ALL_VTUBERS ? undefined : org)
+
+/** Where each v3 cursor is in its list, as v2 pages by offset. */
+const cursorOffsets = new Map<string, number>()
+
+/**
+ * Loads a list from v3. In development, v2 is asked for the same list and the
+ * console shows how they compare; the page never waits for it.
+ */
+function listV3(
+  route: "live" | "videos",
+  { nextPage, ...query }: Query,
+  signal?: AbortSignal
+): Promise<V3VideoList> {
+  const v3Path = `${API}/v3/${route}`
+  const v3Query = { ...query, nextPage }
+  if (!import.meta.env.DEV)
+    return request<V3VideoList>(v3Path, { query: v3Query, signal })
+
+  const run = <T>(path: string, query: Query): Run<T> => {
+    const timing = { ms: 0, bytes: 0, cache: "none" }
+    return { timing, result: request<T>(path, { query, signal, timing }) }
+  }
+  const v3 = run<V3VideoList>(v3Path, v3Query)
+
+  const list = JSON.stringify([route, query])
+  const offset = nextPage ? cursorOffsets.get(`${list}${nextPage}`) : 0
+  if (offset === undefined) return v3.result
+  v3.result.then(
+    (page) =>
+      page.nextPage &&
+      cursorOffsets.set(
+        `${list}${page.nextPage}`,
+        offset + (page.items?.length ?? 0)
+      ),
+    () => {}
+  )
+  const v2 = run<Video[]>(`${API}/v2/${route}`, {
+    ...query,
+    offset: offset || undefined,
+  })
+  const label = `${query.org ?? ALL_VTUBERS}, ${query.type}, offset ${offset}`
+  void compareLists(route, label, v3, v2, signal)
+  return v3.result
+}
 
 export interface VideoListQuery {
   org?: string
@@ -323,26 +377,28 @@ export const api = {
 
   // -- Schedules and lists ---------------------------------------------------
   async live(org: string, signal?: AbortSignal): Promise<Video[]> {
-    const res = await request<V3VideoList>(`${API}/v3/live`, {
-      query: {
+    const res = await listV3(
+      "live",
+      {
         org: orgParam(org),
         type: "placeholder,stream",
         include: "mentions",
       },
-      signal,
-    })
+      signal
+    )
     return normalizeLive(res.items ?? [])
   },
 
   async videos(query: VideoListQuery, cursor?: string, signal?: AbortSignal) {
-    const result = await request<V3VideoList>(`${API}/v3/videos`, {
-      query: {
+    const result = await listV3(
+      "videos",
+      {
         ...query,
         org: query.org ? orgParam(query.org) : undefined,
         nextPage: cursor,
       },
-      signal,
-    })
+      signal
+    )
     return {
       ...result,
       items: result.items?.map((video) => withMentionAdditions(video)) ?? [],
