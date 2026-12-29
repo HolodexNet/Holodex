@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react"
+import { lazy, Suspense, useEffect } from "react"
 import { Link, NavLink, useParams } from "react-router"
 import { ChannelAvatar } from "@/components/common/channel-avatar"
 import { ChannelActions } from "@/components/common/channel-actions"
@@ -26,6 +26,7 @@ import { flattenPages } from "@/lib/queries"
 import type { Channel } from "@/lib/types"
 import { formatCount } from "@/lib/time"
 import { channelName } from "@/lib/video"
+import { useRecentVtubers } from "@/stores/recent-vtubers"
 import { useSettings } from "@/stores/settings"
 import { cn } from "cn"
 import { cardVariants } from "@/components/ui/card"
@@ -207,6 +208,10 @@ export default function ChannelPage() {
   const name = channel ? channelName(channel, english) : undefined
   const tab = routeTab ?? "overview"
   useDocumentTitle(name)
+  useEffect(() => {
+    if (channel?.type === "vtuber")
+      useRecentVtubers.getState().remember(channel)
+  }, [channel])
   if (query.isPending)
     return (
       <main className="p-4 md:p-8">

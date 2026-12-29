@@ -1,9 +1,15 @@
 import { useRef, useState } from "react"
+import { Link } from "react-router"
 import { cn } from "cn"
 
 import { ChannelAvatar } from "@/components/common/channel-avatar"
 import { ImageLightbox } from "@/components/common/image-lightbox"
-import { ArrowSquareOutIcon, LogoYoutubeIcon } from "@/components/icons"
+import {
+  ArrowSquareOutIcon,
+  LogoYoutubeIcon,
+  PencilSimpleIcon,
+} from "@/components/icons"
+import { DeletePlaceholder } from "@/components/placeholder/delete-placeholder"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -14,17 +20,13 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { useT } from "@/lib/i18n"
+import { can } from "@/lib/permissions"
+import { isPlaceholderEntry, placeholderPath } from "@/lib/placeholder"
 import type { Video } from "@/lib/types"
 import { channelName, proxiedThumbnail, videoTitle } from "@/lib/video"
+import { useAuth } from "@/stores/auth"
 import { useSettings } from "@/stores/settings"
 import { VideoTime } from "./video-time"
-
-interface Credits {
-  discord?: { user?: string; link?: string }
-  datasource?: { name?: string; link?: string }
-  bot?: { name?: string; user?: string; link?: string }
-  editor?: { name?: string }
-}
 
 /**
  * Details of a placeholder: a stream that is announced or happening somewhere
@@ -41,7 +43,10 @@ export function PlaceholderDialog({
 }) {
   const { t } = useT()
   const preferEnglish = useSettings((s) => s.useEnglishName)
-  const credits = (video as Video & { credits?: Credits }).credits
+  const canManage =
+    useAuth((s) => can(s.user, "placeholder.write")) &&
+    isPlaceholderEntry(video)
+  const credits = video.credits
   const title = useRef<HTMLHeadingElement>(null)
   const [imageFailed, setImageFailed] = useState(false)
   const image =
@@ -132,29 +137,49 @@ export function PlaceholderDialog({
           </div>
         )}
 
-        {video.link && (
+        {(video.link || canManage) && (
           <DialogFooter>
-            <Button
-              nativeButton={false}
-              render={
-                <a
-                  href={video.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              }
-            >
-              {scheduled ? (
-                <LogoYoutubeIcon data-icon="inline-start" />
-              ) : (
-                <ArrowSquareOutIcon data-icon="inline-start" />
-              )}
-              {scheduled
-                ? t("component.placeholderVideo.scheduledEvent")
-                : video.placeholderType === "external-stream"
-                  ? t("component.placeholderVideo.streamPageBtn")
-                  : t("component.placeholderVideo.eventPageBtn")}
-            </Button>
+            {canManage && (
+              <div className="flex gap-2 *:flex-1 sm:mr-auto">
+                <Button
+                  variant="outline"
+                  nativeButton={false}
+                  render={<Link to={placeholderPath({ id: video.id })} />}
+                >
+                  <PencilSimpleIcon data-icon="inline-start" />
+                  {t("component.videoCard.edit")}
+                </Button>
+                {video.type === "placeholder" && (
+                  <DeletePlaceholder
+                    video={video}
+                    onDeleted={() => onOpenChange(false)}
+                  />
+                )}
+              </div>
+            )}
+            {video.link && (
+              <Button
+                nativeButton={false}
+                render={
+                  <a
+                    href={video.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                }
+              >
+                {scheduled ? (
+                  <LogoYoutubeIcon data-icon="inline-start" />
+                ) : (
+                  <ArrowSquareOutIcon data-icon="inline-start" />
+                )}
+                {scheduled
+                  ? t("component.placeholderVideo.scheduledEvent")
+                  : video.placeholderType === "external-stream"
+                    ? t("component.placeholderVideo.streamPageBtn")
+                    : t("component.placeholderVideo.eventPageBtn")}
+              </Button>
+            )}
           </DialogFooter>
         )}
       </DialogContent>

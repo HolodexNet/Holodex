@@ -10,6 +10,7 @@ import type {
   TopicWrite,
 } from "@/lib/editor/types"
 import { withMentionAdditions } from "@/lib/mention-cache"
+import type { PlaceholderWrite } from "@/lib/placeholder"
 import type { ReportField } from "@/lib/report"
 import type { TopicPlan } from "@/lib/selection-actions/topics"
 import {
@@ -658,6 +659,62 @@ export const api = {
       body,
       signal,
     }),
+
+  // -- Placeholders ----------------------------------------------------------
+  /** All that a channel has coming up; the live routes stop at 48 hours. */
+  channelSchedule: async (id: string, signal?: AbortSignal) => {
+    const res = await request<Video[]>(`${API}/v2/videos`, {
+      query: {
+        channel_id: id,
+        status: "live,upcoming",
+        type: "stream,placeholder",
+        include: "live_info",
+        sort: "available_at",
+        order: "asc",
+        limit: 50,
+      },
+      signal,
+    })
+    return Array.isArray(res) ? normalizeLive(res) : []
+  },
+
+  /** A unique query, so that editing never starts from a cached copy. */
+  placeholder: (id: string, signal?: AbortSignal) =>
+    request<Video>(`${API}/v2/videos/${encodeURIComponent(id)}`, {
+      query: { _curation: crypto.randomUUID() },
+      signal,
+    }),
+
+  /**
+   * A 200 can still be a refusal, so read it with `readSaveResponse`. An invite
+   * goes without the login token: its 401 must not end the session.
+   */
+  savePlaceholder: (
+    body: PlaceholderWrite,
+    invite?: string,
+    signal?: AbortSignal
+  ) =>
+    request<unknown>(`${API}/v2/videos/placeholder`, {
+      method: "POST",
+      query: { token: invite },
+      body,
+      auth: invite ? false : "required",
+      signal,
+    }),
+
+  deletePlaceholder: (id: string) =>
+    request<unknown>(`${API}/v2/videos/placeholder/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+      auth: "required",
+    }),
+
+  discordServerName: async (invite: string, signal?: AbortSignal) => {
+    const res = await request<{ guild?: { name?: string } }>(
+      `https://discord.com/api/v10/invites/${encodeURIComponent(invite)}`,
+      { signal }
+    )
+    return res.guild?.name ?? null
+  },
 
   // -- Account ---------------------------------------------------------------
   login: (service: "google" | "discord" | "twitter", token: string) =>

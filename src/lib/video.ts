@@ -10,8 +10,8 @@ export function decodeEntities(str: string): string {
 export function videoTitle(video: Video, preferEnglish: boolean): string {
   if (video.type === "placeholder" || video.type === "legacy-placeholder") {
     const title = preferEnglish
-      ? (video.title ?? video.jp_name)
-      : (video.jp_name ?? video.title)
+      ? video.title || video.jp_name
+      : video.jp_name || video.title
     return decodeEntities(title ?? "")
   }
   return decodeEntities(video.title ?? "")

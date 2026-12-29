@@ -4,6 +4,7 @@ import { toast } from "sonner"
 
 import {
   CalendarBlankIcon,
+  CalendarPlusIcon,
   CheckIcon,
   DotsThreeVerticalIcon,
   EyeIcon,
@@ -33,6 +34,8 @@ import {
 import { useT } from "@/lib/i18n"
 import { singleVideoPath } from "@/lib/multiview/codec"
 import { toMultiviewVideo } from "@/lib/multiview/stream"
+import { can } from "@/lib/permissions"
+import { isPlaceholderEntry, placeholderPath } from "@/lib/placeholder"
 import { isSavable } from "@/lib/playlists/edits"
 import {
   availableVideoActions,
@@ -260,6 +263,14 @@ export function VideoMenu({
               sideOffset={6}
               alignOffset={-6}
             >
+              {isPlaceholderEntry(video) && can(user, "placeholder.write") && (
+                <DropdownMenuItem
+                  render={<Link to={placeholderPath({ id: video.id })} />}
+                >
+                  <CalendarPlusIcon className="text-muted-foreground" />
+                  {t("placeholderForm.edit")}
+                </DropdownMenuItem>
+              )}
               <QuickEditItem video={video} />
               <DropdownMenuItem render={<Link to={editPath(video.id)} />}>
                 <NotePencilIcon className="text-muted-foreground" />

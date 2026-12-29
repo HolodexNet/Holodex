@@ -39,12 +39,7 @@ if (
 }
 
 /** Routes of the previous UI that have not been rebuilt yet. */
-const PENDING_ROUTES = [
-  "/add_placeholder",
-  "/scripteditor",
-  "/scriptmanager",
-  "/relaybot",
-]
+const PENDING_ROUTES = ["/scripteditor", "/scriptmanager", "/relaybot"]
 
 const router = createBrowserRouter([
   {
@@ -209,6 +204,13 @@ const router = createBrowserRouter([
             path: "/addChannel",
             lazy: async () => ({
               Component: (await import("@/pages/channel-request")).default,
+            }),
+          },
+          // Also the previous UI's address, which the Discord bot hands out.
+          {
+            path: "/add_placeholder",
+            lazy: async () => ({
+              Component: (await import("@/pages/add-placeholder")).default,
             }),
           },
           // Dev-only: the constant condition lets the build drop the page.

@@ -9,6 +9,8 @@ import {
   useChannelLookup,
   type ChannelLookup,
 } from "@/components/channel-request/channel-finder"
+import { focusFirstProblem } from "@/components/common/focus-first-problem"
+import { TextField } from "@/components/common/text-field"
 import {
   BroadcastIcon,
   CheckCircleIcon,
@@ -29,7 +31,6 @@ import {
   FieldLabel,
   FieldTitle,
 } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -199,23 +200,6 @@ export default function ChannelRequestPage() {
       )}
     </PageShell>
   )
-}
-
-function focusFirstProblem(form: HTMLFormElement | null) {
-  requestAnimationFrame(() => {
-    const field = form?.querySelector<HTMLElement>('[data-invalid="true"]')
-    if (!field) return
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches
-    field.scrollIntoView({
-      block: "center",
-      behavior: reduced ? "auto" : "smooth",
-    })
-    field
-      .querySelector<HTMLElement>("input, textarea, button")
-      ?.focus({ preventScroll: true })
-  })
 }
 
 function KindPicker({
@@ -410,6 +394,7 @@ function RequestForm({
         <>
           {has("englishName") && (
             <TextField
+              maxLength={SHORT_MAX}
               id={`${id}-english`}
               label={t("channelRequest.EnglishNameLabel")}
               hint={t("channelRequest.EnglishNameHint")}
@@ -428,6 +413,7 @@ function RequestForm({
           )}
           {has("org") && (
             <TextField
+              maxLength={SHORT_MAX}
               id={`${id}-org`}
               label={t("channelRequest.VtuberGroupLabel")}
               hint={t("channelRequest.VtuberGroupHint")}
@@ -438,6 +424,7 @@ function RequestForm({
           )}
           {has("twitter") && (
             <TextField
+              maxLength={SHORT_MAX}
               id={`${id}-twitter`}
               label={t("channelRequest.TwitterHandle")}
               value={details.twitter}
@@ -451,6 +438,7 @@ function RequestForm({
           )}
           {has("contact") && (
             <TextField
+              maxLength={SHORT_MAX}
               id={`${id}-contact`}
               label={
                 kind === "remove"
@@ -512,48 +500,6 @@ function RequestForm({
         </div>
       )}
     </form>
-  )
-}
-
-function TextField({
-  id,
-  label,
-  hint,
-  value,
-  onChange,
-  placeholder,
-  error,
-  autoCapitalize,
-}: {
-  id: string
-  label: string
-  hint?: string
-  value: string
-  onChange: (value: string) => void
-  placeholder?: string
-  error?: string
-  autoCapitalize?: string
-}) {
-  const describedBy = [hint && `${id}-hint`, error && `${id}-error`]
-    .filter(Boolean)
-    .join(" ")
-  return (
-    <Field data-invalid={!!error || undefined}>
-      <FieldLabel htmlFor={id}>{label}</FieldLabel>
-      <Input
-        id={id}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        placeholder={placeholder}
-        maxLength={SHORT_MAX}
-        autoComplete="off"
-        autoCapitalize={autoCapitalize}
-        aria-invalid={!!error || undefined}
-        aria-describedby={describedBy || undefined}
-      />
-      {hint && <FieldDescription id={`${id}-hint`}>{hint}</FieldDescription>}
-      {error && <FieldError id={`${id}-error`}>{error}</FieldError>}
-    </Field>
   )
 }
 

@@ -89,8 +89,28 @@ export interface Video {
   // Compatibility metadata for external streams and placeholders.
   jp_name?: string | null
   link?: string | null
-  certainty?: "certain" | "likely" | null
-  placeholderType?: "scheduled-yt-stream" | "external-stream" | "event" | null
+  certainty?: PlaceholderCertainty | null
+  placeholderType?: PlaceholderType | null
+  credits?: PlaceholderCredits | null
+}
+
+export type PlaceholderType =
+  "scheduled-yt-stream" | "external-stream" | "event"
+export type PlaceholderCertainty = "certain" | "likely"
+
+export interface PlaceholderCredit {
+  /** From Discord, the server's id. */
+  name?: string
+  user?: string
+  /** From Discord, the server's invite code. */
+  link?: string
+}
+
+export interface PlaceholderCredits {
+  discord?: PlaceholderCredit
+  datasource?: PlaceholderCredit
+  bot?: PlaceholderCredit
+  editor?: PlaceholderCredit
 }
 
 /** A saved video playlist; unrelated to Musicdex's song playlists. */

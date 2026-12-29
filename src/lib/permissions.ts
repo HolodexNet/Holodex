@@ -9,6 +9,7 @@ export type Capability =
   | "song.add"
   | "song.edit-any"
   | "smart.edit"
+  | "placeholder.write"
   | "toolbox.access"
 
 /** What any logged-in account may do. Ownership checks are below. */
@@ -24,6 +25,7 @@ const CURATOR: readonly Capability[] = [
   "topic.replace-any",
   "song.edit-any",
   "smart.edit",
+  "placeholder.write",
   "toolbox.access",
 ]
 

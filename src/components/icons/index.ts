@@ -16,6 +16,8 @@ export { BookmarkSimpleIcon } from "./bookmark-simple-icon";
 export { BroadcastIcon } from "./broadcast-icon";
 export { BuildingsIcon } from "./buildings-icon";
 export { CalendarBlankIcon } from "./calendar-blank-icon";
+export { CalendarPlusFillIcon } from "./calendar-plus-fill-icon";
+export { CalendarPlusIcon } from "./calendar-plus-icon";
 export { CaretDownIcon } from "./caret-down-icon";
 export { CaretLeftIcon } from "./caret-left-icon";
 export { CaretRightIcon } from "./caret-right-icon";

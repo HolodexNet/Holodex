@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import {
+  CalendarPlusFillIcon,
   HeartIcon,
   HeartFillIcon,
   LogoYoutubeIcon,
@@ -12,6 +13,8 @@ import {
 import { useT } from "@/lib/i18n"
 import { useFavorites } from "@/lib/queries"
 import { useFavoriteMutation } from "@/lib/channel-queries"
+import { can } from "@/lib/permissions"
+import { placeholderPath } from "@/lib/placeholder"
 import type { Channel } from "@/lib/types"
 import { useAuth } from "@/stores/auth"
 import { useSettings } from "@/stores/settings"
@@ -26,6 +29,9 @@ export function ChannelActions({
   const { t } = useT()
   const location = useLocation()
   const loggedIn = useAuth((s) => !!s.jwt)
+  const canSchedule =
+    useAuth((s) => can(s.user, "placeholder.write")) &&
+    channel.type === "vtuber"
   const {
     favorites,
     isPending: favoritesPending,
@@ -167,6 +173,18 @@ export function ChannelActions({
               }
             >
               <LogoTwitchIcon />
+            </Button>
+          )}
+          {canSchedule && (
+            <Button
+              nativeButton={false}
+              variant="outline"
+              size="icon"
+              aria-label={t("placeholderForm.create")}
+              title={t("placeholderForm.create")}
+              render={<Link to={placeholderPath({ channel: channel.id })} />}
+            >
+              <CalendarPlusFillIcon />
             </Button>
           )}
           {blockButton}

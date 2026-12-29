@@ -2086,6 +2086,86 @@ channelRequest:
       Thanks! A moderator reviews every request by hand. It can take a while,
       and not every request is accepted.
     another: Send another request
+placeholderForm:
+  create: Create placeholder
+  edit: Edit placeholder
+  save: Save changes
+  intro: Put a stream or event on the schedule to track it on Holodex.
+  what: What's happening
+  when: When it starts
+  extras: Finishing touches
+  channel: VTuber
+  channelSearch: Search by name
+  recent: Recent VTubers
+  link: Link
+  linkHint: Citation of a scheduled event, or the page where the event will happen.
+  type: What kind of placeholder is it?
+  types:
+    youtube: YouTube stream
+    youtubeHint: Announced, but waiting room isn't up yet.
+    external: Another platform
+    externalHint: Twitch, Twitcasting, Bilibili, X Spaces and so on.
+    event: Event
+    eventHint: A concert, release or guest appearance.
+  title: Title
+  jpTitle: Japanese title (optional)
+  jpTitleHint: Shown to people who have English names turned off.
+  date: Date
+  previousMonth: Previous month
+  nextMonth: Next month
+  busyDay: '{day}, something is already scheduled'
+  time: Start time
+  timeHint: 24-hour clock. 2130 works, as does 25:00 for 1 AM the next day.
+  earlier: 30 minutes earlier
+  later: 30 minutes later
+  timeZone: Time zone
+  certainty: How certain is the start time?
+  certain: Confirmed
+  likely: Likely
+  likelyHint: The card will say that the start time may vary.
+  length: Expected length
+  lengthHint: For events and external streams, holodex shows it as 'live' for this duration.
+  minutes: minutes
+  thumbnail: Thumbnail link (optional)
+  thumbnailHint: An image URL, such as the concert artwork or schedule post. Without setting it we show the channel avatar.
+  credit: Credit the placeholder to
+  creditHint: Anyone can see this on the placeholder. It doesn't have to be your username.
+  preview: Preview
+  previewEmpty: Unknown Vtuber
+  untitled: Your title goes here
+  laterOnHome: Home looks two days ahead, so it will show up there closer to the start.
+  scheduled: Already scheduled
+  scheduledNone: Nothing yet. This will be the first.
+  justAdded: Just added
+  clash: “{title}” is already down for {time}. Holodex won't take another one within 15 minutes of it.
+  editClash: Edit that one instead
+  created: Added to the schedule
+  updated: Placeholder updated
+  deleteHint: It will disappear from the schedule for everyone.
+  invited: Adding as {user}.
+  invitedFrom: Adding as {user} from {server}.
+  inviteUntil: Your link works until {time}.
+  inviteExpired: Your link has expired. Get a new one from the Holodex bot in your Discord server.
+  signedOut: You've been signed out. Log in again in another tab to save this.
+  editorsOnly: Placeholders are added by editors
+  editorsOnlyHint: Editors can log in to add one. If you'd like to help keep the schedule up to date, come and ask on our Discord.
+  expiredTitle: This link has expired
+  expiredHint: Links from the Holodex bot work for 20 minutes. Use /create in your Discord server to get a new one.
+  notFound: No such placeholder
+  notFoundHint: It may have been deleted since.
+  errors:
+    channelMissing: Pick the VTuber this is for.
+    titleShort: Give it a title of at least {min} characters.
+    titleLong: Keep the title within {max} characters.
+    linkMissing: Add a link, so that people can check the details.
+    linkInvalid: That doesn't look like a web address.
+    timeMissing: Enter when it starts.
+    timeInvalid: Write the time like 21:00.
+    timePast: That was more than a day ago.
+    minutesInvalid: Enter a length in minutes.
+    creditMissing: Enter a name to credit.
+    failed: Couldn't save it. Try again in a moment.
+    deleteFailed: Couldn't delete the placeholder. Try again in a moment.
 tlClient:
   title: TL Client
   tagline: Stream translation system for broadcasting TL to holodex users and youtube chat. 3rd Party bots also reflect translations to discord.

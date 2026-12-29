@@ -5,6 +5,7 @@ import { cn } from "cn"
 import { ChannelAvatar } from "@/components/common/channel-avatar"
 import { MusicSidebar } from "@/components/music/sidebar"
 import {
+  CalendarPlusIcon,
   CaretDownIcon,
   CoffeeIcon,
   FilesIcon,
@@ -55,6 +56,8 @@ interface NavItem {
   icon: ReactNode
   activeIcon?: ReactNode
   external?: boolean
+  /** A query means another view of the page, which a click should leave. */
+  clearsQuery?: boolean
 }
 
 /** Scrolls up and refreshes when the page you are already on is clicked. */
@@ -79,7 +82,10 @@ function NavList({ items }: { items: NavItem[] }) {
             : location.pathname.startsWith(path))
         const onClick = (event: MouseEvent) => {
           setOpenMobile(false)
-          if (location.pathname === path) {
+          if (
+            location.pathname === path &&
+            !(item.clearsQuery && location.search)
+          ) {
             event.preventDefault()
             refreshCurrentPage()
           }
@@ -331,6 +337,12 @@ export function AppSidebar() {
       label: t("views.about.add_my_channel"),
       to: "/addChannel",
       icon: <UserPlusIcon />,
+    },
+    {
+      label: t("placeholderForm.create"),
+      to: "/add_placeholder",
+      icon: <CalendarPlusIcon />,
+      clearsQuery: true,
     },
     { label: "TL Client", to: "/tlclient", icon: <KeyboardIcon /> },
     { label: "Script Editor", to: "/scripteditor", icon: <NotePencilIcon /> },

@@ -9,6 +9,7 @@ import { SwitchRow } from "@/components/common/switch-row"
 import {
   HeartIcon,
   CalendarBlankIcon,
+  CalendarPlusIcon,
   CaretDownIcon,
   SlidersHorizontalIcon,
   TelevisionSimpleIcon,
@@ -42,6 +43,7 @@ import { useDocumentTitle } from "@/hooks/use-document-title"
 import { ALL_VTUBERS } from "@/lib/consts"
 import { useT } from "@/lib/i18n"
 import { isMusicTabHash } from "@/lib/music-route"
+import { can } from "@/lib/permissions"
 import {
   flattenPages,
   useFavorites,
@@ -210,6 +212,37 @@ function FilterPopover({
         </Suspense>
       </PopoverContent>
     </Popover>
+  )
+}
+
+/** The line between what is on air and what is scheduled. */
+function ScheduleDivider() {
+  const { t } = useT()
+  const canCreate = useAuth((s) => can(s.user, "placeholder.write"))
+  return (
+    // Even sides keep the logo centered, whatever is on the right.
+    <div className="my-4 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+      <div role="separator" className="h-px bg-border" />
+      <LogoOutline
+        className="size-5 opacity-30 [&_path]:stroke-muted-foreground"
+        strokeWidth={2.4}
+      />
+      <div className="flex items-center gap-2">
+        <div className="h-px flex-1 bg-border" />
+        {canCreate && (
+          <Button
+            variant="ghost"
+            size="sm"
+            nativeButton={false}
+            className="-my-1.5 hidden text-xs text-muted-foreground md:inline-flex"
+            render={<Link to="/add_placeholder" />}
+          >
+            <CalendarPlusIcon data-icon="inline-start" />
+            {t("placeholderForm.create")}
+          </Button>
+        )}
+      </div>
+    </div>
   )
 }
 
@@ -459,12 +492,7 @@ export function HomePage({ favorites = false }: { favorites?: boolean }) {
             />
           )}
           {liveVideos.live.length > 0 && liveVideos.upcoming.length > 0 && (
-            <div
-              role="separator"
-              className="my-4 flex items-center gap-4 before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border"
-            >
-              <LogoOutline className="size-5 opacity-30 [&_path]:stroke-muted-foreground" strokeWidth={2.4} />
-            </div>
+            <ScheduleDivider />
           )}
           {liveVideos.upcoming.length > 0 && (
             <section
