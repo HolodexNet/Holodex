@@ -54,6 +54,7 @@ export function TlFeed({
   const fontSize = useTldex((s) => s.fontSize)
   const showLocalTime = useTldex((s) => s.showLocalTime)
   const container = useRef<HTMLDivElement>(null)
+  const content = useRef<HTMLDivElement>(null)
   const pinned = useRef(true)
   // How many lines there were when the translator scrolled away from the end.
   const [unpinnedAt, setUnpinnedAt] = useState<number | null>(null)
@@ -74,6 +75,19 @@ export function TlFeed({
     if (!node) return
     if (pinned.current) node.scrollTop = node.scrollHeight
   }, [items])
+
+  // Rows count as one line until the browser renders them, so the scroll above
+  // can land short of the end.
+  useLayoutEffect(() => {
+    const node = container.current
+    if (!node || !content.current) return
+    const observer = new ResizeObserver(() => {
+      if (pinned.current) node.scrollTop = node.scrollHeight
+    })
+    observer.observe(node)
+    observer.observe(content.current)
+    return () => observer.disconnect()
+  }, [])
 
   const toBottom = () => {
     const node = container.current
@@ -143,60 +157,62 @@ export function TlFeed({
           else if (unpinnedAt === null) setUnpinnedAt(items.length)
         }}
       >
-        <div className="flex justify-center py-1">
-          {feed.loading ? (
-            <Spinner />
-          ) : feed.complete ? (
-            <span className="text-xs text-muted-foreground">
-              {t("views.watch.chat.tlStart")}
-            </span>
-          ) : (
-            <Button variant="ghost" size="xs" onClick={feed.loadOlder}>
-              {t("tlClient.feed.loadOlder")}
-            </Button>
+        <div ref={content}>
+          <div className="flex justify-center py-1">
+            {feed.loading ? (
+              <Spinner />
+            ) : feed.complete ? (
+              <span className="text-xs text-muted-foreground">
+                {t("views.watch.chat.tlStart")}
+              </span>
+            ) : (
+              <Button variant="ghost" size="xs" onClick={feed.loadOlder}>
+                {t("tlClient.feed.loadOlder")}
+              </Button>
+            )}
+          </div>
+          {!items.length && !feed.loading && (
+            <p className="px-3 py-6 text-center text-sm text-muted-foreground">
+              {t("tlClient.feed.empty")}
+            </p>
+          )}
+          {items.map((item) =>
+            item.kind === "own" ? (
+              <OwnRow
+                key={item.line.localId}
+                line={item.line}
+                time={formatTime(item.line.timestamp)}
+                editing={editing === item.line.localId}
+                onEdit={onEdit}
+                onRetry={onRetry}
+                onDelete={onDelete}
+              />
+            ) : (
+              <Row
+                key={item.message.key}
+                time={formatTime(item.message.timestamp)}
+                name={item.message.name}
+                tone={
+                  item.mine
+                    ? "mine"
+                    : item.message.is_owner
+                      ? "owner"
+                      : item.message.is_vtuber ||
+                          item.message.is_moderator ||
+                          item.message.is_verified
+                        ? "special"
+                        : "tl"
+                }
+                tokens={item.message.tokens}
+              />
+            )
+          )}
+          {notice && (
+            <p className="mx-1 my-2 rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground">
+              {notice}
+            </p>
           )}
         </div>
-        {!items.length && !feed.loading && (
-          <p className="px-3 py-6 text-center text-sm text-muted-foreground">
-            {t("tlClient.feed.empty")}
-          </p>
-        )}
-        {items.map((item) =>
-          item.kind === "own" ? (
-            <OwnRow
-              key={item.line.localId}
-              line={item.line}
-              time={formatTime(item.line.timestamp)}
-              editing={editing === item.line.localId}
-              onEdit={onEdit}
-              onRetry={onRetry}
-              onDelete={onDelete}
-            />
-          ) : (
-            <Row
-              key={item.message.key}
-              time={formatTime(item.message.timestamp)}
-              name={item.message.name}
-              tone={
-                item.mine
-                  ? "mine"
-                  : item.message.is_owner
-                    ? "owner"
-                    : item.message.is_vtuber ||
-                        item.message.is_moderator ||
-                        item.message.is_verified
-                      ? "special"
-                      : "tl"
-              }
-              tokens={item.message.tokens}
-            />
-          )
-        )}
-        {notice && (
-          <p className="mx-1 my-2 rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground">
-            {notice}
-          </p>
-        )}
       </div>
       {behind && (
         <Button

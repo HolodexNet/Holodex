@@ -43,6 +43,7 @@ import { useTlSubtitles, useTldex, type TlSettings } from "@/stores/tldex"
 
 const HISTORY_PAGE = 20
 const ALL_MESSAGES = 100_000
+const PINNED_SLACK = 40
 
 export const startMsOf = (video: MultiviewVideo) =>
   video.available_at ? new Date(video.available_at).getTime() : null
@@ -291,21 +292,49 @@ export function MessageList({
 }) {
   const { t } = useT()
   const container = useRef<HTMLDivElement>(null)
+  const content = useRef<HTMLDivElement>(null)
   const activeRow = useRef<HTMLDivElement>(null)
   const pinned = useRef(true)
 
+  /** Where the list belongs: at its end, or with the active line centred. */
+  const targetTop = useCallback(() => {
+    const node = container.current
+    if (!node) return null
+    const end = node.scrollHeight - node.clientHeight
+    if (stickToEnd) return end
+    const row = activeRow.current
+    if (!row) return null
+    const centred = row.offsetTop - node.clientHeight / 2 + row.clientHeight
+    return Math.max(0, Math.min(centred, end))
+  }, [stickToEnd])
+
+  const follow = useCallback(() => {
+    const top = targetTop()
+    if (top === null || !container.current) return
+    container.current.scrollTop = top
+    pinned.current = true
+  }, [targetTop])
+
   // Follows new messages, unless the reader has scrolled up to read older ones.
   useLayoutEffect(() => {
-    const node = container.current
-    if (stickToEnd && node && pinned.current) node.scrollTop = node.scrollHeight
-  }, [messages, stickToEnd])
+    if (stickToEnd && pinned.current) follow()
+  }, [messages, stickToEnd, follow])
 
   useLayoutEffect(() => {
-    const node = container.current
-    const row = activeRow.current
-    if (stickToEnd || !node || !row) return
-    node.scrollTop = row.offsetTop - node.clientHeight / 2 + row.clientHeight
-  }, [activeIndex, stickToEnd])
+    if (!stickToEnd) follow()
+  }, [activeIndex, stickToEnd, follow])
+
+  // Rows count as one line until the browser renders them, so the effects above
+  // can land short of the target.
+  useLayoutEffect(() => {
+    if (!container.current || !content.current) return
+    const observer = new ResizeObserver(() => {
+      if (pinned.current) follow()
+    })
+    observer.observe(container.current)
+    observer.observe(content.current)
+    return () => observer.disconnect()
+  }, [follow])
 
   return (
     <div
@@ -313,27 +342,30 @@ export function MessageList({
       className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-1 leading-[1.35]"
       style={{ fontSize }}
       onScroll={(event) => {
-        const node = event.currentTarget
+        const top = targetTop()
         pinned.current =
-          node.scrollHeight - node.scrollTop - node.clientHeight < 40
+          top !== null &&
+          Math.abs(top - event.currentTarget.scrollTop) < PINNED_SLACK
       }}
     >
-      {before}
-      {!messages.length && !loading && (
-        <p className="p-3 text-center text-muted-foreground">
-          {t("views.multiview.tlEmpty")}
-        </p>
-      )}
-      {messages.map((message, index) => (
-        <MessageRow
-          key={message.key}
-          ref={index === activeIndex ? activeRow : undefined}
-          message={message}
-          withAuthor={showsAuthor(messages, index)}
-          active={index === activeIndex}
-          onSeek={onSeek}
-        />
-      ))}
+      <div ref={content}>
+        {before}
+        {!messages.length && !loading && (
+          <p className="p-3 text-center text-muted-foreground">
+            {t("views.multiview.tlEmpty")}
+          </p>
+        )}
+        {messages.map((message, index) => (
+          <MessageRow
+            key={message.key}
+            ref={index === activeIndex ? activeRow : undefined}
+            message={message}
+            withAuthor={showsAuthor(messages, index)}
+            active={index === activeIndex}
+            onSeek={onSeek}
+          />
+        ))}
+      </div>
     </div>
   )
 }
