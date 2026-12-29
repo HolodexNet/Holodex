@@ -1,4 +1,1 @@
-> 1%
-last 2 iOS major versions and > 0.5%
-last 2 safari versions and > 0.5%
-not dead
+defaults and supports es6-module-dynamic-import

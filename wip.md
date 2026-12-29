@@ -21,9 +21,8 @@ Existing users: first run imports settings, org, theme and login from the old ho
 Comment search still uses v2/search/commentSearch (no v3 equivalent). That route times out on the local database after 30s, so I could not see results render.
 Dropped: the husky pre-commit hook (it ran the old lint-staged config) and the playlist button in the header.
 Not done yet
-Service worker: the new build has none. Browsers that have the old UI's service worker will probably keep serving the cached Vue app after a deploy unless a self-unregistering sw.js ships.
 CI: the PR workflow runs npm run lint:check, which doesn't exist in the new package.json yet. A serve alias is missing too.
 Docs and editor config: README and .vscode/extensions.json still describe the Vue setup.
-Unused shadcn components: some may still have no importers; the command component is now used by the org selector.
+Unused shadcn components: some may still have no importers?
 Performance: "All Vtubers" returns about 900 live cards; I haven't measured how that renders.
 Small visual nit: the "Complement" label in the palette preview on Settings is truncated.

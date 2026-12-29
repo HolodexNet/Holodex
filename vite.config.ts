@@ -134,6 +134,9 @@ export default defineConfig(({ command, mode }) => {
       },
     },
     build: {
+      // Baseline "widely available" as of December 2026.
+      target: ["chrome142", "edge152", "firefox150", "safari26.0", "ios18.7"],
+      modulePreload: { polyfill: false },
       sourcemap: true,
       chunkImportMap: true,
       rollupOptions: {
