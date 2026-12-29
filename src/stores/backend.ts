@@ -34,10 +34,9 @@ async function probe(): Promise<Reach> {
     })
     return isAnswer(res) ? "up" : "down"
   } catch {
-    // Static files outlive the backend, so losing those too means that it is
-    // this device's connection that is gone.
-    return fetch("/robots.txt", {
-      method: "HEAD",
+    // Cloudflare answers this itself, so losing it too means that it is this
+    // device's connection that is gone. It has no HEAD.
+    return fetch("/cdn-cgi/trace", {
       cache: "no-store",
       signal: AbortSignal.timeout(PROBE_TIMEOUT),
     }).then(

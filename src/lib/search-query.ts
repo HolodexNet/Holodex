@@ -7,11 +7,12 @@ import type { SearchSort, VideoSearchQuery } from "@/lib/api"
  *   /search?q=karaoke&ch=UC...&topic=singing&org=Hololive&type=clip&sort=latest
  */
 
-export type SearchType = "all" | "stream" | "clip"
+export type SearchType = "all" | "stream" | "clip" | "placeholder"
 export type SearchMode = "videos" | "comments"
 
 export interface SearchState {
   text: string
+  description: string
   mode: SearchMode
   channels: string[]
   topics: string[]
@@ -34,7 +35,16 @@ export const SEARCH_SORTS: SearchSort[] = [
   "views",
 ]
 
-const TYPES: SearchType[] = ["all", "stream", "clip"]
+/** v2 comment search only knows these three orders. */
+export const COMMENT_SORT: Partial<
+  Record<SearchSort, "newest" | "oldest" | "longest">
+> = {
+  latest: "newest",
+  oldest: "oldest",
+  longest: "longest",
+}
+
+const TYPES: SearchType[] = ["all", "stream", "clip", "placeholder"]
 const SONGS = ["none", "one", "many"] as const
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 
@@ -43,6 +53,7 @@ const LEGACY_SORT: Record<string, SearchSort> = { newest: "latest" }
 
 export const emptySearch = (): SearchState => ({
   text: "",
+  description: "",
   mode: "videos",
   channels: [],
   topics: [],
@@ -118,13 +129,29 @@ export function parseSearchParams(params: URLSearchParams): SearchState {
   const song = params.get("song") as SearchState["song"]
   if ((SONGS as readonly string[]).includes(song)) state.song = song
 
-  return state
+  state.description = params.get("desc")?.trim() ?? ""
+
+  return state.mode === "comments" ? toCommentSearch(state) : state
+}
+
+/** Drops what comment search has no support for. */
+function toCommentSearch(state: SearchState): SearchState {
+  return {
+    ...state,
+    description: "",
+    from: "",
+    to: "",
+    song: "",
+    type: state.type === "placeholder" ? "all" : state.type,
+    sort: state.sort in COMMENT_SORT ? state.sort : "latest",
+  }
 }
 
 export function toSearchParams(state: SearchState): URLSearchParams {
   const params = new URLSearchParams()
   if (state.text) params.set("q", state.text)
   if (state.mode === "comments") params.set("in", "comments")
+  if (state.description) params.set("desc", state.description)
   state.channels.forEach((id) => params.append("ch", id))
   state.topics.forEach((id) => params.append("topic", id))
   state.orgs.forEach((name) => params.append("org", name))
@@ -148,6 +175,8 @@ export function hasCriteria(state: SearchState): boolean {
   if (state.mode === "comments") return state.text.length > 0
   return (
     state.text.length > 0 ||
+    state.description.length > 0 ||
+    state.type !== "all" ||
     state.channels.length > 0 ||
     state.topics.length > 0 ||
     state.orgs.length > 0 ||
@@ -157,16 +186,25 @@ export function hasCriteria(state: SearchState): boolean {
   )
 }
 
-/** Number of refinements beyond the basic text / type / sort. */
-export function countFilters(state: SearchState): number {
+/** Clears every refinement beyond the basic text / type / sort. */
+export const NO_FILTERS = {
+  description: "",
+  channels: [],
+  topics: [],
+  orgs: [],
+  langs: null,
+  from: "",
+  to: "",
+  song: "",
+} satisfies Partial<SearchState>
+
+export function hasFilters(state: SearchState): boolean {
   return (
-    state.channels.length +
-    state.topics.length +
-    state.orgs.length +
-    (state.from ? 1 : 0) +
-    (state.to ? 1 : 0) +
-    (state.song ? 1 : 0) +
-    (state.langs !== null ? 1 : 0)
+    state.channels.length > 0 ||
+    state.topics.length > 0 ||
+    state.orgs.length > 0 ||
+    (state.type === "clip" && state.langs !== null) ||
+    !!(state.description || state.from || state.to || state.song)
   )
 }
 
@@ -192,6 +230,7 @@ export function toVideoSearchQuery(
   const langs = state.langs ?? clipLangs
   return {
     q: state.text.slice(0, MAX_TEXT_LENGTH),
+    description: state.description.slice(0, MAX_TEXT_LENGTH) || undefined,
     vtuber: state.channels.length ? state.channels : undefined,
     topic: state.topics.length ? state.topics : undefined,
     org: state.orgs.length ? state.orgs : undefined,

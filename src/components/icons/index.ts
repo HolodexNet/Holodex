@@ -11,6 +11,7 @@ export { ArrowSquareOutIcon } from "./arrow-square-out-icon";
 export { ArrowUpIcon } from "./arrow-up-icon";
 export { ArrowUUpLeftIcon } from "./arrow-u-up-left-icon";
 export { ArrowUUpRightIcon } from "./arrow-u-up-right-icon";
+export { ArticleIcon } from "./article-icon";
 export { BookmarkSimpleIcon } from "./bookmark-simple-icon";
 export { BroadcastIcon } from "./broadcast-icon";
 export { BuildingsIcon } from "./buildings-icon";

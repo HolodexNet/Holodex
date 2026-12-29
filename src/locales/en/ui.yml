@@ -171,6 +171,20 @@ component:
     noMatch: No matches
     typeToSearch: Type to search
     searching: Searching…
+    options: Search options
+    choose: Choose
+    hints:
+      search: Words in the title or channel names
+      channel: Videos with a talent
+      org: Videos with talents from an organization
+      topic: What the stream is about
+      type: Official streams or clips
+      from: On or after a date
+      to: On or before a date
+      song: Number of songs tagged
+      lang: Language of a clip
+      description: Words in the video description
+      comments: Words in timestamp comments
     type:
       channel: channel
       topic: topic
@@ -364,6 +378,7 @@ views:
       all: All
       official: Official
       clip: Clip
+      placeholder: Placeholder
     unsupportedQuery: >-
       Currently searching clips by <kbd>Topic</kbd> and <kbd>Organization</kbd>
       is not supported. No <b>clips</b> will show up.
@@ -375,6 +390,9 @@ views:
     dateRange: Date range
     dateFrom: From
     dateTo: To
+    lastDays: Last {0} days
+    matchAll: Videos with all of these
+    matchAny: Videos with any of these
     songs: Songs
     songsAny: Any
     songsNone: No songs
@@ -385,6 +403,7 @@ views:
     resultCount: '{0} results'
     promptTitle: Search Holodex
     promptDescription: Type in the search bar, or narrow things down with the filters above.
+    syntaxHint: Use "quotes" for an exact phrase and -word to leave a word out.
     noResults: No results
     noResultsHint: Try different words or fewer filters.
     clearFilters: Clear filters

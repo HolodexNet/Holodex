@@ -279,6 +279,8 @@ export type SearchSort =
 export interface VideoSearchQuery {
   /** At most 200 characters. */
   q?: string
+  /** Same syntax and limit as `q`. */
+  description?: string
   org?: string[]
   vtuber?: string[]
   topic?: string[]
@@ -563,6 +565,12 @@ export const api = {
   autocomplete: (q: string, signal?: AbortSignal) =>
     request<AutocompleteResult>(`${API}/v3/search/autocomplete`, {
       query: { q, n: 6 },
+      signal,
+    }),
+
+  autocompleteVtubers: (q: string, signal?: AbortSignal) =>
+    request<AutocompleteResult>(`${API}/v3/search/autocomplete`, {
+      query: { q, n: 10, t: "vtuber" },
       signal,
     }),
 

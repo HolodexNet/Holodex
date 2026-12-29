@@ -1,44 +1,40 @@
-import { useId, useMemo, useState, type ReactNode } from "react"
+import { useMemo, useState, type ReactNode } from "react"
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query"
 import { Link, useSearchParams } from "react-router"
 
-import { ChannelPicker } from "@/components/common/channel-picker"
 import { LoadMore } from "@/components/common/load-more"
-import { MultiCombobox } from "@/components/common/multi-combobox"
 import { SimpleSelect } from "@/components/common/simple-select"
 import { ErrorMessage, StateMessage } from "@/components/common/state-message"
 import {
   ArrowSquareOutIcon,
-  FunnelIcon,
   MagnifyingGlassIcon,
   XIcon,
 } from "@/components/icons"
+import {
+  SearchFilterBar,
+  SearchTextField,
+} from "@/components/search/search-filters"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { VideoList, VideoListSkeleton } from "@/components/video/video-list"
 import { ViewMenu } from "@/components/video/view-menu"
 import { useDocumentTitle } from "@/hooks/use-document-title"
 import { api, type SearchSort } from "@/lib/api"
-import { TL_LANGS } from "@/lib/consts"
 import { intlLocale, useT } from "@/lib/i18n"
-import { flattenPages, useOrgs, useTopics } from "@/lib/queries"
+import { flattenPages } from "@/lib/queries"
 import {
-  countFilters,
+  COMMENT_SORT,
   hasCriteria,
+  hasFilters,
+  NO_FILTERS,
   parseSearchParams,
   SEARCH_SORTS,
   toSearchParams,
   toVideoSearchQuery,
-  type SearchMode,
   type SearchState,
-  type SearchType,
 } from "@/lib/search-query"
 import type { Video, VideoComment } from "@/lib/types"
 import { youtubeUrl } from "@/lib/video"
 import { useSettings } from "@/stores/settings"
-import { cn } from "cn"
-import { cardVariants } from "@/components/ui/card"
 
 const PAGE_SIZE = 30
 /** The search index refuses to page past this many results. */
@@ -134,175 +130,6 @@ function Comment({
   )
 }
 
-function FilterField({
-  label,
-  htmlFor,
-  hint,
-  children,
-  className,
-}: {
-  label: string
-  htmlFor?: string
-  hint?: string
-  children: ReactNode
-  className?: string
-}) {
-  return (
-    <div className={className}>
-      <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium">
-        {label}
-      </label>
-      {children}
-      {hint && (
-        <p className="mt-1.5 text-[13px] text-muted-foreground">{hint}</p>
-      )}
-    </div>
-  )
-}
-
-function FilterPanel({
-  state,
-  update,
-}: {
-  state: SearchState
-  update: (patch: Partial<SearchState>) => void
-}) {
-  const { t } = useT()
-  const ids = {
-    channels: useId(),
-    orgs: useId(),
-    topics: useId(),
-    from: useId(),
-    to: useId(),
-    song: useId(),
-  }
-  const clipLangs = useSettings((s) => s.clipLangs)
-  const orgs = useOrgs()
-  const [wantTopics, setWantTopics] = useState(state.topics.length > 0)
-  const topics = useTopics(wantTopics)
-  const today = new Date().toISOString().slice(0, 10)
-  const langs = state.langs ?? clipLangs
-
-  return (
-    <div
-      className={cn(
-        cardVariants({ radius: "2xl", padding: "md" }),
-        "grid gap-x-6 gap-y-4 md:grid-cols-2 xl:grid-cols-3"
-      )}
-    >
-      <FilterField
-        label={t("component.search.type.channel")}
-        htmlFor={ids.channels}
-        className="capitalize"
-      >
-        <ChannelPicker
-          id={ids.channels}
-          value={state.channels}
-          onChange={(channels) => update({ channels })}
-          placeholder={t("component.search.searchLabel")}
-        />
-      </FilterField>
-      <FilterField
-        label={t("views.channels.sortOptions.org")}
-        htmlFor={ids.orgs}
-      >
-        <MultiCombobox
-          id={ids.orgs}
-          items={orgs.data?.map((org) => org.name) ?? state.orgs}
-          value={state.orgs}
-          onChange={(next) => update({ orgs: next })}
-          placeholder={t("component.search.searchLabel")}
-        />
-      </FilterField>
-      <FilterField
-        label={t("component.search.type.topic")}
-        htmlFor={ids.topics}
-        className="capitalize"
-      >
-        <MultiCombobox
-          id={ids.topics}
-          items={topics.data?.map((topic) => topic.id) ?? state.topics}
-          value={state.topics}
-          onChange={(next) => update({ topics: next })}
-          label={(id) => id.replace(/_/g, " ")}
-          placeholder={t("component.search.searchLabel")}
-          onOpen={() => setWantTopics(true)}
-        />
-      </FilterField>
-
-      {state.mode === "videos" && (
-        <>
-          <FilterField label={t("views.search.dateRange")} htmlFor={ids.from}>
-            <div className="flex items-center gap-2">
-              <Input
-                id={ids.from}
-                type="date"
-                value={state.from}
-                max={state.to || today}
-                aria-label={t("views.search.dateFrom")}
-                onChange={(event) => update({ from: event.target.value })}
-              />
-              <span className="text-muted-foreground">–</span>
-              <Input
-                id={ids.to}
-                type="date"
-                value={state.to}
-                min={state.from || undefined}
-                aria-label={t("views.search.dateTo")}
-                onChange={(event) => update({ to: event.target.value })}
-              />
-            </div>
-          </FilterField>
-          <FilterField label={t("views.search.songs")} htmlFor={ids.song}>
-            <SimpleSelect<SearchState["song"] | "any">
-              id={ids.song}
-              className="w-full"
-              value={state.song || "any"}
-              onChange={(song) => update({ song: song === "any" ? "" : song })}
-              options={[
-                { value: "any", label: t("views.search.songsAny") },
-                { value: "none", label: t("views.search.songsNone") },
-                { value: "one", label: t("views.search.songsOne") },
-                { value: "many", label: t("views.search.songsMany") },
-              ]}
-            />
-          </FilterField>
-        </>
-      )}
-
-      {state.type === "clip" && (
-        <FilterField
-          label={t("views.search.clipLanguages")}
-          hint={
-            state.langs === null
-              ? t("views.search.clipLanguagesDefault")
-              : undefined
-          }
-        >
-          <ToggleGroup
-            multiple
-            variant="outline"
-            size="sm"
-            className="flex-wrap"
-            value={langs}
-            onValueChange={(next) => update({ langs: next as string[] })}
-          >
-            {TL_LANGS.map((lang) => (
-              <ToggleGroupItem
-                key={lang.value}
-                value={lang.value}
-                className="aria-pressed:border-primary/60 aria-pressed:bg-primary/15"
-              >
-                {lang.text}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-        </FilterField>
-      )}
-    </div>
-  )
-}
-
 /** Existing translations are reused where the old UI had the same order. */
 const SORT_LABEL: Record<SearchSort, string> = {
   latest: "views.search.sort.newest",
@@ -311,15 +138,6 @@ const SORT_LABEL: Record<SearchSort, string> = {
   longest: "views.search.sort.longest",
   shortest: "views.search.sort.shortest",
   views: "views.search.sort.views",
-}
-
-/** v2 comment search only knows these three orders. */
-const COMMENT_SORT: Partial<
-  Record<SearchSort, "newest" | "oldest" | "longest">
-> = {
-  latest: "newest",
-  oldest: "oldest",
-  longest: "longest",
 }
 
 export default function SearchPage() {
@@ -332,10 +150,6 @@ export default function SearchPage() {
   const scrollMode = useSettings((s) => s.scrollMode)
 
   const ready = hasCriteria(state)
-  const filterCount = countFilters(state)
-  // With nothing to search yet, the filters are the way in.
-  const [filtersToggled, setFiltersToggled] = useState<boolean | null>(null)
-  const filtersOpen = filtersToggled ?? !ready
 
   useDocumentTitle(state.text || t("component.search.searchLabel"))
 
@@ -415,82 +229,19 @@ export default function SearchPage() {
     (sort) => state.mode === "videos" || sort in COMMENT_SORT
   ).map((sort) => ({ value: sort, label: t(SORT_LABEL[sort]) }))
 
-  const toolbar = (
-    <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
-      <ToggleGroup
-        variant="outline"
-        size="sm"
-        spacing={0}
-        value={[state.type]}
-        onValueChange={(next) => {
-          const type = next[0] as SearchType | undefined
-          if (type) update({ type })
-        }}
-      >
-        <ToggleGroupItem value="all">
-          {t("views.search.type.all")}
-        </ToggleGroupItem>
-        <ToggleGroupItem value="stream">
-          {t("views.search.type.official")}
-        </ToggleGroupItem>
-        <ToggleGroupItem value="clip">
-          {t("views.search.type.clip")}
-        </ToggleGroupItem>
-      </ToggleGroup>
-
-      <SimpleSelect<SearchMode>
-        size="sm"
-        aria-label={t("views.search.searchIn")}
-        value={state.mode}
-        onChange={(next) =>
-          update({
-            mode: next,
-            sort:
-              next === "comments" && !(state.sort in COMMENT_SORT)
-                ? "latest"
-                : state.sort,
-          })
-        }
-        options={[
-          { value: "videos", label: t("views.search.inTitles") },
-          { value: "comments", label: t("views.search.inComments") },
-        ]}
-      />
-
-      <div className="ml-auto flex items-center gap-1">
-        <SimpleSelect<SearchSort>
-          size="sm"
-          aria-label={t("views.search.sortByLabel")}
-          value={state.sort}
-          onChange={(sort) => update({ sort })}
-          options={sortOptions}
-        />
-        <Button
-          variant={filtersOpen ? "secondary" : "ghost"}
-          size="sm"
-          aria-expanded={filtersOpen}
-          onClick={() => setFiltersToggled(!filtersOpen)}
-        >
-          <FunnelIcon data-icon="inline-start" />
-          {t("views.home.filters")}
-          {filterCount > 0 && (
-            <span className="ml-0.5 rounded-md bg-primary px-1.5 text-xs leading-5 text-primary-foreground tabular-nums">
-              {filterCount}
-            </span>
-          )}
-        </Button>
-        {state.mode === "videos" && <ViewMenu />}
-      </div>
-    </div>
-  )
-
   let content: ReactNode
   if (!ready) {
     content = (
       <StateMessage
         icon={<MagnifyingGlassIcon />}
         title={t("views.search.promptTitle")}
-        description={t("views.search.promptDescription")}
+        description={
+          <>
+            {t("views.search.promptDescription")}
+            <br />
+            {t("views.search.syntaxHint")}
+          </>
+        }
       />
     )
   } else if (results.isPending) {
@@ -512,21 +263,8 @@ export default function SearchPage() {
         title={t("views.search.noResults")}
         description={t("views.search.noResultsHint")}
       >
-        {filterCount > 0 && (
-          <Button
-            variant="outline"
-            onClick={() =>
-              update({
-                channels: [],
-                topics: [],
-                orgs: [],
-                from: "",
-                to: "",
-                song: "",
-                langs: null,
-              })
-            }
-          >
+        {hasFilters(state) && (
+          <Button variant="outline" onClick={() => update(NO_FILTERS)}>
             <XIcon data-icon="inline-start" />
             {t("views.search.clearFilters")}
           </Button>
@@ -576,14 +314,32 @@ export default function SearchPage() {
 
   return (
     <div className="flex flex-1 flex-col gap-4 px-3 pt-4 pb-8 md:px-6">
-      {toolbar}
-      {filtersOpen && <FilterPanel state={state} update={update} />}
-      {ready && results.data && count.data !== undefined && (
-        <p className="text-sm text-muted-foreground" aria-live="polite">
-          {t("views.search.resultCount", [
-            count.data.toLocaleString(intlLocale(lang)),
-          ])}
-        </p>
+      <div role="search" className="flex flex-col gap-3">
+        <SearchTextField state={state} update={update} />
+        <SearchFilterBar state={state} update={update} />
+      </div>
+      {ready && (
+        <div className="flex min-h-9 items-center gap-1 border-t pt-3">
+          <p
+            className="mr-auto text-sm text-muted-foreground tabular-nums"
+            aria-live="polite"
+          >
+            {results.data &&
+              count.data !== undefined &&
+              t("views.search.resultCount", [
+                count.data.toLocaleString(intlLocale(lang)),
+              ])}
+          </p>
+          <SimpleSelect<SearchSort>
+            size="sm"
+            variant="text"
+            aria-label={t("views.search.sortByLabel")}
+            value={state.sort}
+            onChange={(sort) => update({ sort })}
+            options={sortOptions}
+          />
+          {state.mode === "videos" && <ViewMenu />}
+        </div>
       )}
       <div className="flex flex-1 flex-col">{content}</div>
     </div>
