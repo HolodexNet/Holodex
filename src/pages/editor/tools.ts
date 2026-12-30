@@ -26,7 +26,7 @@ export const TOOLS: readonly EditorTool[] = [
     id: "ops",
     path: "ops",
     label: "Quick Ops",
-    description: "Refresh videos and channels",
+    description: "Refresh videos and channels, unset topics",
     icon: LightningIcon,
     component: lazy(() => import("./quick-ops")),
   },

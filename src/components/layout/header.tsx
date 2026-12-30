@@ -1,4 +1,10 @@
-import { lazy, Suspense, useState } from "react"
+import {
+  lazy,
+  Suspense,
+  useState,
+  type CSSProperties,
+  type MouseEvent,
+} from "react"
 import { Link, useLocation } from "react-router"
 
 import { Logo, LogoOutline } from "@/components/common/logo"
@@ -31,6 +37,37 @@ const HOME_PATHS = {
 } as const
 
 const SELECTED = "text-brand hover:text-brand"
+
+const MAX_WAVE_BLUR = 32
+// A blur reaches about three radii; anything clipped closer shows as an edge.
+const WAVE_BLEED = MAX_WAVE_BLUR * 3
+
+interface LogoWave {
+  id: number
+  style: CSSProperties
+}
+
+/** A wave starting on the link's mark and ending past the header's far edge. */
+function measureWave(event: MouseEvent<HTMLAnchorElement>): LogoWave | null {
+  const link = event.currentTarget
+  const header = link.closest("header")?.getBoundingClientRect()
+  const mark = link.querySelector("svg")?.getBoundingClientRect()
+  if (!header || !mark) return null
+  const reach = header.right - (mark.left + mark.width / 2)
+  return {
+    id: event.timeStamp,
+    style: {
+      inset: -WAVE_BLEED,
+      paddingLeft: mark.left - header.left + WAVE_BLEED,
+      paddingTop: mark.top - header.top + WAVE_BLEED,
+      // The tip sits a third of the mark's width from its centre, so 3 would
+      // just touch the edge; 4 takes the blur past it too.
+      "--logo-wave-scale": (reach * 4) / mark.width,
+      // Wider headers are crossed faster, so they blur more.
+      "--logo-wave-blur": `${Math.min(reach / 80, MAX_WAVE_BLUR)}px`,
+    } as CSSProperties,
+  }
+}
 
 function SearchControl({
   music,
@@ -103,16 +140,43 @@ export function Header() {
   const { toggleSidebar } = useSidebar()
   const defaultOpen = useSettings((s) => s.defaultOpen)
   const [mobileSearch, setMobileSearch] = useState(false)
+  const [waves, setWaves] = useState<LogoWave[]>([])
   const music = isMusicLocation(useLocation())
+
+  const burst = (event: MouseEvent<HTMLAnchorElement>) => {
+    // Without the animation there is no animationend to remove the wave.
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const wave = measureWave(event)
+    if (wave) setWaves((current) => [...current, wave])
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b bg-header pt-safe">
       {/* Decorative oversized outline mark bleeding off behind the brand. */}
-      <div
+      {/* <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         <LogoOutline className="absolute top-1/2 left-24 h-[260%] -translate-y-1/2 -rotate-12 opacity-25 blur-[0.5px] drop-shadow-[0_0_10px_var(--primary)] sm:left-40 dark:opacity-30" />
+      </div> */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        {waves.map(({ id, style }) => (
+          <div
+            key={id}
+            className="absolute logo-wave overflow-hidden opacity-40 mix-blend-multiply dark:mix-blend-screen"
+            style={style}
+            onAnimationEnd={(event) => {
+              // The outlines' own animations bubble up here before this ends.
+              if (event.target !== event.currentTarget) return
+              setWaves((current) => current.filter((wave) => wave.id !== id))
+            }}
+          >
+            <LogoOutline className="size-6" />
+          </div>
+        ))}
       </div>
       <div className="relative flex h-(--header-height) items-center gap-1 px-2 sm:gap-2 sm:px-3">
         {mobileSearch ? (
@@ -146,9 +210,10 @@ export function Header() {
               <Link
                 to={HOME_PATHS[defaultOpen]}
                 aria-label="holodex"
-                className="flex shrink-0 items-center gap-2 rounded-lg p-1 focus-ring outline-none"
+                className="group/brand flex shrink-0 items-center gap-2 rounded-lg p-1 focus-ring outline-none"
+                onClick={burst}
               >
-                <Logo />
+                <Logo className="transition-[translate,filter] duration-200 ease-out group-hover/brand:-translate-y-0.5 group-hover/brand:brightness-110 group-hover/brand:drop-shadow-[0_2px_6px_color-mix(in_oklch,var(--primary)_60%,transparent)] motion-reduce:transition-none" />
                 <span className="hidden text-xl font-[750] tracking-tighter sm:inline">
                   holo<span className="text-brand">dex.</span>
                 </span>

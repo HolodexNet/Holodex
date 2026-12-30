@@ -72,6 +72,23 @@ export interface RegexTestResponse {
   took_ms: number
 }
 
+export interface VideoTopic {
+  id: string
+  title: string | null
+  type: string
+  topic_id: string | null
+  /** Who decided the topic, or that there is none. */
+  set_by: "person" | "crawler" | "rules"
+  /** What the topic rules pick from the title. */
+  rules_topic_id: string | null
+}
+
+export interface VideoTopicsResponse {
+  /** In the order they were asked for. */
+  videos: VideoTopic[]
+  not_found: string[]
+}
+
 export interface OpsResult {
   id: string
   status: "queued" | "not_found" | "failed"

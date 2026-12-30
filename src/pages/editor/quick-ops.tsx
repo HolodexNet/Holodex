@@ -3,6 +3,8 @@ import { cn } from "cn"
 
 import { ChannelPicker } from "@/components/common/channel-picker"
 import { editorApi, errorMessage } from "@/components/editor/client"
+import { ParseSummary } from "@/components/editor/parse-summary"
+import { VideoTopicsCard } from "@/components/editor/video-topics-card"
 import { Button } from "@/components/ui/button"
 import { cardVariants } from "@/components/ui/card"
 import { Spinner } from "@/components/ui/spinner"
@@ -52,12 +54,10 @@ function OpsCard({
   const [picked, setPicked] = useState<string[]>([])
   const pickerId = useId()
   const parsed = parse(input)
-  const { invalid } = parsed
   const ids = [...new Set([...picked, ...parsed.ids])]
   // A pasted line can repeat a picked channel.
   const duplicates =
     parsed.duplicates + picked.length + parsed.ids.length - ids.length
-  const excess = ids.length - OPS_LIMIT
   const failed = results.filter((result) => result.status === "failed")
 
   /** Retrying replaces only the rows it resends. */
@@ -113,31 +113,15 @@ function OpsCard({
         onChange={(event) => setInput(event.target.value)}
       />
       {(input.trim() || picked.length > 0) && (
-        <div className="text-sm" aria-live="polite">
-          <p className="text-muted-foreground tabular-nums">
-            {ids.length} valid
-            {duplicates > 0 && `, ${duplicates} duplicates removed`}
-            {invalid.length > 0 && `, ${invalid.length} invalid`}
-          </p>
-          {invalid.length > 0 && (
-            <ul className="mt-1 max-h-32 overflow-y-auto text-destructive">
-              {invalid.map((line) => (
-                <li key={line.line} className="truncate" title={line.text}>
-                  Line {line.line}: {line.reason}
-                </li>
-              ))}
-            </ul>
-          )}
-          {excess > 0 && (
-            <p className="text-destructive">
-              At most {OPS_LIMIT} per run. Remove {excess}.
-            </p>
-          )}
-        </div>
+        <ParseSummary
+          count={ids.length}
+          duplicates={duplicates}
+          invalid={parsed.invalid}
+        />
       )}
       <div className="flex gap-2">
         <Button
-          disabled={busy || !ids.length || excess > 0}
+          disabled={busy || !ids.length || ids.length > OPS_LIMIT}
           onClick={() => void run(ids)}
         >
           {busy && <Spinner />}
@@ -211,6 +195,7 @@ export default function QuickOps() {
         channelSearch
         send={(ids) => editorApi.recrawlChannels(ids)}
       />
+      <VideoTopicsCard />
     </div>
   )
 }

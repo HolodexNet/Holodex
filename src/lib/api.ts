@@ -8,6 +8,7 @@ import type {
   RegexTestRequest,
   RegexTestResponse,
   TopicWrite,
+  VideoTopicsResponse,
 } from "@/lib/editor/types"
 import { withMentionAdditions } from "@/lib/mention-cache"
 import type { PlaceholderWrite } from "@/lib/placeholder"
@@ -178,6 +179,9 @@ async function editorRequest<T>(
 
 const hasResults = (data: unknown) =>
   Array.isArray((data as OpsResponse).results)
+
+const hasVideoTopics = (data: unknown) =>
+  Array.isArray((data as VideoTopicsResponse).videos)
 
 /**
  * A stream that never started stays "upcoming"/"live" in the index. Hide
@@ -800,6 +804,18 @@ export const api = {
         body: { ids },
         signal,
       }),
+    videoTopics: (ids: string[], signal?: AbortSignal) =>
+      editorRequest<VideoTopicsResponse>("videos/topics", hasVideoTopics, {
+        method: "POST",
+        body: { ids },
+        signal,
+      }),
+    unsetVideoTopics: (ids: string[], signal?: AbortSignal) =>
+      editorRequest<VideoTopicsResponse>(
+        "videos/topics/unset",
+        hasVideoTopics,
+        { method: "POST", body: { ids }, signal }
+      ),
   },
 
   curation: {

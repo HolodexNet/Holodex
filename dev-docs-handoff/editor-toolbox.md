@@ -116,16 +116,19 @@ When several topics match a title, the internal topic assignment engine weighs e
 
 ## 5. Quick Ops
 
-Two cards, each a textarea taking one entry per line plus a run button.
+Three cards, each a textarea taking one entry per line plus a run button.
 
 | Card | Accepts per line | Action |
 |---|---|---|
 | Add or refresh videos | YouTube URL, Holodex watch URL, or bare 11-character id | `POST /api/editor/videos/refresh` |
 | Recrawl channels | Channel URL, `@handle`, or `UC…` id | `POST /api/editor/channels/recrawl` |
+| Check or unset topics | Same as for videos | `POST /api/editor/videos/topics`, then `/unset` for the ticked rows |
 
 - Parse as the editor types and preview: N valid, N duplicates removed, and the invalid lines with the reason. Reuse `VIDEO_URL_REGEX` (`src/lib/consts.ts`) and `parseChannelInput` (`src/lib/channel-request.ts`). `VIDEO_URL_REGEX` does not accept a bare id, `shorts/` links or extra query parameters before `v=`; handle those in the new parser.
 - At most 50 valid entries per run. Invalid lines do not block the valid ones.
-- Show one result row per entry with status and message. Both actions only **queue** work, so say "Queued", never "Updated".
+- Show one result row per entry with status and message. Refresh and recrawl only **queue** work, so say "Queued", never "Updated".
+- Check shows each video's topic, who set it (a person, the crawler or the topic rules) and what the rules would pick. Rows set by a person start ticked; rows already set by the rules cannot be unset.
+- Unset happens at once, after a confirmation listing each video's topic before and after. Say how it differs from clearing: a cleared topic is a person's decision that there is none, and the rules never touch that video again.
 - "Retry failed" resends only failed entries. No automatic retries.
 
 ## 6. API contract (new, holoapi)
@@ -141,6 +144,8 @@ Browser paths are `/api/editor/...`. Mount them the way `/v2` is mounted, taking
 | POST `/api/editor/regex/test` | Run a draft regex |
 | POST `/api/editor/videos/refresh` | Queue videos to be added or refreshed |
 | POST `/api/editor/channels/recrawl` | Queue channel recrawls |
+| POST `/api/editor/videos/topics` | Who set each video's topic, and what the rules would pick |
+| POST `/api/editor/videos/topics/unset` | Return videos to the topic rules |
 
 ### Topics
 
@@ -251,6 +256,26 @@ interface OpsResponse {
 ```
 
 Return 200 with per-item results even when some fail. Reuse the behaviour behind `POST /v2/external/notice` and `POST /v2/channels/:id/bump`, but resolve handles and report unknown channels as `not_found`.
+
+### Video topics
+
+```typescript
+// POST /api/editor/videos/topics        body: { ids: string[] }  // max 50; changes nothing
+// POST /api/editor/videos/topics/unset  body: { ids: string[] }  // max 50; returns the new state
+interface VideoTopicsResponse {
+  videos: {
+    id: string
+    title: string | null
+    type: string
+    topic_id: string | null
+    set_by: "person" | "crawler" | "rules" // approver above 1; 1; null or -1
+    rules_topic_id: string | null // what the rules pick from the title
+  }[] // in request order, without repeats
+  not_found: string[]
+}
+```
+
+Unset writes the rules' pick and removes the approver, so later title and rule changes apply again. Videos already set by the rules are left as they are.
 
 ## 7. Implementation notes (frontend)
 

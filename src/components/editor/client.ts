@@ -28,6 +28,9 @@ export const editorApi: typeof api.editor & {
   testRegex: (...args) => call(() => api.editor.testRegex(...args)),
   refreshVideos: (...args) => call(() => api.editor.refreshVideos(...args)),
   recrawlChannels: (...args) => call(() => api.editor.recrawlChannels(...args)),
+  videoTopics: (...args) => call(() => api.editor.videoTopics(...args)),
+  unsetVideoTopics: (...args) =>
+    call(() => api.editor.unsetVideoTopics(...args)),
   setTopics: (...args) => call(() => api.curation.setTopics(...args)),
 }
 
