@@ -44,17 +44,11 @@ export default defineConfig({
     // These labels come from action/sort tables rather than literal calls.
     keysInUse: [
       "about.nav.*",
-      "about.roles.*",
       "views.search.sort.*",
       "selection.copyLinks",
       "curation.addMentions",
       "curation.smart.*",
       "videoEdit.approach.*",
-      "videoEdit.keys.*",
-      "videoEdit.songs.issues.*",
-      "videoEdit.songs.save.stopped.*",
-      "videoEdit.songs.saveResults.*",
-      "videoEdit.songs.states.*",
     ],
   },
   plugins: [

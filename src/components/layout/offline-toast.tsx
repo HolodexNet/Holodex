@@ -12,7 +12,12 @@ const HAS_NOTICE = /^\/(favorites|music\/liked|music\/browse\/[^/]+)?\/?$/
 /** A component, so that a toast on screen follows the language. */
 function Text({ id }: { id: "title" | "backOnline" }) {
   const { t } = useT()
-  return t(`component.offline.${id}`)
+  switch (id) {
+    case "title":
+      return t("component.offline.title")
+    case "backOnline":
+      return t("component.offline.backOnline")
+  }
 }
 
 function MoreInfo() {

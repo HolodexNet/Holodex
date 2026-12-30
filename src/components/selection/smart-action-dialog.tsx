@@ -15,7 +15,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { api } from "@/lib/api"
 import { reconcileVideoEdits } from "@/lib/curation-cache"
-import { useT } from "@/lib/i18n"
+import { useT, type Translator } from "@/lib/i18n"
 import { can } from "@/lib/permissions"
 import {
   SMART_ACTIONS,
@@ -24,6 +24,7 @@ import {
   runSmartPlan,
   smartBody,
   type SmartActionId,
+  type SmartItemResult,
   type SmartOutcome,
   type SmartPlan,
   type SmartServices,
@@ -38,6 +39,59 @@ import {
   type SelectionActionRequest,
 } from "@/stores/selection-action"
 import { useSettings } from "@/stores/settings"
+import { smartErrorText } from "./smart-error-text"
+
+function descriptionText(t: Translator["t"], action: SmartActionId) {
+  switch (action) {
+    case "merge-participants":
+      return t("curation.smartDescription.merge-participants")
+    case "make-simulcast":
+      return t("curation.smartDescription.make-simulcast")
+    case "make-refer":
+      return t("curation.smartDescription.make-refer")
+    case "dissociate-video":
+      return t("curation.smartDescription.dissociate-video")
+    case "dissociate-channel":
+      return t("curation.smartDescription.dissociate-channel")
+    case "remove-mentions":
+      return t("curation.smartDescription.remove-mentions")
+  }
+}
+
+function summaryText(
+  tc: Translator["tc"],
+  action: SmartActionId,
+  count: number,
+  target: string
+) {
+  switch (action) {
+    case "merge-participants":
+      return tc("curation.smartSummary.merge-participants", count)
+    case "make-simulcast":
+      return tc("curation.smartSummary.make-simulcast", count)
+    case "make-refer":
+      return tc("curation.smartSummary.make-refer", count)
+    case "dissociate-video":
+      return tc("curation.smartSummary.dissociate-video", count, { target })
+    case "dissociate-channel":
+      return tc("curation.smartSummary.dissociate-channel", count, { target })
+    case "remove-mentions":
+      return tc("curation.smartSummary.remove-mentions", count)
+  }
+}
+
+function stateText(t: Translator["t"], state: SmartItemResult["state"]) {
+  switch (state) {
+    case "confirmed":
+      return t("curation.smartStates.confirmed")
+    case "unverified":
+      return t("curation.smartStates.unverified")
+    case "failed":
+      return t("curation.smartStates.failed")
+    case "notAttempted":
+      return t("curation.smartStates.notAttempted")
+  }
+}
 
 export function SmartActionDialog({
   request,
@@ -130,11 +184,7 @@ export function SmartActionDialog({
       if (allowed()) useAuth.getState().setSession(session)
     },
   }
-  const errorText = (key: string) =>
-    t(`curation.smartErrors.${key}`, {
-      minimum: definition.minimum,
-      maximum: definition.maximum,
-    })
+  const errorText = (key: string) => smartErrorText(t, key, definition)
   const messageFor = (failure: unknown) =>
     failure instanceof Error &&
     [
@@ -246,17 +296,19 @@ export function SmartActionDialog({
     (video) => video.id === plan.body.targetVideoId
   )
   const summary = plan
-    ? tc(`curation.smartSummary.${action}`, plan.body.videoIds.length, {
-        count: plan.body.videoIds.length,
-        target: target
+    ? summaryText(
+        tc,
+        action,
+        plan.body.videoIds.length,
+        target
           ? videoTitle(target, preferEnglish)
           : targetChannels.get(plan.body.channelId ?? "")
             ? channelName(
                 targetChannels.get(plan.body.channelId!)!,
                 preferEnglish
               )
-            : (plan.body.channelId ?? ""),
-      })
+            : (plan.body.channelId ?? "")
+      )
     : ""
 
   return (
@@ -272,9 +324,7 @@ export function SmartActionDialog({
       >
         <DialogHeader>
           <DialogTitle>{t(definition.label)}</DialogTitle>
-          <DialogDescription>
-            {t(`curation.smartDescription.${action}`)}
-          </DialogDescription>
+          <DialogDescription>{descriptionText(t, action)}</DialogDescription>
         </DialogHeader>
         {!sessionValid && (
           <p role="alert" className="text-destructive">
@@ -406,7 +456,7 @@ export function SmartActionDialog({
                       </span>
                       {result && (
                         <span className="shrink-0 text-xs text-muted-foreground">
-                          {t(`curation.smartStates.${result.state}`)}
+                          {stateText(t, result.state)}
                         </span>
                       )}
                     </li>

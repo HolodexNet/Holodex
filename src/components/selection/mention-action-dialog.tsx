@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dialog"
 import { api } from "@/lib/api"
 import { reconcileMentionAdditions } from "@/lib/curation-cache"
-import { useT } from "@/lib/i18n"
+import { useT, type Translator } from "@/lib/i18n"
 import { can } from "@/lib/permissions"
 import { queryClient } from "@/lib/queries"
 import {
@@ -21,6 +21,7 @@ import {
   MENTION_VIDEO_LIMIT,
   planMentionAdditions,
   runMentionPlan,
+  type MentionOperation,
   type MentionPlan,
   type MentionResult,
 } from "@/lib/selection-actions/mentions"
@@ -33,6 +34,69 @@ import {
   type SelectionActionRequest,
 } from "@/stores/selection-action"
 import { useSettings } from "@/stores/settings"
+
+function errorText(t: Translator["t"], error: string) {
+  switch (error) {
+    case "videoLimit":
+      return t("curation.errors.videoLimit", { count: MENTION_VIDEO_LIMIT })
+    case "channelLimit":
+      return t("curation.errors.channelLimit", { count: MENTION_CHANNEL_LIMIT })
+    case "operationLimit":
+      return t("curation.errors.operationLimit", {
+        count: MENTION_OPERATION_LIMIT,
+      })
+    case "readFailed":
+      return t("curation.errors.readFailed")
+    case "previewChanged":
+      return t("curation.errors.previewChanged")
+    case "forbidden":
+      return t("curation.errors.forbidden")
+    case "sessionChanged":
+      return t("curation.errors.sessionChanged")
+    case "rateLimited":
+      return t("curation.errors.rateLimited")
+    case "rejected":
+      return t("curation.errors.rejected")
+    case "notApplied":
+      return t("curation.errors.notApplied")
+    default:
+      return t("curation.errors.unknown")
+  }
+}
+
+/** What became of an addition, or before the edit, what it would do. */
+function operationText(
+  t: Translator["t"],
+  operation: MentionOperation,
+  result?: MentionResult
+) {
+  if (result && result.state !== "skipped") {
+    switch (result.state) {
+      case "pending":
+        return t("curation.states.pending")
+      case "checking":
+        return t("curation.states.checking")
+      case "confirmed":
+        return t("curation.states.confirmed")
+      case "failed":
+        return t("curation.states.failed")
+      case "unknown":
+        return t("curation.states.unknown")
+      case "notAttempted":
+        return t("curation.states.notAttempted")
+    }
+  }
+  switch (operation.skip ?? (result ? "existing" : "add")) {
+    case "add":
+      return t("curation.preview.add")
+    case "existing":
+      return t("curation.preview.existing")
+    case "uploader":
+      return t("curation.preview.uploader")
+    case "placeholder":
+      return t("curation.preview.placeholder")
+  }
+}
 
 export function MentionActionDialog({
   request,
@@ -190,15 +254,6 @@ export function MentionActionDialog({
     : []
   const added =
     results?.filter((result) => result.state === "confirmed").length ?? 0
-  const errorText = (key: string) =>
-    t(`curation.errors.${key}`, {
-      count:
-        key === "videoLimit"
-          ? MENTION_VIDEO_LIMIT
-          : key === "channelLimit"
-            ? MENTION_CHANNEL_LIMIT
-            : MENTION_OPERATION_LIMIT,
-    })
   return (
     <Dialog
       open
@@ -218,12 +273,12 @@ export function MentionActionDialog({
         </DialogHeader>
         {!sessionValid && (
           <p role="alert" className="text-destructive">
-            {errorText("sessionChanged")}
+            {t("curation.errors.sessionChanged")}
           </p>
         )}
         {error && (
           <p role="alert" className="text-destructive">
-            {errorText(error)}
+            {errorText(t, error)}
           </p>
         )}
         {phase === "params" ? (
@@ -284,16 +339,10 @@ export function MentionActionDialog({
                               className="flex flex-wrap justify-between gap-x-3"
                             >
                               <span>{channelLabel(operation.channelId)}</span>
-                              <span>
-                                {result && result.state !== "skipped"
-                                  ? t(`curation.states.${result.state}`)
-                                  : t(
-                                      `curation.preview.${operation.skip ?? (result ? "existing" : "add")}`
-                                    )}
-                              </span>
+                              <span>{operationText(t, operation, result)}</span>
                               {result?.error && (
                                 <span className="w-full text-destructive">
-                                  {errorText(result.error)}
+                                  {errorText(t, result.error)}
                                 </span>
                               )}
                             </li>

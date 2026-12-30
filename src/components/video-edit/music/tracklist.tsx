@@ -63,7 +63,11 @@ function RowStatus({ row }: { row: SongRow }) {
     return (
       <span className="flex items-center gap-1 text-xs font-medium text-brand">
         {caution}
-        {t(`videoEdit.songs.states.${row.state}`)}
+        {t(
+          row.state === "new"
+            ? "videoEdit.songs.states.new"
+            : "videoEdit.songs.states.edited"
+        )}
       </span>
     )
   if (caution) return caution

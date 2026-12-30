@@ -10,7 +10,8 @@ import {
 } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
-import { useT } from "@/lib/i18n"
+import { useT, type Translator } from "@/lib/i18n"
+import type { SongSaveState } from "@/lib/video-edit/save-songs"
 import { hintsNear, splitTitleArtist } from "@/lib/video-edit/setlist"
 import { SONG_SHORTCUT_KEYS } from "@/lib/video-edit/shortcuts"
 import {
@@ -66,6 +67,20 @@ function fixLabel(fix: SongFix, t: ReturnType<typeof useT>["t"]): string {
       return t("videoEdit.songs.fixes.afterPrevious", {
         time: formatTimecode(fix.start),
       })
+  }
+}
+
+function saveResultText(
+  t: Translator["t"],
+  result: Exclude<SongSaveState, "saved">
+) {
+  switch (result) {
+    case "refused":
+      return t("videoEdit.songs.saveResults.refused")
+    case "failed":
+      return t("videoEdit.songs.saveResults.failed")
+    case "unknown":
+      return t("videoEdit.songs.saveResults.unknown")
   }
 }
 
@@ -144,7 +159,7 @@ function SongNotes({ song, locked }: { song: SongDraft; locked: boolean }) {
       {failed && (
         <li className="flex items-center gap-1.5">
           <WarningIcon className="size-3.5 shrink-0" />
-          {t(`videoEdit.songs.saveResults.${result}`)}
+          {saveResultText(t, result)}
         </li>
       )}
     </ul>

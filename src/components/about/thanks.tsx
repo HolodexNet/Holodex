@@ -6,7 +6,7 @@ import { ChannelAvatar } from "@/components/common/channel-avatar"
 import { Logo } from "@/components/common/logo"
 import { InfinityBoldIcon } from "@/components/icons"
 import { UI_LANGS } from "@/lib/consts"
-import { useT } from "@/lib/i18n"
+import { useT, type Translator } from "@/lib/i18n"
 import { useChannelInfos } from "@/lib/queries"
 import type { StaticChannel } from "@/lib/types"
 import { channelName } from "@/lib/video"
@@ -86,6 +86,23 @@ export const ROLES = [
   "editor",
 ] as const
 export type Role = (typeof ROLES)[number]
+
+export function roleLabel(t: Translator["t"], role: Role) {
+  switch (role) {
+    case "creator":
+      return t("about.roles.creator")
+    case "admin":
+      return t("about.roles.admin")
+    case "developer":
+      return t("about.roles.developer")
+    case "designer":
+      return t("about.roles.designer")
+    case "twitch":
+      return t("about.roles.twitch")
+    case "editor":
+      return t("about.roles.editor")
+  }
+}
 
 /**
  * A crew member's fan profile. Only `name` and `roles` are required; each
@@ -210,7 +227,7 @@ export function CrewCard({
           )}
         </p>
         <p className="text-xs text-muted-foreground">
-          {member.roles.map((r) => t(`about.roles.${r}`)).join(" · ")}
+          {member.roles.map((role) => roleLabel(t, role)).join(" · ")}
         </p>
         {member.line && (
           <p className="mt-2 text-sm text-pretty">{member.line}</p>

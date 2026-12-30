@@ -16,11 +16,7 @@ import { intlLocale, useT } from "@/lib/i18n"
 import { useChannelInfos } from "@/lib/queries"
 import { formatDay } from "@/lib/search-dates"
 import type { SearchState, SearchType } from "@/lib/search-query"
-import {
-  SEARCH_CATEGORIES,
-  type SearchCategory,
-  type SearchToken,
-} from "@/lib/search-tokens"
+import type { SearchCategory, SearchToken } from "@/lib/search-tokens"
 import { channelName } from "@/lib/video"
 import { useSettings } from "@/stores/settings"
 
@@ -78,11 +74,20 @@ export function useSearchNames(): Record<SearchCategory, string> {
   }
 }
 
-export function useSearchHints() {
+export function useSearchHints(): Record<SearchCategory, string> {
   const { t } = useT()
-  return Object.fromEntries(
-    SEARCH_CATEGORIES.map((x) => [x, t(`component.search.hints.${x}`)])
-  ) as Record<SearchCategory, string>
+  return {
+    search: t("component.search.hints.search"),
+    channel: t("component.search.hints.channel"),
+    org: t("component.search.hints.org"),
+    topic: t("component.search.hints.topic"),
+    type: t("component.search.hints.type"),
+    from: t("component.search.hints.from"),
+    to: t("component.search.hints.to"),
+    song: t("component.search.hints.song"),
+    lang: t("component.search.hints.lang"),
+    comments: t("component.search.hints.comments"),
+  }
 }
 
 /** Channel names by id; the id itself until its name has loaded. */

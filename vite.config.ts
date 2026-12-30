@@ -2,26 +2,12 @@ import { resolve } from "node:path"
 import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
 import { visualizer } from "rollup-plugin-visualizer"
-import { defineConfig, loadEnv, type Plugin } from "vite"
+import { defineConfig, loadEnv } from "vite"
 import { VitePWA } from "vite-plugin-pwa"
 import wasm from "vite-plugin-wasm"
-import { parse as parseYaml } from "yaml"
 
 import { keypurge } from "./scripts/vite-keypurge.ts"
-
-/** Locale files are YAML (Crowdin source format); expose them as JSON modules. */
-function yaml(): Plugin {
-  return {
-    name: "holodex-yaml",
-    transform(code, id) {
-      if (!/\.ya?ml$/.test(id)) return null
-      return {
-        code: `export default ${JSON.stringify(parseYaml(code))}`,
-        map: null,
-      }
-    },
-  }
-}
+import { messages } from "./scripts/vite-messages.ts"
 
 const ICONS = /[\\/]src[\\/]components[\\/]icons[\\/]/
 const LATIN_FONT = "assets/inter-latin-wght-normal-*.woff2"
@@ -45,7 +31,7 @@ export default defineConfig(({ command, mode }) => {
       bundledDev: true,
     },
     plugins: [
-      yaml(),
+      messages(),
       keypurge(),
       // Only the dev-only icons page loads wasm (@ternlight/mini).
       wasm(),
@@ -98,7 +84,8 @@ export default defineConfig(({ command, mode }) => {
         },
         workbox: {
           globPatterns: ["index.html", "assets/*.{js,css,svg}", LATIN_FONT],
-          globIgnores: ["assets/locale-*"],
+          // English stays, for when a language can't be loaded offline.
+          globIgnores: ["assets/locale-!(en-rest-*)"],
           // Hashed names; anything else is refetched when its content changes.
           dontCacheBustURLsMatching: /^assets\//,
           navigateFallback: "/index.html",
@@ -155,10 +142,14 @@ export default defineConfig(({ command, mode }) => {
           codeSplitting: true,
           // Tells languages apart from code, so that only code is precached.
           chunkFileNames: ({ facadeModuleId }) => {
-            const locale = /\/locales\/([^/]+)\/ui\.yml$/.exec(
-              facadeModuleId ?? ""
-            )
-            return `assets/${locale ? `locale-${locale[1]}` : "[name]"}-[hash].js`
+            const [, locale, rest] =
+              /\/locales\/([^/]+)\/ui\.yml(\?rest)?$/.exec(
+                facadeModuleId ?? ""
+              ) ?? []
+            const name = locale
+              ? `locale-${locale}${rest ? "-rest" : ""}`
+              : "[name]"
+            return `assets/${name}-[hash].js`
           },
           // Keep the React Refresh preamble ahead of shared app chunks in bundledDev.
           // https://github.com/vitejs/vite-plugin-react/issues/1191

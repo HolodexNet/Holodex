@@ -44,14 +44,18 @@ export function ChannelActions({
   )
   const toggleBlocked = useSettings((s) => s.toggleBlocked)
   const blockLabel = t(
-    `component.channelSocials.${blocked ? "unblock" : "block"}`
+    blocked
+      ? "component.channelSocials.unblock"
+      : "component.channelSocials.block"
   )
   const onToggleBlocked = () => {
     toggleBlocked(channel)
     const name = channel.english_name || channel.name
     toast(
       t(
-        `component.channelSocials.${blocked ? "unblockedToast" : "blockedToast"}`,
+        blocked
+          ? "component.channelSocials.unblockedToast"
+          : "component.channelSocials.blockedToast",
         [name]
       ),
       {
@@ -76,7 +80,9 @@ export function ChannelActions({
     </Button>
   )
   const label = t(
-    `component.channelSocials.${favorite ? "removeFromFavorites" : "addToFavorites"}`
+    favorite
+      ? "component.channelSocials.removeFromFavorites"
+      : "component.channelSocials.addToFavorites"
   )
   return (
     <div className="flex flex-wrap items-center gap-2">

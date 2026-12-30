@@ -8,10 +8,17 @@ export interface TopicItemResult {
   id: string
   state: "confirmed" | "skipped" | "unverified" | "failed" | "notAttempted"
 }
+export type TopicError =
+  | "stopped"
+  | "sessionChanged"
+  | "forbidden"
+  | "rateLimited"
+  | "rejected"
+  | "unknown"
 export interface TopicOutcome {
   items: TopicItemResult[]
   attempted: boolean
-  error?: string
+  error?: TopicError
 }
 export interface TopicServices {
   execute: (plan: TopicPlan, signal: AbortSignal) => Promise<unknown>

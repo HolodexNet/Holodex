@@ -58,6 +58,7 @@ import {
   normalizeHex,
   wrapHue,
 } from "@/lib/theme/color"
+import { themeColorLabel, themeGroupLabel } from "@/lib/theme/labels"
 import {
   applyGroups,
   applyOverrides,
@@ -618,7 +619,7 @@ function ThemeColorRow({
 }) {
   const { t } = useT()
   const id = useId()
-  const label = t(`views.settings.colors.${color.slice(2)}`)
+  const label = themeColorLabel(t, color)
 
   return (
     <Row
@@ -752,7 +753,7 @@ function ColorGroupRow({
   const { t } = useT()
   const id = useId()
   const def: GroupDef = THEME_GROUPS[group]
-  const label = t(`views.settings.colorGroups.${group}`)
+  const label = themeGroupLabel(t, group)
   const customMembers = def.members.filter((m) => overrides[m] !== undefined)
 
   return (

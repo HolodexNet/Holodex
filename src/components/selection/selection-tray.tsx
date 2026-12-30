@@ -29,6 +29,7 @@ import { useSelectionAction } from "@/stores/selection-action"
 import { useSettings } from "@/stores/settings"
 import { useEditQueue } from "@/stores/video-edit"
 import { SelectionPlaylistMenu } from "./selection-playlist-menu"
+import { smartErrorText } from "./smart-error-text"
 import { toastSelectionLimit } from "./use-selectable-video"
 
 export function SelectionTray() {
@@ -209,10 +210,7 @@ export function SelectionTray() {
                       <span>{t(action.label)}</span>
                       {issue && (
                         <span className="text-xs text-muted-foreground">
-                          {t(`curation.smartErrors.${issue}`, {
-                            minimum: action.minimum,
-                            maximum: action.maximum,
-                          })}
+                          {smartErrorText(t, issue, action)}
                         </span>
                       )}
                     </span>

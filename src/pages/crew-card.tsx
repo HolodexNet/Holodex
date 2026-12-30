@@ -6,6 +6,7 @@ import {
   ROLES,
   discord,
   github,
+  roleLabel,
   type CrewMember,
   type Role,
 } from "@/components/about/thanks"
@@ -216,7 +217,7 @@ export default function CrewCardPage() {
             >
               {ROLES.map((role) => (
                 <ToggleGroupItem key={role} value={role}>
-                  {t(`about.roles.${role}`)}
+                  {roleLabel(t, role)}
                 </ToggleGroupItem>
               ))}
             </ToggleGroup>

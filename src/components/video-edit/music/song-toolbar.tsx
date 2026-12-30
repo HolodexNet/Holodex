@@ -21,6 +21,7 @@ import { useT } from "@/lib/i18n"
 import { SHORTCUT_GROUPS, SONG_SHORTCUT_KEYS } from "@/lib/video-edit/shortcuts"
 import { useAuth } from "@/stores/auth"
 import { useSongEditor } from "@/stores/song-editor"
+import { shortcutGroupLabel, shortcutLabel } from "./shortcut-labels"
 import { useSongWorkspace } from "./workspace"
 
 function ShortcutSheet({
@@ -44,7 +45,7 @@ function ShortcutSheet({
           {SHORTCUT_GROUPS.map((group) => (
             <section key={group.id} className="grid content-start gap-1.5">
               <h3 className="text-xs font-semibold text-muted-foreground">
-                {t(`videoEdit.keys.groups.${group.id}`)}
+                {shortcutGroupLabel(t, group.id)}
               </h3>
               <dl className="grid gap-1">
                 {group.items.map((shortcut) => (
@@ -52,9 +53,7 @@ function ShortcutSheet({
                     key={shortcut}
                     className="flex items-center justify-between gap-3 text-sm"
                   >
-                    <dt className="min-w-0">
-                      {t(`videoEdit.keys.${shortcut}`)}
-                    </dt>
+                    <dt className="min-w-0">{shortcutLabel(t, shortcut)}</dt>
                     <dd>
                       <Kbd>{SONG_SHORTCUT_KEYS[shortcut]}</Kbd>
                     </dd>

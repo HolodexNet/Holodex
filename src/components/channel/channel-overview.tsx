@@ -111,16 +111,17 @@ export function ChannelOverview({ channel }: { channel: Channel }) {
   // Placeholders retain the shared card's source-aware event/dialog behavior.
   const spotlight =
     onAir ?? next ?? latest[0] ?? recentClips[0] ?? recentCollabs[0]
-  const label =
+  const label = t(
     spotlight?.status === "live"
-      ? "liveNow"
+      ? "talentHome.liveNow"
       : spotlight?.status === "upcoming"
-        ? "upNext"
+        ? "talentHome.upNext"
         : latest[0]
-          ? "latestUpload"
+          ? "talentHome.latestUpload"
           : recentClips[0]
-            ? "recentClip"
-            : "recentCollab"
+            ? "talentHome.recentClip"
+            : "talentHome.recentCollab"
+  )
   const base = `/channel/${encodeURIComponent(channel.id)}`
   const name = channelName(channel, english)
   const time = spotlight?.start_scheduled ?? spotlight?.available_at
@@ -164,7 +165,7 @@ export function ChannelOverview({ channel }: { channel: Channel }) {
           isVideoPlaceholder(spotlight) ? (
             <div className="p-5">
               <p className="mb-3 text-xs font-medium text-muted-foreground">
-                {t(`talentHome.${label}`)}
+                {label}
               </p>
               <VideoCard video={spotlight} />
             </div>
@@ -199,7 +200,7 @@ export function ChannelOverview({ channel }: { channel: Channel }) {
                   )}
                 >
                   {onAir && <span className="size-2 rounded-full bg-live" />}
-                  {t(`talentHome.${label}`)}
+                  {label}
                 </p>
                 <Link
                   to={watchPath(spotlight.id)}
@@ -330,21 +331,21 @@ export function ChannelOverview({ channel }: { channel: Channel }) {
               <dl className="mt-5 flex gap-7 border-t pt-4">
                 {(
                   [
-                    ["videoCount", channel.video_count],
-                    ["clipCount", channel.clip_count],
+                    [t("channelPages.videoCount"), channel.video_count],
+                    [t("channelPages.clipCount"), channel.clip_count],
                   ] as const
                 )
                   .filter(
                     ([, value]) =>
                       value != null && Number.isFinite(Number(value))
                   )
-                  .map(([key, value]) => (
-                    <div key={key}>
+                  .map(([stat, value]) => (
+                    <div key={stat}>
                       <dd className="text-lg font-semibold tabular-nums">
                         {formatCount(Number(value), lang)}
                       </dd>
                       <dt className="text-[11px] text-muted-foreground">
-                        {t(`channelPages.${key}`)}
+                        {stat}
                       </dt>
                     </div>
                   ))}

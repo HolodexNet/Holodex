@@ -21,7 +21,7 @@ import {
   useChannelVideos,
   type ChannelTab,
 } from "@/lib/channel-queries"
-import { intlLocale, useT } from "@/lib/i18n"
+import { intlLocale, useT, type Translator } from "@/lib/i18n"
 import { flattenPages } from "@/lib/queries"
 import type { Channel } from "@/lib/types"
 import { formatCount } from "@/lib/time"
@@ -36,6 +36,17 @@ const ChannelMusic = lazy(() =>
     default: module.ChannelMusic,
   }))
 )
+
+function tabTitle(t: Translator["t"], tab: ChannelTab) {
+  switch (tab) {
+    case "videos":
+      return t("views.channel.video")
+    case "clips":
+      return t("views.channel.clips")
+    case "collabs":
+      return t("views.channel.collabs")
+  }
+}
 
 function ChannelVideos({ id, tab }: { id: string; tab: ChannelTab }) {
   const { t } = useT()
@@ -52,14 +63,11 @@ function ChannelVideos({ id, tab }: { id: string; tab: ChannelTab }) {
       !blocked.some((c) => c.id === v.channel.id) &&
       (tab !== "clips" || !v.lang || !clips.length || clips.includes(v.lang))
   )
+  const title = tabTitle(t, tab)
   return (
-    <section
-      aria-label={t(`views.channel.${tab === "videos" ? "video" : tab}`)}
-    >
+    <section aria-label={title}>
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-lg font-semibold">
-          {t(`views.channel.${tab === "videos" ? "video" : tab}`)}
-        </h2>
+        <h2 className="text-lg font-semibold">{title}</h2>
         <ViewMenu />
       </div>
       {query.isPending ? (
@@ -127,9 +135,9 @@ function Description({ text }: { text: string }) {
 export function ChannelAbout({ channel }: { channel: Channel }) {
   const { t, lang } = useT()
   const stats = [
-    ["videoCount", channel.video_count],
-    ["clipCount", channel.clip_count],
-    ["totalViews", channel.view_count],
+    [t("channelPages.videoCount"), channel.video_count],
+    [t("channelPages.clipCount"), channel.clip_count],
+    [t("channelPages.totalViews"), channel.view_count],
   ] as const
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
@@ -152,11 +160,9 @@ export function ChannelAbout({ channel }: { channel: Channel }) {
           {t("component.channelInfo.stats")}
         </h2>
         <dl className="space-y-4">
-          {stats.map(([key, value]) => (
-            <div key={key} className="flex justify-between gap-4 text-sm">
-              <dt className="text-muted-foreground">
-                {t(`channelPages.${key}`)}
-              </dt>
+          {stats.map(([stat, value]) => (
+            <div key={stat} className="flex justify-between gap-4 text-sm">
+              <dt className="text-muted-foreground">{stat}</dt>
               <dd className="font-medium tabular-nums">
                 {value == null || !Number.isFinite(Number(value))
                   ? "—"

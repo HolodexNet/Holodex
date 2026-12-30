@@ -21,12 +21,14 @@ import {
 } from "@/components/ui/dialog"
 import { api } from "@/lib/api"
 import { reconcileVideoEdits } from "@/lib/curation-cache"
-import { useT } from "@/lib/i18n"
+import { useT, type Translator } from "@/lib/i18n"
 import { can } from "@/lib/permissions"
 import {
   checkTopicPlan,
   planTopicEdit,
   runTopicPlan,
+  type TopicError,
+  type TopicItemResult,
   type TopicOutcome,
   type TopicPlan,
   type TopicServices,
@@ -39,6 +41,44 @@ import {
   type SelectionActionRequest,
 } from "@/stores/selection-action"
 import { useSettings } from "@/stores/settings"
+
+function errorText(t: Translator["t"], error: Exclude<TopicError, "unknown">) {
+  switch (error) {
+    case "stopped":
+      return t("curation.topics.errors.stopped")
+    case "sessionChanged":
+      return t("curation.topics.errors.sessionChanged")
+    case "forbidden":
+      return t("curation.topics.errors.forbidden")
+    case "rateLimited":
+      return t("curation.topics.errors.rateLimited")
+    case "rejected":
+      return t("curation.topics.errors.rejected")
+  }
+}
+
+function stateText(
+  t: Translator["t"],
+  state: TopicItemResult["state"],
+  clearing: boolean
+) {
+  switch (state) {
+    case "confirmed":
+      return t(
+        clearing
+          ? "curation.topics.cleared"
+          : "curation.topics.states.confirmed"
+      )
+    case "skipped":
+      return t("curation.topics.states.skipped")
+    case "unverified":
+      return t("curation.topics.states.unverified")
+    case "failed":
+      return t("curation.topics.states.failed")
+    case "notAttempted":
+      return t("curation.topics.states.notAttempted")
+  }
+}
 
 export function TopicActionDialog({
   request,
@@ -185,7 +225,7 @@ export function TopicActionDialog({
         )}
         {outcome?.error && outcome.error !== "unknown" && (
           <p role="alert" className="text-destructive">
-            {t(`curation.topics.errors.${outcome.error}`)}
+            {errorText(t, outcome.error)}
           </p>
         )}
         {phase === "params" ? (
@@ -294,12 +334,7 @@ export function TopicActionDialog({
                       </div>
                       {result && (
                         <span className="shrink-0 text-xs text-muted-foreground">
-                          {t(
-                            result.state === "confirmed" &&
-                              plan.topicId === null
-                              ? "curation.topics.cleared"
-                              : `curation.topics.states.${result.state}`
-                          )}
+                          {stateText(t, result.state, plan.topicId === null)}
                         </span>
                       )}
                     </li>

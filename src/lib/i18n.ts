@@ -13,18 +13,31 @@ import enMessages from "@/locales/en/ui.yml"
 type Messages = { [key: string]: Messages | string | string[] }
 type Params = Record<string, string | number> | (string | number)[]
 
-const loaders = import.meta.glob<{ default: Messages }>("../locales/*/ui.yml")
+/**
+ * A build splits each file in two, see scripts/vite-messages.ts: `core` is what
+ * the main chunk uses, and `rest` comes with the first page that needs it.
+ */
+const coreLoaders = import.meta.glob<{ default: Messages }>([
+  "../locales/*/ui.yml",
+  "!../locales/en/ui.yml",
+])
+const restLoaders = import.meta.glob<{ default: Messages }>(
+  "../locales/*/ui.yml",
+  { query: "?rest" }
+)
 
 let fallback = enMessages as Messages
 
 interface I18nStore {
   lang: string
-  messages: Messages
+  core: Messages
+  rest: Messages
 }
 
 const useI18nStore = create<I18nStore>(() => ({
   lang: "en",
-  messages: fallback,
+  core: fallback,
+  rest: {},
 }))
 
 function lookup(messages: Messages, key: string): unknown {
@@ -44,23 +57,23 @@ function interpolate(message: string, params?: Params): string {
   })
 }
 
-function resolve(messages: Messages, key: string): unknown {
-  return lookup(messages, key) ?? lookup(fallback, key)
+function resolve({ core, rest }: I18nStore, key: string): unknown {
+  return lookup(core, key) ?? lookup(rest, key) ?? lookup(fallback, key)
 }
 
-function translate(messages: Messages, key: string, params?: Params): string {
-  const message = resolve(messages, key)
+function translate(state: I18nStore, key: string, params?: Params): string {
+  const message = resolve(state, key)
   return typeof message === "string" ? interpolate(message, params) : key
 }
 
 /** vue-i18n plural rule: "zero | one | many" or "one | many". */
 function translatePlural(
-  messages: Messages,
+  state: I18nStore,
   key: string,
   count: number,
   params?: Params
 ): string {
-  const message = resolve(messages, key)
+  const message = resolve(state, key)
   if (typeof message !== "string") return key
   const forms = message.split("|").map((form) => form.trim())
   let form = forms[0]
@@ -80,13 +93,13 @@ export interface Translator {
   lang: string
 }
 
-function makeTranslator({ lang, messages }: I18nStore): Translator {
+function makeTranslator(state: I18nStore): Translator {
   return {
-    lang,
-    t: (key, params) => translate(messages, key, params),
-    tc: (key, count, params) => translatePlural(messages, key, count, params),
+    lang: state.lang,
+    t: (key, params) => translate(state, key, params),
+    tc: (key, count, params) => translatePlural(state, key, count, params),
     tl: (key) => {
-      const value = resolve(messages, key)
+      const value = resolve(state, key)
       return Array.isArray(value) ? value.map(String) : []
     },
   }
@@ -110,26 +123,48 @@ export function getT(): Translator {
   return selectTranslator(useI18nStore.getState())
 }
 
+const ENGLISH = "../locales/en/ui.yml"
+
+const localeFile = (lang: string) =>
+  `../locales/${UI_LANGS.find((l) => l.val === lang)?.dir ?? "en"}/ui.yml`
+
 let requested = "en"
+let restNeeded = false
 
 export async function setLanguage(lang: string): Promise<void> {
   requested = lang
-  const dir = UI_LANGS.find((l) => l.val === lang)?.dir ?? "en"
   document.documentElement.lang = intlLocale(lang)
 
-  if (dir === "en") {
-    useI18nStore.setState({ lang, messages: fallback })
-    return
+  const load = coreLoaders[localeFile(lang)]
+  let core = fallback
+  if (load) {
+    try {
+      core = (await load()).default
+    } catch {
+      // Stays in English.
+    }
   }
+  if (restNeeded) await loadRest().catch(() => {})
+  // A newer request may have superseded this one while it was loading.
+  if (requested === lang) useI18nStore.setState({ lang, core })
+}
 
-  const loader = loaders[`../locales/${dir}/ui.yml`]
-  try {
-    const messages = loader ? (await loader()).default : fallback
-    // A newer request may have superseded this one while it was loading.
-    if (requested === lang) useI18nStore.setState({ lang, messages })
-  } catch {
-    if (requested === lang) useI18nStore.setState({ lang, messages: fallback })
-  }
+async function loadRest(): Promise<void> {
+  const lang = requested
+  const load = restLoaders[localeFile(lang)] ?? restLoaders[ENGLISH]
+  const { default: rest } = await load().catch(restLoaders[ENGLISH])
+  if (requested === lang && useI18nStore.getState().rest !== rest)
+    useI18nStore.setState({ rest })
+}
+
+/**
+ * Has the strings of lazily loaded code ready by the time it runs. The build
+ * puts this around every `import()` that needs it; don't call it yourself.
+ */
+export async function withMessages<T>(module: Promise<T>): Promise<T> {
+  restNeeded = true
+  const [loaded] = await Promise.all([module, loadRest()])
+  return loaded
 }
 
 // Dev only: apply edits to the English bundle without a page reload. The
@@ -138,10 +173,10 @@ if (import.meta.hot) {
   import.meta.hot.accept("../locales/en/ui.yml", (mod) => {
     if (!mod) return
     const next = mod.default as Messages
-    const { lang, messages } = useI18nStore.getState()
-    const wasFallback = messages === fallback
+    const { core } = useI18nStore.getState()
+    const wasFallback = core === fallback
     fallback = next
-    useI18nStore.setState({ lang, messages: wasFallback ? next : messages })
+    useI18nStore.setState({ core: wasFallback ? next : core })
   })
 }
 

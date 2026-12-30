@@ -11,12 +11,13 @@ import {
 } from "react"
 import { toast } from "sonner"
 
-import { getT, useT } from "@/lib/i18n"
+import { getT, useT, type Translator } from "@/lib/i18n"
 import { can, canEditSong } from "@/lib/permissions"
 import type { Video } from "@/lib/types"
 import type { PlayerClock } from "@/lib/video-edit/player-clock"
 import type { TimeCommit } from "@/lib/video-edit/field"
 import { editableParts } from "@/lib/video-edit/routes"
+import type { SongSaveStop } from "@/lib/video-edit/save-songs"
 import {
   buildHints,
   makeSource,
@@ -237,10 +238,20 @@ function useTrackMatcher(enabled: boolean) {
   }, [enabled])
 }
 
+function saveStopText(t: Translator["t"], stopped: SongSaveStop) {
+  switch (stopped) {
+    case "session":
+      return t("videoEdit.songs.save.stopped.session")
+    case "rateLimited":
+      return t("videoEdit.songs.save.stopped.rateLimited")
+    case "connection":
+      return t("videoEdit.songs.save.stopped.connection")
+  }
+}
+
 function toastSaveSummary(summary: SaveSummary, jumpToProblem: () => void) {
   const { t, tc } = getT()
-  if (summary.stopped)
-    toast.error(t(`videoEdit.songs.save.stopped.${summary.stopped}`))
+  if (summary.stopped) toast.error(saveStopText(t, summary.stopped))
   else if (summary.notSaved)
     toast.error(
       t("videoEdit.songs.save.partial", {
