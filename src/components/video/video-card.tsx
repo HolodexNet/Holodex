@@ -434,6 +434,9 @@ function VideoCardImpl({
       // Outside the card's padding, content-visibility clips the button.
       className={cn(
         "shrink-0 text-muted-foreground reveal-on-hover",
+        // Three columns on a phone: slim button, invisible larger tap area.
+        variant === "grid" &&
+          "relative max-sm:in-data-[grid-size=2]:-ml-1.5 max-sm:in-data-[grid-size=2]:w-5 max-sm:in-data-[grid-size=2]:after:absolute max-sm:in-data-[grid-size=2]:after:-inset-y-2 max-sm:in-data-[grid-size=2]:after:right-0 max-sm:in-data-[grid-size=2]:after:-left-1",
         embedded && "-mr-1.5"
       )}
     />

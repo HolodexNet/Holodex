@@ -1,6 +1,6 @@
 # Holodex v4 — orientation
 
-- Stack: React 19, Vite 8, TS 6, react-router v8, TanStack Query 5, zustand, Tailwind v4, Base UI wrapped shadcn-style in `src/components/ui`, sonner toasts.
+- Stack: React 19, Vite 8, TS 7 (`tsc`; the `typescript` package is aliased to TS 6 for tools that import it, such as ESLint), react-router v8, TanStack Query 5, zustand, Tailwind v4, Base UI wrapped shadcn-style in `src/components/ui`, sonner toasts.
 - `legacy/` is the archived Vue 2 app (reference only, not linted or scanned for i18n). The earlier React rewrite (v3) is on branch `next` under `packages/react`.
 - Branches: v4 work happens on `v4`; PRs target `dev`.
 - Routes all live in `src/main.tsx`. Unbuilt legacy paths go in `PENDING_ROUTES` (renders NotReadyPage). Heavy pages are `lazy` imports with a default export.

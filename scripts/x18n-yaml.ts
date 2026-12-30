@@ -5,6 +5,7 @@ import {
   diffText,
   errors,
   isMessageLeaf,
+  isMessageObject,
   pathId,
   type MessageTree,
   type NodeRange,
@@ -87,6 +88,7 @@ export default definePlugin({
       serialize(tree) {
         function restore(value: MessageTree[string]): unknown {
           if (value === null || typeof value !== "object") return value
+          if (!isMessageObject(value)) return value.map(restore)
           const keys = Object.keys(value)
           if (
             keys.length &&
