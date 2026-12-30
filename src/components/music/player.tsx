@@ -504,9 +504,7 @@ function MusicPlayerBar({ slideIn }: { slideIn: boolean }) {
       tabIndex={expanded ? -1 : undefined}
       className={cn(
         "fixed inset-x-0 isolate z-50",
-        expanded
-          ? "music-player-expanded inset-y-0 pt-safe px-safe pb-safe"
-          : PLAYER_BAR_CLASS
+        expanded ? "music-player-expanded inset-y-0" : PLAYER_BAR_CLASS
       )}
     >
       <m.div
@@ -540,7 +538,7 @@ function MusicPlayerBar({ slideIn }: { slideIn: boolean }) {
             "min-w-0 [grid-area:video]",
             expanded
               ? "flex items-center justify-center max-md:min-h-50"
-              : "absolute right-(--safe-right) bottom-24 mr-6 h-50 w-89 max-md:bottom-22 max-md:mr-3 max-md:h-50 max-md:w-50"
+              : "absolute right-6 bottom-24 h-50 w-89 max-md:right-3 max-md:bottom-[calc(8rem+env(safe-area-inset-bottom,0px)+16px)] max-md:h-50 max-md:w-50"
           )}
         >
           <m.div
@@ -795,7 +793,7 @@ function MusicPlayerBar({ slideIn }: { slideIn: boolean }) {
           className={cn(
             "flex items-center justify-end gap-0.75 justify-self-end [grid-area:tools]",
             expanded &&
-              "absolute top-5 right-5 max-md:fixed max-md:top-[calc(var(--safe-top)+1rem)] max-md:right-[calc(var(--safe-right)+0.75rem)]"
+              "absolute top-5 right-5 max-md:fixed max-md:top-4 max-md:right-3"
           )}
         >
           <label

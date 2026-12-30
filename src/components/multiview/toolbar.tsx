@@ -571,7 +571,7 @@ export function Toolbar() {
             <Button
               variant="secondary"
               size="icon-xs"
-              className="absolute top-(--safe-top) right-(--safe-right) z-40 rounded-none rounded-bl-md opacity-50 hover:opacity-100"
+              className="absolute top-0 right-0 z-40 rounded-none rounded-bl-md opacity-50 hover:opacity-100"
               onClick={() => setUi({ toolbarCollapsed: false })}
             />
           }
@@ -579,7 +579,7 @@ export function Toolbar() {
           <CaretDownIcon />
         </ToolbarTip>
       ) : (
-        <header className="box-content flex h-12 shrink-0 items-center gap-1.5 border-b bg-card px-1.5">
+        <header className="box-content flex h-12 shrink-0 items-center gap-1.5 border-b bg-card px-1.5 pt-safe">
           <SiteMenu />
           <AddVideoButton />
           <VideoTray className="hidden sm:flex" />

@@ -418,7 +418,7 @@ export function PlaceholderForm({
         </Section>
       </div>
 
-      <aside className="grid gap-6 @4xl:sticky @4xl:top-[calc(var(--header-offset)+1.5rem)]">
+      <aside className="grid gap-6 @4xl:sticky @4xl:top-[calc(var(--header-height)+env(safe-area-inset-top,0px)+1.5rem)]">
         <section
           className={cn(cardVariants({ radius: "3xl" }), "grid gap-4 p-4")}
         >

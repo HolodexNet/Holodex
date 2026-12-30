@@ -63,7 +63,7 @@ export default function EditVideoPage() {
   }, [])
 
   return (
-    <div className="fixed inset-0 flex flex-col bg-background px-safe pt-safe pb-safe">
+    <div className="fixed inset-0 flex flex-col bg-background">
       {query.data ? (
         // Everything in the editor belongs to one video, the player above all.
         <VideoEditor key={query.data.id} video={query.data} />

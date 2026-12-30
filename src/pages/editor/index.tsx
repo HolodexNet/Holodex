@@ -16,7 +16,7 @@ export default function EditorApp() {
   return (
     <div className="flex w-full gap-6 px-4 pt-4 pb-16 md:px-6">
       <nav aria-label="Editor tools" className="w-36 shrink-0 xl:w-48">
-        <ul className="sticky top-[calc(var(--header-offset)+1rem)] grid gap-1">
+        <ul className="sticky top-[calc(var(--header-height)+1rem)] grid gap-1">
           {TOOLS.map((tool) => (
             <li key={tool.id}>
               <Link

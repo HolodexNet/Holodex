@@ -77,7 +77,7 @@ export function BottomNav() {
       ]
 
   return (
-    <nav className="bottom-nav fixed inset-x-0 bottom-0 z-40 border-t bg-header pr-(--nav-right) pb-safe pl-(--nav-left) md:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t bg-header pb-safe md:hidden">
       <ul className="flex h-14">
         {items.map((item) => {
           const active =

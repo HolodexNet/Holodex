@@ -101,7 +101,7 @@ export default function MultiviewPage() {
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
-        <div className="fixed inset-0 flex flex-col bg-background px-safe pt-safe pb-safe">
+        <div className="fixed inset-0 flex flex-col bg-background">
           <Toolbar />
           <StageSizeProvider className="relative min-h-0 flex-1 overflow-hidden">
             {isEmpty && !editing && <Hints />}

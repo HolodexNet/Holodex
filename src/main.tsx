@@ -11,19 +11,16 @@ import { EditorGate } from "@/components/layout/editor-gate"
 import { MusicPageLayout } from "@/components/layout/home-tabs-layout"
 import { Spinner } from "@/components/ui/spinner"
 import { setLanguage } from "@/lib/i18n"
-import { installIosSafeArea } from "@/lib/ios-safe-area"
 import { queryClient } from "@/lib/queries"
 import { registerServiceWorker } from "@/lib/service-worker"
 import { applyTheme, systemMode } from "@/lib/theme/apply"
 import { themeConfig } from "@/lib/theme/use-theme"
 import { HomePage } from "@/pages/home"
 import { NotFoundPage, NotReadyPage } from "@/pages/not-ready"
-import { isIosStandalone, usePwa } from "@/stores/pwa"
+import { usePwa } from "@/stores/pwa"
 import { useSettings } from "@/stores/settings"
 
 const settings = useSettings.getState()
-
-if (isIosStandalone) installIosSafeArea()
 
 // Apply the theme and language before the first render so nothing flashes.
 applyTheme(

@@ -77,17 +77,9 @@ export function AppRoot() {
       <Outlet />
       <Toaster
         position="bottom-center"
-        offset={{
-          top: "calc(1.5rem + var(--safe-top))",
-          bottom: `calc(${hasMusic ? "6.5rem" : "1.5rem"} + var(--safe-bottom))`,
-          left: "calc(1.5rem + var(--safe-left))",
-          right: "calc(1.5rem + var(--safe-right))",
-        }}
+        offset={{ bottom: hasMusic ? "6.5rem" : "1.5rem" }}
         mobileOffset={{
-          top: "calc(1rem + var(--safe-top))",
-          bottom: `calc(${hasMusic ? "9rem" : "4.5rem"} + var(--safe-bottom))`,
-          left: "calc(1rem + var(--safe-left))",
-          right: "calc(1rem + var(--safe-right))",
+          bottom: `calc(${hasMusic ? "9rem" : "4.5rem"} + env(safe-area-inset-bottom,0px))`,
         }}
       />
       <PwaHost />

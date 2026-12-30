@@ -77,7 +77,7 @@ export function TlHeader({
   }
 
   return (
-    <header className="flex shrink-0 items-center gap-1.5 border-b px-2 py-1.5 pt-[max(0.375rem,var(--safe-top))]">
+    <header className="flex shrink-0 items-center gap-1.5 border-b px-2 py-1.5 pt-[max(0.375rem,env(safe-area-inset-top))]">
       <Button
         variant="ghost"
         size="icon-sm"

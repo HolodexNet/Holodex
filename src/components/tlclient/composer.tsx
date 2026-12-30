@@ -281,7 +281,7 @@ export function Composer({
     : null
 
   return (
-    <div className="shrink-0 border-t bg-background px-2 pt-1.5 pb-[calc(0.5rem+var(--safe-bottom))] sm:px-3">
+    <div className="shrink-0 border-t bg-background px-2 pt-1.5 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:px-3">
       <SpeakerStrip
         slot={slot}
         onSelect={selectSlot}

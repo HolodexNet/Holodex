@@ -264,7 +264,7 @@ export function AboutHero() {
       id="hello"
       className={cn(
         cardVariants({ radius: "3xl" }),
-        "relative isolate scroll-mt-[calc(var(--header-offset)+1.5rem)] overflow-hidden"
+        "relative isolate scroll-mt-[calc(var(--header-height)+env(safe-area-inset-top,0px)+1.5rem)] overflow-hidden"
       )}
     >
       <div className="absolute inset-0 -z-10">

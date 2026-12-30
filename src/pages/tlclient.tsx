@@ -48,7 +48,7 @@ export default function TlClientPage() {
   }
 
   return (
-    <div className="fixed inset-0 flex flex-col bg-background px-safe">
+    <div className="fixed inset-0 flex flex-col bg-background">
       <TlWorkspace key={params.main} params={params} onParamsChange={update} />
     </div>
   )
