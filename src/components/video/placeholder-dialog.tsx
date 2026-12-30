@@ -1,6 +1,7 @@
-import { lazy, Suspense, useRef, useState } from "react"
+import { lazy, useRef, useState } from "react"
 import { cn } from "cn"
 
+import { LazyDialogBody } from "@/components/common/lazy-dialog-body"
 import {
   Dialog,
   DialogContent,
@@ -8,7 +9,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { Spinner } from "@/components/ui/spinner"
 import type { Video } from "@/lib/types"
 import { proxiedThumbnail, videoTitle } from "@/lib/video"
 import { useSettings } from "@/stores/settings"
@@ -65,17 +65,8 @@ export function PlaceholderDialog({
             <VideoTime video={video} />
           </DialogDescription>
         </DialogHeader>
-        <Suspense
-          fallback={
-            <div
-              className={cn(
-                "flex items-center justify-center",
-                image ? "aspect-video max-h-[50dvh]" : "h-40"
-              )}
-            >
-              <Spinner />
-            </div>
-          }
+        <LazyDialogBody
+          className={image ? "aspect-video max-h-[50dvh]" : undefined}
         >
           <PlaceholderDetails
             video={video}
@@ -83,7 +74,7 @@ export function PlaceholderDialog({
             onImageError={() => setImageFailed(true)}
             onDeleted={() => onOpenChange(false)}
           />
-        </Suspense>
+        </LazyDialogBody>
       </DialogContent>
     </Dialog>
   )

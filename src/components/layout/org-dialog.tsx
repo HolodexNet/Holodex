@@ -1,5 +1,6 @@
-import { lazy, Suspense } from "react"
+import { lazy } from "react"
 
+import { LazyDialogBody } from "@/components/common/lazy-dialog-body"
 import {
   Dialog,
   DialogContent,
@@ -7,7 +8,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { Spinner } from "@/components/ui/spinner"
 import { useT } from "@/lib/i18n"
 import type { Org } from "@/lib/types"
 
@@ -37,13 +37,7 @@ export function OrgDialog({
             </DialogDescription>
           )}
         </DialogHeader>
-        <Suspense
-          fallback={
-            <div className="flex h-176 min-h-40 items-center justify-center">
-              <Spinner />
-            </div>
-          }
-        >
+        <LazyDialogBody className="h-176 min-h-40">
           <OrgList
             onSelect={
               onSelect &&
@@ -53,7 +47,7 @@ export function OrgDialog({
               })
             }
           />
-        </Suspense>
+        </LazyDialogBody>
       </DialogContent>
     </Dialog>
   )

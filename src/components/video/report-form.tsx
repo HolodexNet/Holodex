@@ -26,14 +26,7 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/components/ui/combobox"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
+import { DialogFooter } from "@/components/ui/dialog"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 import { MentionEditor } from "@/components/video-edit/mention-editor"
@@ -56,7 +49,7 @@ import {
   type TopicSuggestion,
 } from "@/lib/report"
 import type { ChannelSummary, Video } from "@/lib/types"
-import { channelName, videoTitle } from "@/lib/video"
+import { channelName } from "@/lib/video"
 import { topicLabel } from "@/lib/video-edit/suggestions"
 import { useAuth } from "@/stores/auth"
 import { useSettings } from "@/stores/settings"
@@ -64,11 +57,11 @@ import { useSettings } from "@/stores/settings"
 const SEND_TIMEOUT_MS = 20_000
 
 /**
- * Where people can fix a topic or a mention themselves, the dialog hands them
- * the editor and only reports what they couldn't change. Everything typed
- * survives a failed send, and nothing is retried behind their back.
+ * Where people can fix a topic or a mention themselves, the form hands them the
+ * editor and only reports what they couldn't change. Everything typed survives
+ * a failed send, and nothing is retried behind their back.
  */
-export function ReportDialog({
+export function ReportForm({
   video,
   org,
   onClose,
@@ -80,7 +73,6 @@ export function ReportDialog({
   const { t } = useT()
   const commentId = useId()
   const commentHintId = useId()
-  const preferEnglish = useSettings((state) => state.useEnglishName)
   const hideCollabStreams = useSettings((state) => state.hideCollabStreams)
   const setSetting = useSettings((state) => state.set)
   const isBlocked = useSettings((state) =>
@@ -142,156 +134,139 @@ export function ReportDialog({
   const showIssue = !!issue && (touched || issue === "long")
 
   return (
-    <Dialog
-      open
-      onOpenChange={(open) => {
-        if (!open) onClose()
-      }}
-    >
-      <DialogContent className="max-h-[calc(100dvh-2rem)] grid-cols-[minmax(0,1fr)] gap-4 overflow-x-hidden overflow-y-auto sm:max-w-lg">
-        <DialogHeader>
-          <DialogTitle>{t("component.reportDialog.title")}</DialogTitle>
-          <DialogDescription className="grid gap-0.5">
-            <span className="line-clamp-2 font-medium text-foreground">
-              {videoTitle(video, preferEnglish)}
-            </span>
-            <span>{channelName(video.channel, preferEnglish)}</span>
-          </DialogDescription>
-        </DialogHeader>
-
-        {org && video.type !== "clip" && !hideCollabStreams && (
-          <Notice icon={<InfoIcon />}>
-            <p>{t("component.reportDialog.collabing", { org })}</p>
-            <SwitchRow
-              label={t("views.settings.hideCollabStreamsLabel")}
-              checked={hideCollabStreams}
-              onChange={(value) => setSetting("hideCollabStreams", value)}
-            />
-          </Notice>
-        )}
-
-        <fieldset className="grid gap-1">
-          <legend className="mb-1.5 text-sm font-semibold">
-            {t("component.reportDialog.reasonsLabel")}
-          </legend>
-          {options.map((reason) => {
-            const checked = reasons.has(reason.id)
-            return (
-              <div key={reason.id} className="grid gap-2">
-                <label className="flex cursor-pointer items-start gap-3 rounded-lg py-1.5 text-sm">
-                  <Checkbox
-                    className="mt-0.5"
-                    checked={checked}
-                    onCheckedChange={(on) => toggleReason(reason.id, on)}
-                  />
-                  <span>
-                    {t(
-                      reason.labelKey,
-                      reason.id === "org"
-                        ? [video.type === "clip" ? "clip" : "video", org ?? ""]
-                        : undefined
-                    )}
-                  </span>
-                </label>
-                {checked && reason.id === "topic" && (
-                  <TopicPanel video={video} value={topic} onChange={setTopic} />
-                )}
-                {checked && reason.id === "mentions" && (
-                  <MentionPanel
-                    video={video}
-                    value={mentions}
-                    onChange={setMentions}
-                  />
-                )}
-              </div>
-            )
-          })}
-        </fieldset>
-
-        {showDisputeNotice(video.channel.id, video.type, reasons) && (
-          <Notice icon={<WarningIcon />} tone="warning">
-            <p>{t("component.reportDialog.dispute")}</p>
-          </Notice>
-        )}
-
-        <div className="grid gap-1.5">
-          <label htmlFor={commentId} className="text-sm font-semibold">
-            {t("component.reportDialog.comments")}
-          </label>
-          <Textarea
-            id={commentId}
-            value={comment}
-            onChange={(event) => setComment(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" && (event.metaKey || event.ctrlKey))
-                submit()
-            }}
-            rows={3}
-            className="max-h-60"
-            aria-invalid={showIssue || undefined}
-            aria-describedby={commentHintId}
+    <>
+      {org && video.type !== "clip" && !hideCollabStreams && (
+        <Notice icon={<InfoIcon />}>
+          <p>{t("component.reportDialog.collabing", { org })}</p>
+          <SwitchRow
+            label={t("views.settings.hideCollabStreamsLabel")}
+            checked={hideCollabStreams}
+            onChange={(value) => setSetting("hideCollabStreams", value)}
           />
-          <div className="flex items-start justify-between gap-3 text-xs">
-            <p
-              id={commentHintId}
+        </Notice>
+      )}
+
+      <fieldset className="grid gap-1">
+        <legend className="mb-1.5 text-sm font-semibold">
+          {t("component.reportDialog.reasonsLabel")}
+        </legend>
+        {options.map((reason) => {
+          const checked = reasons.has(reason.id)
+          return (
+            <div key={reason.id} className="grid gap-2">
+              <label className="flex cursor-pointer items-start gap-3 rounded-lg py-1.5 text-sm">
+                <Checkbox
+                  className="mt-0.5"
+                  checked={checked}
+                  onCheckedChange={(on) => toggleReason(reason.id, on)}
+                />
+                <span>
+                  {t(
+                    reason.labelKey,
+                    reason.id === "org"
+                      ? [video.type === "clip" ? "clip" : "video", org ?? ""]
+                      : undefined
+                  )}
+                </span>
+              </label>
+              {checked && reason.id === "topic" && (
+                <TopicPanel video={video} value={topic} onChange={setTopic} />
+              )}
+              {checked && reason.id === "mentions" && (
+                <MentionPanel
+                  video={video}
+                  value={mentions}
+                  onChange={setMentions}
+                />
+              )}
+            </div>
+          )
+        })}
+      </fieldset>
+
+      {showDisputeNotice(video.channel.id, video.type, reasons) && (
+        <Notice icon={<WarningIcon />} tone="warning">
+          <p>{t("component.reportDialog.dispute")}</p>
+        </Notice>
+      )}
+
+      <div className="grid gap-1.5">
+        <label htmlFor={commentId} className="text-sm font-semibold">
+          {t("component.reportDialog.comments")}
+        </label>
+        <Textarea
+          id={commentId}
+          value={comment}
+          onChange={(event) => setComment(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && (event.metaKey || event.ctrlKey))
+              submit()
+          }}
+          rows={3}
+          className="max-h-60"
+          aria-invalid={showIssue || undefined}
+          aria-describedby={commentHintId}
+        />
+        <div className="flex items-start justify-between gap-3 text-xs">
+          <p
+            id={commentHintId}
+            className={cn(
+              showIssue ? "text-destructive" : "text-muted-foreground"
+            )}
+          >
+            {issueText}
+          </p>
+          {comment.length > COMMENT_MAX * 0.8 && (
+            <span
               className={cn(
-                showIssue ? "text-destructive" : "text-muted-foreground"
+                "shrink-0 tabular-nums",
+                comment.trim().length > COMMENT_MAX
+                  ? "text-destructive"
+                  : "text-muted-foreground"
               )}
             >
-              {issueText}
-            </p>
-            {comment.length > COMMENT_MAX * 0.8 && (
-              <span
-                className={cn(
-                  "shrink-0 tabular-nums",
-                  comment.trim().length > COMMENT_MAX
-                    ? "text-destructive"
-                    : "text-muted-foreground"
-                )}
-              >
-                {comment.trim().length}/{COMMENT_MAX}
-              </span>
-            )}
-          </div>
+              {comment.trim().length}/{COMMENT_MAX}
+            </span>
+          )}
         </div>
+      </div>
 
-        {send.isError && (
-          <p role="alert" className="text-sm text-destructive">
-            {send.error instanceof ApiError && send.error.status === 404
-              ? t("component.reportDialog.notFound")
-              : t("component.reportDialog.failed")}
-          </p>
-        )}
+      {send.isError && (
+        <p role="alert" className="text-sm text-destructive">
+          {send.error instanceof ApiError && send.error.status === 404
+            ? t("component.reportDialog.notFound")
+            : t("component.reportDialog.failed")}
+        </p>
+      )}
 
-        <DialogFooter className="sm:justify-between">
-          <Button
-            variant="ghost"
-            className="text-muted-foreground"
-            onClick={() => {
-              toggleBlocked(video.channel)
-              if (!isBlocked) onClose()
-            }}
-          >
-            {isBlocked ? <EyeIcon /> : <EyeSlashIcon />}
-            {isBlocked
-              ? t("component.videoCard.unblockChannel")
-              : t("component.reportDialog.blockInstead")}
+      <DialogFooter className="sm:justify-between">
+        <Button
+          variant="ghost"
+          className="text-muted-foreground"
+          onClick={() => {
+            toggleBlocked(video.channel)
+            if (!isBlocked) onClose()
+          }}
+        >
+          {isBlocked ? <EyeIcon /> : <EyeSlashIcon />}
+          {isBlocked
+            ? t("component.videoCard.unblockChannel")
+            : t("component.reportDialog.blockInstead")}
+        </Button>
+        <div className="flex flex-col-reverse gap-2 sm:flex-row">
+          <Button variant="outline" onClick={onClose}>
+            {t("views.app.close_btn")}
           </Button>
-          <div className="flex flex-col-reverse gap-2 sm:flex-row">
-            <Button variant="outline" onClick={onClose}>
-              {t("views.app.close_btn")}
-            </Button>
-            <Button
-              onClick={submit}
-              disabled={send.isPending || reasons.size === 0}
-            >
-              {send.isPending && <Spinner />}
-              {t("component.reportDialog.submit")}
-            </Button>
-          </div>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+          <Button
+            onClick={submit}
+            disabled={send.isPending || reasons.size === 0}
+          >
+            {send.isPending && <Spinner />}
+            {t("component.reportDialog.submit")}
+          </Button>
+        </div>
+      </DialogFooter>
+    </>
   )
 }
 

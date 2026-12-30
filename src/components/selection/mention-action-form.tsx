@@ -3,8 +3,6 @@ import { useEffect, useId, useRef, useState } from "react"
 import { ChannelPicker } from "@/components/common/channel-picker"
 import { Button } from "@/components/ui/button"
 import {
-  Dialog,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
@@ -29,11 +27,9 @@ import type { ChannelSummary, StaticChannel, Video } from "@/lib/types"
 import { channelName, videoTitle } from "@/lib/video"
 import { useAuth } from "@/stores/auth"
 import { useSelection } from "@/stores/selection"
-import {
-  useSelectionAction,
-  type SelectionActionRequest,
-} from "@/stores/selection-action"
+import { useSelectionAction } from "@/stores/selection-action"
 import { useSettings } from "@/stores/settings"
+import type { ActionFormProps } from "./action-dialog-host"
 
 function errorText(t: Translator["t"], error: string) {
   switch (error) {
@@ -98,11 +94,7 @@ function operationText(
   }
 }
 
-export function MentionActionDialog({
-  request,
-}: {
-  request: SelectionActionRequest
-}) {
+export function MentionActionForm({ request, busy, setBusy }: ActionFormProps) {
   const { t, tc } = useT()
   const pickerId = useId()
   const user = useAuth((state) => state.user)
@@ -114,7 +106,6 @@ export function MentionActionDialog({
   const [plan, setPlan] = useState<MentionPlan | null>(null)
   const [results, setResults] = useState<readonly MentionResult[] | null>(null)
   const [phase, setPhase] = useState<"params" | "preview" | "results">("params")
-  const [busy, setBusy] = useState<"prepare" | "run" | null>(null)
   const [stopping, setStopping] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const controller = useRef<AbortController | null>(null)
@@ -255,162 +246,152 @@ export function MentionActionDialog({
   const added =
     results?.filter((result) => result.state === "confirmed").length ?? 0
   return (
-    <Dialog
-      open
-      onOpenChange={(open) => {
-        if (!open && busy !== "run") useSelectionAction.getState().close()
-      }}
-    >
-      <DialogContent
-        showCloseButton={busy !== "run"}
-        className="max-h-[calc(100dvh-2rem)] gap-4 overflow-y-auto sm:max-w-xl"
-      >
-        <DialogHeader>
-          <DialogTitle>{t("curation.addMentions")}</DialogTitle>
-          <DialogDescription>
-            {tc("curation.description", videos.length)}
-          </DialogDescription>
-        </DialogHeader>
-        {!sessionValid && (
-          <p role="alert" className="text-destructive">
-            {t("curation.errors.sessionChanged")}
+    <>
+      <DialogHeader>
+        <DialogTitle>{t("curation.addMentions")}</DialogTitle>
+        <DialogDescription>
+          {tc("curation.description", videos.length)}
+        </DialogDescription>
+      </DialogHeader>
+      {!sessionValid && (
+        <p role="alert" className="text-destructive">
+          {t("curation.errors.sessionChanged")}
+        </p>
+      )}
+      {error && (
+        <p role="alert" className="text-destructive">
+          {errorText(t, error)}
+        </p>
+      )}
+      {phase === "params" ? (
+        <div className="grid gap-2">
+          <label htmlFor={pickerId} className="font-medium">
+            {t("curation.channels")}
+          </label>
+          <ChannelPicker
+            id={pickerId}
+            value={channelIds}
+            onChange={setChannelIds}
+            placeholder={t("curation.pickChannels")}
+          />
+          <p className="text-xs text-muted-foreground">
+            {t("curation.limits", {
+              videos: MENTION_VIDEO_LIMIT,
+              channels: MENTION_CHANNEL_LIMIT,
+              requests: MENTION_OPERATION_LIMIT,
+            })}
           </p>
-        )}
-        {error && (
-          <p role="alert" className="text-destructive">
-            {errorText(t, error)}
-          </p>
-        )}
-        {phase === "params" ? (
-          <div className="grid gap-2">
-            <label htmlFor={pickerId} className="font-medium">
-              {t("curation.channels")}
-            </label>
-            <ChannelPicker
-              id={pickerId}
-              value={channelIds}
-              onChange={setChannelIds}
-              placeholder={t("curation.pickChannels")}
-            />
-            <p className="text-xs text-muted-foreground">
-              {t("curation.limits", {
-                videos: MENTION_VIDEO_LIMIT,
-                channels: MENTION_CHANNEL_LIMIT,
-                requests: MENTION_OPERATION_LIMIT,
-              })}
+        </div>
+      ) : (
+        plan && (
+          <>
+            <p className="text-sm font-medium">
+              {channelIds.map(channelLabel).join(", ")}
             </p>
-          </div>
-        ) : (
-          plan && (
-            <>
-              <p className="text-sm font-medium">
-                {channelIds.map(channelLabel).join(", ")}
-              </p>
-              <p
-                className="text-sm text-muted-foreground"
-                role="status"
-                aria-live="polite"
-              >
-                {phase === "preview"
-                  ? tc("curation.previewSummary", plan.requests)
-                  : busy === "run"
-                    ? t("curation.runningProgress")
-                    : tc("curation.mentionResult", added)}
-              </p>
-              <ul className="max-h-[40dvh] divide-y overflow-y-auto rounded-xl border px-3">
-                {plan.videos.map((video) => (
-                  <li key={video.id} className="py-3">
-                    <p
-                      className="truncate font-medium"
-                      title={videoTitle(video, preferEnglish)}
-                    >
-                      {videoTitle(video, preferEnglish)}
-                    </p>
-                    <ul className="mt-1 grid gap-1 text-xs text-muted-foreground">
-                      {plan.operations
-                        .filter((operation) => operation.videoId === video.id)
-                        .map((operation) => {
-                          const result = results?.find(
-                            (item) => item.operation === operation
-                          )
-                          return (
-                            <li
-                              key={operation.channelId}
-                              className="flex flex-wrap justify-between gap-x-3"
-                            >
-                              <span>{channelLabel(operation.channelId)}</span>
-                              <span>{operationText(t, operation, result)}</span>
-                              {result?.error && (
-                                <span className="w-full text-destructive">
-                                  {errorText(t, result.error)}
-                                </span>
-                              )}
-                            </li>
-                          )
-                        })}
-                    </ul>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )
-        )}
-        <DialogFooter>
-          {busy === "run" ? (
-            <Button
-              variant="outline"
-              disabled={stopping}
-              onClick={() => {
-                setStopping(true)
-                controller.current?.abort()
-              }}
+            <p
+              className="text-sm text-muted-foreground"
+              role="status"
+              aria-live="polite"
             >
-              {t(stopping ? "curation.stopping" : "curation.stop")}
+              {phase === "preview"
+                ? tc("curation.previewSummary", plan.requests)
+                : busy === "run"
+                  ? t("curation.runningProgress")
+                  : tc("curation.mentionResult", added)}
+            </p>
+            <ul className="max-h-[40dvh] divide-y overflow-y-auto rounded-xl border px-3">
+              {plan.videos.map((video) => (
+                <li key={video.id} className="py-3">
+                  <p
+                    className="truncate font-medium"
+                    title={videoTitle(video, preferEnglish)}
+                  >
+                    {videoTitle(video, preferEnglish)}
+                  </p>
+                  <ul className="mt-1 grid gap-1 text-xs text-muted-foreground">
+                    {plan.operations
+                      .filter((operation) => operation.videoId === video.id)
+                      .map((operation) => {
+                        const result = results?.find(
+                          (item) => item.operation === operation
+                        )
+                        return (
+                          <li
+                            key={operation.channelId}
+                            className="flex flex-wrap justify-between gap-x-3"
+                          >
+                            <span>{channelLabel(operation.channelId)}</span>
+                            <span>{operationText(t, operation, result)}</span>
+                            {result?.error && (
+                              <span className="w-full text-destructive">
+                                {errorText(t, result.error)}
+                              </span>
+                            )}
+                          </li>
+                        )
+                      })}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      )}
+      <DialogFooter>
+        {busy === "run" ? (
+          <Button
+            variant="outline"
+            disabled={stopping}
+            onClick={() => {
+              setStopping(true)
+              controller.current?.abort()
+            }}
+          >
+            {t(stopping ? "curation.stopping" : "curation.stop")}
+          </Button>
+        ) : (
+          <>
+            <Button
+              variant="ghost"
+              onClick={() => useSelectionAction.getState().close()}
+            >
+              {t(phase === "results" ? "curation.done" : "selection.close")}
             </Button>
-          ) : (
-            <>
+            {phase === "params" && (
               <Button
-                variant="ghost"
-                onClick={() => useSelectionAction.getState().close()}
+                disabled={
+                  !!busy ||
+                  !sessionValid ||
+                  channelIds.length === 0 ||
+                  channelIds.length > MENTION_CHANNEL_LIMIT ||
+                  videos.length > MENTION_VIDEO_LIMIT
+                }
+                onClick={() => void prepare()}
               >
-                {t(phase === "results" ? "curation.done" : "selection.close")}
+                {t(busy ? "curation.preparing" : "curation.previewButton")}
               </Button>
-              {phase === "params" && (
-                <Button
-                  disabled={
-                    !!busy ||
-                    !sessionValid ||
-                    channelIds.length === 0 ||
-                    channelIds.length > MENTION_CHANNEL_LIMIT ||
-                    videos.length > MENTION_VIDEO_LIMIT
-                  }
-                  onClick={() => void prepare()}
-                >
-                  {t(busy ? "curation.preparing" : "curation.previewButton")}
+            )}
+            {phase === "preview" && (
+              <>
+                <Button variant="outline" onClick={() => setPhase("params")}>
+                  {t("curation.back")}
                 </Button>
-              )}
-              {phase === "preview" && (
-                <>
-                  <Button variant="outline" onClick={() => setPhase("params")}>
-                    {t("curation.back")}
-                  </Button>
-                  <Button disabled={!sessionValid} onClick={() => void run()}>
-                    {t("curation.saveMentions")}
-                  </Button>
-                </>
-              )}
-              {phase === "results" && remaining.length > 0 && (
-                <Button
-                  disabled={!!busy || !sessionValid}
-                  onClick={() => void prepare(remaining)}
-                >
-                  {t(busy ? "curation.preparing" : "curation.reviewRemaining")}
+                <Button disabled={!sessionValid} onClick={() => void run()}>
+                  {t("curation.saveMentions")}
                 </Button>
-              )}
-            </>
-          )}
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+              </>
+            )}
+            {phase === "results" && remaining.length > 0 && (
+              <Button
+                disabled={!!busy || !sessionValid}
+                onClick={() => void prepare(remaining)}
+              >
+                {t(busy ? "curation.preparing" : "curation.reviewRemaining")}
+              </Button>
+            )}
+          </>
+        )}
+      </DialogFooter>
+    </>
   )
 }

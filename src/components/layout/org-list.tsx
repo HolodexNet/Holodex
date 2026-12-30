@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useMemo, useState } from "react"
 import { cn } from "cn"
 
 import {
@@ -27,16 +27,6 @@ export function OrgList({ onSelect }: { onSelect?: (org: Org) => void }) {
   const toggleFavorite = useOrgStore((s) => s.toggleFavorite)
   const moveFavorite = useOrgStore((s) => s.moveFavorite)
   const [search, setSearch] = useState("")
-  const input = useRef<HTMLInputElement>(null)
-
-  // If this loaded after the dialog opened, the dialog's initial focus missed it.
-  useEffect(() => {
-    if (
-      input.current?.closest('[role="dialog"]:focus-within') &&
-      window.matchMedia("(pointer: fine)").matches
-    )
-      input.current.focus()
-  }, [])
 
   // Checked organizations first, in the viewer's order; then everything else
   // in the directory's own order (largest first).
@@ -69,7 +59,6 @@ export function OrgList({ onSelect }: { onSelect?: (org: Org) => void }) {
           <MagnifyingGlassIcon />
         </InputGroupAddon>
         <InputGroupInput
-          ref={input}
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           placeholder={t("component.search.searchLabel")}

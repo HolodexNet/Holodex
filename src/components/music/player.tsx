@@ -15,12 +15,17 @@ import {
 } from "@/components/icons"
 import { MusicArtwork } from "@/components/music/artwork"
 import {
+  PLAYER_BAR_CLASS,
+  PLAYER_BAR_SURFACE_CLASS,
+} from "@/components/music/player/bar-styles"
+import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { useSettings } from "@/stores/settings"
 import { Button } from "@/components/ui/button"
+import { useLatched } from "@/hooks/use-latched"
 import { musicApi } from "@/lib/musicdex/api"
 import { getT, useT } from "@/lib/i18n"
 import {
@@ -68,20 +73,22 @@ type PlaybackError = {
 
 export function MusicPlayer() {
   const hasMusic = useMusicPlayer((s) => !!s.current)
+  // The first bar takes the place of the loading one, which is already there.
+  const slideIn = useLatched(!hasMusic)
   // This module is already a lazy chunk, so loading domMax here keeps Motion out
   // of the main bundle without leaving the bar hidden behind a second request.
   return (
     <LazyMotion features={domMax} strict>
       <MotionConfig reducedMotion="user" transition={PLAYER_TRANSITION}>
         <AnimatePresence>
-          {hasMusic && <MusicPlayerBar key="player" />}
+          {hasMusic && <MusicPlayerBar key="player" slideIn={slideIn} />}
         </AnimatePresence>
       </MotionConfig>
     </LazyMotion>
   )
 }
 
-function MusicPlayerBar() {
+function MusicPlayerBar({ slideIn }: { slideIn: boolean }) {
   const current = useMusicPlayer((s) => s.current)
   const playing = useMusicPlayer((s) => s.playing)
   const playbackId = useMusicPlayer((s) => s.playbackId)
@@ -484,7 +491,7 @@ function MusicPlayerBar() {
     <m.div
       ref={overlay}
       layoutRoot
-      initial={{ y: "100%", opacity: 0 }}
+      initial={slideIn && { y: "100%", opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       exit={{ y: "100%", opacity: 0 }}
       role={expanded ? "dialog" : "region"}
@@ -497,9 +504,7 @@ function MusicPlayerBar() {
       tabIndex={expanded ? -1 : undefined}
       className={cn(
         "fixed inset-x-0 isolate z-50",
-        expanded
-          ? "music-player-expanded inset-y-0"
-          : "bottom-0 h-20 max-md:bottom-[calc(3.5rem+env(safe-area-inset-bottom,0px))] max-md:h-18"
+        expanded ? "music-player-expanded inset-y-0" : PLAYER_BAR_CLASS
       )}
     >
       <m.div
@@ -508,9 +513,7 @@ function MusicPlayerBar() {
         aria-hidden="true"
         className={cn(
           "absolute inset-0 -z-1 transition-[background-color] duration-300 ease-[ease] motion-reduce:transition-none",
-          expanded
-            ? "bg-background"
-            : "border-t border-border bg-card/96 shadow-[0_-5px_30px_#0001] backdrop-blur-xl"
+          expanded ? "bg-background" : PLAYER_BAR_SURFACE_CLASS
         )}
       />
       {expanded && (

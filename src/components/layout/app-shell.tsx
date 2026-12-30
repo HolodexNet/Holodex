@@ -1,13 +1,13 @@
-import { lazy, Suspense, type CSSProperties } from "react"
+import type { CSSProperties } from "react"
 import { matchPath, Outlet, useLocation } from "react-router"
 
+import { MusicPlayerHost } from "@/components/music/player-host"
 import { PlaylistDialogHost } from "@/components/playlist/playlist-dialog-host"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { SelectionActionHost } from "@/components/selection/action-dialog-host"
 import { SelectionTrayHost } from "@/components/selection/selection-tray-host"
 import { QuickEditHost } from "@/components/video-edit/quick-edit"
 import { ReportHost } from "@/components/video/report"
-import { useLatched } from "@/hooks/use-latched"
 import { readSessionParams } from "@/lib/tlclient/session-params"
 import { useUi } from "@/stores/ui"
 import { useMusicPlayer } from "@/stores/music-player"
@@ -16,12 +16,6 @@ import { AppSidebar } from "./app-sidebar"
 import { BottomNav } from "./bottom-nav"
 import { Header } from "./header"
 
-const MusicPlayer = lazy(() =>
-  import("@/components/music/player").then((module) => ({
-    default: module.MusicPlayer,
-  }))
-)
-
 /** The header, sidebar and everything else around an ordinary page. */
 export function AppShell() {
   const location = useLocation()
@@ -29,7 +23,6 @@ export function AppShell() {
   const setSidebarOpen = useUi((s) => s.setSidebarOpen)
   const hasMusic = useMusicPlayer((s) => !!s.current)
   const smallHeader = useSettings((s) => s.headerSize === "small")
-  const playerLoaded = useLatched(hasMusic)
 
   if (
     matchPath("/tlclient", location.pathname) &&
@@ -60,11 +53,7 @@ export function AppShell() {
         </SidebarInset>
       </div>
       <BottomNav />
-      {playerLoaded && (
-        <Suspense fallback={null}>
-          <MusicPlayer />
-        </Suspense>
-      )}
+      <MusicPlayerHost />
       <SelectionTrayHost />
       <SelectionActionHost />
       <PlaylistDialogHost />
