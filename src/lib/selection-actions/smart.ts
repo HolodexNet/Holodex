@@ -116,6 +116,16 @@ function findVideo(snapshot: SmartSnapshot, id: string): Video {
   return video
 }
 
+/** A video's own channel is its host, so merging never adds it there. */
+export function participantsFor(
+  participants: readonly ChannelSummary[],
+  snapshot: SmartSnapshot,
+  id: string
+): ChannelSummary[] {
+  const host = findVideo(snapshot, id).channel.id
+  return participants.filter((channel) => channel.id !== host)
+}
+
 function references(
   video: Video,
   field: "simulcasts" | "refers" | "sources" | "clips"
@@ -173,8 +183,8 @@ export function planSmartAction(
     changes = videos.reduce(
       (count, video) =>
         count +
-        [...participants.keys()].filter(
-          (id) =>
+        participantsFor([...participants.values()], snapshot, video.id).filter(
+          ({ id }) =>
             !snapshot.mentions[video.id].some((channel) => channel.id === id)
         ).length,
       0
@@ -258,8 +268,11 @@ export function verifySmartPlan(
   return plan.body.videoIds.map((id) => {
     let verified = false
     if (plan.action === "merge-participants")
-      verified = plan.participants.every((participant) =>
-        snapshot.mentions[id]?.some((channel) => channel.id === participant.id)
+      verified = participantsFor(plan.participants, plan.before, id).every(
+        (participant) =>
+          snapshot.mentions[id]?.some(
+            (channel) => channel.id === participant.id
+          )
       )
     else if (plan.action === "dissociate-channel")
       verified =

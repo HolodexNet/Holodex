@@ -65,9 +65,12 @@ function fixture() {
         for (const entry of selected)
           snapshot.mentions[entry.id] = [
             ...new Map(
-              [...snapshot.mentions[entry.id], ...participants.values()].map(
-                (participant) => [participant.id, participant]
-              )
+              [
+                ...snapshot.mentions[entry.id],
+                ...[...participants.values()].filter(
+                  (participant) => participant.id !== entry.channel.id
+                ),
+              ].map((participant) => [participant.id, participant])
             ).values(),
           ]
       } else if (action === "make-simulcast" || action === "make-refer") {
@@ -228,12 +231,28 @@ test("merge previews include talent uploaders and exclude non-talent participant
     "guest",
     "owner-a",
   ])
-  assert.equal(plan.changes, 3)
+  assert.equal(plan.changes, 2)
   delete model.snapshot.mentions.a[0].type
   assert.throws(
     () => planFor(model, "merge-participants"),
     /participantTypeUnknown/
   )
+})
+
+test("merging never adds a host to their own video", async () => {
+  const model = fixture()
+  const plan = planFor(model, "merge-participants")
+  assert.equal(plan.changes, 3)
+  const outcome = await runSmartPlan(
+    plan,
+    model.services,
+    new AbortController().signal
+  )
+  assert.ok(outcome.items.every((entry) => entry.state === "confirmed"))
+  const edits = smartCacheEdits(plan, outcome)
+  const added = (id) => edits[id].addMentions.map((entry) => entry.id).sort()
+  assert.deepEqual(added("a"), ["guest", "owner-b"])
+  assert.deepEqual(added("b"), ["guest", "owner-a"])
 })
 
 for (const action of SMART_ACTIONS)

@@ -192,7 +192,9 @@ const server = await createServer({
                   ...new Map(
                     [
                       ...(mentions[video.id] ?? []),
-                      ...participants.values(),
+                      ...[...participants.values()].filter(
+                        (channel) => channel.id !== video.channel.id
+                      ),
                     ].map((channel) => [channel.id, channel])
                   ).values(),
                 ]

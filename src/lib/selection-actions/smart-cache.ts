@@ -1,6 +1,6 @@
 import type { VideoCurationEdit } from "../mention-cache"
 import type { Video, VideoRef } from "../types"
-import type { SmartOutcome, SmartPlan } from "./smart"
+import { participantsFor, type SmartOutcome, type SmartPlan } from "./smart.ts"
 
 function reference(video: Video): VideoRef {
   return {
@@ -22,12 +22,14 @@ export function smartCacheEdits(
     const id = item.id
     if (plan.action === "merge-participants") {
       edits[id] = {
-        addMentions: plan.participants.map((participant) => ({
-          ...participant,
-          ...outcome.snapshot?.mentions[id]?.find(
-            (channel) => channel.id === participant.id
-          ),
-        })),
+        addMentions: participantsFor(plan.participants, plan.before, id).map(
+          (participant) => ({
+            ...participant,
+            ...outcome.snapshot?.mentions[id]?.find(
+              (channel) => channel.id === participant.id
+            ),
+          })
+        ),
       }
     } else if (plan.action === "remove-mentions") {
       edits[id] = {
