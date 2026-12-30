@@ -1,15 +1,16 @@
-import { lazy, Suspense, useState, type CSSProperties } from "react"
+import { lazy, Suspense, type CSSProperties } from "react"
 import { matchPath, Outlet, useLocation } from "react-router"
 
 import { PlaylistDialogHost } from "@/components/playlist/playlist-dialog-host"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { SelectionActionHost } from "@/components/selection/action-dialog-host"
-import { SelectionTray } from "@/components/selection/selection-tray"
 import { QuickEditHost } from "@/components/video-edit/quick-edit"
 import { ReportHost } from "@/components/video/report"
+import { useLatched } from "@/hooks/use-latched"
 import { readSessionParams } from "@/lib/tlclient/session"
 import { useUi } from "@/stores/ui"
 import { useMusicPlayer } from "@/stores/music-player"
+import { useSelection } from "@/stores/selection"
 import { useSettings } from "@/stores/settings"
 import { AppSidebar } from "./app-sidebar"
 import { BottomNav } from "./bottom-nav"
@@ -20,6 +21,11 @@ const MusicPlayer = lazy(() =>
     default: module.MusicPlayer,
   }))
 )
+const SelectionTray = lazy(() =>
+  import("@/components/selection/selection-tray").then((module) => ({
+    default: module.SelectionTray,
+  }))
+)
 
 /** The header, sidebar and everything else around an ordinary page. */
 export function AppShell() {
@@ -28,9 +34,8 @@ export function AppShell() {
   const setSidebarOpen = useUi((s) => s.setSidebarOpen)
   const hasMusic = useMusicPlayer((s) => !!s.current)
   const smallHeader = useSettings((s) => s.headerSize === "small")
-  // Stays mounted after the first song so the player can animate its own exit.
-  const [playerLoaded, setPlayerLoaded] = useState(hasMusic)
-  if (hasMusic && !playerLoaded) setPlayerLoaded(true)
+  const playerLoaded = useLatched(hasMusic)
+  const selecting = useSelection((s) => s.selecting)
 
   if (
     matchPath("/tlclient", location.pathname) &&
@@ -66,7 +71,11 @@ export function AppShell() {
           <MusicPlayer />
         </Suspense>
       )}
-      <SelectionTray />
+      {selecting && (
+        <Suspense fallback={null}>
+          <SelectionTray />
+        </Suspense>
+      )}
       <SelectionActionHost />
       <PlaylistDialogHost />
       <QuickEditHost />

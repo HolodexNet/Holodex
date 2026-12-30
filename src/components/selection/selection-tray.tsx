@@ -32,12 +32,12 @@ import { SelectionPlaylistMenu } from "./selection-playlist-menu"
 import { smartErrorText } from "./smart-error-text"
 import { toastSelectionLimit } from "./use-selectable-video"
 
+/** Shown while selecting videos. */
 export function SelectionTray() {
   const { t, tc } = useT()
   const navigate = useNavigate()
   const location = useLocation()
   const items = useSelection((state) => state.items)
-  const selecting = useSelection((state) => state.selecting)
   const scopes = useSelectionScopes((state) => state.scopes)
   const active = useSelectionScopes((state) => state.active)
   const user = useAuth((state) => state.user)
@@ -60,11 +60,7 @@ export function SelectionTray() {
   }
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (
-        event.defaultPrevented ||
-        !useSelection.getState().selecting ||
-        useSelectionAction.getState().request
-      )
+      if (event.defaultPrevented || useSelectionAction.getState().request)
         return
       if (
         event.target instanceof Element &&
@@ -90,7 +86,6 @@ export function SelectionTray() {
     document.addEventListener("keydown", onKey)
     return () => document.removeEventListener("keydown", onKey)
   }, [])
-  if (!selecting) return null
   return (
     <>
       <div className="h-32" aria-hidden="true" />

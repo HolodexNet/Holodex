@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { lazy, Suspense, useState } from "react"
 import { Link, useLocation } from "react-router"
 
 import { Logo, LogoOutline } from "@/components/common/logo"
@@ -10,13 +10,19 @@ import {
   PlayIcon,
 } from "@/components/icons"
 import { Button } from "@/components/ui/button"
+import { SEARCH_BAR_FRAME_CLASS } from "@/components/search/search-bar-styles"
 import { useSidebar } from "@/components/ui/sidebar"
-import { MusicSearchBar } from "@/components/music/search-bar"
 import { useT } from "@/lib/i18n"
 import { isMusicLocation } from "@/lib/music-route"
 import { useSettings } from "@/stores/settings"
 import { SearchBar } from "./search-bar"
 import { UserMenu } from "./user-menu"
+
+const MusicSearchBar = lazy(() =>
+  import("@/components/music/search-bar").then((module) => ({
+    default: module.MusicSearchBar,
+  }))
+)
 
 const HOME_PATHS = {
   home: "/",
@@ -80,7 +86,11 @@ function SearchControl({
         </Button>
       </div>
       {music ? (
-        <MusicSearchBar autoFocus={autoFocus} onCommit={onCommit} />
+        <Suspense
+          fallback={<div aria-hidden className={SEARCH_BAR_FRAME_CLASS} />}
+        >
+          <MusicSearchBar autoFocus={autoFocus} onCommit={onCommit} />
+        </Suspense>
       ) : (
         <SearchBar autoFocus={autoFocus} onCommit={onCommit} />
       )}
