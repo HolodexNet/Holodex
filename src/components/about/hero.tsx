@@ -4,6 +4,7 @@ import { cn } from "cn"
 
 import { ChannelAvatar } from "@/components/common/channel-avatar"
 import { LogoOutline } from "@/components/common/logo"
+import { BottomPattern } from "@/components/layout/bottom-pattern"
 import {
   LogoDiscordIcon,
   QuestionIcon,
@@ -268,6 +269,7 @@ export function AboutHero() {
       )}
     >
       <div className="absolute inset-0 -z-10">
+        <BottomPattern className="absolute bottom-0 left-0 h-3/4" />
         <LogoOutline className="pointer-events-none absolute -top-12 -right-14 -z-10 size-72 rotate-12 opacity-25 md:size-96" />
         <SparkleIcon
           aria-hidden="true"
@@ -283,7 +285,7 @@ export function AboutHero() {
           {t("about.hero.title")}
         </h1>
         <p className="mt-3 max-w-2xl text-base text-pretty text-muted-foreground">
-          {t("about.general.summary.1")}
+          {t("about.hero.summary")}
         </p>
         <div className="mt-6 flex flex-wrap gap-2">
           <Button

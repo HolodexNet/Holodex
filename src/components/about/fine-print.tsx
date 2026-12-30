@@ -160,7 +160,7 @@ export function FinePrint() {
             </ExternalLink>
             .
           </p>
-          <p>{t("about.general.summary.2")}</p>
+          <p>{t("about.finePrint.guidelines")}</p>
           <p>
             {withSlot(
               t("about.finePrint.youtubeTos"),

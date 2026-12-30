@@ -1028,9 +1028,6 @@ about:
     liveNow: '{n} talento ao vivo em {org} agora | {n} talentos ao vivo em {org} agora'
     liveNowAll: '{n} talento ao vivo agora | {n} talentos ao vivo agora'
   general:
-    summary:
-      '1': O Holodex organiza clipes e collabs por talento, cataloga as músicas cantadas em vídeos e karaokês, separa agências e grupos por geração e divisão, oferece recursos personalizados para salvar favoritos e melhora a experiência de assistir a lives com ferramentas de legendas da comunidade.
-      '2': Seguimos o acordo de obras derivadas da hololive production e buscamos ter o mesmo respeito com outras organizações. Nossa plataforma opera dentro dos termos de serviço da Data API e do player incorporado do YouTube. Para dúvidas sobre o serviço, fale com a gente pelo Discord ou por DM no Twitter.
     credits:
       addRequest: (Se quiser colocar seu nome nesta lista, dê um toque no Discord!)
   stats:
@@ -1136,6 +1133,7 @@ about:
     title: As letras miúdas
     youtubeTos: Ao usar este site, você concorda com os {0}.
     youtubeTosLink: Termos de Serviço do YouTube
+    guidelines: Seguimos o acordo de obras derivadas da hololive production e buscamos ter o mesmo respeito com outras organizações. Nossa plataforma opera dentro dos termos de serviço da Data API e do player incorporado do YouTube. Para dúvidas sobre o serviço, fale com a gente pelo Discord ou por DM no Twitter.
 selection:
   label: Seleção de vídeos
   start: Selecionar vídeos

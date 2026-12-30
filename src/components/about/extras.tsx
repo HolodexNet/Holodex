@@ -12,6 +12,7 @@ import { AboutSection } from "./shared"
 import { ExternalLink } from "@/components/common/external-link"
 import { cn } from "cn"
 import { cardVariants } from "@/components/ui/card"
+import { BottomPattern } from "@/components/layout/bottom-pattern"
 
 const HOLODEX_PLUS = {
   chrome:
@@ -78,9 +79,10 @@ export function Extras() {
       <article
         className={cn(
           cardVariants({ radius: "3xl" }),
-          "grid overflow-hidden md:grid-cols-[1.1fr_1fr]"
+          "relative isolate grid overflow-hidden md:grid-cols-[1.1fr_1fr]"
         )}
       >
+        <BottomPattern className="absolute bottom-0 left-0 -z-10 h-3/4" />
         <div className="bg-muted/50 p-4 md:p-6">
           <img
             src="/img/holodex-plus/holodex-plus-screenshot.webp"

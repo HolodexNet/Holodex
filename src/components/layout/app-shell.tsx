@@ -15,6 +15,7 @@ import { isIosStandalone } from "@/stores/pwa"
 import { useSettings } from "@/stores/settings"
 import { AppSidebar } from "./app-sidebar"
 import { BottomNav } from "./bottom-nav"
+import { BottomPattern } from "./bottom-pattern"
 import { Header } from "./header"
 
 /** The header, sidebar and everything else around an ordinary page. */
@@ -50,7 +51,9 @@ export function AppShell() {
       <Header />
       <div className="flex flex-1">
         <AppSidebar />
-        <SidebarInset className="min-w-0 pb-[calc(var(--music-player-height,0px)+3.5rem+var(--safe-bottom))] md:pb-(--music-player-height,0px)">
+        {/* Transparent so the pattern shows; the body has the same colour. */}
+        <SidebarInset className="min-w-0 bg-transparent pb-[calc(var(--music-player-height,0px)+3.5rem+var(--safe-bottom))] md:pb-(--music-player-height,0px)">
+          <BottomPattern className="fixed bottom-[calc(var(--music-player-height,0px)+3.5rem+var(--safe-bottom))] left-0 -z-10 md:bottom-(--music-player-height,0px)" />
           <Outlet />
         </SidebarInset>
       </div>

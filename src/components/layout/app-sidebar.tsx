@@ -48,6 +48,7 @@ import { channelName, isAlwaysOnStream } from "@/lib/video"
 import { useAuth } from "@/stores/auth"
 import { useOrgStore } from "@/stores/org"
 import { useSettings } from "@/stores/settings"
+import { BottomPattern } from "./bottom-pattern"
 import { OrgSidebar } from "./org-sidebar"
 
 interface NavItem {
@@ -355,7 +356,8 @@ export function AppSidebar() {
       collapsible="icon"
       className="top-(--header-offset) bottom-(--music-player-height,0px) h-auto! **:data-[slot=sidebar-inner]:pb-safe"
     >
-      <SidebarContent className="gap-0">
+      <BottomPattern className="absolute bottom-0 left-0" />
+      <SidebarContent className="relative gap-0">
         <OrgSidebar />
         <SidebarSeparator className="mx-0" />
         <SidebarGroup>
@@ -417,7 +419,7 @@ export function AppSidebar() {
 
 function SidebarBottoms(lang: string) {
   return (
-    <SidebarFooter className="flex-row items-center gap-1 border-t px-3 py-1.5 text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">
+    <SidebarFooter className="relative flex-row items-center gap-1 border-t px-3 py-1.5 text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">
       <a
         href="https://twitter.com/holodex"
         target="_blank"

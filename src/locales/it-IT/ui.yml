@@ -1042,9 +1042,6 @@ about:
     liveNow: '{n} talent di {org} in diretta ora | {n} talent di {org} in diretta ora'
     liveNowAll: '{n} talent in diretta ora | {n} talent in diretta ora'
   general:
-    summary:
-      '1': Holodex organizza clip e collaborazioni in base ai talent presenti, cataloga le canzoni eseguite nei video e nei karaoke, classifica agenzie e gruppi per generazione e divisione, offre funzioni personalizzate per salvare i preferiti e migliora la visione delle dirette con strumenti di sottotitolazione della community.
-      '2': Rispettiamo l'accordo sulle opere derivate di hololive production e cerchiamo di avere lo stesso riguardo per le altre organizzazioni. La nostra piattaforma opera nel rispetto dei termini di servizio della Data API e del player incorporato di YouTube. Per domande sul nostro servizio, contattaci su Discord o in DM su Twitter.
     credits:
       addRequest: (Se vuoi aggiungere il tuo nome a questo elenco, facci un cenno su Discord!)
   stats:
@@ -1150,6 +1147,7 @@ about:
     title: Le note in piccolo
     youtubeTos: Usando questo sito accetti i {0}.
     youtubeTosLink: Termini di servizio di YouTube
+    guidelines: Rispettiamo l'accordo sulle opere derivate di hololive production e cerchiamo di avere lo stesso riguardo per le altre organizzazioni. La nostra piattaforma opera nel rispetto dei termini di servizio della Data API e del player incorporato di YouTube. Per domande sul nostro servizio, contattaci su Discord o in DM su Twitter.
 selection:
   label: Selezione video
   start: Seleziona video

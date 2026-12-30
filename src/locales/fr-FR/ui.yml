@@ -1041,9 +1041,6 @@ about:
     liveNow: '{n} talent en direct chez {org} en ce moment | {n} talents en direct chez {org} en ce moment'
     liveNowAll: '{n} talent en direct en ce moment | {n} talents en direct en ce moment'
   general:
-    summary:
-      '1': Holodex organise les clips et les collaborations par talent, répertorie les chansons interprétées dans les vidéos et les karaokés, classe les agences et les groupes par génération et par branche, propose des fonctions personnalisées pour enregistrer vos favoris et améliore le visionnage des directs grâce aux outils de sous-titrage de la communauté.
-      '2': Nous respectons l'accord sur les œuvres dérivées de hololive production et cherchons à témoigner le même respect aux autres organisations. Notre plateforme fonctionne dans le cadre des conditions d'utilisation de l'API de données et du lecteur intégré de YouTube. Pour toute question sur notre service, contactez-nous sur Discord ou par message privé sur Twitter.
     credits:
       addRequest: (Si vous souhaitez ajouter votre nom à cette liste, faites-nous signe sur Discord !)
   stats:
@@ -1149,6 +1146,7 @@ about:
     title: Les petites lignes
     youtubeTos: En utilisant ce site, vous acceptez les {0}.
     youtubeTosLink: Conditions d'utilisation de YouTube
+    guidelines: Nous respectons l'accord sur les œuvres dérivées de hololive production et cherchons à témoigner le même respect aux autres organisations. Notre plateforme fonctionne dans le cadre des conditions d'utilisation de l'API de données et du lecteur intégré de YouTube. Pour toute question sur notre service, contactez-nous sur Discord ou par message privé sur Twitter.
 selection:
   label: Sélection de vidéos
   start: Sélectionner des vidéos

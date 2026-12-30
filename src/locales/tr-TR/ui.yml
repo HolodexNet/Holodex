@@ -1054,9 +1054,6 @@ about:
     liveNow: '{org} bünyesinde şu an {n} yetenek canlı yayında'
     liveNowAll: Şu an {n} yetenek canlı yayında
   general:
-    summary:
-      '1': Holodex, klipleri ve collabları yer alan yeteneklere göre düzenler, videolarda ve karaoke yayınlarında söylenen şarkıları kataloglar, ajansları ve grupları nesil ve şubelere göre sınıflandırır, favorileri kaydetmek için kişisel özellikler sunar ve topluluğun altyazı araçlarıyla canlı yayın izleme deneyimini geliştirir.
-      '2': hololive production'ın Türev Eser Sözleşmesi'ne uyuyor ve diğer organizasyonlara da aynı saygıyı göstermeyi amaçlıyoruz. Platformumuz, YouTube Veri API'si ve Yerleşik Oynatıcı Hizmet Şartları çerçevesinde çalışır. Hizmetimizle ilgili sorularınız için Discord ya da Twitter DM üzerinden bize ulaşın.
     credits:
       addRequest: (Adınızı bu listeye eklemek isterseniz Discord'da bizi dürtün!)
   stats:
@@ -1162,6 +1159,7 @@ about:
     title: İnce yazılar
     youtubeTos: Bu siteyi kullanarak {0} hükümlerine uymayı kabul etmiş olursunuz.
     youtubeTosLink: YouTube Hizmet Şartları
+    guidelines: hololive production'ın Türev Eser Sözleşmesi'ne uyuyor ve diğer organizasyonlara da aynı saygıyı göstermeyi amaçlıyoruz. Platformumuz, YouTube Veri API'si ve Yerleşik Oynatıcı Hizmet Şartları çerçevesinde çalışır. Hizmetimizle ilgili sorularınız için Discord ya da Twitter DM üzerinden bize ulaşın.
 selection:
   label: Video seçimi
   start: Video seç

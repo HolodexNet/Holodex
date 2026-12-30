@@ -1054,9 +1054,6 @@ about:
     liveNow: '{n} tawent wive in {org} wight now | {n} tawents wive in {org} wight now'
     liveNowAll: '{n} tawent wive wight now | {n} tawents wive wight now'
   general:
-    summary:
-      '1': Howodex owganize cwips and cowwabowations by featuwed tawents, catawog songs pewfowmed in bideos and kawaoke stweams, tabuwate agencies and gwoups by genewation and bwanch, pwovide pewsonawized featuwes fow saving favowites, and enhance wivestweam viewing with community caption toows.
-      '2': We adhewe to howowive pwoduction's Dewivative Wowk Agweement and aim to extend simiwaw wespect to odew owganizations. Ouw pwatfowm opewates widin Youtube's Data API and Embed Pwayew Tewms of Sewvice guidewines. Fow inquiwies about ouw sewvice, pwease contact us via Discowd ow Twittew DM.
     credits:
       addRequest: (If you'd wike to add youw name to dis wist, dwop us a poke on Discowd!)
   stats:
@@ -1162,6 +1159,7 @@ about:
     title: Da fine pwint
     youtubeTos: By using dis site u awe agweeing to be bound by da {0}.
     youtubeTosLink: Youtube Tewms of Sewvice
+    guidelines: We adhewe to howowive pwoduction's Dewivative Wowk Agweement and aim to extend simiwaw wespect to odew owganizations. Ouw pwatfowm opewates widin Youtube's Data API and Embed Pwayew Tewms of Sewvice guidewines. Fow inquiwies about ouw sewvice, pwease contact us via Discowd ow Twittew DM.
 selection:
   label: Bideo sewection
   start: Sewect bideos

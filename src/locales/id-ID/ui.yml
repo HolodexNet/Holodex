@@ -1054,9 +1054,6 @@ about:
     liveNow: '{n} talent dari {org} sedang live sekarang'
     liveNowAll: '{n} talent sedang live sekarang'
   general:
-    summary:
-      '1': Holodex menata klip dan kolaborasi menurut talent yang tampil, mendata lagu yang dibawakan di video dan siaran karaoke, mengelompokkan agensi dan grup menurut generasi dan cabang, menyediakan fitur personal untuk menyimpan favorit, serta menambah kenyamanan menonton siaran dengan alat takarir komunitas.
-      '2': Kami mematuhi Perjanjian Karya Turunan hololive production dan berusaha menunjukkan rasa hormat yang sama kepada organisasi lain. Platform kami beroperasi sesuai Ketentuan Layanan Data API dan Embed Player YouTube. Untuk pertanyaan tentang layanan kami, hubungi kami lewat Discord atau DM Twitter.
     credits:
       addRequest: (Kalau ingin menambahkan namamu ke daftar ini, colek kami di Discord!)
   stats:
@@ -1162,6 +1159,7 @@ about:
     title: Ketentuan
     youtubeTos: Dengan memakai situs ini, kamu setuju untuk terikat oleh {0}.
     youtubeTosLink: Persyaratan Layanan YouTube
+    guidelines: Kami mematuhi Perjanjian Karya Turunan hololive production dan berusaha menunjukkan rasa hormat yang sama kepada organisasi lain. Platform kami beroperasi sesuai Ketentuan Layanan Data API dan Embed Player YouTube. Untuk pertanyaan tentang layanan kami, hubungi kami lewat Discord atau DM Twitter.
 selection:
   label: Pilihan video
   start: Pilih video

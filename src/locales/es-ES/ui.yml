@@ -1026,9 +1026,6 @@ about:
     liveNow: '{n} talento en directo en {org} ahora mismo | {n} talentos en directo en {org} ahora mismo'
     liveNowAll: '{n} talento en directo ahora mismo | {n} talentos en directo ahora mismo'
   general:
-    summary:
-      '1': Holodex organiza clips y colaboraciones por talento, cataloga las canciones interpretadas en vídeos y karaokes, clasifica agencias y grupos por generación y rama, ofrece funciones personalizadas para guardar favoritos y mejora la experiencia de ver directos con herramientas de subtítulos de la comunidad.
-      '2': Seguimos el acuerdo de obras derivadas de hololive production y procuramos tratar con el mismo respeto a las demás organizaciones. Nuestra plataforma opera dentro de los términos de servicio de la API de datos y del reproductor integrado de YouTube. Para cualquier consulta sobre el servicio, escríbenos por Discord o por mensaje directo en Twitter.
     credits:
       addRequest: (Si quieres añadir tu nombre a esta lista, ¡avísanos en Discord!)
   stats:
@@ -1134,6 +1131,7 @@ about:
     title: La letra pequeña
     youtubeTos: Al usar este sitio, aceptas los {0}.
     youtubeTosLink: Términos de Servicio de YouTube
+    guidelines: Seguimos el acuerdo de obras derivadas de hololive production y procuramos tratar con el mismo respeto a las demás organizaciones. Nuestra plataforma opera dentro de los términos de servicio de la API de datos y del reproductor integrado de YouTube. Para cualquier consulta sobre el servicio, escríbenos por Discord o por mensaje directo en Twitter.
 selection:
   label: Selección de vídeos
   start: Seleccionar vídeos

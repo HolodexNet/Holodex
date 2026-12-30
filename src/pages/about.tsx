@@ -123,8 +123,9 @@ export default function AboutPage() {
   return (
     // On desktop the right padding leaves the index rail its own lane.
     <PageShell width="6xl" className="md:pointer-fine:pr-14">
-      <AboutHero />
+      {/* First, so its sticky rail starts level with the hero. */}
       <AboutToc items={contents} />
+      <AboutHero />
       <div className="mt-10 flex flex-col gap-16 md:mt-14 md:gap-24">
         <ArchiveStats />
         <Thanks />

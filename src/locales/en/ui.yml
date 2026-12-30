@@ -1169,19 +1169,11 @@ about:
     title: Made by fans, for fans.
     liveNow: '{n} talent live in {org} right now | {n} talents live in {org} right now'
     liveNowAll: '{n} talent live right now | {n} talents live right now'
+    summary: >-
+      Follow the talents you love, save the clips you want to revisit, and
+      discover new songs and collabs along the way. Holodex makes your favorite
+      VTuber moments easier to organize and harder to miss.
   general:
-    summary:
-      '1': >-
-        Holodex organize clips and collaborations by featured talents, catalog songs
-        performed in videos and karaoke streams, tabulate agencies and groups by
-        generation and branch, provide personalized features for saving
-        favorites, and enhance livestream viewing with community caption tools.
-      '2': >-
-        We adhere to hololive production's Derivative Work Agreement and aim to
-        extend similar respect to other organizations. Our platform operates
-        within YouTube's Data API and Embed Player Terms of Service guidelines.
-        For inquiries about our service, please contact us via Discord or
-        Twitter DM.
     credits:
       addRequest: >-
         (If you'd like to add your name to this list, drop us a poke on
@@ -1306,6 +1298,12 @@ about:
     title: The fine print
     youtubeTos: 'By using this site you are agreeing to be bound by the {0}.'
     youtubeTosLink: YouTube Terms of Service
+    guidelines: >-
+      We adhere to hololive production's Derivative Work Agreement and aim to
+      extend similar respect to other organizations. Our platform operates
+      within YouTube's Data API and Embed Player Terms of Service guidelines.
+      For inquiries about our service, please contact us via Discord or Twitter
+      DM.
 selection:
   label: Video selection
   start: Select videos

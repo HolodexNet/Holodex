@@ -1056,9 +1056,6 @@ about:
     liveNow: 지금 {org}에서 탤런트 {n}명 방송 중
     liveNowAll: 지금 탤런트 {n}명 방송 중
   general:
-    summary:
-      '1': Holodex는 출연 탤런트별로 키리누키와 콜라보를 정리하고, 동영상과 노래 방송에서 부른 노래를 기록하며, 소속사와 그룹을 기수와 지부별로 분류합니다. 즐겨찾기 저장 같은 개인화 기능과 실시간 방송 시청을 돕는 커뮤니티 자막 도구도 제공합니다.
-      '2': 저희는 홀로라이브 프로덕션의 2차 창작 가이드라인을 준수하며 다른 소속사에도 같은 존중을 보이고자 합니다. 이 플랫폼은 YouTube Data API 및 임베드 플레이어 서비스 약관의 범위 안에서 운영됩니다. 서비스 관련 문의는 Discord 또는 Twitter DM으로 연락해주세요.
     credits:
       addRequest: (이 목록에 이름을 올리고 싶다면 Discord에서 콕 찔러주세요!)
   stats:
@@ -1164,6 +1161,7 @@ about:
     title: 세부 사항
     youtubeTos: 이 사이트를 이용하면 {0}에 동의하는 것으로 간주됩니다.
     youtubeTosLink: YouTube 서비스 약관
+    guidelines: 저희는 홀로라이브 프로덕션의 2차 창작 가이드라인을 준수하며 다른 소속사에도 같은 존중을 보이고자 합니다. 이 플랫폼은 YouTube Data API 및 임베드 플레이어 서비스 약관의 범위 안에서 운영됩니다. 서비스 관련 문의는 Discord 또는 Twitter DM으로 연락해주세요.
 selection:
   label: 동영상 선택
   start: 동영상 선택

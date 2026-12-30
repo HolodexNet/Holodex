@@ -1049,9 +1049,6 @@ about:
     liveNow: '{n} talent của {org} đang phát trực tiếp'
     liveNowAll: '{n} talent đang phát trực tiếp'
   general:
-    summary:
-      '1': Holodex sắp xếp clip và các buổi collab theo talent xuất hiện, lập danh mục những bài hát được trình diễn trong video và stream karaoke, phân loại công ty và nhóm theo thế hệ và chi nhánh, cung cấp tính năng cá nhân hóa để lưu mục yêu thích, và nâng cao trải nghiệm xem trực tiếp bằng các công cụ phụ đề cộng đồng.
-      '2': Chúng tôi tuân thủ Thỏa thuận về tác phẩm phái sinh của hololive production và mong muốn dành sự tôn trọng tương tự cho các tổ chức khác. Nền tảng của chúng tôi hoạt động theo Điều khoản dịch vụ của Data API và trình phát nhúng của YouTube. Nếu có thắc mắc về dịch vụ, vui lòng liên hệ qua Discord hoặc tin nhắn riêng trên Twitter.
     credits:
       addRequest: (Nếu bạn muốn thêm tên mình vào danh sách này, hãy gọi chúng tôi trên Discord!)
   stats:
@@ -1157,6 +1154,7 @@ about:
     title: Điều khoản nhỏ
     youtubeTos: Khi sử dụng trang này, bạn đồng ý chịu ràng buộc bởi {0}.
     youtubeTosLink: Điều khoản dịch vụ của YouTube
+    guidelines: Chúng tôi tuân thủ Thỏa thuận về tác phẩm phái sinh của hololive production và mong muốn dành sự tôn trọng tương tự cho các tổ chức khác. Nền tảng của chúng tôi hoạt động theo Điều khoản dịch vụ của Data API và trình phát nhúng của YouTube. Nếu có thắc mắc về dịch vụ, vui lòng liên hệ qua Discord hoặc tin nhắn riêng trên Twitter.
 selection:
   label: Chọn video
   start: Chọn nhiều video

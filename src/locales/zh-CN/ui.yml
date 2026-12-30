@@ -1058,9 +1058,6 @@ about:
     liveNow: '{org}目前有{n}位艺人正在直播'
     liveNowAll: 目前有{n}位艺人正在直播
   general:
-    summary:
-      '1': Holodex按出镜艺人整理剪辑和联动，收录视频和歌回中演唱的歌曲，按世代和分部归类各个事务所与团体，提供收藏等个性化功能，并通过社区字幕工具提升直播观看体验。
-      '2': 我们遵守hololive production的二次创作协议，并力求对其他团体给予同样的尊重。本平台在YouTube Data API和嵌入播放器服务条款的范围内运营。如对我们的服务有任何疑问，请通过Discord或Twitter私信联系我们。
     credits:
       addRequest: （如果你想把自己的名字加入此名单，请在Discord上戳我们一下！）
   stats:
@@ -1166,6 +1163,7 @@ about:
     title: 细则
     youtubeTos: 使用本网站即表示你同意受{0}的约束。
     youtubeTosLink: YouTube服务条款
+    guidelines: 我们遵守hololive production的二次创作协议，并力求对其他团体给予同样的尊重。本平台在YouTube Data API和嵌入播放器服务条款的范围内运营。如对我们的服务有任何疑问，请通过Discord或Twitter私信联系我们。
 selection:
   label: 视频选择
   start: 选择视频

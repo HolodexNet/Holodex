@@ -66,8 +66,8 @@ function useScrollSpy(ids: readonly string[]): Spy {
 }
 
 /**
- * Desktop: a column of ticks on the right edge that unfolds into labelled
- * links under the pointer (always unfolded where the margin has room).
+ * Desktop: a column of ticks that stays beside the top of the content. Where the
+ * margin has room it is labelled; elsewhere it unfolds leftwards on hover.
  */
 function TocRail({
   items,
@@ -79,51 +79,53 @@ function TocRail({
   const { t } = useT()
   const activeIndex = items.findIndex((item) => item.id === active)
   const unfold =
-    "group-hover/toc:max-w-56 group-hover/toc:pr-3 group-hover/toc:pl-1 group-hover/toc:opacity-100 group-focus-within/toc:max-w-56 group-focus-within/toc:pr-3 group-focus-within/toc:pl-1 group-focus-within/toc:opacity-100 min-[1880px]:max-w-56 min-[1880px]:pr-3 min-[1880px]:pl-1 min-[1880px]:opacity-100"
+    "group-hover/toc:max-w-44 group-hover/toc:px-2 group-hover/toc:opacity-100 group-focus-within/toc:max-w-44 group-focus-within/toc:px-2 group-focus-within/toc:opacity-100 min-[1760px]:max-w-44 min-[1760px]:px-2 min-[1760px]:opacity-100"
 
   return (
-    <nav
-      aria-label={t("about.nav.label")}
-      className="group/toc fixed top-1/2 right-2 z-30 hidden -translate-y-1/2 md:pointer-fine:block"
-    >
-      <ol className="flex flex-col items-end rounded-2xl p-1 transition-[background-color,box-shadow] duration-200 group-focus-within/toc:bg-popover/95 group-focus-within/toc:shadow-xl group-focus-within/toc:ring-1 group-focus-within/toc:ring-foreground/5 group-hover/toc:bg-popover/95 group-hover/toc:shadow-xl group-hover/toc:ring-1 group-hover/toc:ring-foreground/5 group-hover/toc:backdrop-blur-md">
-        {items.map((item, index) => {
-          const current = index === activeIndex
-          return (
-            <li key={item.id}>
-              <HashLink
-                to={item.id}
-                aria-current={current ? "location" : undefined}
-                className="flex h-7 items-center justify-end rounded-lg px-1 focus-ring outline-none hover:bg-muted"
-              >
-                <span
-                  className={cn(
-                    "max-w-0 overflow-hidden text-sm whitespace-nowrap opacity-0 transition-[max-width,opacity,padding] duration-200 motion-reduce:transition-none",
-                    unfold,
-                    current
-                      ? "font-semibold text-brand"
-                      : "text-muted-foreground"
-                  )}
+    <div className="sticky top-[calc(var(--header-height)+env(safe-area-inset-top,0px)+1.5rem)] z-30 h-0">
+      <nav
+        aria-label={t("about.nav.label")}
+        className="group/toc absolute top-0 -right-12 hidden min-[1760px]:right-auto min-[1760px]:left-full min-[1760px]:ml-4 md:pointer-fine:block"
+      >
+        <ol className="flex flex-col items-end rounded-2xl p-1 transition-[background-color,box-shadow] duration-200 group-focus-within/toc:bg-popover/95 group-focus-within/toc:shadow-xl group-focus-within/toc:ring-1 group-focus-within/toc:ring-foreground/5 group-hover/toc:bg-popover/95 group-hover/toc:shadow-xl group-hover/toc:ring-1 group-hover/toc:ring-foreground/5 group-hover/toc:backdrop-blur-md min-[1760px]:items-start">
+          {items.map((item, index) => {
+            const current = index === activeIndex
+            return (
+              <li key={item.id}>
+                <HashLink
+                  to={item.id}
+                  aria-current={current ? "location" : undefined}
+                  className="flex h-7 items-center justify-end rounded-lg px-1 focus-ring outline-none hover:bg-muted min-[1760px]:flex-row-reverse"
                 >
-                  {item.label}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "h-0.75 shrink-0 rounded-full transition-[width,background-color] duration-200",
-                    current
-                      ? "w-5 bg-primary"
-                      : index < activeIndex
-                        ? "w-3 bg-primary/45"
-                        : "w-3 bg-muted-foreground/30"
-                  )}
-                />
-              </HashLink>
-            </li>
-          )
-        })}
-      </ol>
-    </nav>
+                  <span
+                    className={cn(
+                      "max-w-0 truncate text-sm opacity-0 transition-[max-width,opacity,padding] duration-200 motion-reduce:transition-none",
+                      unfold,
+                      current
+                        ? "font-semibold text-brand"
+                        : "text-muted-foreground"
+                    )}
+                  >
+                    {item.label}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "h-0.75 shrink-0 rounded-full transition-[width,background-color] duration-200",
+                      current
+                        ? "w-5 bg-primary"
+                        : index < activeIndex
+                          ? "w-3 bg-primary/45"
+                          : "w-3 bg-muted-foreground/30"
+                    )}
+                  />
+                </HashLink>
+              </li>
+            )
+          })}
+        </ol>
+      </nav>
+    </div>
   )
 }
 

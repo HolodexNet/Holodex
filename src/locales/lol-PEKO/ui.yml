@@ -998,9 +998,6 @@ about:
     liveNow: Ima {org} de {n} nin raibu now
     liveNowAll: Ima {n} nin raibu now
   general:
-    summary:
-      '1': Holodex wa tarento goto ni kirinuki and corabo seiri, video and utawaku no songu kiroku, soshiki and guruppu wa sedai and buranchi de wakeru, feibaritto hozon, minna no jimaku tsuuru de raibu motto tanoshii peko.
-      '2': Hololive production no nijisousaku gaidorain mamoru peko, other soshiki ni mo onaji risupekuto. YouTube no Data API and Embed Player no kiyaku no naka de ugoiteru. Shitsumon wa Discord or Twitter DM onegai.
     credits:
       addRequest: (Kono risuto ni name iretai nara Discord de tsuntsun shite peko!)
   stats:
@@ -1106,6 +1103,7 @@ about:
     title: Chiisai moji
     youtubeTos: Kono saito use suru wa {0} ni ok shita koto peko.
     youtubeTosLink: YouTube no kiyaku
+    guidelines: Hololive production no nijisousaku gaidorain mamoru peko, other soshiki ni mo onaji risupekuto. YouTube no Data API and Embed Player no kiyaku no naka de ugoiteru. Shitsumon wa Discord or Twitter DM onegai.
 selection:
   label: Video erabu
   start: Video erabu

@@ -1056,9 +1056,6 @@ about:
     liveNow: '{org}目前有{n}位藝人正在實況'
     liveNowAll: 目前有{n}位藝人正在實況
   general:
-    summary:
-      '1': Holodex依登場藝人整理剪輯與連動，收錄影片與歌回中演唱的歌曲，依世代與分部歸類事務所與團體，提供儲存收藏等個人化功能，並以社群字幕工具提升實況觀看體驗。
-      '2': 我們遵守hololive production的二次創作協議，並力求對其他團體給予同樣的尊重。本平台在YouTube Data API與嵌入播放器服務條款的範圍內運作。如對我們的服務有任何疑問，請透過Discord或Twitter私訊聯絡我們。
     credits:
       addRequest: （如果您想將自己的名字加入這份名單，請到Discord戳我們一下！）
   stats:
@@ -1164,6 +1161,7 @@ about:
     title: 細則
     youtubeTos: 使用本網站即表示您同意受{0}約束。
     youtubeTosLink: YouTube服務條款
+    guidelines: 我們遵守hololive production的二次創作協議，並力求對其他團體給予同樣的尊重。本平台在YouTube Data API與嵌入播放器服務條款的範圍內運作。如對我們的服務有任何疑問，請透過Discord或Twitter私訊聯絡我們。
 selection:
   label: 影片選取
   start: 選取影片

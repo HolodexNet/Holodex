@@ -1054,9 +1054,6 @@ about:
     liveNow: Gerade ist {n} Talent von {org} live | Gerade sind {n} Talente von {org} live
     liveNowAll: Gerade ist {n} Talent live | Gerade sind {n} Talente live
   general:
-    summary:
-      '1': Holodex ordnet Clips und Collabs nach den beteiligten Talenten, katalogisiert Songs aus Videos und Karaoke-Streams, gliedert Agenturen und Gruppen nach Generation und Zweig, bietet persönliche Funktionen zum Speichern von Favoriten und verbessert Livestreams mit Untertitel-Werkzeugen der Community.
-      '2': Wir halten uns an die Derivative Work Guidelines von hololive production und möchten anderen Organisationen denselben Respekt entgegenbringen. Unsere Plattform bewegt sich im Rahmen der Nutzungsbedingungen von YouTubes Data API und eingebettetem Player. Bei Fragen zu unserem Dienst erreichst du uns über Discord oder per DM auf Twitter.
     credits:
       addRequest: (Du möchtest auf dieser Liste stehen? Stups uns auf Discord an!)
   stats:
@@ -1162,6 +1159,7 @@ about:
     title: Das Kleingedruckte
     youtubeTos: Mit der Nutzung dieser Seite stimmst du den {0} zu.
     youtubeTosLink: YouTube-Nutzungsbedingungen
+    guidelines: Wir halten uns an die Derivative Work Guidelines von hololive production und möchten anderen Organisationen denselben Respekt entgegenbringen. Unsere Plattform bewegt sich im Rahmen der Nutzungsbedingungen von YouTubes Data API und eingebettetem Player. Bei Fragen zu unserem Dienst erreichst du uns über Discord oder per DM auf Twitter.
 selection:
   label: Videoauswahl
   start: Videos auswählen

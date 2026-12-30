@@ -1056,9 +1056,6 @@ about:
     liveNow: '{n} bakat {org} sedang bersiaran sekarang'
     liveNowAll: '{n} bakat sedang bersiaran sekarang'
   general:
-    summary:
-      '1': Holodex menyusun klip dan siarsama mengikut bakat yang ditampilkan, mengkatalog lagu yang dinyanyikan dalam video dan siaran karaoke, mengelaskan agensi dan kumpulan mengikut generasi dan cawangan, menyediakan ciri peribadi untuk menyimpan kegemaran, dan menambah baik tontonan siaran langsung dengan alat sari kata komuniti.
-      '2': Kami mematuhi Perjanjian Karya Terbitan hololive production dan berhasrat memberi penghormatan yang sama kepada organisasi lain. Platform kami beroperasi mengikut Terma Perkhidmatan API Data dan Pemain Benam YouTube. Untuk pertanyaan tentang perkhidmatan kami, hubungi kami melalui Discord atau mesej langsung Twitter.
     credits:
       addRequest: (Jika anda mahu menambah nama anda pada senarai ini, cuit kami di Discord!)
   stats:
@@ -1164,6 +1161,7 @@ about:
     title: Terma halus
     youtubeTos: Dengan menggunakan tapak ini, anda bersetuju untuk terikat dengan {0}.
     youtubeTosLink: Terma Perkhidmatan YouTube
+    guidelines: Kami mematuhi Perjanjian Karya Terbitan hololive production dan berhasrat memberi penghormatan yang sama kepada organisasi lain. Platform kami beroperasi mengikut Terma Perkhidmatan API Data dan Pemain Benam YouTube. Untuk pertanyaan tentang perkhidmatan kami, hubungi kami melalui Discord atau mesej langsung Twitter.
 selection:
   label: Pilihan video
   start: Pilih video

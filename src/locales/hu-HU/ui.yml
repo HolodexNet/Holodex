@@ -1056,9 +1056,6 @@ about:
     liveNow: '{n} talent élőben itt: {org}'
     liveNowAll: '{n} talent élőben most'
   general:
-    summary:
-      '1': A Holodex a szereplő talentek szerint rendszerezi a klipeket és collabokat, katalogizálja a videókban és karaoke streameken előadott dalokat, generáció és ág szerint csoportosítja az ügynökségeket és csapatokat, személyre szabott funkciókat ad a kedvencek mentéséhez, és közösségi feliratozó eszközökkel teszi jobbá az élő streamek nézését.
-      '2': Betartjuk a hololive production származékos művekre vonatkozó megállapodását, és más szervezetek felé is hasonló tisztelettel fordulunk. Platformunk a YouTube Data API és a beágyazott lejátszó szolgáltatási feltételei szerint működik. Ha kérdésed van a szolgáltatással kapcsolatban, írj nekünk Discordon vagy Twitter DM-ben.
     credits:
       addRequest: (Ha szeretnéd, hogy a neved felkerüljön erre a listára, bökj meg minket Discordon!)
   stats:
@@ -1164,6 +1161,7 @@ about:
     title: Az apró betűs rész
     youtubeTos: 'Az oldal használatával elfogadod a következőt: {0}.'
     youtubeTosLink: YouTube Szolgáltatási Feltételek
+    guidelines: Betartjuk a hololive production származékos művekre vonatkozó megállapodását, és más szervezetek felé is hasonló tisztelettel fordulunk. Platformunk a YouTube Data API és a beágyazott lejátszó szolgáltatási feltételei szerint működik. Ha kérdésed van a szolgáltatással kapcsolatban, írj nekünk Discordon vagy Twitter DM-ben.
 selection:
   label: Videók kijelölése
   start: Videók kijelölése
