@@ -11,6 +11,7 @@ import { ReportHost } from "@/components/video/report"
 import { readSessionParams } from "@/lib/tlclient/session-params"
 import { useUi } from "@/stores/ui"
 import { useMusicPlayer } from "@/stores/music-player"
+import { isIosStandalone } from "@/stores/pwa"
 import { useSettings } from "@/stores/settings"
 import { AppSidebar } from "./app-sidebar"
 import { BottomNav } from "./bottom-nav"
@@ -34,6 +35,7 @@ export function AppShell() {
   return (
     <SidebarProvider
       open={sidebarOpen}
+      data-ios-standalone={isIosStandalone || undefined}
       data-music-playing={hasMusic || undefined}
       data-small-header={smallHeader || undefined}
       onOpenChange={setSidebarOpen}
@@ -48,7 +50,7 @@ export function AppShell() {
       <Header />
       <div className="flex flex-1">
         <AppSidebar />
-        <SidebarInset className="min-w-0 pb-[calc(var(--music-player-height,0px)+3.5rem+env(safe-area-inset-bottom,0px))] md:pb-(--music-player-height,0px)">
+        <SidebarInset className="min-w-0 pb-[calc(var(--music-player-height,0px)+3.5rem+var(--safe-bottom))] md:pb-(--music-player-height,0px)">
           <Outlet />
         </SidebarInset>
       </div>

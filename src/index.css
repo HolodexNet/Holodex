@@ -65,6 +65,7 @@
 :root {
   --radius: 0.625rem;
   --header-height: 4.5rem;
+  --safe-bottom: min(16px, env(safe-area-inset-bottom, 0px));
   --destructive: oklch(0.577 0.245 27.325);
   --live: oklch(0.6 0.235 25);
 
@@ -180,11 +181,18 @@
 }
 
 @utility pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-bottom: var(--safe-bottom);
 }
 
 @utility pt-safe {
   padding-top: env(safe-area-inset-top, 0px);
+}
+
+@utility header-safe {
+  padding-top: var(--header-top);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: var(--header-right);
+  margin-bottom: var(--header-lift);
 }
 
 /*
@@ -206,9 +214,37 @@
   --header-height: 3.5rem;
 }
 
+[data-slot="sidebar-wrapper"] {
+  --header-lift: 0px;
+  --header-top: env(safe-area-inset-top, 0px);
+  --header-right: env(safe-area-inset-right, 0px);
+  --header-offset: calc(var(--header-height) + var(--header-top) + 1px);
+}
+
 @media (max-width: 639px) {
   :root {
     --header-height: 3.5rem;
+  }
+}
+
+/* The flat iPhone Duo inner display has one viewport. In the installed app
+   the status display occupies the upper right corner in portrait. */
+@media (width: 669px) and (height: 951px) {
+  [data-ios-standalone] {
+    --header-lift: env(safe-area-inset-top, 0px);
+    --header-top: 0px;
+    --header-right: max(144px, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* In landscape the status display runs down the side. Allow for WebKit
+   reporting a zero inset, and respect the opposite edge when rotated. */
+@media (width: 951px) and (height: 669px) {
+  [data-ios-standalone] {
+    --header-right: max(
+      env(safe-area-inset-right, 0px),
+      84px - env(safe-area-inset-left, 0px)
+    );
   }
 }
 

@@ -353,7 +353,7 @@ export function AppSidebar() {
   return (
     <Sidebar
       collapsible="icon"
-      className="top-[calc(var(--header-height)+env(safe-area-inset-top,0px))] h-[calc(100svh-var(--header-height)-env(safe-area-inset-top,0px)-var(--music-player-height,0px))]!"
+      className="top-(--header-offset) bottom-(--music-player-height,0px) h-auto! **:data-[slot=sidebar-inner]:pb-safe"
     >
       <SidebarContent className="gap-0">
         <OrgSidebar />

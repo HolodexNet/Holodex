@@ -215,7 +215,7 @@ function Watch({ id }: { id: string }) {
             iframe that moves in the document loads all over again. */}
         <div
           className={cn(
-            "[--nav-height:calc(3.5rem+env(safe-area-inset-bottom,0px))] md:[--nav-height:0px]",
+            "[--nav-height:calc(3.5rem+var(--safe-bottom))] md:[--nav-height:0px]",
             // Not a grid on phones: a sticky player could not leave its row.
             wide
               ? "grid grid-cols-[minmax(0,1fr)_23rem] grid-rows-[auto_1fr]"

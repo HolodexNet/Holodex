@@ -79,7 +79,7 @@ export function AppRoot() {
         position="bottom-center"
         offset={{ bottom: hasMusic ? "6.5rem" : "1.5rem" }}
         mobileOffset={{
-          bottom: `calc(${hasMusic ? "9rem" : "4.5rem"} + env(safe-area-inset-bottom,0px))`,
+          bottom: `calc(${hasMusic ? "9rem" : "4.5rem"} + var(--safe-bottom))`,
         }}
       />
       <PwaHost />

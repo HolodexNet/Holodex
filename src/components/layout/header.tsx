@@ -106,7 +106,7 @@ export function Header() {
   const music = isMusicLocation(useLocation())
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-header pt-safe">
+    <header className="sticky top-0 z-40 header-safe border-b bg-header">
       <LogoPattern className="pointer-events-none absolute inset-0 size-full opacity-12 dark:opacity-10" />
       <div className="relative flex h-(--header-height) items-center gap-1 px-2 sm:gap-2 sm:px-3">
         {mobileSearch ? (

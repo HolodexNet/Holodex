@@ -538,7 +538,7 @@ function MusicPlayerBar({ slideIn }: { slideIn: boolean }) {
             "min-w-0 [grid-area:video]",
             expanded
               ? "flex items-center justify-center max-md:min-h-50"
-              : "absolute right-6 bottom-24 h-50 w-89 max-md:right-3 max-md:bottom-[calc(8rem+env(safe-area-inset-bottom,0px)+16px)] max-md:h-50 max-md:w-50"
+              : "absolute right-6 bottom-24 h-50 w-89 max-md:right-3 max-md:bottom-[calc(8rem+var(--safe-bottom)+16px)] max-md:h-50 max-md:w-50"
           )}
         >
           <m.div
