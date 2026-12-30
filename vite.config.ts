@@ -23,6 +23,7 @@ function yaml(): Plugin {
   }
 }
 
+const ICONS = /[\\/]src[\\/]components[\\/]icons[\\/]/
 const LATIN_FONT = "assets/inter-latin-wght-normal-*.woff2"
 
 // https://vite.dev/config/
@@ -50,6 +51,8 @@ export default defineConfig(({ command, mode }) => {
       wasm(),
       react({
         compiler: true,
+        // Static SVGs gain nothing from memoization and grow by a third.
+        exclude: [/\/node_modules\//, ICONS],
       }),
       tailwindcss(),
       VitePWA({
@@ -140,6 +143,10 @@ export default defineConfig(({ command, mode }) => {
       sourcemap: true,
       chunkImportMap: true,
       rollupOptions: {
+        treeshake: {
+          // Otherwise the barrel file puts every icon in the main chunk.
+          moduleSideEffects: [{ test: ICONS, sideEffects: false }],
+        },
         input: {
           main: resolve(import.meta.dirname, "index.html"),
           seo: resolve(import.meta.dirname, "seo.html"),
