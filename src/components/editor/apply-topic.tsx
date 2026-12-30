@@ -4,10 +4,8 @@ import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { reconcileVideoEdits } from "@/lib/curation-cache"
 import type { TestRow } from "@/lib/editor/types"
-import {
-  planTopicEdit,
-  TOPIC_VIDEO_LIMIT,
-} from "@/lib/selection-actions/topics"
+import { planTopicEdit } from "@/lib/selection-actions/topics"
+import { TOPIC_VIDEO_LIMIT } from "@/lib/selection-actions/definitions"
 import { editorApi, errorMessage } from "./client"
 import { ConfirmDialog } from "./confirm-dialog"
 

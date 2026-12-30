@@ -1,16 +1,18 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import {
-  SMART_ACTIONS,
   checkSmartPlan,
   planSmartAction,
   runSmartPlan,
-  smartActionIssue,
   smartBody,
-  smartPageContext,
   verifySmartPlan,
   videoTargetId,
 } from "../src/lib/selection-actions/smart.ts"
+import {
+  SMART_ACTIONS,
+  smartActionIssue,
+  smartPageContext,
+} from "../src/lib/selection-actions/definitions.ts"
 import { smartCacheEdits } from "../src/lib/selection-actions/smart-cache.ts"
 import {
   rememberMentionAdditions,

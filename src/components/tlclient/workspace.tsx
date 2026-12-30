@@ -12,7 +12,8 @@ import {
   mergeFeed,
   shortSpeakerName,
 } from "@/lib/tlclient/lines"
-import { relayKey, roomKey, type SessionParams } from "@/lib/tlclient/session"
+import { relayKey, roomKey } from "@/lib/tlclient/session"
+import type { SessionParams } from "@/lib/tlclient/session-params"
 import type { ChannelSummary } from "@/lib/types"
 import { channelName } from "@/lib/video"
 import { useAuth } from "@/stores/auth"

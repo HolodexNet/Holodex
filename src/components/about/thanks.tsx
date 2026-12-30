@@ -11,7 +11,8 @@ import { useChannelInfos } from "@/lib/queries"
 import type { StaticChannel } from "@/lib/types"
 import { channelName } from "@/lib/video"
 import { useSettings } from "@/stores/settings"
-import { AboutSection, ExternalLink, useSeenOnce } from "./shared"
+import { AboutSection, useSeenOnce } from "./shared"
+import { ExternalLink } from "@/components/common/external-link"
 import { cardVariants } from "@/components/ui/card"
 
 /** Live-chat Super Chat tiers, highest first: header, body, text. */

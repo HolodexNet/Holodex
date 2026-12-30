@@ -8,7 +8,8 @@ import {
 } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { useT } from "@/lib/i18n"
-import { AboutSection, ExternalLink } from "./shared"
+import { AboutSection } from "./shared"
+import { ExternalLink } from "@/components/common/external-link"
 import { cn } from "cn"
 import { cardVariants } from "@/components/ui/card"
 

@@ -15,7 +15,8 @@ import {
 } from "@/components/icons"
 import { useT } from "@/lib/i18n"
 import { useAuth } from "@/stores/auth"
-import { AboutSection, ExternalLink, LINKS } from "./shared"
+import { AboutSection } from "./shared"
+import { ExternalLink, LINKS } from "@/components/common/external-link"
 
 interface Tile {
   key: string

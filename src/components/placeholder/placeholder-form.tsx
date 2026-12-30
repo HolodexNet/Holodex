@@ -36,8 +36,6 @@ import {
   FEED_HORIZON_MS,
   findClash,
   guessType,
-  isPlaceholderEntry,
-  placeholderPath,
   readSaveResponse,
   serverMessage,
   TITLE_MAX,
@@ -50,6 +48,7 @@ import {
   type PlaceholderInvite,
   type PlaceholderWrite,
 } from "@/lib/placeholder"
+import { isPlaceholderEntry, placeholderPath } from "@/lib/placeholder-entry"
 import { showPlaceholder, useChannelSchedule } from "@/lib/placeholder-queries"
 import { formatAbsoluteInTimeZones } from "@/lib/time"
 import type {

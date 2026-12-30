@@ -9,7 +9,7 @@ import {
   readSessionParams,
   writeSessionParams,
   type SessionParams,
-} from "@/lib/tlclient/session"
+} from "@/lib/tlclient/session-params"
 import { useMusicPlayer } from "@/stores/music-player"
 
 /**

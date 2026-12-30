@@ -13,12 +13,11 @@ import { withMentionAdditions } from "@/lib/mention-cache"
 import type { PlaceholderWrite } from "@/lib/placeholder"
 import type { ReportField } from "@/lib/report"
 import type { TopicPlan } from "@/lib/selection-actions/topics"
+import type { SmartBody, SmartSnapshot } from "@/lib/selection-actions/smart"
 import {
   isMentionSmartAction,
   type SmartActionId,
-  type SmartBody,
-  type SmartSnapshot,
-} from "@/lib/selection-actions/smart"
+} from "@/lib/selection-actions/definitions"
 import type {
   AutocompleteResult,
   Channel,

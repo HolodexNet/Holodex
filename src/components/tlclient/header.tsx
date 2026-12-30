@@ -28,7 +28,7 @@ import {
 import { useNowSeconds } from "@/hooks/use-now"
 import { useT } from "@/lib/i18n"
 import { formatDuration } from "@/lib/time"
-import type { SessionParams } from "@/lib/tlclient/session"
+import type { SessionParams } from "@/lib/tlclient/session-params"
 import { channelName, videoTitle } from "@/lib/video"
 import { useSettings } from "@/stores/settings"
 import { useTlClient } from "@/stores/tlclient"

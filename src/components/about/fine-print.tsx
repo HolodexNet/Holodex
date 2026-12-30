@@ -7,7 +7,8 @@ import {
 } from "@/components/ui/disclosure"
 import { useT } from "@/lib/i18n"
 import { useResolvedMode } from "@/lib/theme/use-theme"
-import { AboutSection, ExternalLink, textLink, withSlot } from "./shared"
+import { AboutSection, withSlot } from "./shared"
+import { ExternalLink, textLink } from "@/components/common/external-link"
 import { cn } from "cn"
 import { cardVariants } from "@/components/ui/card"
 

@@ -21,7 +21,8 @@ import { channelName, videoTitle, watchPath } from "@/lib/video"
 import { isVideoPlaceholder, videoSource } from "@/lib/video-source"
 import { useOrgStore } from "@/stores/org"
 import { useSettings } from "@/stores/settings"
-import { ExternalLink, HashLink, LINKS } from "./shared"
+import { HashLink } from "./shared"
+import { ExternalLink, LINKS } from "@/components/common/external-link"
 import { cardVariants } from "@/components/ui/card"
 
 interface Face {

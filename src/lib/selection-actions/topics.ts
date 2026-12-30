@@ -1,4 +1,4 @@
-export const TOPIC_VIDEO_LIMIT = 2000
+import { TOPIC_VIDEO_LIMIT } from "./definitions.ts"
 
 export interface TopicPlan {
   readonly videoIds: readonly string[]

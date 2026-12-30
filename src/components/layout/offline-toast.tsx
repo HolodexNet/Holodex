@@ -2,7 +2,11 @@ import { useEffect, type ReactNode } from "react"
 import { Link, useLocation } from "react-router"
 import { toast } from "sonner"
 
-import { ExternalLink, LINKS, textLink } from "@/components/about/shared"
+import {
+  ExternalLink,
+  LINKS,
+  textLink,
+} from "@/components/common/external-link"
 import { useT } from "@/lib/i18n"
 import { useBackend } from "@/stores/backend"
 

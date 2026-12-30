@@ -5,7 +5,7 @@ import type { MutationActionId } from "@/lib/selection-actions"
 import {
   smartPageContext,
   type SmartPageContext,
-} from "@/lib/selection-actions/smart"
+} from "@/lib/selection-actions/definitions"
 import { can } from "@/lib/permissions"
 import { useAuth } from "@/stores/auth"
 

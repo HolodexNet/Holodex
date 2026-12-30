@@ -1,8 +1,12 @@
 import { can } from "@/lib/permissions"
 import type { User } from "@/lib/types"
-import { MENTION_VIDEO_LIMIT } from "./mentions"
-import { TOPIC_VIDEO_LIMIT } from "./topics"
-import { SMART_ACTIONS, smartActionIssue, type SmartActionId } from "./smart"
+import {
+  MENTION_VIDEO_LIMIT,
+  SMART_ACTIONS,
+  smartActionIssue,
+  TOPIC_VIDEO_LIMIT,
+  type SmartActionId,
+} from "./definitions"
 import type { Video } from "@/lib/types"
 
 export type MutationActionId = "add-mentions" | "set-topic" | SmartActionId

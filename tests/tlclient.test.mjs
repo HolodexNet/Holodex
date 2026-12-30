@@ -20,11 +20,13 @@ import {
 } from "../src/lib/tlclient/lines.ts"
 import {
   parseSource,
-  readSessionParams,
   resolveSource,
   roomKey,
-  writeSessionParams,
 } from "../src/lib/tlclient/session.ts"
+import {
+  readSessionParams,
+  writeSessionParams,
+} from "../src/lib/tlclient/session-params.ts"
 
 test("sources: YouTube links, ids and the old YT_ form all name the video", () => {
   for (const text of [

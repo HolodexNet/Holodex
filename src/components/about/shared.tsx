@@ -1,20 +1,8 @@
 import { useEffect, useState, type ComponentProps, type ReactNode } from "react"
 import { cn } from "cn"
 
+import { ExternalLink, textLink } from "@/components/common/external-link"
 import { parseRichText, type RichNode } from "@/lib/rich-text"
-
-export const LINKS = {
-  discord: "https://discord.gg/jctkgHBt4b",
-  twitter: "https://twitter.com/holodex",
-  twitterDm:
-    "https://twitter.com/messages/compose?recipient_id=1320894663084048384",
-  github: "https://github.com/HolodexNet/Holodex",
-  issues: "https://github.com/HolodexNet/Holodex/issues",
-  apiDocs: "https://docs.holodex.net/",
-  kofi: "https://ko-fi.com/holodex",
-  crowdin: "https://crwd.in/holodex",
-  changelog: "https://github.com/HolodexNet/Holodex/blob/dev/docs/CHANGELOG.md",
-} as const
 
 /** The id a section is reached by; also its hash, e.g. `/about#faq`. */
 export type SectionId =
@@ -65,22 +53,6 @@ export function AboutSection({
   )
 }
 
-export function ExternalLink({
-  href,
-  className,
-  ...props
-}: ComponentProps<"a"> & { href: string }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={className}
-      {...props}
-    />
-  )
-}
-
 /** Scrolls to an element on this page, unfolding it if it is a disclosure. */
 export function revealOnPage(id: string, smooth = true): boolean {
   const el = document.getElementById(id)
@@ -125,10 +97,6 @@ export function HashLink({
     />
   )
 }
-
-/** Inline link styling used inside running text on this page. */
-export const textLink =
-  "font-medium text-complement underline decoration-complement/40 underline-offset-2 hover:decoration-complement"
 
 /** Splits a message around `{0}` so a React node can stand in for it. */
 export function withSlot(message: string, slot: ReactNode): ReactNode {

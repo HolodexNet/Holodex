@@ -35,7 +35,7 @@ import { useT } from "@/lib/i18n"
 import { singleVideoPath } from "@/lib/multiview/codec"
 import { toMultiviewVideo } from "@/lib/multiview/stream"
 import { can } from "@/lib/permissions"
-import { isPlaceholderEntry, placeholderPath } from "@/lib/placeholder"
+import { isPlaceholderEntry, placeholderPath } from "@/lib/placeholder-entry"
 import { isSavable } from "@/lib/playlists/edits"
 import {
   availableVideoActions,

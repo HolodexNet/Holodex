@@ -12,15 +12,12 @@ import {
   ShieldCheckIcon,
 } from "@/components/icons"
 import { useT } from "@/lib/i18n"
+import { AboutSection, HashLink, RichText, withSlot } from "./shared"
 import {
-  AboutSection,
   ExternalLink,
-  HashLink,
   LINKS,
-  RichText,
   textLink,
-  withSlot,
-} from "./shared"
+} from "@/components/common/external-link"
 import { cn } from "cn"
 import {
   DisclosureChevron,

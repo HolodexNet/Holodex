@@ -18,17 +18,19 @@ import { reconcileVideoEdits } from "@/lib/curation-cache"
 import { useT, type Translator } from "@/lib/i18n"
 import { can } from "@/lib/permissions"
 import {
-  SMART_ACTIONS,
   checkSmartPlan,
   planSmartAction,
   runSmartPlan,
   smartBody,
-  type SmartActionId,
   type SmartItemResult,
   type SmartOutcome,
   type SmartPlan,
   type SmartServices,
 } from "@/lib/selection-actions/smart"
+import {
+  SMART_ACTIONS,
+  type SmartActionId,
+} from "@/lib/selection-actions/definitions"
 import { smartCacheEdits } from "@/lib/selection-actions/smart-cache"
 import type { ChannelSummary } from "@/lib/types"
 import { channelName, videoTitle } from "@/lib/video"

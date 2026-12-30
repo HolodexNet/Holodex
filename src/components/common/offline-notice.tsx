@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Link } from "react-router"
 
-import { ExternalLink, LINKS } from "@/components/about/shared"
+import { ExternalLink, LINKS } from "@/components/common/external-link"
 import {
   ArrowClockwiseIcon,
   CloudSlashIcon,

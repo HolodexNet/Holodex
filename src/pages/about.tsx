@@ -11,12 +11,14 @@ import { AboutHero } from "@/components/about/hero"
 import { PitchIn } from "@/components/about/pitch-in"
 import {
   AboutSection,
-  ExternalLink,
-  LINKS,
   revealOnPage,
-  textLink,
   useSeenOnce,
 } from "@/components/about/shared"
+import {
+  ExternalLink,
+  LINKS,
+  textLink,
+} from "@/components/common/external-link"
 import { ArchiveStats } from "@/components/about/stats"
 import { Thanks } from "@/components/about/thanks"
 import { AboutToc, type TocItem } from "@/components/about/toc"

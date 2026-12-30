@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/dialog"
 import { useT } from "@/lib/i18n"
 import { can } from "@/lib/permissions"
-import { isPlaceholderEntry, placeholderPath } from "@/lib/placeholder"
+import { isPlaceholderEntry, placeholderPath } from "@/lib/placeholder-entry"
 import type { Video } from "@/lib/types"
 import { channelName, proxiedThumbnail, videoTitle } from "@/lib/video"
 import { useAuth } from "@/stores/auth"

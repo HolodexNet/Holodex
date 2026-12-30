@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router"
 
-import { ExternalLink, LINKS } from "@/components/about/shared"
+import { ExternalLink, LINKS } from "@/components/common/external-link"
 import { ErrorMessage, StateMessage } from "@/components/common/state-message"
 import {
   CalendarPlusIcon,
@@ -26,12 +26,12 @@ import { useT } from "@/lib/i18n"
 import { can } from "@/lib/permissions"
 import {
   draftFromVideo,
-  isPlaceholderEntry,
   readInvite,
   zonedDay,
   type PlaceholderDraft,
   type PlaceholderInvite,
 } from "@/lib/placeholder"
+import { isPlaceholderEntry } from "@/lib/placeholder-entry"
 import { useDiscordServerName, usePlaceholder } from "@/lib/placeholder-queries"
 import { formatClock } from "@/lib/time"
 import type { ChannelSummary } from "@/lib/types"

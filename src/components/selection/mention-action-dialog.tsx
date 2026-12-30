@@ -18,13 +18,13 @@ import { queryClient } from "@/lib/queries"
 import {
   MENTION_CHANNEL_LIMIT,
   MENTION_OPERATION_LIMIT,
-  MENTION_VIDEO_LIMIT,
   planMentionAdditions,
   runMentionPlan,
   type MentionOperation,
   type MentionPlan,
   type MentionResult,
 } from "@/lib/selection-actions/mentions"
+import { MENTION_VIDEO_LIMIT } from "@/lib/selection-actions/definitions"
 import type { ChannelSummary, StaticChannel, Video } from "@/lib/types"
 import { channelName, videoTitle } from "@/lib/video"
 import { useAuth } from "@/stores/auth"

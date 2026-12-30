@@ -1,6 +1,6 @@
 import type { ChannelSummary, Video } from "../types"
+import { MENTION_VIDEO_LIMIT } from "./definitions.ts"
 
-export const MENTION_VIDEO_LIMIT = 50
 export const MENTION_CHANNEL_LIMIT = 5
 export const MENTION_OPERATION_LIMIT = 100
 

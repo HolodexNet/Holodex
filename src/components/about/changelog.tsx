@@ -6,7 +6,7 @@ import changelogUrl from "../../../docs/CHANGELOG.md?url"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useT } from "@/lib/i18n"
 import { parseChangelog, tokenizeInline, type Release } from "@/lib/changelog"
-import { ExternalLink, textLink } from "./shared"
+import { ExternalLink, textLink } from "@/components/common/external-link"
 
 const RELEASES_SHOWN = 3
 
