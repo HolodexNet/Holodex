@@ -18,6 +18,7 @@ import {
   parseMessage,
   shouldShowLive,
   type TlMessage,
+  type TlVideoUpdate,
   type TlWireMessage,
 } from "@/lib/tldex/messages"
 import { getTlRooms } from "@/lib/tldex/socket"
@@ -40,6 +41,7 @@ import {
 export interface TlPanelProps {
   video: MultiviewVideo
   sourceCellId: CellId | null
+  onVideoUpdate?: (update: TlVideoUpdate) => void
   className?: string
   style?: CSSProperties
 }
@@ -47,6 +49,7 @@ export interface TlPanelProps {
 export function LiveTranslations({
   video,
   sourceCellId,
+  onVideoUpdate,
   className,
   style,
 }: TlPanelProps) {
@@ -82,6 +85,7 @@ export function LiveTranslations({
         setMessages((current) => [...current, parsed])
       } else if (message.type === "update") {
         mergeVideoData(new Map([[video.id, message as never]]))
+        onVideoUpdate?.(message as unknown as TlVideoUpdate)
       } else if (message.type === "end") {
         setNotice(message.message)
       } else if (message.type === "error") {

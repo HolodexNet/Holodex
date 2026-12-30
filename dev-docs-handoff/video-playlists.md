@@ -36,7 +36,7 @@ Send the logged-in user's numeric ID as `user_id`. Updating replaces all members
 ## Integration Notes
 All changes in the web app go through `editPlaylist` (`src/lib/playlists/queries.ts`), which shows them right away and hands them to a per-playlist queue (`writer.ts`). Adding one video uses the incremental PUT. Anything else re-reads the playlist, replays the queued edits on it and saves the full list, so another tab or device is not overwritten. A failed save keeps its edits until the user retries or discards them, and a retry does not read the list back, since the server may hold a partial save. No playlist-specific real-time events or HTTP cache middleware are configured.
 
-Links to a video in a playlist are `/watch/:id?playlist=:playlistId`, as in the previous UI. The mini player plays playlists now; the watch page still has to read that parameter.
+Links to a video in a playlist are `/watch/:id?playlist=:playlistId`, as in the previous UI. The watch page then lists the playlist beside the video and carries on through it, skipping videos that would not play. The mini player plays playlists too.
 
 ## Test Scenarios
 1. Create returns an ID; detail contains ordered video objects.

@@ -43,7 +43,7 @@ components/multiview, pages/multiview  Rendering and input
 | `multiview-presets` | Saved layouts, auto-layout table | Yes; shared between tabs |
 | `multiview-ui` | Which panels and dialogs are open, reload counters | No |
 | `multiview-shortcuts` | Keys the viewer has changed, whether single-key shortcuts are on | Yes; shared between tabs |
-| `multiview-playback` | The `PlaybackHub` instance, wired to the store | No |
+| `multiview-playback` | The `PlaybackHub` instance, wired to the store. The watch page registers its player here too, for the chat and TLdex panels it shares; events from players outside the grid are ignored | No |
 | `multiview-sync` | The `ArchiveClock` instance, wired to the store and the hub | No |
 
 ## Edit mode

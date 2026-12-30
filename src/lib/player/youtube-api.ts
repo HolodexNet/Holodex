@@ -4,6 +4,8 @@ export interface YTPlayer {
     options:
       string | { videoId: string; startSeconds?: number; endSeconds?: number }
   ) => void
+  /** Like `loadVideoById`, but waits for someone to press play. */
+  cueVideoById: (options: { videoId: string; startSeconds?: number }) => void
   playVideo: () => void
   pauseVideo: () => void
   seekTo: (seconds: number, allowSeekAhead: boolean) => void

@@ -565,6 +565,16 @@ views:
     add_my_channel: Request a channel
   watch:
     loading: Loading video…
+    details: Details
+    timeline: Timeline of songs and timestamped moments
+    commentCount: '1 comment | {count} comments'
+    showAll: 'Show all {count}'
+    moreFrom: 'More from {name}'
+    showChat: Show chat
+    hideChat: Hide chat
+    reloadPlayer: Reload player
+    notInCatalog: This video isn't on Holodex
+    notInCatalogHint: You can still watch it here, but we have no details, clips or songs for it.
     theaterMode: Theater Mode (alt + t)
     mentionIconLabel: MENTIONS
     chat:

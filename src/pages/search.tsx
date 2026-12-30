@@ -1,20 +1,17 @@
-import { useMemo, useState, type ReactNode } from "react"
+import { useMemo, type ReactNode } from "react"
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query"
-import { Link, useSearchParams } from "react-router"
+import { useSearchParams } from "react-router"
 
 import { LoadMore } from "@/components/common/load-more"
 import { SimpleSelect } from "@/components/common/simple-select"
 import { ErrorMessage, StateMessage } from "@/components/common/state-message"
-import {
-  ArrowSquareOutIcon,
-  MagnifyingGlassIcon,
-  XIcon,
-} from "@/components/icons"
+import { MagnifyingGlassIcon, XIcon } from "@/components/icons"
 import {
   SearchFilterBar,
   SearchTextField,
 } from "@/components/search/search-filters"
 import { Button } from "@/components/ui/button"
+import { TimestampComment } from "@/components/video/timestamp-comment"
 import { VideoList, VideoListSkeleton } from "@/components/video/video-list"
 import { ViewMenu } from "@/components/video/view-menu"
 import { useDocumentTitle } from "@/hooks/use-document-title"
@@ -32,103 +29,12 @@ import {
   toVideoSearchQuery,
   type SearchState,
 } from "@/lib/search-query"
-import type { Video, VideoComment } from "@/lib/types"
-import { youtubeUrl } from "@/lib/video"
+import type { Video } from "@/lib/types"
 import { useSettings } from "@/stores/settings"
 
 const PAGE_SIZE = 30
 /** The search index refuses to page past this many results. */
 const MAX_RESULTS = 10_000
-
-const TIMESTAMP_RE = /(?:([0-5]?\d):)?([0-5]?\d):([0-5]\d)/g
-
-function decodeComment(message: string): string {
-  const doc = new DOMParser().parseFromString(message, "text/html")
-  return doc.body.textContent ?? ""
-}
-
-/** A saved comment, with its timestamps linked into the video. */
-function Comment({
-  videoId,
-  comment,
-}: {
-  videoId: string
-  comment: VideoComment
-}) {
-  const { t } = useT()
-  const redirectMode = useSettings((s) => s.redirectMode)
-  const [expanded, setExpanded] = useState(false)
-  const text = useMemo(() => decodeComment(comment.message), [comment.message])
-
-  const parts: ReactNode[] = []
-  let cursor = 0
-  for (const match of text.matchAll(TIMESTAMP_RE)) {
-    const [stamp, h, m, s] = match
-    const seconds = Number(h ?? 0) * 3600 + Number(m) * 60 + Number(s)
-    parts.push(text.slice(cursor, match.index))
-    const className =
-      "rounded px-0.5 font-medium text-brand tabular-nums hover:bg-primary hover:text-primary-foreground"
-    parts.push(
-      redirectMode ? (
-        <a
-          key={match.index}
-          href={`https://youtu.be/${videoId}?t=${seconds}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={className}
-        >
-          {stamp}
-        </a>
-      ) : (
-        <Link
-          key={match.index}
-          to={`/watch/${videoId}?t=${seconds}`}
-          className={className}
-        >
-          {stamp}
-        </Link>
-      )
-    )
-    cursor = match.index + stamp.length
-  }
-  parts.push(text.slice(cursor))
-
-  const long = text.length > 280 || text.split("\n").length > 4
-
-  return (
-    <li className="group/reveal relative border-l-2 border-border py-0.5 pr-6 pl-3">
-      <p
-        className={
-          expanded || !long
-            ? "text-[13px] wrap-anywhere whitespace-pre-wrap"
-            : "line-clamp-4 text-[13px] wrap-anywhere whitespace-pre-wrap"
-        }
-      >
-        {parts}
-      </p>
-      {long && (
-        <button
-          type="button"
-          className="text-xs text-muted-foreground hover:text-foreground"
-          onClick={() => setExpanded(!expanded)}
-        >
-          {expanded
-            ? t("component.description.showLess")
-            : t("component.description.showMore")}
-        </button>
-      )}
-      <a
-        href={`${youtubeUrl(videoId)}&lc=${comment.comment_key}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={t("views.settings.redirectModeLabel")}
-        className="absolute top-0.5 right-0 text-muted-foreground reveal-on-hover hover:text-foreground"
-      >
-        <ArrowSquareOutIcon className="size-4" />
-      </a>
-    </li>
-  )
-}
 
 /** Existing translations are reused where the old UI had the same order. */
 const SORT_LABEL: Record<SearchSort, string> = {
@@ -284,7 +190,7 @@ export default function SearchPage() {
               video.comments?.length ? (
                 <ul className="mt-2 flex max-h-80 flex-col gap-2 overflow-y-auto">
                   {video.comments.map((comment) => (
-                    <Comment
+                    <TimestampComment
                       key={comment.comment_key}
                       videoId={video.id}
                       comment={comment}

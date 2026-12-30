@@ -37,6 +37,7 @@ interface LegacyState {
     liveTlBlocked?: string[]
   }
   multiview?: LegacyMultiviewState
+  watch?: { showTL?: boolean; showLiveChat?: boolean; theaterMode?: boolean }
   /** The playlist the old UI had open. It has an id once saved to an account. */
   playlist?: { active?: { id?: number; name?: string; videos?: Video[] } }
   currentOrg?: Org

@@ -132,6 +132,7 @@ export { SunIcon } from "./sun-icon";
 export { TagIcon } from "./tag-icon";
 export { TelevisionSimpleIcon } from "./television-simple-icon";
 export { TextTIcon } from "./text-t-icon";
+export { ThumbsUpIcon } from "./thumbs-up-icon";
 export { TldexIcon } from "./tldex-icon";
 export { TranslateIcon } from "./translate-icon";
 export { TrashIcon } from "./trash-icon";

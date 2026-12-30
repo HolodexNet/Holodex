@@ -13,6 +13,8 @@ import { useMultiviewUi } from "./multiview-ui"
 
 function handleEvent(event: PlaybackEvent) {
   const store = useMultiview.getState()
+  // The watch page plays through this hub too, and must not mute the saved grid.
+  if (!store.cells.some((cell) => cell.id === event.cellId)) return
   if (event.type === "muted-by-player") {
     store.setMuted(event.cellId, event.muted)
     if (!event.muted && store.muteOthers) store.muteAllExcept(event.cellId)

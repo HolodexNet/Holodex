@@ -14,8 +14,8 @@ import { youtubeLang } from "@/lib/multiview/stream"
 import { useMultiview } from "@/stores/multiview"
 import { playbackHub } from "@/stores/multiview-playback"
 import { useMultiviewUi } from "@/stores/multiview-ui"
-import { useTlSubtitles } from "@/stores/tldex"
 import { useSettings } from "@/stores/settings"
+import { Subtitles } from "@/components/tldex/subtitles"
 import { Button } from "@/components/ui/button"
 import { ArrowClockwiseIcon, WarningIcon } from "@/components/icons"
 import { cellMotion, pruneCellMotion, useCellFlip } from "./cell-motion"
@@ -137,6 +137,7 @@ function createPlayer(
   return createTwitchPlayer({
     ...options,
     host,
+    quality: "medium",
     ...(source.channel
       ? { channel: source.channel }
       : { videoId: source.videoId! }),
@@ -200,44 +201,6 @@ function VideoFrame({
         </div>
       )}
       <Subtitles videoId={video.id} />
-    </div>
-  )
-}
-
-/** Translations laid over the video, fed by a TL panel serving this stream. */
-function Subtitles({ videoId }: { videoId: string }) {
-  const lines = useTlSubtitles((s) => s.byVideo[videoId])
-  if (!lines?.length) return null
-  return (
-    <div className="pointer-events-none absolute inset-x-[5%] bottom-[min(48px,10%)] flex flex-col items-center gap-0.5 text-center text-lg text-white">
-      {lines.map((line) => (
-        <div key={line.key}>
-          {!line.is_tl && (
-            <div
-              className={cn(
-                "mb-[-0.3rem] w-fit bg-black/75 px-2 text-base",
-                line.is_owner ? "text-primary" : "text-complement"
-              )}
-            >
-              {line.name}:
-            </div>
-          )}
-          <span className="bg-black/75 box-decoration-clone px-2 whitespace-pre-wrap">
-            {line.tokens.map((token, index) =>
-              token.kind === "text" ? (
-                <span key={index}>{token.text}</span>
-              ) : (
-                <img
-                  key={index}
-                  src={token.src}
-                  alt={token.alt}
-                  className="inline h-[1.3em] w-auto align-middle"
-                />
-              )
-            )}
-          </span>
-        </div>
-      ))}
     </div>
   )
 }

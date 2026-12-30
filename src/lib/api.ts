@@ -414,6 +414,20 @@ export const api = {
       })
     ),
 
+  /**
+   * Everything the watch page shows. `clipLangs` picks the clips of the same
+   * source. Twitch's native ids are asked of v3, the catalog that lists them.
+   */
+  watchVideo: async (id: string, clipLangs: string[], signal?: AbortSignal) => {
+    const version = id.startsWith("tw:") ? "v3" : "v2"
+    return withMentionAdditions(
+      await request<Video>(
+        `${API}/${version}/videos/${encodeURIComponent(id)}`,
+        { query: { c: 1, lang: clipLangs.join(",") }, signal }
+      )
+    )
+  },
+
   /** Details for specific videos, by id; unknown ids are simply absent. */
   videosById: async (ids: string[], signal?: AbortSignal) => {
     const res = await request<Video[]>(`${API}/v2/videos`, {

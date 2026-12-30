@@ -1,4 +1,5 @@
 /** Translated chat messages from TLdex, as the API and socket deliver them. */
+import type { VideoStatus } from "../types.ts"
 
 export interface TlWireMessage {
   name: string
@@ -13,6 +14,14 @@ export interface TlWireMessage {
   is_vtuber?: boolean
   is_moderator?: boolean
   is_verified?: boolean
+}
+
+/** What a room says about its stream, in an `update` frame. */
+export interface TlVideoUpdate {
+  status?: VideoStatus
+  live_viewers?: number | null
+  /** Usually a date, though the server has been seen sending an object. */
+  start_actual?: unknown
 }
 
 export type TlToken =

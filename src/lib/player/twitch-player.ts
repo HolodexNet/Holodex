@@ -60,6 +60,8 @@ export type TwitchPlayerOptions = PlayerCallbacks &
   TwitchPlayerSource & {
     host: HTMLElement
     muted: boolean
+    /** Left out, Twitch chooses for itself. */
+    quality?: string
     onLoadError: (error: Error) => void
   }
 
@@ -99,7 +101,7 @@ export function createTwitchPlayer(
       embed.addEventListener("ready", () => {
         if (destroyed) return
         ready = true
-        embed.setQuality("medium")
+        if (options.quality) embed.setQuality(options.quality)
         embed.setMuted(muted)
         setState(embed.isPaused() ? "paused" : "playing")
         onReady()

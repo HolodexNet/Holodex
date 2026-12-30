@@ -56,6 +56,17 @@ export interface VideoComment {
   message: string
 }
 
+/** A song as its video lists it, leaving out whose video that is. */
+export interface VideoSong {
+  id?: string
+  name: string
+  original_artist?: string | null
+  /** Seconds. */
+  start: number
+  end: number
+  art?: string | null
+}
+
 export interface Video {
   id: string
   title?: string | null
@@ -80,6 +91,8 @@ export interface Video {
   sources?: VideoRef[] | null
   simulcasts?: VideoRef[] | null
   refers?: VideoRef[] | null
+  same_source_clips?: VideoRef[] | null
+  songs?: VideoSong[] | null
   description?: string | null
   comments?: VideoComment[] | null
 

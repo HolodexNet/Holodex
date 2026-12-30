@@ -39,7 +39,7 @@ export type VideoCardVariant = "grid" | "list" | "dense"
 interface VideoCardProps {
   video: Video
   variant?: VideoCardVariant
-  /** Smaller type for compact grid sizes. */
+  /** Smaller type for compact grid sizes, and for lists in a narrow column. */
   compact?: boolean
   discovery?: boolean
   /** Parent card surface: flush thumbnail, inset details, single-line title. */
@@ -334,7 +334,7 @@ function VideoCardImpl({
       className={cn(
         "relative aspect-video shrink-0 overflow-hidden bg-muted",
         discovery ? "rounded-md" : "rounded-xl",
-        variant === "list" ? "w-40 sm:w-48" : "w-full"
+        variant !== "list" ? "w-full" : compact ? "w-36" : "w-40 sm:w-48"
       )}
     >
       {thumbnailProps ? (

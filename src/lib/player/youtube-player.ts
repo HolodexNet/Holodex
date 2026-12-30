@@ -19,9 +19,15 @@ const STATES: Record<number, PlayerState> = {
 /** "Embedding disabled" sometimes clears up on a single retry. */
 const RETRYABLE_ERROR = 150
 
-export interface YoutubePlayerOptions extends PlayerCallbacks {
-  host: HTMLElement
+export interface YoutubeVideo {
   videoId: string
+  /** Seconds. Left out, a live stream opens at its live edge. */
+  start?: number
+  autoplay?: boolean
+}
+
+export interface YoutubePlayerOptions extends PlayerCallbacks, YoutubeVideo {
+  host: HTMLElement
   /** Language for captions and the player's interface. */
   lang: string
   muted: boolean
@@ -33,11 +39,15 @@ export interface YoutubePlayerOptions extends PlayerCallbacks {
 export interface YoutubeController extends PlayerController {
   /** Seconds, or 0 while that is not known yet. */
   duration(): number
+  /** Changes the video within the same embed, so that fullscreen survives. */
+  load(video: YoutubeVideo): void
 }
 
 export function createYoutubePlayer({
   host,
   videoId,
+  start,
+  autoplay,
   lang,
   muted,
   onReady,
@@ -53,24 +63,38 @@ export function createYoutubePlayer({
   let destroyed = false
   let retried = false
   let lastState: PlayerState = "loading"
+  let video: YoutubeVideo = { videoId, start, autoplay }
+  let created: YoutubeVideo | null = null
 
   const setState = (state: PlayerState) => {
     lastState = state
     onStateChange(state)
   }
 
+  const show = (target: YTPlayer) => {
+    const options = {
+      videoId: video.videoId,
+      ...(video.start ? { startSeconds: video.start } : {}),
+    }
+    if (video.autoplay) target.loadVideoById(options)
+    else target.cueVideoById(options)
+  }
+
   loadYouTube()
     .then((yt) => {
       if (destroyed) return
+      created = video
       player = new yt.Player(mount, {
         width: "100%",
         height: "100%",
-        videoId,
+        videoId: video.videoId,
         playerVars: {
           playsinline: 1,
           cc_lang_pref: lang,
           hl: lang,
           origin: window.location.origin,
+          ...(video.start ? { start: Math.floor(video.start) } : {}),
+          ...(video.autoplay ? { autoplay: 1 } : {}),
         },
         events: {
           onReady: () => {
@@ -78,6 +102,8 @@ export function createYoutubePlayer({
             ready = true
             if (muted) player.mute()
             else player.unMute()
+            // Another video was asked for while this one was still loading.
+            if (video !== created) show(player)
             onReady()
           },
           onStateChange: (event: YTEvent) => {
@@ -88,7 +114,7 @@ export function createYoutubePlayer({
             if (destroyed) return
             if (!retried && event.data === RETRYABLE_ERROR) {
               retried = true
-              event.target.loadVideoById(videoId)
+              event.target.loadVideoById(video.videoId)
               return
             }
             setState("error")
@@ -117,6 +143,11 @@ export function createYoutubePlayer({
     setVolume: (volume) => whenReady((p) => p.setVolume(volume)),
     setPlaybackRate: (rate) => whenReady((p) => p.setPlaybackRate(rate)),
     duration: () => (ready && player ? player.getDuration() || 0 : 0),
+    load(next) {
+      video = next
+      retried = false
+      whenReady(show)
+    },
     read(): PlayerStatus {
       if (!ready || !player || destroyed) {
         return { ...INITIAL_PLAYER_STATUS, state: lastState, muted }
