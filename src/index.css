@@ -347,6 +347,15 @@ html[data-duo-nav] [data-slot="sidebar-wrapper"] {
   --nav-right: min(24px, var(--safe-right));
 }
 
+/* On the unfolded landscape display the status cluster ends above the
+   first row. Extend the feed past the toolbar's right edge, keeping its
+   normal page gutter and a single grid width as the page scrolls. */
+@media (min-width: 768px) and (orientation: landscape) {
+  html[data-duo-nav] .home-feed {
+    margin-right: calc(-1 * var(--safe-right));
+  }
+}
+
 /* WebKit's optional fold APIs only describe a partially folded display.
    Keep two destinations on each half in book mode. */
 @media (device-posture: folded) and (horizontal-viewport-segments: 2) {

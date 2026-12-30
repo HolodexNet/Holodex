@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useT } from "@/lib/i18n"
+import { isMusicLocation } from "@/lib/music-route"
 import { useHomePath } from "@/stores/home-path"
 
 export type HomeTab =
@@ -175,7 +176,14 @@ export function HomeTabsLayout({
         </Tabs>
         {controls}
       </div>
-      <div className="flex flex-1 flex-col pt-6 md:pt-9">{children}</div>
+      <div
+        className={cn(
+          "flex flex-1 flex-col pt-6 md:pt-9",
+          !isMusicLocation(location) && "home-feed"
+        )}
+      >
+        {children}
+      </div>
     </div>
   )
 }
