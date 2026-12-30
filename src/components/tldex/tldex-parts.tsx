@@ -12,14 +12,12 @@ import {
 import { cn } from "cn"
 
 import {
-  ArrowSquareOutIcon,
   CaretLeftIcon,
   CaretRightIcon,
   CornersOutIcon,
   GearSixIcon,
   SubtitlesIcon,
 } from "@/components/icons"
-import { SimpleSelect } from "@/components/common/simple-select"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -27,19 +25,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import { Spinner } from "@/components/ui/spinner"
-import { Switch } from "@/components/ui/switch"
 import { api } from "@/lib/api"
-import { TL_LANGS } from "@/lib/consts"
 import { useT } from "@/lib/i18n"
 import type { CellId, MultiviewVideo } from "@/lib/multiview/types"
-import { formatDuration } from "@/lib/time"
 import { parseMessage, showsAuthor, type TlMessage } from "@/lib/tldex/messages"
 import { playbackHub } from "@/stores/multiview-playback"
 import { useSettings } from "@/stores/settings"
-import { useTlSubtitles, useTldex, type TlSettings } from "@/stores/tldex"
+import { useTlSubtitles, useTldex } from "@/stores/tldex"
+import { MessageRow } from "./message-row"
+import { TlSettingsDialog } from "./settings-dialog"
 
 const HISTORY_PAGE = 20
 const ALL_MESSAGES = 100_000
@@ -367,307 +362,5 @@ export function MessageList({
         ))}
       </div>
     </div>
-  )
-}
-
-function MessageRow({
-  ref,
-  message,
-  withAuthor,
-  active,
-  onSeek,
-}: {
-  ref?: React.Ref<HTMLDivElement>
-  message: TlMessage
-  withAuthor: boolean
-  active: boolean
-  onSeek?: (message: TlMessage) => void
-}) {
-  const showLocalTime = useTldex((s) => s.showLocalTime)
-  const [authorOpen, setAuthorOpen] = useState(false)
-  const relative =
-    message.relativeMs &&
-    `${message.relativeMs < 0 ? "-" : ""}${formatDuration(Math.abs(message.relativeMs))}`
-  const time =
-    showLocalTime || !relative
-      ? new Date(message.timestamp).toLocaleTimeString()
-      : relative
-
-  return (
-    <div
-      ref={ref}
-      // The archive can hold thousands of rows; let the browser skip rendering
-      // the ones out of view.
-      className={cn(
-        "relative [contain-intrinsic-size:auto_1.5em] [content-visibility:auto]",
-        withAuthor && "mt-1 border-t border-border/50 pt-1"
-      )}
-    >
-      {withAuthor && (
-        <button
-          type="button"
-          className={cn(
-            "max-w-full cursor-pointer text-left text-[0.85em] wrap-anywhere hover:underline",
-            message.is_owner
-              ? "text-primary"
-              : message.is_verified || message.is_moderator || message.is_vtuber
-                ? "text-complement"
-                : "text-muted-foreground"
-          )}
-          onClick={() => setAuthorOpen(true)}
-        >
-          {message.is_vtuber && "[Vtuber] "}
-          {message.is_moderator && "[Mod] "}
-          {message.name}
-          {message.is_verified && <span className="font-extrabold"> ✓</span>}:
-        </button>
-      )}
-      <div
-        className={cn(
-          "wrap-anywhere",
-          active && "rounded-sm bg-primary/25",
-          onSeek && "cursor-pointer hover:bg-muted/60"
-        )}
-        onClick={onSeek && (() => onSeek(message))}
-      >
-        <span className="mr-1 text-[0.85em] text-muted-foreground tabular-nums">
-          {time}
-        </span>
-        {message.tokens.map((token, index) =>
-          token.kind === "text" ? (
-            <span key={index}>{token.text}</span>
-          ) : (
-            <img
-              key={index}
-              src={token.src}
-              alt={token.alt}
-              className="inline h-[1.3em] w-auto align-middle"
-            />
-          )
-        )}
-      </div>
-      {authorOpen && (
-        <AuthorDialog message={message} onClose={() => setAuthorOpen(false)} />
-      )}
-    </div>
-  )
-}
-
-function AuthorDialog({
-  message,
-  onClose,
-}: {
-  message: TlMessage
-  onClose: () => void
-}) {
-  const { t } = useT()
-  const blocked = useTldex((s) => s.blocked.includes(message.name))
-  const toggleBlocked = useTldex((s) => s.toggleBlocked)
-  return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{message.name}</DialogTitle>
-        </DialogHeader>
-        <div className="flex flex-wrap gap-2">
-          {message.channel_id && (
-            <Button
-              nativeButton={false}
-              variant="outline"
-              render={
-                <a
-                  href={`https://youtube.com/channel/${encodeURIComponent(message.channel_id)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              }
-            >
-              <ArrowSquareOutIcon data-icon="inline-start" />
-              YouTube
-            </Button>
-          )}
-          {message.channel_id && message.is_vtuber && (
-            <Button
-              nativeButton={false}
-              variant="outline"
-              render={
-                <a
-                  href={`/channel/${encodeURIComponent(message.channel_id)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              }
-            >
-              <ArrowSquareOutIcon data-icon="inline-start" />
-              Holodex
-            </Button>
-          )}
-          <Button
-            variant={blocked ? "outline" : "destructive"}
-            onClick={() => toggleBlocked(message.name)}
-          >
-            {blocked
-              ? t("views.multiview.tlUnblock")
-              : t("views.multiview.tlBlock")}
-          </Button>
-        </div>
-      </DialogContent>
-    </Dialog>
-  )
-}
-
-const FONT_SIZES = [10, 11, 12, 14, 18, 24, 30]
-const WINDOW_SIZES = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
-
-const TOGGLES: { key: keyof TlSettings; label: string }[] = [
-  { key: "showVerified", label: "views.watch.chat.showVerifiedMessages" },
-  { key: "showModerator", label: "views.watch.chat.showModeratorMessages" },
-  { key: "showVtuber", label: "views.watch.chat.showVtuberMessages" },
-  { key: "showLocalTime", label: "views.watch.chat.showLocalTime" },
-  { key: "showSubtitle", label: "views.watch.chat.showSubtitle" },
-  { key: "hideSpoiler", label: "views.watch.chat.hideSpoiler" },
-  { key: "stickBottom", label: "views.watch.chat.StickBottomSettingLabel" },
-]
-
-function TlSettingsDialog({
-  open,
-  onOpenChange,
-}: {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-}) {
-  const { t } = useT()
-  const settings = useTldex()
-  const liveTlLang = useSettings((s) => s.liveTlLang)
-  const setSetting = useSettings((s) => s.set)
-  const [showBlocked, setShowBlocked] = useState(false)
-
-  return (
-    <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        onOpenChange(next)
-        if (!next) setShowBlocked(false)
-      }}
-    >
-      <DialogContent className="max-h-[85vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle>
-            {showBlocked
-              ? t("views.channels.tabs.Blocked")
-              : t("views.watch.chat.TLSettingsTitle")}
-          </DialogTitle>
-        </DialogHeader>
-        {showBlocked ? (
-          <div className="flex flex-col gap-2">
-            <Button
-              variant="outline"
-              className="self-start"
-              onClick={() => setShowBlocked(false)}
-            >
-              <CaretLeftIcon data-icon="inline-start" />
-              {t("views.multiview.tlBack")}
-            </Button>
-            {settings.blocked.length === 0 && (
-              <p className="text-sm text-muted-foreground">
-                {t("views.multiview.tlNothingBlocked")}
-              </p>
-            )}
-            {settings.blocked.map((name) => (
-              <div key={name} className="flex items-center gap-2">
-                <span className="min-w-0 flex-1 truncate">{name}</span>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => settings.toggleBlocked(name)}
-                >
-                  {t("views.multiview.tlUnblock")}
-                </Button>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-col gap-1.5">
-              <Label>{t("views.settings.tlLanguageSelection")}</Label>
-              <SimpleSelect
-                value={liveTlLang}
-                onChange={(value) => setSetting("liveTlLang", value)}
-                options={TL_LANGS.map((l) => ({
-                  value: l.value,
-                  label: l.text,
-                }))}
-              />
-            </div>
-            {TOGGLES.map(({ key, label }) => (
-              <div
-                key={key}
-                className="flex items-center justify-between gap-3"
-              >
-                <Label htmlFor={`tl-${key}`}>{t(label)}</Label>
-                <Switch
-                  id={`tl-${key}`}
-                  checked={settings[key] as boolean}
-                  onCheckedChange={(checked) =>
-                    settings.set(key, checked as never)
-                  }
-                />
-              </div>
-            ))}
-            <Button
-              variant="outline"
-              className="self-start"
-              onClick={() => setShowBlocked(true)}
-            >
-              {t("views.multiview.tlEditBlocked")}
-            </Button>
-            <div className="flex items-center justify-between gap-3">
-              <Label htmlFor="tl-font">
-                {t("views.watch.chat.tlFontSize")} (px)
-              </Label>
-              <Input
-                id="tl-font"
-                type="number"
-                min={8}
-                max={48}
-                list="tl-font-sizes"
-                className="w-24"
-                value={settings.fontSize}
-                onChange={(event) =>
-                  settings.set("fontSize", Number(event.target.value) || 14)
-                }
-              />
-              <datalist id="tl-font-sizes">
-                {FONT_SIZES.map((size) => (
-                  <option key={size} value={size} />
-                ))}
-              </datalist>
-            </div>
-            <div className="flex items-center justify-between gap-3">
-              <Label htmlFor="tl-window">
-                {t("views.watch.chat.tlWindowSize")}
-              </Label>
-              <Input
-                id="tl-window"
-                type="number"
-                min={0}
-                max={100}
-                list="tl-window-sizes"
-                className="w-24"
-                value={settings.windowSize}
-                onChange={(event) =>
-                  settings.set("windowSize", Number(event.target.value) || 0)
-                }
-              />
-              <datalist id="tl-window-sizes">
-                {WINDOW_SIZES.map((size) => (
-                  <option key={size} value={size} />
-                ))}
-              </datalist>
-            </div>
-          </div>
-        )}
-      </DialogContent>
-    </Dialog>
   )
 }

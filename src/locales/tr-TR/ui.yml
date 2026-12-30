@@ -527,7 +527,6 @@ views:
       hideTLBtn: Çevirileri gizle
       showTLBtn: Çevirileri göster
       TLSettingsTitle: Çeviri Ayarları
-      showSubtitle: Altyazıyı göster
       expandTL: TLdex'i genişlet
       tlStart: Mesajların başı
       StickBottomSettingLabel: Alta Yapıştır
@@ -537,7 +536,6 @@ views:
       showVtuberMessages: Vtuber Mesajlarını Görüntüle
       showLocalTime: Yerel saatleri göster
       tlFontSize: Yazı Tipi Büyüklüğü
-      tlWindowSize: Çeviri kutusu büyüklüğü (%), otomatik için %0 olarak bırakın
       retryBtn: Yeniden Dene
       status:
         reconnecting: Otomatik Yeniden Bağlanıyor...

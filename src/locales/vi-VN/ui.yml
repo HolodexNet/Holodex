@@ -526,7 +526,6 @@ views:
       hideTLBtn: Ẩn dịch trực tiếp
       showTLBtn: Hiện dịch trực tiếp
       TLSettingsTitle: Cài đặt dịch trực tiếp
-      showSubtitle: Hiển thị phụ đề
       expandTL: Mở rộng TLdex
       tlStart: Khởi đầu tin nhắn
       StickBottomSettingLabel: Di chuyển xuống dưới
@@ -536,7 +535,6 @@ views:
       showVtuberMessages: Hiển thị tin nhắn từ Vtuber
       showLocalTime: Hiển thị giờ tại địa phương
       tlFontSize: Cỡ chữ
-      tlWindowSize: Kích thước khung dịch (%), đặt 0% để tự động điều chỉnh
       retryBtn: Thử lại
       status:
         reconnecting: Tự động kết nối lại...

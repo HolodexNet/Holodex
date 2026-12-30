@@ -529,7 +529,6 @@ views:
       hideTLBtn: 隱藏翻譯
       showTLBtn: 顯示翻譯
       TLSettingsTitle: 翻譯設定
-      showSubtitle: 顯示社群翻譯字幕
       expandTL: 展開社群翻譯聊天室
       tlStart: 訊息起始處
       StickBottomSettingLabel: 翻譯留言置底
@@ -539,7 +538,6 @@ views:
       showVtuberMessages: 顯示Vtuber的留言
       showLocalTime: 顯示本地時間
       tlFontSize: 字型大小
-      tlWindowSize: 翻譯聊天室大小(%) ，設置0%時會自動調整尺寸
       retryBtn: 重試
       status:
         reconnecting: 嘗試重新連線…

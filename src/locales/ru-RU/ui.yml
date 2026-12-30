@@ -526,7 +526,6 @@ views:
       hideTLBtn: Скрыть переводы
       showTLBtn: Показывать перевод
       TLSettingsTitle: Настройки перевода
-      showSubtitle: Показать субтитры
       expandTL: Развернуть TLdex
       tlStart: Начало сообщений
       StickBottomSettingLabel: Расположить снизу
@@ -536,7 +535,6 @@ views:
       showVtuberMessages: Показать сообщения от витуберов
       showLocalTime: Показывать местное время
       tlFontSize: Размер шрифта
-      tlWindowSize: Размер окна с переводами (%), оставьте 0% для автонастройки
       retryBtn: Повторить
       status:
         reconnecting: Переподключение...

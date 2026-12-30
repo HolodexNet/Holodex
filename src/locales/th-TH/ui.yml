@@ -529,7 +529,6 @@ views:
       hideTLBtn: ซ่อนการแปล
       showTLBtn: แสดงการแปล
       TLSettingsTitle: การตั้งค่าการแปล
-      showSubtitle: แสดงคำบรรยาย
       expandTL: ขยาย TLdex
       tlStart: จุดเริ่มตันของข้อความ
       StickBottomSettingLabel: ติดด้านล่าง (มือถือ)
@@ -539,7 +538,6 @@ views:
       showVtuberMessages: แสดงข้อความวีทูบเบอร์
       showLocalTime: แสดงเวลาท้องถิ่น
       tlFontSize: ขนาดตัวอักษร
-      tlWindowSize: ขนาดกล่องการแปล (%) ปล่อยให้เป็น 0% สำหรับขนาดอัตโนมัติ
       retryBtn: ลองอีกครั้ง
       status:
         reconnecting: กำลังเชื่อมต่อใหม่อัตโนมัติ...

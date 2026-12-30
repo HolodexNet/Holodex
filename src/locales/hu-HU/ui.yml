@@ -529,7 +529,6 @@ views:
       hideTLBtn: Fordítások elrejtése
       showTLBtn: Fordítások megjelenítése
       TLSettingsTitle: Fordítás beállítások
-      showSubtitle: Feliratok megjelenítése
       expandTL: TLdex kiterjesztése
       tlStart: Üzenetek kezdete
       StickBottomSettingLabel: Alulra rögzítés
@@ -539,7 +538,6 @@ views:
       showVtuberMessages: Vtuber üzenetek megjelenítése
       showLocalTime: Helyi idők mutatása
       tlFontSize: Betű méret
-      tlWindowSize: Fordító mérete (%), 0%-on automatikus
       retryBtn: Újra
       status:
         reconnecting: Újracsatlakozás...

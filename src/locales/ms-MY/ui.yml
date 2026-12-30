@@ -529,7 +529,6 @@ views:
       hideTLBtn: Sembunyikan Terjemahan
       showTLBtn: Paparkan Terjemahan
       TLSettingsTitle: Tetapan Terjemahan
-      showSubtitle: Paparkan Sari Kata
       expandTL: Kembangkan Ruangan Terjemahan
       tlStart: Permulaan Pesanan
       StickBottomSettingLabel: Letakkan di Bawah
@@ -539,7 +538,6 @@ views:
       showVtuberMessages: Paparkan Sembang oleh Penggiyut Maya
       showLocalTime: Paparkan Waktu Tempatan
       tlFontSize: Ukuran Pasuan
-      tlWindowSize: Peratusan (%) saiz ruangan terjemahan. 0% bagi perubahan saiz secara kendiri
       retryBtn: Cuba Lagi
       status:
         reconnecting: Sedang Menyambung Semula Secara Kendiri...

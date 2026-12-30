@@ -527,7 +527,6 @@ views:
       hideTLBtn: Sembunyikan Terjemahan
       showTLBtn: Tampilkan Terjemahan
       TLSettingsTitle: Pengaturan Terjemahan
-      showSubtitle: Menampilkan Takarir
       expandTL: Perluas TLdex
       tlStart: Awal Pesan
       StickBottomSettingLabel: Lekat Bawah
@@ -537,7 +536,6 @@ views:
       showVtuberMessages: Menampilkan Pesan Vtuber
       showLocalTime: Menampilkan Waktu Lokal
       tlFontSize: Ukuran Teks
-      tlWindowSize: Ukuran Kotak Terjemahan (%), biarkan 0% untuk otomatis menyesuaikan
       retryBtn: Coba lagi
       status:
         reconnecting: Menghubungkan otomatis...

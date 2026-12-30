@@ -527,7 +527,6 @@ views:
       hideTLBtn: Übersetzungen ausblenden
       showTLBtn: Übersetzungen anzeigen
       TLSettingsTitle: Übersetzungseinstellungen
-      showSubtitle: Untertitel anzeigen
       expandTL: TLdex aufklappen
       tlStart: Beginn der Nachrichten
       StickBottomSettingLabel: Unten anzeigen
@@ -537,7 +536,6 @@ views:
       showVtuberMessages: VTuber-Nachrichten anzeigen
       showLocalTime: Lokale Zeiten anzeigen
       tlFontSize: Schriftgröße
-      tlWindowSize: TL-Box Größe (in %), bei 0% belassen für automatisch
       retryBtn: Erneut versuchen
       status:
         reconnecting: Automatisch neu verbinden...

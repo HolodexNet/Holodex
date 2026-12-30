@@ -582,7 +582,7 @@ views:
       hideTLBtn: Hide TLs
       showTLBtn: Show TLs
       TLSettingsTitle: TL Settings
-      showSubtitle: Show Subtitle
+      showSubtitle: Show Subtitle on Video
       expandTL: Expand TLdex
       tlStart: Start of Messages
       StickBottomSettingLabel: Stick Bottom
@@ -592,7 +592,7 @@ views:
       showVtuberMessages: Show Vtuber Messages
       showLocalTime: Show Local Times
       tlFontSize: Font Size
-      tlWindowSize: TL Box Size (%), leave as 0% for automatic
+      tlWindowSize: TL Box Size
       retryBtn: Retry
       status:
         reconnecting: Auto Reconnecting...
@@ -604,6 +604,12 @@ views:
       archiveNeedExtension: >-
         Archive chat does not work without the {0} extension
       hideSpoiler: Hide Spoiler
+      hideSpoilerDesc: In archives, translations appear only once the video reaches them
+      tlPreview:
+        translation: Good evening, everyone!
+        verified: The new song is out now!
+        moderator: Please be kind in chat.
+        vtuber: I'm watching too!
     removeFromPlaylist: Remove video from current playlist
     saveToPlaylist: Save video to current playlist
     likeOnYoutube: Like video on Youtube

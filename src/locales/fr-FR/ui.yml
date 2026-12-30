@@ -525,7 +525,6 @@ views:
       hideTLBtn: Cacher les traductions
       showTLBtn: Afficher les traductions
       TLSettingsTitle: Paramètres des traductions
-      showSubtitle: Afficher les sous-titres
       expandTL: Agrandir TLdex
       tlStart: Début des messages
       StickBottomSettingLabel: Coller en bas
@@ -535,7 +534,6 @@ views:
       showVtuberMessages: Afficher les messages des VTubers
       showLocalTime: Afficher les heures locales
       tlFontSize: Taille de la police
-      tlWindowSize: Taille de la fenêtre de traduction (%), laissez 0% pour la taille par défaut
       retryBtn: Réessayez
       status:
         reconnecting: Reconnexion...

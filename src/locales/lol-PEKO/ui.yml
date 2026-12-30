@@ -506,7 +506,6 @@ views:
       hideTLBtn: NO TL
       showTLBtn: TL OK
       TLSettingsTitle: TL settei
-      showSubtitle: Jimaku show
       expandTL: TLdex big
       tlStart: Messeeji no staato
       StickBottomSettingLabel: Shita ni kuttsuku
@@ -516,7 +515,6 @@ views:
       showVtuberMessages: Vtuber messeeji show
       showLocalTime: Omae no jikan show
       tlFontSize: Font size
-      tlWindowSize: TL bokkusu saizu (%), 0% wa oto
       retryBtn: Try agen
       status:
         reconnecting: Conectting agen...

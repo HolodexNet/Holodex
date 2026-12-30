@@ -529,7 +529,6 @@ views:
       hideTLBtn: 隐藏翻译
       showTLBtn: 显示翻译
       TLSettingsTitle: 翻译设置
-      showSubtitle: 显示字幕
       expandTL: 展开翻译聊天室
       tlStart: 消息起始处
       StickBottomSettingLabel: 翻译留言置底
@@ -539,7 +538,6 @@ views:
       showVtuberMessages: 显示Vtuber的留言
       showLocalTime: 显示本地时间
       tlFontSize: 字体大小
-      tlWindowSize: 翻译窗口大小(%)，设置为0%时为自动
       retryBtn: 重试
       status:
         reconnecting: 正在重新连接……

@@ -526,7 +526,6 @@ views:
       hideTLBtn: Esconder TLs
       showTLBtn: Mostrar TLs
       TLSettingsTitle: Opciones de TL
-      showSubtitle: Mostrar subtítulo
       expandTL: Expandir TLdex
       tlStart: Inicio de Mensajes
       StickBottomSettingLabel: Mantenerse en el fondo
@@ -536,7 +535,6 @@ views:
       showVtuberMessages: Mostrar mensajes de Vtuber
       showLocalTime: Mostrar hora local
       tlFontSize: Tamaño de la fuente
-      tlWindowSize: Tamaño del cuadro de TL (%), déjalo en 0% para ajuste automático
       retryBtn: Reintentar
       status:
         reconnecting: Reconectando automaticamente...

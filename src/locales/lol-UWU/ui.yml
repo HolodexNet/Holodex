@@ -527,7 +527,6 @@ views:
       hideTLBtn: Hide tls
       showTLBtn: Show tls
       TLSettingsTitle: Tl settings
-      showSubtitle: Show subtitwe
       expandTL: Expand tldex
       tlStart: Stawt of messages
       StickBottomSettingLabel: Stick bottom
@@ -537,7 +536,6 @@ views:
       showVtuberMessages: Show vtubew messages
       showLocalTime: Show locaw times
       tlFontSize: Font size
-      tlWindowSize: Tl box size (%), weave as 0% fow automatic
       retryBtn: Retwy
       status:
         reconnecting: Auto reconnecting...

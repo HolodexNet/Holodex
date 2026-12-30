@@ -527,7 +527,6 @@ views:
       hideTLBtn: 翻訳を非表示
       showTLBtn: 翻訳を表示
       TLSettingsTitle: 翻訳設定
-      showSubtitle: 字幕を表示
       expandTL: TLdex を広げる
       tlStart: メッセージの始まり
       StickBottomSettingLabel: 下部に固定
@@ -537,7 +536,6 @@ views:
       showVtuberMessages: Vtuberのメッセージを表示
       showLocalTime: ローカル時刻を表示
       tlFontSize: フォントサイズ
-      tlWindowSize: 翻訳済みのボックスサイズ (%)、自動で0%に設定されます
       retryBtn: リトライ
       status:
         reconnecting: 再接続中...
