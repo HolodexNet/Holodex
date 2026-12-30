@@ -419,7 +419,6 @@ views:
     interfaceLanguage: Felület nyelve
     timestampTooltips: Időpontok súgóbuborékjai
     timestampTimeZonesLabel: Megjelenített időzónák
-    timestampTimeZonesDescription: Válaszd ki, mely időzónák jelenjenek meg, amikor az egeret a videók időpontja fölé viszed. Ha egyet sem választasz, a helyi idő látszik.
     timeZoneSearch: Időzónák keresése…
     localTimeZone: Helyi idő ({zone})
     themeMode: Megjelenés

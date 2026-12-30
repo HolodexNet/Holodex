@@ -417,7 +417,6 @@ views:
     interfaceLanguage: Язык интерфейса
     timestampTooltips: Подсказки времени
     timestampTimeZonesLabel: Показываемые часовые пояса
-    timestampTimeZonesDescription: Выберите, какие часовые пояса показывать при наведении на время видео. Если ничего не выбрано, показывается местное время.
     timeZoneSearch: Поиск часовых поясов…
     localTimeZone: Местное время ({zone})
     themeMode: Оформление

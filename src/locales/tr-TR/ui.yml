@@ -417,7 +417,6 @@ views:
     interfaceLanguage: Arayüz dili
     timestampTooltips: Zaman ipuçları
     timestampTimeZonesLabel: Gösterilen saat dilimleri
-    timestampTimeZonesDescription: Fareyle video zamanlarının üzerine geldiğinizde hangi saat dilimlerinin görüneceğini seçin. Hiçbiri seçilmezse yerel saat gösterilir.
     timeZoneSearch: Saat dilimi ara…
     localTimeZone: Yerel saat ({zone})
     themeMode: Görünüm

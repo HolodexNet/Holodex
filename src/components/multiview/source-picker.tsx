@@ -8,7 +8,8 @@ import {
   LogoYoutubeIcon,
   PlaylistIcon,
 } from "@/components/icons"
-import { OrgDialog, OrgIcon } from "@/components/layout/org-selector"
+import { OrgDialog } from "@/components/layout/org-dialog"
+import { OrgIcon } from "@/components/layout/org-selector"
 import { Button } from "@/components/ui/button"
 import {
   Popover,

@@ -419,7 +419,6 @@ views:
     interfaceLanguage: 인터페이스 언어
     timestampTooltips: 타임스탬프 툴팁
     timestampTimeZonesLabel: 표시할 시간대
-    timestampTimeZonesDescription: 동영상 타임스탬프에 마우스를 올렸을 때 표시할 시간대를 선택하세요. 아무것도 선택하지 않으면 현지 시간이 표시됩니다.
     timeZoneSearch: 시간대 검색…
     localTimeZone: 현지 시간 ({zone})
     themeMode: 화면 모드

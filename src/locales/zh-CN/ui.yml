@@ -419,7 +419,6 @@ views:
     interfaceLanguage: 界面语言
     timestampTooltips: 时间提示
     timestampTimeZonesLabel: 显示的时区
-    timestampTimeZonesDescription: 选择鼠标悬停在视频时间上时显示哪些时区。如果都不选，则显示本地时间。
     timeZoneSearch: 搜索时区…
     localTimeZone: 本地时间（{zone}）
     themeMode: 外观

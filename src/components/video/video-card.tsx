@@ -1,11 +1,4 @@
-import {
-  lazy,
-  memo,
-  Suspense,
-  useState,
-  type MouseEvent,
-  type ReactNode,
-} from "react"
+import { memo, useState, type MouseEvent, type ReactNode } from "react"
 import { Link } from "react-router"
 import { cn } from "cn"
 
@@ -35,16 +28,11 @@ import {
 } from "@/lib/video"
 import { isVideoPlaceholder, videoSource } from "@/lib/video-source"
 import { useSettings } from "@/stores/settings"
+import { PlaceholderDialog } from "./placeholder-dialog"
 import { useRightClickMenu } from "./use-right-click-menu"
 import { VideoMenu } from "./video-menu"
 import { VideoTime } from "./video-time"
 import { Badge } from "@/components/ui/badge"
-
-const PlaceholderDialog = lazy(() =>
-  import("./placeholder-dialog").then((module) => ({
-    default: module.PlaceholderDialog,
-  }))
-)
 
 export type VideoCardVariant = "grid" | "list" | "dense"
 
@@ -455,9 +443,7 @@ function VideoCardImpl({
   )
 
   const placeholderDialog = isPlaceholder && placeholderOpen && (
-    <Suspense fallback={null}>
-      <PlaceholderDialog video={video} open onOpenChange={setPlaceholderOpen} />
-    </Suspense>
+    <PlaceholderDialog video={video} open onOpenChange={setPlaceholderOpen} />
   )
 
   if (variant === "dense") {

@@ -17,7 +17,8 @@ import { useOrgs } from "@/lib/queries"
 import type { Org } from "@/lib/types"
 import { useOrgStore } from "@/stores/org"
 import { TAB_BY_HASH } from "./home-tabs-layout"
-import { OrgDialog, OrgIcon, OrgSelector, orgShortName } from "./org-selector"
+import { OrgDialog } from "./org-dialog"
+import { OrgIcon, OrgSelector, orgShortName } from "./org-selector"
 
 /** The rewrite's organization navigation, using attempt-3's feed and theme. */
 export function OrgSidebar() {

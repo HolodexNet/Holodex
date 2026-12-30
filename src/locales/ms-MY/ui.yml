@@ -419,7 +419,6 @@ views:
     interfaceLanguage: Bahasa antara muka
     timestampTooltips: Petua alat cap masa
     timestampTimeZonesLabel: Zon masa yang dipaparkan
-    timestampTimeZonesDescription: Pilih zon masa yang muncul apabila tetikus dihalakan pada cap masa video. Jika tiada yang dipilih, waktu tempatan dipaparkan.
     timeZoneSearch: Cari zon masa…
     localTimeZone: Waktu tempatan ({zone})
     themeMode: Penampilan

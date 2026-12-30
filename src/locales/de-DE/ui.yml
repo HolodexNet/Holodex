@@ -417,7 +417,6 @@ views:
     interfaceLanguage: Sprache der Oberfläche
     timestampTooltips: Zeitstempel-Tooltips
     timestampTimeZonesLabel: Angezeigte Zeitzonen
-    timestampTimeZonesDescription: Wähle, welche Zeitzonen erscheinen, wenn du mit der Maus über Video-Zeitstempel fährst. Ohne Auswahl wird die Ortszeit angezeigt.
     timeZoneSearch: Zeitzonen suchen…
     localTimeZone: Ortszeit ({zone})
     themeMode: Darstellung

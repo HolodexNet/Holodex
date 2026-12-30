@@ -4,13 +4,13 @@ import { matchPath, Outlet, useLocation } from "react-router"
 import { PlaylistDialogHost } from "@/components/playlist/playlist-dialog-host"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { SelectionActionHost } from "@/components/selection/action-dialog-host"
+import { SelectionTrayHost } from "@/components/selection/selection-tray-host"
 import { QuickEditHost } from "@/components/video-edit/quick-edit"
 import { ReportHost } from "@/components/video/report"
 import { useLatched } from "@/hooks/use-latched"
 import { readSessionParams } from "@/lib/tlclient/session-params"
 import { useUi } from "@/stores/ui"
 import { useMusicPlayer } from "@/stores/music-player"
-import { useSelection } from "@/stores/selection"
 import { useSettings } from "@/stores/settings"
 import { AppSidebar } from "./app-sidebar"
 import { BottomNav } from "./bottom-nav"
@@ -19,11 +19,6 @@ import { Header } from "./header"
 const MusicPlayer = lazy(() =>
   import("@/components/music/player").then((module) => ({
     default: module.MusicPlayer,
-  }))
-)
-const SelectionTray = lazy(() =>
-  import("@/components/selection/selection-tray").then((module) => ({
-    default: module.SelectionTray,
   }))
 )
 
@@ -35,7 +30,6 @@ export function AppShell() {
   const hasMusic = useMusicPlayer((s) => !!s.current)
   const smallHeader = useSettings((s) => s.headerSize === "small")
   const playerLoaded = useLatched(hasMusic)
-  const selecting = useSelection((s) => s.selecting)
 
   if (
     matchPath("/tlclient", location.pathname) &&
@@ -71,11 +65,7 @@ export function AppShell() {
           <MusicPlayer />
         </Suspense>
       )}
-      {selecting && (
-        <Suspense fallback={null}>
-          <SelectionTray />
-        </Suspense>
-      )}
+      <SelectionTrayHost />
       <SelectionActionHost />
       <PlaylistDialogHost />
       <QuickEditHost />

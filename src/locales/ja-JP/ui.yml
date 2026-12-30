@@ -417,7 +417,6 @@ views:
     interfaceLanguage: 表示言語
     timestampTooltips: タイムスタンプのツールチップ
     timestampTimeZonesLabel: 表示するタイムゾーン
-    timestampTimeZonesDescription: 動画のタイムスタンプにカーソルを合わせたときに表示するタイムゾーンを選びます。何も選ばない場合は現地時間が表示されます。
     timeZoneSearch: タイムゾーンを検索…
     localTimeZone: 現地時間 ({zone})
     themeMode: 外観

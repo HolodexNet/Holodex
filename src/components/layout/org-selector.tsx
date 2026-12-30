@@ -8,18 +8,15 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { Spinner } from "@/components/ui/spinner"
-import { useLatched } from "@/hooks/use-latched"
 import { ALL_VTUBERS, ORGS_PREFIX } from "@/lib/consts"
 import { useT } from "@/lib/i18n"
 import { useOrgs } from "@/lib/queries"
 import type { Org } from "@/lib/types"
 import { useOrgStore } from "@/stores/org"
+import { OrgDialog } from "./org-dialog"
 
 const OrgPicker = lazy(() =>
   import("./org-picker").then((module) => ({ default: module.OrgPicker }))
-)
-const LazyOrgDialog = lazy(() =>
-  import("./org-dialog").then((module) => ({ default: module.OrgDialog }))
 )
 
 export const ALL_ORG: Org = { name: ALL_VTUBERS, short: "Vtuber" }
@@ -152,22 +149,5 @@ export function OrgSelector({
 
       <OrgDialog open={dialogOpen} onOpenChange={setDialogOpen} />
     </>
-  )
-}
-
-export interface OrgDialogProps {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  onSelect?: (org: Org) => void
-}
-
-/** See org-dialog.tsx, which this loads the first time it opens. */
-export function OrgDialog(props: OrgDialogProps) {
-  const opened = useLatched(props.open)
-  if (!opened) return null
-  return (
-    <Suspense fallback={null}>
-      <LazyOrgDialog {...props} />
-    </Suspense>
   )
 }

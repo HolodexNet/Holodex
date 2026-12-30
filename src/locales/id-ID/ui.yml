@@ -417,7 +417,6 @@ views:
     interfaceLanguage: Bahasa antarmuka
     timestampTooltips: Tooltip waktu
     timestampTimeZonesLabel: Zona waktu yang ditampilkan
-    timestampTimeZonesDescription: Pilih zona waktu yang muncul saat kursor diarahkan ke waktu video. Jika tidak ada yang dipilih, waktu setempat yang ditampilkan.
     timeZoneSearch: Cari zona waktu…
     localTimeZone: Waktu setempat ({zone})
     themeMode: Tampilan

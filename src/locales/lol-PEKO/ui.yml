@@ -397,7 +397,6 @@ views:
     interfaceLanguage: Gamen no ranguige
     timestampTooltips: Jikan no hinto
     timestampTimeZonesLabel: Show suru taimuzoon
-    timestampTimeZonesDescription: Video no jikan ni mausu noseru toki deru taimuzoon erabu peko. Nashi nara omae no jikan.
     timeZoneSearch: Taimuzoon saach…
     localTimeZone: Omae no jikan ({zone})
     themeMode: Mitame

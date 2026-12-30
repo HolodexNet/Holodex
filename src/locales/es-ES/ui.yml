@@ -412,7 +412,6 @@ views:
     interfaceLanguage: Idioma de la interfaz
     timestampTooltips: Información de las marcas de tiempo
     timestampTimeZonesLabel: Zonas horarias mostradas
-    timestampTimeZonesDescription: Elige qué zonas horarias aparecen al pasar el cursor sobre la hora de un vídeo. Si no eliges ninguna, se muestra la hora local.
     timeZoneSearch: Buscar zonas horarias…
     localTimeZone: Hora local ({zone})
     themeMode: Apariencia

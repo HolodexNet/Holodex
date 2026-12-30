@@ -417,7 +417,6 @@ views:
     interfaceLanguage: Intewface wanguage
     timestampTooltips: Timestamp toowtips
     timestampTimeZonesLabel: Time zones shown
-    timestampTimeZonesDescription: Choose which time zones appeaw when hovewing ovew bideo timestamps. If none awe sewected, wocaw time ish shown.
     timeZoneSearch: Seawch time zones…
     localTimeZone: Wocaw time ({zone})
     themeMode: Appeawance

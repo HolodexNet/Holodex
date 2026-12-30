@@ -417,7 +417,6 @@ views:
     interfaceLanguage: Lingua dell'interfaccia
     timestampTooltips: Suggerimenti sugli orari
     timestampTimeZonesLabel: Fusi orari mostrati
-    timestampTimeZonesDescription: Scegli quali fusi orari compaiono passando il mouse sugli orari dei video. Se non ne scegli nessuno, viene mostrata l'ora locale.
     timeZoneSearch: Cerca fusi orari…
     localTimeZone: Ora locale ({zone})
     themeMode: Aspetto

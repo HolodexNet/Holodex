@@ -417,7 +417,6 @@ views:
     interfaceLanguage: Ngôn ngữ giao diện
     timestampTooltips: Chú thích thời gian
     timestampTimeZonesLabel: Múi giờ hiển thị
-    timestampTimeZonesDescription: Chọn những múi giờ hiện ra khi rê chuột vào thời gian của video. Nếu không chọn, giờ địa phương sẽ được hiển thị.
     timeZoneSearch: Tìm múi giờ…
     localTimeZone: Giờ địa phương ({zone})
     themeMode: Giao diện

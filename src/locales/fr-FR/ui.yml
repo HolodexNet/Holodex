@@ -416,7 +416,6 @@ views:
     interfaceLanguage: Langue de l'interface
     timestampTooltips: Infobulles des horaires
     timestampTimeZonesLabel: Fuseaux horaires affichés
-    timestampTimeZonesDescription: Choisissez les fuseaux horaires affichés au survol de l'horaire d'une vidéo. Si aucun n'est choisi, l'heure locale est affichée.
     timeZoneSearch: Rechercher des fuseaux horaires…
     localTimeZone: Heure locale ({zone})
     themeMode: Apparence

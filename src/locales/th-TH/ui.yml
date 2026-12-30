@@ -419,7 +419,6 @@ views:
     interfaceLanguage: ภาษาของอินเทอร์เฟซ
     timestampTooltips: คำแนะนำเวลา
     timestampTimeZonesLabel: เขตเวลาที่แสดง
-    timestampTimeZonesDescription: เลือกเขตเวลาที่จะแสดงเมื่อเลื่อนเมาส์ไปเหนือเวลาของวิดีโอ หากไม่เลือก จะแสดงเวลาท้องถิ่น
     timeZoneSearch: ค้นหาเขตเวลา…
     localTimeZone: เวลาท้องถิ่น ({zone})
     themeMode: รูปลักษณ์
