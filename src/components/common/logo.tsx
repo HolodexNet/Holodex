@@ -31,6 +31,82 @@ export function LogoOutline({
   )
 }
 
+/** The solid marks of `LogoPattern`, scattered by hand: [column, row]. */
+const SOLID_MARKS = [
+  [2, 0],
+  [10, 0],
+  [3, 1],
+  [12, 2],
+  [7, 3],
+  [0, 4],
+  [5, 5],
+  [13, 5],
+  [6, 6],
+  [9, 7],
+  [15, 7],
+  [1, 9],
+  [11, 9],
+  [4, 10],
+  [8, 10],
+  [12, 10],
+] as const
+
+function PatternMark({
+  column,
+  row,
+  solid,
+}: {
+  column: number
+  row: number
+  solid?: boolean
+}) {
+  return (
+    <path
+      d={LOGO_FRONT_PATH}
+      transform={`translate(${5 + column * 20} ${4 + row * 20}) scale(.5)`}
+      stroke="currentColor"
+      strokeWidth="2"
+      fill={solid ? "currentColor" : "none"}
+      className={column % 2 ? "text-complement" : "text-primary"}
+    />
+  )
+}
+
+/**
+ * A seamless tile of small marks in the two brand colours, a few of them solid.
+ * Marks sit on a 20px grid wherever column + row is even.
+ */
+export function LogoPattern({ className }: { className?: string }) {
+  const id = "tile" + useId().replace(/[^a-zA-Z0-9_-]/g, "")
+  const shared = {
+    patternUnits: "userSpaceOnUse",
+    patternTransform: "rotate(-12)",
+  } as const
+  return (
+    <svg aria-hidden="true" className={className}>
+      <defs>
+        <pattern id={id} width="40" height="40" {...shared}>
+          <PatternMark column={0} row={0} />
+          <PatternMark column={1} row={1} />
+        </pattern>
+        {/* Much larger, so the scatter doesn't visibly repeat. */}
+        <pattern id={`${id}-solid`} width="320" height="240" {...shared}>
+          {SOLID_MARKS.map(([column, row]) => (
+            <PatternMark
+              key={`${column}-${row}`}
+              column={column}
+              row={row}
+              solid
+            />
+          ))}
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#${id})`} />
+      <rect width="100%" height="100%" fill={`url(#${id}-solid)`} />
+    </svg>
+  )
+}
+
 /** The Holodex mark: the primary colour behind its computed complement. */
 export function Logo({ className }: { className?: string }) {
   // Unique gradient id so multiple logos on a page don't collide.

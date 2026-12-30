@@ -179,47 +179,6 @@
   }
 }
 
-/*
- * Wraps a LogoOutline bursting outwards from the header's mark. The outlines
- * ease in quadratically, so their speed rises linearly, and a linear blur is
- * therefore always in proportion to it. Scaling the paths, not the svg, keeps
- * the stroke width and the blur in screen pixels.
- */
-@utility logo-wave {
-  animation: logo-wave-blur 960ms linear both;
-  & svg {
-    overflow: visible;
-    stroke-width: inherit;
-  }
-  & path {
-    transform-box: fill-box;
-    transform-origin: center;
-    vector-effect: non-scaling-stroke;
-    animation: logo-wave-spread 900ms cubic-bezier(0.333, 0, 0.667, 0.333) both;
-  }
-  & path:last-child {
-    animation-delay: 60ms;
-  }
-}
-
-/* A stroke thinner than twice its blur washes out to nothing. */
-@keyframes logo-wave-blur {
-  from {
-    filter: blur(1px);
-    stroke-width: 2px;
-  }
-  to {
-    filter: blur(var(--logo-wave-blur));
-    stroke-width: calc(var(--logo-wave-blur) * 2);
-  }
-}
-
-@keyframes logo-wave-spread {
-  to {
-    transform: scale(var(--logo-wave-scale));
-  }
-}
-
 @utility pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
