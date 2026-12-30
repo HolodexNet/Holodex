@@ -140,13 +140,13 @@ export function HomeTabsLayout({
           doesn't move and short pages can't bounce between the two sizes. */}
       <div
         ref={toolbarRef}
-        className="group/toolbar sticky top-[calc(var(--header-height)+env(safe-area-inset-top,0px))] z-30 -mx-3 flex items-center border-b border-border/50 bg-background/95 px-3 backdrop-blur-md md:-mx-8 md:border-border md:px-8 md:transition-[margin-bottom] md:duration-200 md:data-stuck:mb-5 md:motion-reduce:transition-none"
+        className="home-toolbar group/toolbar sticky top-(--header-offset) z-30 -mx-3 flex items-center border-b border-border/50 bg-background/95 px-3 backdrop-blur-md md:-mx-8 md:border-border md:px-8 md:transition-[margin-bottom] md:duration-200 md:data-stuck:mb-5 md:motion-reduce:transition-none"
       >
         <Tabs value={tab} className="-ml-3 min-w-0 flex-1 md:-ml-3.5 xl:-ml-4">
           <TabsList
             ref={tabListRef}
             variant="line"
-            className="h-11! w-full scrollbar-none justify-start gap-2 overflow-x-auto overflow-y-hidden pl-0 sm:w-fit sm:gap-3 md:h-16! md:gap-1 md:py-0 md:pl-0.75 md:transition-[height] md:duration-200 md:group-data-stuck/toolbar:h-11! md:motion-reduce:transition-none"
+            className="h-11! w-full max-w-full scrollbar-none justify-start gap-2 overflow-x-auto overflow-y-hidden pl-0 sm:w-fit sm:gap-3 md:h-16! md:gap-1 md:py-0 md:pl-0.75 md:transition-[height] md:duration-200 md:group-data-stuck/toolbar:h-11! md:motion-reduce:transition-none"
           >
             <TabsTrigger {...tabProps("live")}>
               <LogoOutline className="size-4" strokeWidth={2.8} />

@@ -65,6 +65,11 @@
 :root {
   --radius: 0.625rem;
   --header-height: 4.5rem;
+  /* Follow the physical edges as WebKit updates them on fold and rotation. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
   --destructive: oklch(0.577 0.245 27.325);
   --live: oklch(0.6 0.235 25);
 
@@ -179,12 +184,22 @@
   }
 }
 
+/* The home indicator needs less space than the full 34px gesture area. */
+html[data-ios-standalone] {
+  --safe-bottom: min(16px, env(safe-area-inset-bottom, 0px));
+}
+
+@utility px-safe {
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
 @utility pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-bottom: var(--safe-bottom);
 }
 
 @utility pt-safe {
-  padding-top: env(safe-area-inset-top, 0px);
+  padding-top: var(--safe-top);
 }
 
 /*
@@ -296,12 +311,83 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 }
 
+/* The sticky offsets follow the selected header size. On wider screens
+   the bottom bar disappears, but the home indicator still needs room. */
+[data-slot="sidebar-wrapper"] {
+  --header-top: var(--safe-top);
+  --header-left: var(--safe-left);
+  --header-right: var(--safe-right);
+  --header-offset: calc(var(--header-height) + var(--header-top));
+  --nav-left: var(--safe-left);
+  --nav-right: var(--safe-right);
+  --nav-height: calc(3.5rem + var(--safe-bottom));
+  --bottom-offset: calc(var(--nav-height) + var(--music-player-height, 0px));
+}
+
+/* iOS 27.2.1 bar regions measured on Duo. The inner portrait header fits
+   beside the status cluster. On the sides the cluster ends well above the
+   bottom navigation, which can use the rail down to its 24px margin.
+   https://github.com/tophatch/swift-pwa/blob/main/docs/ios-setup.md */
+html[data-duo-header] [data-slot="sidebar-wrapper"] {
+  --header-top: 24px;
+  --header-left: 16px;
+  --header-right: 144px;
+  --header-height: 58px;
+}
+
+/* Leave room for a Live Activity below the status cluster. Only the
+   scrollable controls need the extra space. Keep the feed full width. */
+html[data-duo-header] .home-toolbar {
+  padding-right: calc(var(--header-right) + 0.75rem);
+  padding-left: calc(var(--header-left) + 0.75rem);
+}
+
+html[data-duo-nav] [data-slot="sidebar-wrapper"] {
+  --nav-left: min(24px, var(--safe-left));
+  --nav-right: min(24px, var(--safe-right));
+}
+
+/* WebKit's optional fold APIs only describe a partially folded display.
+   Keep two destinations on each half in book mode. */
+@media (device-posture: folded) and (horizontal-viewport-segments: 2) {
+  .bottom-nav > ul {
+    display: grid;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr))
+      max(
+        0px,
+        calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0))
+      )
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .bottom-nav li:nth-child(3) {
+    grid-column: 4;
+  }
+}
+
+/* In laptop mode leave the lower segment for chat or details. */
+@media (device-posture: folded) and (vertical-viewport-segments: 2) {
+  :root {
+    --watch-height: env(viewport-segment-height 0 0, 100dvh);
+  }
+
+  .watch-player {
+    position: sticky;
+    top: var(--header-offset);
+  }
+}
+
 /* Reserve the persistent player's height throughout the shared app shell. */
 [data-music-playing] {
   --music-player-height: 4.5rem;
 }
 
 @media (min-width: 768px) {
+  [data-slot="sidebar-wrapper"] {
+    --nav-height: var(--safe-bottom);
+  }
+
   [data-music-playing] {
     --music-player-height: 5rem;
   }

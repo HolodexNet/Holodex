@@ -194,7 +194,7 @@ export function FinePrint() {
         id="privacy"
         className={cn(
           cardVariants({ radius: "2xl" }),
-          "group/privacy mt-6 scroll-mt-[calc(var(--header-height)+env(safe-area-inset-top,0px)+1.5rem)]"
+          "group/privacy mt-6 scroll-mt-[calc(var(--header-offset)+1.5rem)]"
         )}
       >
         <DisclosureSummary className="items-center rounded-2xl px-5 py-4">

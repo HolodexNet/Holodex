@@ -81,7 +81,7 @@ export function ResultsTable({
 
   return (
     <table className="w-full min-w-xl text-left text-sm">
-      <thead className="sticky top-(--header-height) z-10 bg-background text-xs text-muted-foreground shadow-[0_1px_0_var(--border)]">
+      <thead className="sticky top-(--header-offset) z-10 bg-background text-xs text-muted-foreground shadow-[0_1px_0_var(--border)]">
         <tr className="[&>th]:px-2 [&>th]:py-2 [&>th]:font-medium">
           {topic && (
             <th className="w-8">

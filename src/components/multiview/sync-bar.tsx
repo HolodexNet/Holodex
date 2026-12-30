@@ -99,7 +99,7 @@ export function SyncControls({ stacked = false }: { stacked?: boolean }) {
         "relative flex gap-2 p-2",
         stacked
           ? "flex-col"
-          : "h-25 shrink-0 items-stretch border-t bg-card pb-[max(env(safe-area-inset-bottom),0.5rem)]"
+          : "h-25 shrink-0 items-stretch border-t bg-card"
       )}
     >
       <div

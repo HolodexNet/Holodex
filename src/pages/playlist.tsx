@@ -160,7 +160,7 @@ function PlaylistHeader({
   const unavailable = videos.filter((video) => video.status === "missing")
 
   return (
-    <header className="flex flex-col gap-4 lg:sticky lg:top-[calc(var(--header-height)+env(safe-area-inset-top,0px)+1.5rem)]">
+    <header className="flex flex-col gap-4 lg:sticky lg:top-[calc(var(--header-offset)+1.5rem)]">
       <Link
         to="/playlist"
         className="flex items-center gap-1.5 self-start rounded-md text-sm text-muted-foreground focus-ring-sm hover:text-foreground"

@@ -61,7 +61,7 @@ type Tab = "details" | "chat"
 
 const SIDE = "23rem"
 const GAP = "1.5rem"
-const SCREEN = "(100dvh - var(--header-height) - env(safe-area-inset-top, 0px))"
+const SCREEN = "(var(--watch-height, 100dvh) - var(--header-offset))"
 
 /** As wide as lets the whole video, its timeline and its title fit on screen. */
 const PAGE_WIDTH = `max(56rem, (${SCREEN} - 11.5rem) * 16 / 9 + ${SIDE} + ${GAP})`
@@ -215,7 +215,6 @@ function Watch({ id }: { id: string }) {
             iframe that moves in the document loads all over again. */}
         <div
           className={cn(
-            "[--nav-height:calc(3.5rem+env(safe-area-inset-bottom,0px))] md:[--nav-height:0px]",
             // Not a grid on phones: a sticky player could not leave its row.
             wide
               ? "grid grid-cols-[minmax(0,1fr)_23rem] grid-rows-[auto_1fr]"
@@ -232,7 +231,7 @@ function Watch({ id }: { id: string }) {
             className={cn(
               "min-w-0",
               !wide &&
-                "z-20 bg-background portrait:sticky portrait:top-[calc(var(--header-height)+env(safe-area-inset-top,0px))]",
+                "watch-player z-20 bg-background portrait:sticky portrait:top-(--header-offset)",
               layout === "theater" && !chatBeside && "col-span-2"
             )}
           >
@@ -241,8 +240,8 @@ function Watch({ id }: { id: string }) {
               className={cn(
                 "relative h-(--player-height) overflow-hidden bg-black",
                 layout === "page"
-                  ? "scroll-mt-[calc(var(--header-height)+1.25rem)] rounded-2xl"
-                  : "scroll-mt-(--header-height)"
+                  ? "scroll-mt-[calc(var(--header-offset)+1.25rem)] rounded-2xl"
+                  : "scroll-mt-(--header-offset)"
               )}
             >
               {source && source.provider !== "external" && (
@@ -362,7 +361,7 @@ function Watch({ id }: { id: string }) {
                   layout === "theater" &&
                     "h-(--player-height) border-b border-l",
                   layout === "phone" &&
-                    "h-[calc(100dvh-var(--header-height)-env(safe-area-inset-top,0px)-var(--player-height)-2.75rem-var(--nav-height)-var(--music-player-height,0px))] min-h-80",
+                    "h-[calc(100dvh-var(--header-offset)-var(--player-height)-2.75rem-var(--bottom-offset))] min-h-80",
                   !wide && !chatOnly && "hidden"
                 )}
               />
