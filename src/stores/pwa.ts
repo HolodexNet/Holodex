@@ -57,10 +57,11 @@ const ios =
   (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
 
 export const isIosStandalone = ios && standalone
+export const isIosBrowser = ios && !standalone
 
 /** iOS has no install dialog to open, only steps to follow. */
 export const useCanInstall = () =>
-  usePwa((s) => !!s.installPrompt) || (ios && !standalone)
+  usePwa((s) => !!s.installPrompt) || isIosBrowser
 
 window.addEventListener("beforeinstallprompt", (event) => {
   // Keeps Android's own banner from doubling up with our suggestion.

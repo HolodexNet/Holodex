@@ -81,7 +81,7 @@ function Question({ item }: { item: Item }) {
     <li className="group/item relative border-b last:border-b-0">
       <details
         id={`faq-${item.id}`}
-        className="peer group/faq scroll-mt-[calc(var(--header-height)+env(safe-area-inset-top,0px)+1.5rem)]"
+        className="peer group/faq scroll-mt-[calc(var(--header-height)+var(--safe-top)+1.5rem)]"
       >
         <DisclosureSummary className="items-start rounded-lg py-4 pr-10">
           <span className="flex-1 text-pretty">{item.question}</span>

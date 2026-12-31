@@ -61,7 +61,7 @@ type Tab = "details" | "chat"
 
 const SIDE = "23rem"
 const GAP = "1.5rem"
-const SCREEN = "(100dvh - var(--header-height) - env(safe-area-inset-top, 0px))"
+const SCREEN = "(100dvh - var(--header-height) - var(--safe-top))"
 
 /** As wide as lets the whole video, its timeline and its title fit on screen. */
 const PAGE_WIDTH = `max(56rem, (${SCREEN} - 11.5rem) * 16 / 9 + ${SIDE} + ${GAP})`
@@ -232,7 +232,7 @@ function Watch({ id }: { id: string }) {
             className={cn(
               "min-w-0",
               !wide &&
-                "z-20 bg-background portrait:sticky portrait:top-[calc(var(--header-height)+env(safe-area-inset-top,0px))]",
+                "z-20 bg-background portrait:sticky portrait:top-[calc(var(--header-height)+var(--safe-top))]",
               layout === "theater" && !chatBeside && "col-span-2"
             )}
           >
@@ -362,7 +362,7 @@ function Watch({ id }: { id: string }) {
                   layout === "theater" &&
                     "h-(--player-height) border-b border-l",
                   layout === "phone" &&
-                    "h-[calc(100dvh-var(--header-height)-env(safe-area-inset-top,0px)-var(--player-height)-2.75rem-var(--nav-height)-var(--music-player-height,0px))] min-h-80",
+                    "h-[calc(100dvh-var(--header-height)-var(--safe-top)-var(--player-height)-2.75rem-var(--nav-height)-var(--music-player-height,0px))] min-h-80",
                   !wide && !chatOnly && "hidden"
                 )}
               />

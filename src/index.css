@@ -215,10 +215,17 @@
 }
 
 [data-slot="sidebar-wrapper"] {
+  --safe-top: env(safe-area-inset-top, 0px);
   --header-lift: 0px;
-  --header-top: env(safe-area-inset-top, 0px);
+  --header-top: var(--safe-top);
   --header-right: env(safe-area-inset-right, 0px);
   --header-offset: calc(var(--header-height) + var(--header-top) + 1px);
+}
+
+/* Safari already positions the viewport below its toolbar. When it collapses,
+   the reported top inset can grow and push the sticky header down a second time. */
+[data-ios-browser] {
+  --safe-top: 0px;
 }
 
 @media (max-width: 639px) {

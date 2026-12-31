@@ -11,7 +11,7 @@ import { ReportHost } from "@/components/video/report"
 import { readSessionParams } from "@/lib/tlclient/session-params"
 import { useUi } from "@/stores/ui"
 import { useMusicPlayer } from "@/stores/music-player"
-import { isIosStandalone } from "@/stores/pwa"
+import { isIosBrowser, isIosStandalone } from "@/stores/pwa"
 import { useSettings } from "@/stores/settings"
 import { AppSidebar } from "./app-sidebar"
 import { BottomNav } from "./bottom-nav"
@@ -36,6 +36,7 @@ export function AppShell() {
   return (
     <SidebarProvider
       open={sidebarOpen}
+      data-ios-browser={isIosBrowser || undefined}
       data-ios-standalone={isIosStandalone || undefined}
       data-music-playing={hasMusic || undefined}
       data-small-header={smallHeader || undefined}

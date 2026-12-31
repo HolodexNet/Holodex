@@ -82,7 +82,7 @@ function TocRail({
     "group-hover/toc:max-w-44 group-hover/toc:px-2 group-hover/toc:opacity-100 group-focus-within/toc:max-w-44 group-focus-within/toc:px-2 group-focus-within/toc:opacity-100 min-[1760px]:max-w-44 min-[1760px]:px-2 min-[1760px]:opacity-100"
 
   return (
-    <div className="sticky top-[calc(var(--header-height)+env(safe-area-inset-top,0px)+1.5rem)] z-30 h-0">
+    <div className="sticky top-[calc(var(--header-height)+var(--safe-top)+1.5rem)] z-30 h-0">
       <nav
         aria-label={t("about.nav.label")}
         className="group/toc absolute top-0 -right-12 hidden min-[1760px]:right-auto min-[1760px]:left-full min-[1760px]:ml-4 md:pointer-fine:block"

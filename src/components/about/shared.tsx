@@ -33,7 +33,7 @@ export function AboutSection({
       aria-labelledby={`${id}-title`}
       // Clears the sticky header.
       className={cn(
-        "scroll-mt-[calc(var(--header-height)+env(safe-area-inset-top,0px)+1.5rem)]",
+        "scroll-mt-[calc(var(--header-height)+var(--safe-top)+1.5rem)]",
         className
       )}
     >
