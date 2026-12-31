@@ -110,8 +110,8 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 /**
  * Creates a placeholder, or changes the one in `existing`. After creating one
- * the form stays, with the channel and link filled in: a schedule post usually
- * announces a whole week.
+ * the form keeps the channel, link, thumbnail and time for the next entry
+ * on the same schedule.
  */
 export function PlaceholderForm({
   initial,
@@ -190,8 +190,6 @@ export function PlaceholderForm({
         ...current,
         title: "",
         jpTitle: "",
-        thumbnail: "",
-        clock: "",
       }))
       setTouched(false)
       // On a phone this would throw up the keyboard over the confirmation.
