@@ -1,13 +1,18 @@
 # API Handoff: Videos and live schedules
 
 ## Business Context
-Video browsing powers timelines, watch pages, clip discovery, and upcoming/live schedules. v2 reads materialized catalog data; v3 reads an indexed projection with cursor pagination. A clip's uploader differs from the talents mentioned in it.
+Video browsing powers timelines, watch pages, clip discovery, and upcoming/live schedules. v4 reads the same materialized catalog data as v2 and also lists Twitch streams. v3 reads an Elasticsearch projection with cursor pagination and is being retired: use v4 for anything new. A clip's uploader differs from the talents mentioned in it.
 
 ## Endpoints
 Auth for all routes below: API access gate; no user JWT required. Common failures are in [conventions.md](conventions.md).
 
 | Method/path | Request | Success | Errors/notes |
 |---|---|---|---|
+| GET `/v4/videos` | Filters below, `platform` | `Video[]` | Cached like v2 |
+| GET `/v4/videos/count` | Same filters as `/v4/videos` | `{total:number}` | Cached like the list; see Counting below |
+| GET `/v4/videos/:id` | Optional `c=1`, `lang=en` | Full video; optional `comments`, `same_source_clips` | Same as v2, and also finds Twitch ids |
+| GET `/v4/live` | Common filters; same defaults as v2 | `Video[]` | 400 if supplied status includes `past`; cached like v2 |
+| GET `/v4/live/count` | Same filters and defaults as `/v4/live` | `{total:number}` | 400 if `status` includes `past`; cached like the list |
 | GET `/v2/videos` | Filters below | `Video[]`, or `{total,items}` with truthy `paginated` | Server cache up to 180 seconds, refreshed after changes (minimum age 30 seconds) |
 | GET `/v2/videos/count` | Same filters as `/v2/videos` | `{total:number}` | Cached like the list; see Counting below |
 | GET `/v3/videos` | Filters below plus `nextPage` | `{approximateTotal,items,nextPage?}` | Explicit max-age=180; no route cache |
@@ -21,7 +26,8 @@ Common list query:
 
 | Field | Type/default | Behavior |
 |---|---|---|
-| `limit`, `offset` | Integer, 25 / 0 | Offset only v2; see global limit caveat |
+| `platform` | v4 only; `all` | `youtube` or `twitch` for just one of them |
+| `limit`, `offset` | Integer, 25 / 0 | No offset in v3; see global limit caveat |
 | `sort`, `order` | `available_at`, `desc` | v2 supports `random`; v3 sorts indexed field plus ID |
 | `id`, `status`, `type`, `lang` | Comma-separated strings; lang `all` | IDs, lifecycle, video categories, language filters |
 | `channel_id` | String | Uploader ID, distinct from mentions |
@@ -31,7 +37,7 @@ Common list query:
 | `from`, `to` | Date strings | Available-at range; v2 upper bound inclusive, v3 exclusive |
 | `max_upcoming_hours` | Number | Upcoming horizon; live items survive horizon |
 | `include` | Comma string or array | Adds optional fields; see below |
-| `paginated` | Truthy query value, v2 only | SQL total can serialize as string; literal query `false` is also truthy |
+| `paginated` | Truthy query value, v2 only (v4 ignores it) | SQL total can serialize as string; literal query `false` is also truthy |
 | `include_external_channels`, `filter_hidden`, `analyzed` | v2 truthiness-based flags | GET strings are not uniformly converted to booleans; default external=true, hidden filtering=false |
 | `nextPage` | Opaque v3 string | Send unchanged and URL-encode; reset when filters/sort change |
 
@@ -45,14 +51,35 @@ Illustrative v3 list:
 {"approximateTotal":1,"items":[{"id":"abcdefghijk","title":"Live concert","type":"stream","status":"live","channel":{"id":"UC_example","name":"Example talent"},"available_at":1791504000000}]}
 ```
 
+## v4
+
+v4 runs the same queries as v2, so everything this document says about v2 filters, defaults and hidden videos applies to it. The differences:
+
+- Twitch streams are included. Their ids look like `tw:<login>:<stream id>`; URL-encode them in paths. The stream id is not a VOD id, so link to `https://www.twitch.tv/<login>`.
+- Twitch streams are only listed while they are live. They have no `live_viewers`, `duration` or `start_scheduled`, and the video is deleted when the stream ends, so its detail then returns 404.
+- Lists are always plain arrays. Fetch totals from `/count`.
+
+Moving from v3:
+
+| v3 | v4 |
+|---|---|
+| GET `/v3/live`, `/v3/videos` | Same paths in v4. Read the array itself instead of `items`, and page with `offset` instead of `nextPage`: a page shorter than `limit` is the last. Videos can repeat between pages when new ones appear, so drop repeated ids |
+| GET `/v3/videos/:id` | GET `/v4/videos/:id` |
+| POST `/v3/search/videoSearch` | GET `/v4/search/videos`, see [search-and-comments.md](search-and-comments.md#v4-video-search) |
+| GET `/v3/search/autocomplete` | GET `/v4/search/autocomplete`, same contract |
+| POST `/v3/smart/*`, `/v3/mentions/*` | Same paths and contracts in v4, see [curation.md](curation.md) |
+| PUT `/v3/videos/:id/script` | Not in v4 yet |
+
+Hidden channels never show up in v4 live, and lists that aren't limited to an org or channel leave out clips that mention nobody. v3 returned both.
+
 ## Counting
 
-The v2 SQL video lists have a matching `/count` route, so a client can fetch the total once instead of on every page. v3 and the list responses are unchanged.
+The v2 and v4 SQL video lists have a matching `/count` route, so a client can fetch the total once instead of on every page. v3 and the list responses are unchanged.
 
 | List | Count |
 |---|---|
-| GET `/v2/videos` | GET `/v2/videos/count` |
-| GET `/v2/live` | GET `/v2/live/count` |
+| GET `/v2/videos`, `/v4/videos` | GET `/v2/videos/count`, `/v4/videos/count` |
+| GET `/v2/live`, `/v4/live` | GET `/v2/live/count`, `/v4/live/count` |
 | GET `/v2/channels/:id/videos` (also `clips`, `collabs`) | See [channels.md](channels.md) |
 | GET `/v2/users/videos` | See [auth-and-favorites.md](auth-and-favorites.md) |
 | POST `/v2/search/videoSearch`, `commentSearch` | See [search-and-comments.md](search-and-comments.md) |
@@ -97,3 +124,4 @@ Fetch the list, then detail only for selected items. Keep previous live cards vi
 4. Placeholder without YouTube link does not launch an invalid YouTube player.
 5. Detail `c=1` and language-specific related clips handle absent arrays.
 6. A `/count` total matches the `paginated` total for the same filters.
+7. A Twitch stream is in v4 live but not in v2 live, and disappears once it ends.

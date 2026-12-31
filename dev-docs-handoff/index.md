@@ -7,7 +7,7 @@ Generated from the current local holoapi backend on 2026-10-08. This directory d
 | Feature | Handoff | Coverage |
 |---|---|---|
 | Shared contract | [conventions.md](conventions.md) | Transport, API access, JWT, rate limits, errors, caching, wire types |
-| Videos and schedules | [videos-and-live.md](videos-and-live.md) | v2/v3 lists and detail, live/upcoming, pagination and includes |
+| Videos and schedules | [videos-and-live.md](videos-and-live.md) | v2/v3/v4 lists and detail, live/upcoming, pagination and includes |
 | Channels | [channels.md](channels.md) | Directory, handles, uploads, clips, collaborations, recrawl |
 | Accounts and favorites | [auth-and-favorites.md](auth-and-favorites.md) | Provider login/linking, JWT refresh, keys, favorites and personalized schedules |
 | Saved video playlists | [video-playlists.md](video-playlists.md) | Create/save/delete, ordered videos and membership |
@@ -21,7 +21,7 @@ Generated from the current local holoapi backend on 2026-10-08. This directory d
 
 ## Route coverage
 
-142 explicit HTTP method/path registrations are covered below. Paths are relative to the API origin; trailing slashes are ignored. Auth/payload/response details belong to the linked feature document. Socket.IO subscriptions/events are covered by [translations.md](translations.md), separate from this HTTP inventory.
+156 explicit HTTP method/path registrations are covered below. Paths are relative to the API origin; trailing slashes are ignored. Auth/payload/response details belong to the linked feature document. Socket.IO subscriptions/events are covered by [translations.md](translations.md), separate from this HTTP inventory.
 
 | Method | Mounted path | Handoff |
 |---|---|---|
@@ -156,8 +156,6 @@ Generated from the current local holoapi backend on 2026-10-08. This directory d
 | GET | `/v3/videos` | [videos-and-live.md](videos-and-live.md) |
 | GET | `/v3/videos/:id` | [videos-and-live.md](videos-and-live.md) |
 | PUT | `/v3/videos/:id/script` | [translations.md](translations.md) |
-| GET | `/v4/search/videos` | [search-and-comments.md](search-and-comments.md) |
-| GET | `/v4/search/videos/count` | [search-and-comments.md](search-and-comments.md) |
 | GET | `/v3/live` | [videos-and-live.md](videos-and-live.md) |
 | POST | `/v3/smart/merge-participants` | [curation.md](curation.md) |
 | POST | `/v3/smart/make-simulcast` | [curation.md](curation.md) |
@@ -165,12 +163,28 @@ Generated from the current local holoapi backend on 2026-10-08. This directory d
 | POST | `/v3/smart/dissociate-video` | [curation.md](curation.md) |
 | POST | `/v3/smart/dissociate-channel` | [curation.md](curation.md) |
 | POST | `/v3/smart/remove-mentions` | [curation.md](curation.md) |
+| GET | `/v4/live` | [videos-and-live.md](videos-and-live.md) |
+| GET | `/v4/live/count` | [videos-and-live.md](videos-and-live.md) |
+| POST | `/v4/mentions/change` | [curation.md](curation.md) |
+| POST | `/v4/mentions/get` | [curation.md](curation.md) |
+| GET | `/v4/search/videos` | [search-and-comments.md](search-and-comments.md) |
+| GET | `/v4/search/videos/count` | [search-and-comments.md](search-and-comments.md) |
+| GET | `/v4/search/autocomplete` | [search-and-comments.md](search-and-comments.md) |
+| POST | `/v4/smart/merge-participants` | [curation.md](curation.md) |
+| POST | `/v4/smart/make-simulcast` | [curation.md](curation.md) |
+| POST | `/v4/smart/make-refer` | [curation.md](curation.md) |
+| POST | `/v4/smart/dissociate-video` | [curation.md](curation.md) |
+| POST | `/v4/smart/dissociate-channel` | [curation.md](curation.md) |
+| POST | `/v4/smart/remove-mentions` | [curation.md](curation.md) |
+| GET | `/v4/videos` | [videos-and-live.md](videos-and-live.md) |
+| GET | `/v4/videos/count` | [videos-and-live.md](videos-and-live.md) |
+| GET | `/v4/videos/:id` | [videos-and-live.md](videos-and-live.md) |
 | GET | `/channel/@:handle/*` | [static-feeds.md](static-feeds.md) |
 | GET | `/clusterMetrics` | [reports-and-utilities.md](reports-and-utilities.md) |
 
 ## Scope and known gaps
 
-- Covered: every explicit registration reachable from the client API calendar/statics/v2/v3/redirect roots, plus the directly registered cluster metrics route. Framework-generated HEAD/OPTIONS and Socket.IO transport internals are not separate product contracts.
+- Covered: every explicit registration reachable from the client API calendar/statics/v2/v3/v4/redirect roots, plus the directly registered cluster metrics route. Framework-generated HEAD/OPTIONS and Socket.IO transport internals are not separate product contracts.
 - Not mounted: tag/rotation routes, bot routes, and commented-out v3 comment search. Their source presence does not make them available endpoints.
 - Other backend processes (image service, Discord bot, crawlers, scheduler) are outside this frontend client-API handoff. Deployment proxy prefixes, ingress restrictions, provider configuration and upstream service schemas require environment-specific verification.
 - Important current-code limitations: bulk mentions edits only the first video; empty favorite video filters can broaden results; playlist saves have inconsistent concurrency handling; several GET routes mutate state. These are documented as existing behavior, not fixed by this documentation change.

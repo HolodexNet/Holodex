@@ -43,12 +43,12 @@ function documentFor(p) {
   if (p.startsWith('/v2/musicdex') || p.startsWith('/v2/songs')) return 'musicdex.md';
   if (/^\/v2\/videos\/placeholder/.test(p)) return 'placeholders.md';
   if (/chats|scripteditor|\/script$|^\/v2\/tlutil/.test(p)) return 'translations.md';
-  if (/mentions|^\/v3\/smart|^\/v2\/topics|\/topic$/.test(p)) return 'curation.md';
+  if (/mentions|^\/v[34]\/smart|^\/v2\/topics|\/topic$/.test(p)) return 'curation.md';
   if (/^\/v[234]\/search|^\/v2\/comments|\/comments$|^\/v2\/videos\/es/.test(p)) return 'search-and-comments.md';
   if (/^\/v2\/(playlist|video-playlist)|^\/v2\/users\/playlists/.test(p)) return 'video-playlists.md';
   if (/^\/v2\/user/.test(p)) return 'auth-and-favorites.md';
   if (/^\/v2\/channels/.test(p)) return 'channels.md';
-  if (/^\/v[23]\/(videos|live)/.test(p)) return 'videos-and-live.md';
+  if (/^\/v[234]\/(videos|live)/.test(p)) return 'videos-and-live.md';
   if (/^\/v2\/(reports|external|debug|multiview)|^\/clusterMetrics$/.test(p)) return 'reports-and-utilities.md';
   return 'static-feeds.md';
 }
