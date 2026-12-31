@@ -9,10 +9,15 @@ talentHome:
   joinStream: Gabung ke siaran
   openStream: Buka siaran
   watchVideo: Tonton video
+  noVideos: Belum ada video
   officialChannel: Kunjungi saluran resmi
   noVideosHint: Tidak ada video di sini
   uploadsHint: Unggahan terbaru
+  recentUploads: Unggahan terbaru
+  clipsTitle: Klip terbaru
+  clipsHint: Dalam bahasa yang kamu pilih.
   collabsTitle: Lebih seru bersama
+  collabsHint: Video terbaru di saluran lain yang menampilkan VTuber ini.
   viewAll: Lihat semua
   fullProfile: Baca profil lengkap
   exploreHint: Jelajahi unggahan, klip komunitas, dan kolaborasinya, atau kunjungi saluran resminya.
@@ -144,6 +149,19 @@ component:
     noMatch: Tidak ada yang cocok
     typeToSearch: Ketik untuk mencari
     searching: Mencari…
+    options: Opsi pencarian
+    choose: Pilih
+    hints:
+      search: Kata dalam judul atau nama saluran
+      channel: Video yang menampilkan seorang talenta
+      org: Video yang menampilkan talenta dari suatu organisasi
+      topic: Topik siaran
+      type: Siaran resmi atau klip
+      from: Sejak tanggal tertentu, termasuk tanggal itu
+      to: Hingga tanggal tertentu, termasuk tanggal itu
+      song: Jumlah lagu yang ditandai
+      lang: Bahasa klip
+      comments: Kata dalam komentar dengan penanda waktu
     type:
       channel: Saluran
       topic: topik
@@ -185,6 +203,18 @@ component:
   orgMusic:
     monthlyTopForOrg: Lagu Populer Bulanan dari {0}
     weeklyTopForOrg: Lagu Populer Mingguan dari {0}
+  offline:
+    title: Holodex sedang luring
+    description: Server kami tidak merespons. Siaran dan musik belum bisa dimuat atau diperbarui. Informasi yang masih terlihat di sini mungkin sudah usang.
+    multiviewWorks: MultiView masih berfungsi. Buka dan tempel tautan YouTube atau Twitch untuk terus menonton.
+    openMultiview: Buka MultiView
+    updates: Kabar terbaru di Twitter
+    checkNow: Periksa sekarang
+    lastChecked: Terakhir diperiksa pukul {time}. Kami memeriksa ulang setiap 5 menit.
+    moreInfo: Kunjungi {home} atau {twitter} untuk informasi lebih lanjut.
+    mainPage: halaman utama
+    loadsLater: Konten akan dimuat otomatis saat Holodex kembali aktif.
+    backOnline: Holodex sudah kembali aktif
   installPrompt:
     title: Pasang Holodex
     callToAction: Menonton video di Holodex bekerja dengan baik ketika ditambahkan ke layar beranda
@@ -286,6 +316,7 @@ views:
     blockedAreEmpty: Kamu tidak memblokir channel manapun.
   home:
     collateCollabs: Kelompokkan kolaborasi
+    collateCollabsHint: Siaran dari kolaborasi yang sama muncul dalam satu kartu
     collabPerspectives: '{n} perspektif'
     collabViewers: '{0} di semua siaran'
     previewPerspective: Pratinjau perspektif {0}
@@ -313,7 +344,7 @@ views:
     deleteConfirmation: Apa kamu yakin ingin menghapus {0} video?
     deleteConfirmationOK: Hapus
     deleteConfirmationCancel: Batal
-    selectionReset: Reset
+    selectionReset: Atur ulang
     selectionSelectAll: Pilih Semua
     emptyLibrary: Kamu tidak menyimpan video apapun!
     exportSelected: Ekspor yang dipilih ({0})
@@ -349,6 +380,7 @@ views:
       all: Semua
       official: Resmi
       clip: Klip
+      placeholder: Placeholder
     unsupportedQuery: >-
       Saat ini mencari klip dengan <kbd>Topik</kbd> dan <kbd>Organisasi</kbd> belum dapat dilakukan. Tidak ada <b>klip</b> yang akan muncul.
     sortByLabel: Urutkan Berdasarkan
@@ -359,6 +391,9 @@ views:
     dateRange: Rentang tanggal
     dateFrom: Dari
     dateTo: Sampai
+    lastDays: "{0} hari terakhir"
+    matchAll: Video yang memenuhi semua kriteria ini
+    matchAny: Video yang memenuhi salah satu kriteria ini
     songs: Lagu
     songsAny: Semua
     songsNone: Tanpa lagu
@@ -369,6 +404,7 @@ views:
     resultCount: '{0} hasil'
     promptTitle: Cari di Holodex
     promptDescription: Ketik di bilah pencarian, atau persempit dengan filter di atas.
+    syntaxHint: Gunakan "tanda kutip" untuk mencari frasa persis dan -kata untuk mengecualikan kata.
     noResults: Tidak ada hasil
     noResultsHint: Coba kata lain atau kurangi filter.
     clearFilters: Hapus filter
@@ -377,6 +413,7 @@ views:
     darkModeLabel: Mode Malam
     darkModeMsg: Mengubah tema dari mode siang ke mode malam
     redirectModeLabel: Buka di YouTube
+    redirectModeSettingLabel: Tonton di YouTube secara default
     redirectModeMsg: >-
       Menekan video manapun akan membukanya di Youtube, Menekan klip dibawah video resmi akan tetap menampilkan klip yang berkaitan di Holodex
     useEnglishNameLabel: Menggunakan Nama Inggris
@@ -388,9 +425,12 @@ views:
     autoplayVideoMsg: Aktifkan pemutaran otomatis video
     scrollModeLabel: Mode Gulir
     scrollModeMsg: Menggulir halaman menggunakan scroll / menekan tombol.
+    resetAllSettings: Atur ulang semua pengaturan
+    resetAllSettingsWarning: Semua data lokal akan dihapus. Jika kamu sudah masuk, data di server seperti favorit dan playlist, termasuk playlist Musicdex, akan tetap tersimpan. Lanjutkan?
     clipLanguageSelection: 'Melihat Klip dalam bahasa berikut:'
     tlLanguageSelection: Melihat Terjemahan dalam bahasa ini
     defaultPage: Halaman Awal
+    defaultPageMsg: Pilih halaman yang dibuka saat mengunjungi holodex.net atau mengeklik logo di kiri atas.
     videoFeedSettings: Pengaturan Mengenai Video
     siteNavigationSettings: Navigasi/Situs
     musicSidebarMode: Tampilkan Musicdex sebagai Menu / Daftar di bilah samping
@@ -406,11 +446,20 @@ views:
       - Besar
       - Sedang
       - Kecil
+    hideCollabStreamsLabel: Sembunyikan siaran tamu
+    hideCollabStreamsMsg: Sembunyikan siaran yang menghadirkan VTuber favoritmu atau VTuber dari organisasi saat ini sebagai tamu
+    hideCollabStreamsMsgFavorites: Sembunyikan siaran yang menghadirkan favoritmu sebagai tamu
+    hideCollabStreamsMsgOrg: Sembunyikan siaran yang menghadirkan VTuber dari {org} sebagai tamu
+    hidePlaceholderStreams: Sembunyikan placeholder siaran
+    hideMissingStreams: Sembunyikan siaran yang tidak tersedia
+    ignoredTopicsLabel: Topik tersembunyi
+    ignoredTopicsMsg: Sembunyikan video dengan topik ini dari beranda dan daftar video
     theme: Tema
     moreSettings: Pengaturan Lainnya
     interfaceLanguage: Bahasa antarmuka
     timestampTooltips: Tooltip waktu
     timestampTimeZonesLabel: Zona waktu yang ditampilkan
+    timestampTimeZonesDescription: Arahkan kursor ke penanda waktu video untuk melihat zona waktu ini di jendela pop-up.
     timeZoneSearch: Cari zona waktu…
     localTimeZone: Waktu setempat ({zone})
     themeMode: Tampilan
@@ -418,12 +467,12 @@ views:
     themeDark: Gelap
     themeSystem: Sistem
     primaryColor: Ubah Warna Utama
-    resetColor: Reset
+    resetColor: Atur ulang
     computedPalette: Warna Tema Saat Ini
     colorPicker: Pilih {color}
     colorHex: Warna hex {color}
     colorOpacity: Opasitas {color}
-    resetNamedColor: Reset {color}
+    resetNamedColor: Atur ulang {color}
     colorCustom: Diatur manual
     colorAutomatic: Dihitung otomatis
     editingPalette: Mengedit palet {mode}. Warna kustom terang dan gelap disimpan terpisah.
@@ -436,7 +485,11 @@ views:
     secondaryTriadB: Triadik (−120°)
     secondaryComplementary: Komplementer (180°)
     surfaceTint: Rona permukaan
+    surfaceTintLow: Netral
+    surfaceTintHigh: Berwarna
     contrast: Kontras
+    contrastLower: Lembut
+    contrastHigher: Tajam
     shareTheme: Bagikan tema
     shareThemeMsg: Cadangkan temamu atau pindahkan ke perangkat lain. Bagikan dengan kami di Discord, siapa tahu jadi preset!
     copyTheme: Salin tema
@@ -493,10 +546,14 @@ views:
       sidebar-ring: Cincin fokus bilah samping
     palettePrimary: Utama
     paletteComplement: Komplementer
-    paletteHeader: Header
+    paletteHeader: Tajuk
     paletteSurface: Permukaan
     paletteBase: Dasar
     scrollModeDescription: Memuat lebih banyak video otomatis saat kamu menggulir. Jika dimatikan, halaman berikutnya dimuat lewat tombol.
+    hidePlaceholderStreamsMsg: Ditambahkan secara manual untuk platform yang tidak dilacak, jadi bisa kurang akurat
+    hideMissingStreamsMsg: Biasanya sudah dihapus atau dijadikan pribadi
+    hide247Streams: Sembunyikan siaran 24/7
+    hide247StreamsMsg: Siaran yang berlangsung lebih dari 24 jam
     blockedDescription: Video dari saluran yang diblokir disembunyikan di seluruh Holodex.
     unblock: Buka blokir
   app:
@@ -511,13 +568,27 @@ views:
     add_my_channel: Mengajukan Channel
   watch:
     loading: Memuat video…
+    details: Detail
+    timeline: Linimasa lagu dan momen yang ditandai
+    commentCount: 1 komentar | {count} komentar
+    showAll: Tampilkan semua ({count})
+    moreFrom: Lainnya dari {name}
+    showChat: Tampilkan chat
+    hideChat: Sembunyikan chat
+    reloadPlayer: Muat ulang pemutar
+    notInCatalog: Video ini tidak terdaftar di Holodex
+    notInCatalogHint: Kamu tetap bisa menontonnya di sini, tetapi kami tidak punya detail, klip, atau lagu untuk video ini.
     theaterMode: Mode Teater (alt + t)
+    editSong: Edit lagu
+    fullVideo: Seluruh video
+    multipleSongs: Gunakan editor lengkap untuk menandai beberapa lagu.
     mentionIconLabel: MENTION
     chat:
       loading: Memuat Chat...
       hideTLBtn: Sembunyikan Terjemahan
       showTLBtn: Tampilkan Terjemahan
       TLSettingsTitle: Pengaturan Terjemahan
+      showSubtitle: Tampilkan subtitel pada video
       expandTL: Perluas TLdex
       tlStart: Awal Pesan
       StickBottomSettingLabel: Lekat Bawah
@@ -527,6 +598,7 @@ views:
       showVtuberMessages: Menampilkan Pesan Vtuber
       showLocalTime: Menampilkan Waktu Lokal
       tlFontSize: Ukuran Teks
+      tlWindowSize: Ukuran kotak terjemahan
       retryBtn: Coba lagi
       status:
         reconnecting: Menghubungkan otomatis...
@@ -538,6 +610,12 @@ views:
       archiveNeedExtension: >-
         Arsip obrolan tidak dapat bekerja tanpa ekstensi {0} atau ekstensi pihak ketiga lainnya.
       hideSpoiler: Sembunyikan Spoiler
+      hideSpoilerDesc: Dalam arsip, terjemahan baru muncul saat video mencapai bagian yang sesuai
+      tlPreview:
+        translation: Selamat malam, semuanya!
+        verified: Lagu barunya sudah rilis!
+        moderator: Harap bersikap baik di chat.
+        vtuber: Aku juga sedang menonton!
     removeFromPlaylist: Hapus video dari playlist ini
     saveToPlaylist: Simpan video ke playlist ini
     likeOnYoutube: Suka video ini di Youtube
@@ -664,7 +742,7 @@ views:
       characterKeys: Pintasan satu tombol
       characterKeysDetail: Huruf, angka, dan simbol saja. Matikan jika bentrok dengan pembaca layar atau kontrol suara; pintasan dengan Ctrl, Alt, atau Command tetap berfungsi.
       resetAll: Reset semua
-      reset: Reset {0}
+      reset: Atur ulang {0}
       change: Ubah tombol untuk {0}, saat ini {1}
       none: Tidak ada
       pressKey: Tekan sebuah tombol…
@@ -866,7 +944,7 @@ views:
       title: Muat Chat
       inputLabel: Tautan Siaran
     unloadChatTitle: Sembunyikan SEMUA chat aktif?
-    pangram: The quick brown fox jumps over the lazy dog
+    pangram: Rubah cokelat yang gesit melompati anjing malas.
     cancelBtn: Batal
     okBtn: Oke
   scriptEditor:
@@ -1002,7 +1080,7 @@ about:
   gdpr: GDPR dan data saya
   gdprContent: >-
     Cookie Google Analytics digunakan untuk melacak tampilan halaman untuk tujuan analitis kami. Setelah login, kami mengaitkan nama pengguna dan ID akun media sosial dengan favorit kamu. Data ini mungkin termasuk alamat Email (untuk Google), ID Discord, atau Twitter kamu.
-  gdprDeletion: Untuk penghapusan data pengguna milikmu, mohon kontak kami di discord!
+  gdprDeletion: Untuk penghapusan data pengguna milikmu, mohon kontak kami di <a href="https://discord.gg/jctkgHBt4b">Discord</a>!
   feedback: Saran/Lapor Bug
   feedbackHtml: >-
     Kamu dapat membuat isu baru di <a href="https://github.com/RiceCakess/Holodex/issues"> Github Pelacak Masalah </a> atau berbicara dengan tim Holodex di Discord <br /> <br /> Reddit: <a href="https://www.reddit.com/user/Rice_Cakess/"> u/Rice_cakess </a>
@@ -1044,6 +1122,7 @@ about:
     title: Dibuat oleh penggemar, untuk penggemar.
     liveNow: '{n} talent dari {org} sedang live sekarang'
     liveNowAll: '{n} talent sedang live sekarang'
+    summary: Ikuti talenta favoritmu, simpan klip untuk ditonton lagi, dan temukan lagu serta kolaborasi baru. Holodex memudahkanmu mengatur momen VTuber favorit agar tidak ada yang terlewat.
   general:
     credits:
       addRequest: (Kalau ingin menambahkan namamu ke daftar ini, colek kami di Discord!)
@@ -1181,12 +1260,16 @@ playlists:
   logInHint: Playlist disimpan ke akun Holodexmu.
   added: Ditambahkan ke {name} | {count} video ditambahkan ke {name}
   alreadyIn: Sudah ada di {name} | Semua {count} video sudah ada di {name}
+  duplicatesSkipped: 1 duplikat diabaikan. | {count} duplikat diabaikan.
+  placeholdersSkipped: 1 placeholder tidak bisa disimpan. | {count} placeholder tidak bisa disimpan.
   placeholdersOnly: Placeholder tidak bisa disimpan ke playlist.
   removed: Dihapus dari {name} | {count} video dihapus dari {name}
   saveFailed: Perubahanmu pada {name} tidak bisa disimpan.
   saving: Menyimpan…
   empty: Belum ada video
+  emptyHint: Buka menu video dan pilih “Tambahkan ke playlist”, atau pilih beberapa video dan tambahkan sekaligus.
   emptyLibrary: Belum ada playlist
+  emptyLibraryHint: Kamu juga bisa memilih beberapa video dan membuat playlist dari pilihan tersebut.
   findVideos: Cari video
   filterLists: Filter playlist
   noMatches: Tidak ada yang cocok dengan “{query}”.
@@ -1369,6 +1452,7 @@ curation:
 videoEdit:
   undo: Urungkan
   saved: Tersimpan
+  suggested: Disarankan
   logIn: Masuk
   quick:
     menu: Edit cepat…
@@ -1389,11 +1473,21 @@ videoEdit:
   topic:
     title: Topik
     none: Belum ada topik
+    change: Ubah topik
+    auto: Otomatis
+    autoHint: Dipilih dari judul video
+    autoPick: "Dipilih dari judul: {topic}"
+    never: Tanpa topik
+    neverHint: Jangan pernah pilih topik secara otomatis
+    setAuto: Topik kini dipilih secara otomatis
+    setNone: Diatur tanpa topik
     loadFailed: Topik video ini tidak bisa dimuat.
     locked: Topik ini diatur kontributor lain. Hanya dia atau editor yang bisa mengubahnya.
+    ownHint: Kamu bisa mengubah topik ini karena kamu yang memilihnya. Hanya editor yang bisa menghapus topik.
   mentions:
     title: Peserta
     host: Host
+    edit: Edit peserta
     add: Tambah {name}
     remove: Hapus {name}
     removed: '{name} dihapus'
@@ -1605,6 +1699,12 @@ musicdex:
     documentTitle: Pencarian Musik
     sourceTitle: Pencarian musik
     queryPlaceholder: Cari lagu atau artis
+    hints:
+      channel: Lagu dari seorang talenta
+      org: Lagu dari talenta dalam suatu organisasi
+      suborg: Lagu dari grup atau generasi tertentu
+      type: Video musik atau siaran menyanyi
+    matchAny: Lagu yang memenuhi salah satu kriteria ini
     songName: Nama lagu
     songPlaceholder: Judul lagunya
     originalArtist: Penyanyi asli
@@ -1637,7 +1737,7 @@ musicdex:
     radios: Radio
     playlists: Playlist Musicdex
   hero:
-    title: Music<span class="text-brand">dex</span> adalah tentang <span class="text-brand">{subject}</span>
+    title: Music<strong>dex</strong> adalah tentang <strong>{subject}</strong>
     yourOshis: para oshimu
     description: Dengarkan dan susun playlist dari siaran nyanyi dan unggahan YouTube mereka, berkat penandaan dari komunitas.
     favoritesDescription: Langsung ke penampilan yang kamu tandai, siaran karaoke tersimpan, dan lagu VTuber favoritmu.
@@ -1912,6 +2012,86 @@ channelRequest:
     another: Kirim pengajuan lain
   PageTitle: Holodex Pengajuan Channel
   intro: Peninjauan dilakukan manual, jadi kalau kamu ingin cepat, colek kami di Discord setelah mengirim formulir.
+placeholderForm:
+  create: Buat placeholder
+  edit: Edit placeholder
+  save: Simpan perubahan
+  intro: Tambahkan siaran atau acara ke jadwal untuk memantaunya di Holodex.
+  what: Detail acara
+  when: Waktu mulai
+  extras: Sentuhan akhir
+  channel: VTuber
+  channelSearch: Cari berdasarkan nama
+  recent: VTuber terbaru
+  link: Tautan
+  linkHint: Tautan pengumuman acara atau halaman tempat acara berlangsung.
+  type: Apa jenis placeholder ini?
+  types:
+    youtube: Siaran YouTube
+    youtubeHint: Sudah diumumkan, tetapi ruang tunggu belum tersedia.
+    external: Platform lain
+    externalHint: Twitch, Twitcasting, Bilibili, X Spaces, dan sebagainya.
+    event: Acara
+    eventHint: Konser, perilisan, atau penampilan sebagai tamu.
+  title: Judul
+  jpTitle: Judul bahasa Jepang (opsional)
+  jpTitleHint: Ditampilkan jika nama bahasa Inggris dinonaktifkan.
+  date: Tanggal
+  previousMonth: Bulan sebelumnya
+  nextMonth: Bulan berikutnya
+  busyDay: "{day}, sudah ada jadwal"
+  time: Waktu mulai
+  timeHint: Format 24 jam. Kamu bisa mengetik 2130 atau bahkan 25:00 untuk pukul 1 pagi keesokan harinya.
+  earlier: 30 menit lebih awal
+  later: 30 menit lebih lambat
+  timeZone: Zona waktu
+  certainty: Seberapa pasti waktu mulainya?
+  certain: Sudah pasti
+  likely: Perkiraan
+  likelyHint: Kartu akan menunjukkan bahwa waktu mulai bisa berubah.
+  length: Perkiraan durasi
+  lengthHint: Holodex menandai acara dan siaran eksternal sebagai “langsung” selama durasi ini.
+  minutes: menit
+  thumbnail: Tautan gambar mini (opsional)
+  thumbnailHint: URL gambar seperti poster konser atau jadwal. Jika kosong, avatar saluran akan ditampilkan.
+  credit: Nama pembuat placeholder
+  creditHint: Nama ini terlihat oleh siapa saja di placeholder. Tidak harus nama penggunamu.
+  preview: Pratinjau
+  previewEmpty: VTuber tidak dikenal
+  untitled: Judulmu di sini
+  laterOnHome: Beranda menampilkan jadwal dua hari ke depan. Acara ini akan muncul saat waktunya mendekat.
+  scheduled: Sudah dijadwalkan
+  scheduledNone: Belum ada. Ini akan jadi yang pertama.
+  justAdded: Baru ditambahkan
+  clash: “{title}” sudah dijadwalkan pukul {time}. Holodex mengharuskan jarak minimal 15 menit antarjadwal.
+  editClash: Edit jadwal yang ada
+  created: Ditambahkan ke jadwal
+  updated: Placeholder diperbarui
+  deleteHint: Acara ini akan hilang dari jadwal semua orang.
+  invited: Menambahkan sebagai {user}.
+  invitedFrom: Menambahkan sebagai {user} dari {server}.
+  inviteUntil: Tautanmu berlaku hingga {time}.
+  inviteExpired: Tautanmu kedaluwarsa. Minta tautan baru dari bot Holodex di server Discord kamu.
+  signedOut: Kamu telah keluar. Masuk lagi di tab lain untuk menyimpan.
+  editorsOnly: Placeholder ditambahkan oleh editor
+  editorsOnlyHint: Editor bisa masuk untuk menambahkan placeholder. Jika ingin membantu memperbarui jadwal, hubungi kami di Discord.
+  expiredTitle: Tautan ini kedaluwarsa
+  expiredHint: Tautan dari bot Holodex berlaku selama 20 menit. Gunakan /create di server Discord kamu untuk mendapatkan tautan baru.
+  notFound: Placeholder tidak ditemukan
+  notFoundHint: Mungkin sudah dihapus.
+  errors:
+    channelMissing: Pilih VTuber yang bersangkutan.
+    titleShort: Judul harus berisi minimal {min} karakter.
+    titleLong: Judul tidak boleh melebihi {max} karakter.
+    linkMissing: Tambahkan tautan agar orang bisa memeriksa detailnya.
+    linkInvalid: Ini sepertinya bukan alamat web.
+    timeMissing: Masukkan waktu mulai.
+    timeInvalid: Tulis waktu seperti 21:00.
+    timePast: Waktu itu sudah lewat lebih dari sehari.
+    minutesInvalid: Masukkan durasi dalam menit.
+    creditMissing: Masukkan nama pembuat.
+    failed: Tidak bisa menyimpan. Coba lagi sebentar lagi.
+    deleteFailed: Tidak bisa menghapus placeholder. Coba lagi sebentar lagi.
 tlClient:
   title: Klien TL
   tagline: Sistem penerjemahan siaran untuk menyiarkan TL ke pengguna Holodex dan chat YouTube. Bot pihak ketiga juga meneruskan terjemahannya ke Discord.
@@ -1947,7 +2127,7 @@ tlClient:
     togglePlayer: Pemutar
     toggleChat: Chat
   chat:
-    title: Live chat
+    title: Chat langsung
     noExtension: Baris diketik ke chat oleh ekstensi Holodex+, yang tidak ditemukan. Pasang lalu muat ulang halaman ini untuk mengirim ke chat.
   feed:
     title: Ruang

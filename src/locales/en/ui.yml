@@ -1123,7 +1123,7 @@ about:
     purposes. After login, we associate your social media account username and
     ID with your favorites. This data may include your Email (for Google),
     Discord ID, or Twitter handle respectively.
-  gdprDeletion: For deletion of your user data, please contact us on discord!
+  gdprDeletion: For deletion of your user data, please contact us on <a href="https://discord.gg/jctkgHBt4b">Discord</a>!
   feedback: Feedback/Bug Reports
   feedbackHtml: >-
     You can create an issue in the <a
@@ -1815,7 +1815,7 @@ musicdex:
     radios: Radios
     playlists: Musicdex playlists
   hero:
-    title: 'Music<span class="text-brand">dex</span> is all about <span class="text-brand">{subject}</span>'
+    title: 'Music<strong>dex</strong> is all about <strong>{subject}</strong>'
     yourOshis: your oshis
     description: Listen and assemble playlists from their singing streams and YouTube uploads, thanks to our community-submitted tagging.
     favoritesDescription: Jump straight into your bookmarked performances, saved karaoke streams, and favorite VTuber tracks.

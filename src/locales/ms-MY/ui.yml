@@ -9,10 +9,15 @@ talentHome:
   joinStream: Sertai siaran
   openStream: Buka siaran
   watchVideo: Tonton video
+  noVideos: Belum ada video
   officialChannel: Lawati saluran rasmi
   noVideosHint: Tiada video di sini
   uploadsHint: Muat naik terbaharu
+  recentUploads: Muat naik terbaharu
+  clipsTitle: Klip terbaharu
+  clipsHint: Dalam bahasa pilihan anda.
   collabsTitle: Lebih seronok bersama
+  collabsHint: Video terkini di saluran lain yang menampilkan VTuber ini.
   viewAll: Lihat semua
   fullProfile: Baca profil penuh
   exploreHint: Terokai muat naik, klip komuniti dan siarsama mereka, atau lawati saluran rasmi.
@@ -146,6 +151,19 @@ component:
     noMatch: Tiada padanan
     typeToSearch: Taip untuk mencari
     searching: Mencari…
+    options: Pilihan carian
+    choose: Pilih
+    hints:
+      search: Perkataan dalam tajuk atau nama saluran
+      channel: Video yang menampilkan seorang bakat
+      org: Video yang menampilkan bakat daripada sesuatu organisasi
+      topic: Topik siaran
+      type: Siaran rasmi atau klip
+      from: Mulai tarikh yang dipilih
+      to: Sehingga dan termasuk tarikh yang dipilih
+      song: Bilangan lagu yang ditandai
+      lang: Bahasa klip
+      comments: Perkataan dalam komen bercap masa
     type:
       channel: saluran
       topic: topik
@@ -187,6 +205,18 @@ component:
   orgMusic:
     monthlyTopForOrg: Lagu Teratas Bulanan {0}
     weeklyTopForOrg: Lagu Teratas Mingguan {0}
+  offline:
+    title: Holodex sedang di luar talian
+    description: Pelayan kami tidak memberikan respons. Siaran dan muzik tidak dapat dimuatkan atau dikemas kini buat masa ini. Maklumat yang masih dipaparkan mungkin sudah lapuk.
+    multiviewWorks: MultiView masih berfungsi. Buka dan tampal pautan YouTube atau Twitch untuk terus menonton.
+    openMultiview: Buka MultiView
+    updates: Berita terkini di Twitter
+    checkNow: Semak sekarang
+    lastChecked: Kali terakhir disemak pada {time}. Kami menyemak semula setiap 5 minit.
+    moreInfo: Lawati {home} atau {twitter} untuk maklumat lanjut.
+    mainPage: halaman utama
+    loadsLater: Kandungan akan dimuatkan secara automatik apabila Holodex kembali dalam talian.
+    backOnline: Holodex kembali dalam talian
   installPrompt:
     title: Pasang Holodex
     callToAction: Video di Holodex boleh ditonton sebaiknya jika ditambahkan di layar utama
@@ -288,6 +318,7 @@ views:
     blockedAreEmpty: Tiada saluran yang disekat.
   home:
     collateCollabs: Kumpulkan siarsama
+    collateCollabsHint: Siaran daripada siarsama yang sama dikumpulkan pada satu kad
     collabPerspectives: '{n} perspektif'
     collabViewers: '{0} merentas semua siaran'
     previewPerspective: Pratonton perspektif {0}
@@ -301,7 +332,7 @@ views:
     sortStartTime: Waktu mula
     sortViewers: Penonton terbanyak
     uploadedBefore: Dimuat naik sebelum
-    viewGrid: Grid
+    viewGrid: Paparan grid
     viewList: Senarai
     viewCompact: Senarai padat
     recentVideoToggles:
@@ -351,6 +382,7 @@ views:
       all: Semua
       official: Rasmi
       clip: Sedutan
+      placeholder: Pemegang tempat
     unsupportedQuery: >-
       Carian sedutan menggunakan <kbd>Topik</kbd> dan <kbd>Kumpulan</kbd> masih belum disokong. <b>Sedutan</b> tidak akan terpapar.
     sortByLabel: Isih Mengikut
@@ -361,6 +393,9 @@ views:
     dateRange: Julat tarikh
     dateFrom: Dari
     dateTo: Hingga
+    lastDays: "{0} hari lalu"
+    matchAll: Video yang memenuhi semua syarat ini
+    matchAny: Video yang memenuhi mana-mana syarat ini
     songs: Lagu
     songsAny: Apa-apa sahaja
     songsNone: Tiada lagu
@@ -371,6 +406,7 @@ views:
     resultCount: '{0} hasil'
     promptTitle: Cari di Holodex
     promptDescription: Taip di bar carian, atau perincikan dengan penapis di atas.
+    syntaxHint: Gunakan "tanda petik" untuk mencari frasa tepat dan -perkataan untuk mengecualikan perkataan.
     noResults: Tiada hasil
     noResultsHint: Cuba perkataan lain atau kurangkan penapis.
     clearFilters: Kosongkan penapis
@@ -379,6 +415,7 @@ views:
     darkModeLabel: Tema Gelap
     darkModeMsg: Tukar antara tema cerah dan tema gelap
     redirectModeLabel: Buka di YouTube
+    redirectModeSettingLabel: Tonton di YouTube secara lalai
     redirectModeMsg: >-
       Mana-mana video yang ditekan akan terbuka di laman Youtube
     useEnglishNameLabel: Gunakan Nama Inggeris
@@ -390,9 +427,12 @@ views:
     autoplayVideoMsg: Dayakan main semula video secara automatik
     scrollModeLabel: Mod Tatal
     scrollModeMsg: Selak laman dengan menatal atau menekan butang
+    resetAllSettings: Tetapkan semula semua tetapan
+    resetAllSettingsWarning: Semua data setempat akan dipadamkan. Jika anda telah log masuk, data pada pelayan seperti kegemaran dan senarai main, termasuk senarai main Musicdex, akan dikekalkan. Teruskan?
     clipLanguageSelection: 'Paparkan sedutan yang berbahasa:'
     tlLanguageSelection: Paparkan terjemahan sembang langsung yang berbahasa
     defaultPage: Laman Lalai
+    defaultPageMsg: Pilih halaman yang dibuka secara lalai apabila anda melawat holodex.net atau mengklik logo di kiri atas.
     videoFeedSettings: Tetapan Suapan Video
     siteNavigationSettings: Pandu Arah dan Rupa Laman
     musicSidebarMode: Paparkan Musicdex sebagai Menu / Senarai di bar sisi
@@ -408,11 +448,20 @@ views:
       - Besar
       - Sederhana
       - Kecil
+    hideCollabStreamsLabel: Sembunyikan penampilan tetamu
+    hideCollabStreamsMsg: Sembunyikan siaran yang menampilkan VTuber kegemaran anda atau VTuber daripada organisasi semasa sebagai tetamu
+    hideCollabStreamsMsgFavorites: Sembunyikan siaran yang menampilkan kegemaran anda sebagai tetamu
+    hideCollabStreamsMsgOrg: Sembunyikan siaran yang menampilkan VTuber daripada {org} sebagai tetamu
+    hidePlaceholderStreams: Sembunyikan pemegang tempat siaran
+    hideMissingStreams: Sembunyikan siaran yang tiada
+    ignoredTopicsLabel: Topik tersembunyi
+    ignoredTopicsMsg: Sembunyikan video dengan topik ini daripada suapan
     theme: Warna tema
     moreSettings: Tetapan Lanjutan
     interfaceLanguage: Bahasa antara muka
     timestampTooltips: Petua alat cap masa
     timestampTimeZonesLabel: Zon masa yang dipaparkan
+    timestampTimeZonesDescription: Letakkan kursor pada cap masa video untuk melihat zon waktu ini dalam tetingkap timbul.
     timeZoneSearch: Cari zon masa…
     localTimeZone: Waktu tempatan ({zone})
     themeMode: Penampilan
@@ -438,7 +487,11 @@ views:
     secondaryTriadB: Triadik (−120°)
     secondaryComplementary: Pelengkap (180°)
     surfaceTint: Rona permukaan
+    surfaceTintLow: Neutral
+    surfaceTintHigh: Berwarna
     contrast: Kontras
+    contrastLower: Lembut
+    contrastHigher: Tajam
     shareTheme: Kongsi tema
     shareThemeMsg: Buat sandaran tema anda atau pindahkannya ke peranti lain. Kongsikannya dengan kami di Discord dan mungkin ia akan menjadi pratetap!
     copyTheme: Salin tema
@@ -499,6 +552,10 @@ views:
     paletteSurface: Permukaan
     paletteBase: Asas
     scrollModeDescription: Memuatkan lebih banyak video secara automatik semasa anda menatal. Apabila dimatikan, butang akan memuatkan laman seterusnya.
+    hidePlaceholderStreamsMsg: Ditambah secara manual untuk platform yang tidak dijejaki dan mungkin kurang tepat
+    hideMissingStreamsMsg: Biasanya telah dipadamkan atau dijadikan peribadi
+    hide247Streams: Sembunyikan siaran 24/7
+    hide247StreamsMsg: Siaran melebihi 24 jam
     blockedDescription: Video daripada saluran yang disekat disembunyikan di seluruh Holodex.
     unblock: Nyahsekat
   app:
@@ -513,13 +570,27 @@ views:
     add_my_channel: Memohon Penambahan Saluran
   watch:
     loading: Memuatkan video…
+    details: Butiran
+    timeline: Garis masa lagu dan detik yang ditandai
+    commentCount: 1 komen | {count} komen
+    showAll: Tunjukkan semua ({count})
+    moreFrom: Lagi daripada {name}
+    showChat: Tunjukkan sembang
+    hideChat: Sembunyikan sembang
+    reloadPlayer: Muatkan semula pemain
+    notInCatalog: Video ini tiada di Holodex
+    notInCatalogHint: Anda masih boleh menontonnya di sini, tetapi kami tiada butiran, klip atau lagu untuk video ini.
     theaterMode: Mod Teater (alt + t)
+    editSong: Sunting lagu
+    fullVideo: Seluruh video
+    multipleSongs: Gunakan penyunting penuh untuk menandai beberapa lagu.
     mentionIconLabel: MENYEBUT
     chat:
       loading: Sedang Memuat Sembang...
       hideTLBtn: Sembunyikan Terjemahan
       showTLBtn: Paparkan Terjemahan
       TLSettingsTitle: Tetapan Terjemahan
+      showSubtitle: Tunjukkan sari kata pada video
       expandTL: Kembangkan Ruangan Terjemahan
       tlStart: Permulaan Pesanan
       StickBottomSettingLabel: Letakkan di Bawah
@@ -529,6 +600,7 @@ views:
       showVtuberMessages: Paparkan Sembang oleh Penggiyut Maya
       showLocalTime: Paparkan Waktu Tempatan
       tlFontSize: Ukuran Pasuan
+      tlWindowSize: Saiz kotak terjemahan
       retryBtn: Cuba Lagi
       status:
         reconnecting: Sedang Menyambung Semula Secara Kendiri...
@@ -540,6 +612,12 @@ views:
       archiveNeedExtension: >-
         Ruangan sembang terarkib hanya berfungsi apabila pelanjutan/sambungan {0} atau mana-mana pelanjutan/sambungan pihak ketiga lain.
       hideSpoiler: Sembunyikan Terjemahan Akan Datang
+      hideSpoilerDesc: Dalam rakaman, terjemahan hanya muncul apabila video sampai ke bahagian berkenaan
+      tlPreview:
+        translation: Selamat malam semua!
+        verified: Lagu baharu sudah keluar!
+        moderator: Sila bersopan semasa bersembang.
+        vtuber: Saya pun sedang menonton!
     removeFromPlaylist: Alih keluar video daripada senarai main semasa
     saveToPlaylist: Simpan video pada senarai main semasa
     likeOnYoutube: Berikan tanda suka di YouTube
@@ -1004,7 +1082,7 @@ about:
   gdpr: Adakah data saya dikendalikan sejajar dengan Peraturan Perlindungan Data Umum?
   gdprContent: >-
     Sebuah cecikut Google Analitis digunakan bagi mengesan bilangan kunjungan laman untuk tujuan-tujuan pencerakinan. Akaun yang berdaftar dengan akaun media sosial dan pengecamnya dikaitkan dengan kandungan kegemaran anda. Data ini boleh merangkumi e-mel Google, pengecam Discord atau nama kendalian Twitter.
-  gdprDeletion: Hubungi kami di Discord sekiranya anda ingin menghapuskan data pengguna anda!
+  gdprDeletion: Hubungi kami di <a href="https://discord.gg/jctkgHBt4b">Discord</a> sekiranya anda ingin menghapuskan data pengguna anda!
   feedback: Maklum Balas dan Laporan Pepijat
   feedbackHtml: >-
     Isu baharu boleh dibuka di <a href="https://github.com/RiceCakess/Holodex/issues"> Pengesan Isu Github </a> atau dibawa berbincang dengan pasukan Holodex di Discord <br /> <br /> Reddit: <a href="https://www.reddit.com/user/Rice_Cakess/"> u/Rice_cakess </a>
@@ -1046,6 +1124,7 @@ about:
     title: Dibuat oleh peminat, untuk peminat.
     liveNow: '{n} bakat {org} sedang bersiaran sekarang'
     liveNowAll: '{n} bakat sedang bersiaran sekarang'
+    summary: Ikuti bakat kegemaran anda, simpan klip untuk ditonton semula dan temui lagu serta siarsama baharu. Holodex memudahkan anda menyusun detik kegemaran VTuber agar tiada yang terlepas.
   general:
     credits:
       addRequest: (Jika anda mahu menambah nama anda pada senarai ini, cuit kami di Discord!)
@@ -1183,12 +1262,16 @@ playlists:
   logInHint: Senarai main disimpan dalam akaun Holodex anda.
   added: Ditambah ke {name} | {count} video ditambah ke {name}
   alreadyIn: Sudah ada dalam {name} | Kesemua {count} video sudah ada dalam {name}
+  duplicatesSkipped: 1 pendua diabaikan. | {count} pendua diabaikan.
+  placeholdersSkipped: 1 pemegang tempat tidak dapat disimpan. | {count} pemegang tempat tidak dapat disimpan.
   placeholdersOnly: Pemegang tempat tidak boleh disimpan ke senarai main.
   removed: Dibuang daripada {name} | {count} video dibuang daripada {name}
   saveFailed: Perubahan anda pada {name} tidak dapat disimpan.
   saving: Menyimpan…
   empty: Belum ada video
+  emptyHint: Buka menu video dan pilih “Tambah ke senarai main”, atau pilih beberapa video dan tambah semuanya serentak.
   emptyLibrary: Belum ada senarai main
+  emptyLibraryHint: Anda juga boleh memilih beberapa video dan mencipta senarai main daripada pilihan tersebut.
   findVideos: Cari video
   filterLists: Tapis senarai main
   noMatches: Tiada yang sepadan dengan “{query}”.
@@ -1371,6 +1454,7 @@ curation:
 videoEdit:
   undo: Buat asal
   saved: Disimpan
+  suggested: Disyorkan
   logIn: Daftar masuk
   quick:
     menu: Suntingan pantas…
@@ -1391,11 +1475,21 @@ videoEdit:
   topic:
     title: Topik
     none: Belum ada topik
+    change: Tukar topik
+    auto: Automatik
+    autoHint: Dipilih berdasarkan tajuk video
+    autoPick: "Dipilih daripada tajuk: {topic}"
+    never: Tiada topik
+    neverHint: Jangan pilih topik secara automatik
+    setAuto: Topik kini dipilih secara automatik
+    setNone: Ditetapkan kepada tiada topik
     loadFailed: Topik video ini tidak dapat dimuatkan.
     locked: Penyumbang lain telah menetapkan topik ini. Hanya dia atau penyunting boleh mengubahnya.
+    ownHint: Anda boleh menukar topik ini kerana anda yang menetapkannya. Hanya penyunting boleh membuang topik.
   mentions:
     title: Peserta
     host: Hos
+    edit: Sunting peserta
     add: Tambah {name}
     remove: Buang {name}
     removed: '{name} telah dibuang'
@@ -1607,6 +1701,12 @@ musicdex:
     documentTitle: Carian Muzik
     sourceTitle: Carian muzik
     queryPlaceholder: Cari lagu atau artis
+    hints:
+      channel: Lagu oleh seorang bakat
+      org: Lagu oleh bakat daripada sesuatu organisasi
+      suborg: Lagu daripada kumpulan atau generasi tertentu
+      type: Video muzik atau siaran nyanyian
+    matchAny: Lagu yang memenuhi mana-mana syarat ini
     songName: Nama lagu
     songPlaceholder: Tajuk lagu
     originalArtist: Artis asal
@@ -1639,7 +1739,7 @@ musicdex:
     radios: Radio
     playlists: Senarai main Musicdex
   hero:
-    title: Music<span class="text-brand">dex</span> semuanya tentang <span class="text-brand">{subject}</span>
+    title: Music<strong>dex</strong> semuanya tentang <strong>{subject}</strong>
     yourOshis: oshi anda
     description: Dengar dan susun senarai main daripada siaran nyanyian dan muat naik YouTube mereka, hasil penandaan oleh komuniti kami.
     favoritesDescription: Terus ke persembahan yang anda tanda, siaran karaoke yang disimpan dan lagu VTuber kegemaran.
@@ -1914,6 +2014,86 @@ channelRequest:
   PageTitle: Permintaan Saluran Holodex
   intro: Semakan dibuat secara manual, jadi jika anda mahu cepat, cuit kami di Discord selepas menghantar borang.
   ChannelURLErrorFeedback: Pastikan pautan dalam bentuk https://www.youtube.com/channel/UC_____ atau https://www.youtube.com/@_____
+placeholderForm:
+  create: Cipta pemegang tempat
+  edit: Sunting pemegang tempat
+  save: Simpan perubahan
+  intro: Tambahkan siaran atau acara pada jadual untuk menjejakinya di Holodex.
+  what: Butiran acara
+  when: Waktu mula
+  extras: Sentuhan akhir
+  channel: VTuber
+  channelSearch: Cari mengikut nama
+  recent: VTuber terkini
+  link: Pautan
+  linkHint: Pautan ke pengumuman acara atau halaman tempat acara akan berlangsung.
+  type: Apakah jenis pemegang tempat ini?
+  types:
+    youtube: Siaran YouTube
+    youtubeHint: Sudah diumumkan tetapi ruang menunggu belum tersedia.
+    external: Platform lain
+    externalHint: Twitch, Twitcasting, Bilibili, X Spaces dan sebagainya.
+    event: Acara
+    eventHint: Konsert, pelancaran atau penampilan tetamu.
+  title: Tajuk
+  jpTitle: Tajuk bahasa Jepun (pilihan)
+  jpTitleHint: Dipaparkan kepada pengguna yang mematikan nama bahasa Inggeris.
+  date: Tarikh
+  previousMonth: Bulan sebelumnya
+  nextMonth: Bulan seterusnya
+  busyDay: "{day}, acara sudah dijadualkan"
+  time: Waktu mula
+  timeHint: Format 24 jam. Anda boleh memasukkan 2130 atau 25:00 untuk pukul 1 pagi keesokan harinya.
+  earlier: 30 minit lebih awal
+  later: 30 minit lebih lewat
+  timeZone: Zon waktu
+  certainty: Sejauh mana waktu mula ini pasti?
+  certain: Disahkan
+  likely: Anggaran
+  likelyHint: Kad akan menyatakan bahawa waktu mula mungkin berubah.
+  length: Anggaran tempoh
+  lengthHint: Holodex memaparkan acara dan siaran luar sebagai “langsung” sepanjang tempoh ini.
+  minutes: minit
+  thumbnail: Pautan lakaran kecil (pilihan)
+  thumbnailHint: URL imej seperti poster konsert atau jadual. Jika kosong, avatar saluran akan dipaparkan.
+  credit: Kredit pemegang tempat kepada
+  creditHint: Nama ini boleh dilihat oleh semua orang pada pemegang tempat. Tidak semestinya nama pengguna anda.
+  preview: Pratonton
+  previewEmpty: VTuber tidak diketahui
+  untitled: Tajuk anda di sini
+  laterOnHome: Halaman utama memaparkan jadual dua hari akan datang. Acara akan muncul apabila tarikhnya semakin dekat.
+  scheduled: Sudah dijadualkan
+  scheduledNone: Belum ada. Ini yang pertama.
+  justAdded: Baru ditambah
+  clash: “{title}” sudah dijadualkan pada {time}. Holodex memerlukan jarak sekurang-kurangnya 15 minit antara acara.
+  editClash: Sunting acara sedia ada
+  created: Ditambah pada jadual
+  updated: Pemegang tempat dikemas kini
+  deleteHint: Acara akan hilang daripada jadual semua orang.
+  invited: Menambah sebagai {user}.
+  invitedFrom: Menambah sebagai {user} daripada {server}.
+  inviteUntil: Pautan anda sah sehingga {time}.
+  inviteExpired: Pautan anda telah tamat tempoh. Minta pautan baharu daripada bot Holodex dalam pelayan Discord anda.
+  signedOut: Anda telah dilog keluar. Log masuk semula dalam tab lain untuk menyimpan.
+  editorsOnly: Pemegang tempat ditambah oleh penyunting
+  editorsOnlyHint: Penyunting boleh log masuk untuk menambahnya. Jika anda ingin membantu mengemas kini jadual, hubungi kami di Discord.
+  expiredTitle: Pautan ini telah tamat tempoh
+  expiredHint: Pautan bot Holodex sah selama 20 minit. Gunakan /create dalam pelayan Discord anda untuk mendapatkan pautan baharu.
+  notFound: Pemegang tempat tidak ditemukan
+  notFoundHint: Mungkin sudah dipadamkan.
+  errors:
+    channelMissing: Pilih VTuber yang berkenaan.
+    titleShort: Tajuk mesti mengandungi sekurang-kurangnya {min} aksara.
+    titleLong: Hadkan tajuk kepada {max} aksara.
+    linkMissing: Tambahkan pautan supaya orang ramai boleh menyemak butiran.
+    linkInvalid: Ini bukan alamat web yang sah.
+    timeMissing: Masukkan waktu mula.
+    timeInvalid: Tulis waktu seperti 21:00.
+    timePast: Waktu itu sudah berlalu lebih sehari.
+    minutesInvalid: Masukkan tempoh dalam minit.
+    creditMissing: Masukkan nama untuk diberi kredit.
+    failed: Tidak dapat menyimpan. Cuba lagi sebentar nanti.
+    deleteFailed: Tidak dapat memadamkan pemegang tempat. Cuba lagi sebentar nanti.
 tlClient:
   title: Klien TL
   tagline: Sistem terjemahan siaran untuk menyiarkan TL kepada pengguna Holodex dan sembang YouTube. Bot pihak ketiga turut menyampaikan terjemahan ke Discord.

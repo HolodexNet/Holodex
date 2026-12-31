@@ -9,10 +9,15 @@ talentHome:
   joinStream: 配信を見に行く
   openStream: 配信を開く
   watchVideo: 動画を見る
+  noVideos: まだ動画がありません
   officialChannel: 公式チャンネルを見る
   noVideosHint: ここには動画がありません
   uploadsHint: 最近の動画
+  recentUploads: 最近の動画
+  clipsTitle: 最近の切り抜き
+  clipsHint: 選択した言語の切り抜きです。
   collabsTitle: 一緒ならもっと楽しい
+  collabsHint: このVTuberが最近出演した他のチャンネルの動画です。
   viewAll: すべて見る
   fullProfile: プロフィール全文を読む
   exploreHint: 動画や切り抜き、コラボをチェックしたり、公式チャンネルを訪れてみましょう。
@@ -144,6 +149,19 @@ component:
     noMatch: 一致するものがありません
     typeToSearch: 入力して検索
     searching: 検索中…
+    options: 検索オプション
+    choose: 選択
+    hints:
+      search: タイトルやチャンネル名に含まれる語句
+      channel: 指定したタレントが出演する動画
+      org: 指定した事務所のタレントが出演する動画
+      topic: 配信の内容
+      type: 公式配信または切り抜き
+      from: 指定日以降（当日を含む）
+      to: 指定日以前（当日を含む）
+      song: タグ付けされた曲数
+      lang: 切り抜きの言語
+      comments: タイムスタンプ付きコメントに含まれる語句
     type:
       channel: チャンネル
       topic: 配信内容
@@ -185,6 +203,18 @@ component:
   orgMusic:
     monthlyTopForOrg: '{0}の月間トッププレイ'
     weeklyTopForOrg: '{0}の週間トッププレイ'
+  offline:
+    title: Holodexは現在オフラインです
+    description: サーバーが応答しないため、現在は配信や音楽の読み込み・更新ができません。表示中の情報は古い可能性があります。
+    multiviewWorks: MultiViewは引き続き利用できます。開いてYouTubeやTwitchのリンクを貼り付けると視聴できます。
+    openMultiview: MultiViewを開く
+    updates: Twitterで最新情報を確認
+    checkNow: 今すぐ確認
+    lastChecked: 最終確認は{time}です。5分ごとに再確認します。
+    moreInfo: 詳しくは{home}または{twitter}をご覧ください。
+    mainPage: トップページ
+    loadsLater: Holodexが復旧すると自動で読み込まれます。
+    backOnline: Holodexが復旧しました
   installPrompt:
     title: Holodexをインストールしませんか?
     callToAction: Holodexをホーム画面に追加することでより便利にHolodexを使えます!
@@ -286,6 +316,7 @@ views:
     blockedAreEmpty: ブロックしているチャンネルはありません
   home:
     collateCollabs: コラボをまとめる
+    collateCollabsHint: 同じコラボの配信を1枚のカードにまとめます
     collabPerspectives: '{n}視点'
     collabViewers: '全配信の合計: {0}'
     previewPerspective: '{0}の視点をプレビュー'
@@ -349,6 +380,7 @@ views:
       all: すべて
       official: 公式
       clip: 切り抜き
+      placeholder: 仮枠
     unsupportedQuery: >-
       現在<kbd>配信内容</kbd>と<kbd>所属</kbd>での検索はサポートされていません。<b>切り抜き</b>は検索結果に表示されません。
     sortByLabel: 並べ替え
@@ -359,6 +391,9 @@ views:
     dateRange: 期間
     dateFrom: 開始日
     dateTo: 終了日
+    lastDays: 過去{0}日間
+    matchAll: すべての条件に一致する動画
+    matchAny: いずれかの条件に一致する動画
     songs: 歌
     songsAny: 指定なし
     songsNone: 歌なし
@@ -369,6 +404,7 @@ views:
     resultCount: '{0}件'
     promptTitle: Holodexを検索
     promptDescription: 検索バーに入力するか、上のフィルターで絞り込んでください。
+    syntaxHint: 完全一致で検索するには語句を " " で囲み、除外するには -単語 のように入力します。
     noResults: 結果がありません
     noResultsHint: 別の言葉を試すか、フィルターを減らしてください。
     clearFilters: フィルターをクリア
@@ -377,6 +413,7 @@ views:
     darkModeLabel: ダークモード
     darkModeMsg: ライトモードとダークモードを切り替えます
     redirectModeLabel: Youtubeで開く
+    redirectModeSettingLabel: 標準でYouTubeで視聴する
     redirectModeMsg: >-
       動画のサムネをクリックするとYoutubeに移動します。(タイトルをクリックする通常と変わらずHolodexで見れます。)
     useEnglishNameLabel: 英語名を使用する
@@ -388,9 +425,12 @@ views:
     autoplayVideoMsg: 動画を開くときに自動再生する
     scrollModeLabel: スクロールモード
     scrollModeMsg: スクロール/タップしてページをめくる
+    resetAllSettings: すべての設定をリセット
+    resetAllSettingsWarning: 端末に保存されたデータはすべて消去されます。ログイン中の場合、お気に入りやプレイリスト、Musicdexのプレイリストなど、サーバー上のデータは残ります。続けますか？
     clipLanguageSelection: '次の言語で切り抜きを表示する'
     tlLanguageSelection: 次の言語でライブチャット翻訳を表示する
     defaultPage: デフォルトページ
+    defaultPageMsg: holodex.netにアクセスしたときや左上のロゴを押したときに開くページを選びます。
     videoFeedSettings: 動画フィードの設定
     siteNavigationSettings: サイトナビゲーション
     musicSidebarMode: サイドバーのMusicdexをメニュー/リストで表示
@@ -406,11 +446,20 @@ views:
       - 大
       - 中
       - 小
+    hideCollabStreamsLabel: ゲスト出演の配信を非表示
+    hideCollabStreamsMsg: お気に入りや選択中の事務所のVTuberがゲスト出演する配信を非表示にします
+    hideCollabStreamsMsgFavorites: お気に入りのVTuberがゲスト出演する配信を非表示にします
+    hideCollabStreamsMsgOrg: "{org}のVTuberがゲスト出演する配信を非表示にします"
+    hidePlaceholderStreams: 仮枠を非表示
+    hideMissingStreams: 視聴できない配信を非表示
+    ignoredTopicsLabel: 非表示にするトピック
+    ignoredTopicsMsg: これらのトピックの動画をフィードに表示しません
     theme: テーマ
     moreSettings: その他の設定
     interfaceLanguage: 表示言語
     timestampTooltips: タイムスタンプのツールチップ
     timestampTimeZonesLabel: 表示するタイムゾーン
+    timestampTimeZonesDescription: 動画のタイムスタンプにカーソルを合わせると、選択したタイムゾーンの時刻がポップアップで表示されます。
     timeZoneSearch: タイムゾーンを検索…
     localTimeZone: 現地時間 ({zone})
     themeMode: 外観
@@ -436,7 +485,11 @@ views:
     secondaryTriadB: トライアド (−120°)
     secondaryComplementary: 補色 (180°)
     surfaceTint: 背景の色味
+    surfaceTintLow: 無彩色
+    surfaceTintHigh: 色付き
     contrast: コントラスト
+    contrastLower: 弱い
+    contrastHigher: 強い
     shareTheme: テーマを共有
     shareThemeMsg: テーマをバックアップしたり、他の端末に移したりできます。Discordで共有すると、プリセットに採用されるかもしれません！
     copyTheme: テーマをコピー
@@ -497,6 +550,10 @@ views:
     paletteSurface: サーフェス
     paletteBase: ベース
     scrollModeDescription: スクロールに合わせて動画を自動で読み込みます。オフの場合はボタンで次のページを読み込みます。
+    hidePlaceholderStreamsMsg: 自動取得の対象外のサービス向けに手動で追加されるため、情報が不正確な場合があります
+    hideMissingStreamsMsg: 通常は削除済みか非公開の配信です
+    hide247Streams: 常時配信を非表示
+    hide247StreamsMsg: 配信時間が24時間を超えたものが対象です
     blockedDescription: ブロックしたチャンネルの動画は、Holodexのどこにも表示されません。
     unblock: ブロック解除
   app:
@@ -511,13 +568,27 @@ views:
     add_my_channel: チャンネルのリクエスト
   watch:
     loading: 動画を読み込み中…
+    details: 詳細
+    timeline: 楽曲と見どころのタイムライン
+    commentCount: コメント1件 | コメント{count}件
+    showAll: 全{count}件を表示
+    moreFrom: "{name}の他の動画"
+    showChat: チャットを表示
+    hideChat: チャットを非表示
+    reloadPlayer: プレーヤーを再読み込み
+    notInCatalog: この動画はHolodexに未登録です
+    notInCatalogHint: ここで視聴できますが、詳細情報や切り抜き、楽曲のデータはありません。
     theaterMode: シアターモード (alt + t)
+    editSong: 曲を編集
+    fullVideo: 動画全体
+    multipleSongs: 複数の曲を登録するには詳細エディターを使ってください。
     mentionIconLabel: メンション
     chat:
       loading: チャットを読み込み中
       hideTLBtn: 翻訳を非表示
       showTLBtn: 翻訳を表示
       TLSettingsTitle: 翻訳設定
+      showSubtitle: 動画に字幕を表示
       expandTL: TLdex を広げる
       tlStart: メッセージの始まり
       StickBottomSettingLabel: 下部に固定
@@ -527,6 +598,7 @@ views:
       showVtuberMessages: Vtuberのメッセージを表示
       showLocalTime: ローカル時刻を表示
       tlFontSize: フォントサイズ
+      tlWindowSize: 翻訳欄のサイズ
       retryBtn: リトライ
       status:
         reconnecting: 再接続中...
@@ -538,6 +610,12 @@ views:
       archiveNeedExtension: >-
         アーカイブのチャットは {0} 拡張機能または他のサードパーティ拡張機能なしには動作しません。
       hideSpoiler: ネタバレを隠す
+      hideSpoilerDesc: アーカイブでは、再生位置が該当箇所に達してから翻訳を表示します
+      tlPreview:
+        translation: 皆さん、こんばんは！
+        verified: 新曲が公開されました！
+        moderator: チャットでは仲良くしましょう。
+        vtuber: 私も見てます！
     removeFromPlaylist: 現在のプレイリストから動画を削除
     saveToPlaylist: 現在のプレイリストに動画を保存
     likeOnYoutube: YouTubeで動画に高評価を付ける
@@ -1002,7 +1080,7 @@ about:
   gdpr: 私のデータはGDPRに基づいてどう扱われますか?
   gdprContent: >-
     Googleアナリティクスのデータは当サイトの解析のためにページの閲覧をトラッキングする目的でのみ使用されます。ログインすると、各ソーシャルメディアのアカウント名とIDがお気に入りと関連付けられます。また、このデータにはあなたのGoogleのメールアドレス、Discord ID、及びTwitterのハンドルネームが含まれる場合があります。
-  gdprDeletion: 収集されたデータの削除が必要な場合は、開発チームにDiscord上でお知らせください
+  gdprDeletion: 収集されたデータの削除が必要な場合は、開発チームに<a href="https://discord.gg/jctkgHBt4b">Discord</a>上でお知らせください
   feedback: フィードバック/バグ報告
   feedbackHtml: >-
     Issueを作成したい場合は <a href="https://github.com/RiceCakess/Holodex/issues"> Github Issue Tracker </a> もしくは、Discord上でHolodex開発チームにお知らせください。 <br /><br /> Reddit: <a href="https://www.reddit.com/user/Rice_Cakess/"> u/Rice_cakess </a>
@@ -1044,6 +1122,7 @@ about:
     title: ファンによる、ファンのためのサイト。
     liveNow: '{org}では現在{n}人のタレントが配信中'
     liveNowAll: 現在{n}人のタレントが配信中
+    summary: 推しの活動を追いかけ、また見たい切り抜きを保存し、新しい曲やコラボに出会いましょう。Holodexなら、お気に入りのVTuberの名場面を整理でき、見逃しも減らせます。
   general:
     credits:
       addRequest: （この一覧に名前を載せたい方は、Discordで気軽に声をかけてください！）
@@ -1181,12 +1260,16 @@ playlists:
   logInHint: プレイリストはHolodexアカウントに保存されます。
   added: '{name}に追加しました | {count}本の動画を{name}に追加しました'
   alreadyIn: すでに{name}にあります | {count}本すべてがすでに{name}にあります
+  duplicatesSkipped: 重複する1件をスキップしました。 | 重複する{count}件をスキップしました。
+  placeholdersSkipped: 仮枠1件は保存できません。 | 仮枠{count}件は保存できません。
   placeholdersOnly: 仮枠はプレイリストに保存できません。
   removed: '{name}から削除しました | {count}本の動画を{name}から削除しました'
   saveFailed: '{name}への変更を保存できませんでした。'
   saving: 保存中…
   empty: まだ動画がありません
+  emptyHint: 動画のメニューから「プレイリストに追加」を選ぶか、複数の動画を選んでまとめて追加できます。
   emptyLibrary: まだプレイリストがありません
+  emptyLibraryHint: 複数の動画を選択して、そのままプレイリストを作成することもできます。
   findVideos: 動画を探す
   filterLists: プレイリストを絞り込む
   noMatches: 「{query}」に一致するものがありません。
@@ -1369,6 +1452,7 @@ curation:
 videoEdit:
   undo: 元に戻す
   saved: 保存済み
+  suggested: 候補
   logIn: ログイン
   quick:
     menu: クイック編集…
@@ -1389,11 +1473,21 @@ videoEdit:
   topic:
     title: トピック
     none: まだトピックがありません
+    change: トピックを変更
+    auto: 自動
+    autoHint: 動画のタイトルから自動判定
+    autoPick: タイトルから判定したトピック：{topic}
+    never: トピックなし
+    neverHint: トピックを自動で選択しない
+    setAuto: トピックを自動判定にしました
+    setNone: トピックなしに設定しました
     loadFailed: この動画のトピックを読み込めませんでした。
     locked: このトピックは他の人が設定したものです。変更できるのは設定した本人か編集者だけです。
+    ownHint: 自分で設定したトピックなので変更できます。トピックを解除できるのは編集者のみです。
   mentions:
     title: 出演者
     host: 配信主
+    edit: 参加者を編集
     add: '{name}を追加'
     remove: '{name}を削除'
     removed: '{name}を削除しました'
@@ -1605,6 +1699,12 @@ musicdex:
     documentTitle: 音楽検索
     sourceTitle: 音楽検索
     queryPlaceholder: 歌やアーティストを検索
+    hints:
+      channel: 指定したタレントの歌
+      org: 指定した事務所のタレントの歌
+      suborg: グループや同期の歌
+      type: ミュージックビデオまたは歌枠
+    matchAny: いずれかの条件に一致する歌
     songName: 曲名
     songPlaceholder: 歌のタイトル
     originalArtist: 原曲アーティスト
@@ -1637,7 +1737,7 @@ musicdex:
     radios: ラジオ
     playlists: Musicdexプレイリスト
   hero:
-    title: Music<span class="text-brand">dex</span>は<span class="text-brand">{subject}</span>のための場所
+    title: Music<strong>dex</strong>は<strong>{subject}</strong>のための場所
     yourOshis: あなたの推し
     description: コミュニティによるタグ付けのおかげで、歌枠やYouTubeの動画から曲を聴いたり、プレイリストを作ったりできます。
     favoritesDescription: ブックマークしたパフォーマンス、保存した歌枠、お気に入りのVTuberの曲をすぐに楽しめます。
@@ -1912,6 +2012,86 @@ channelRequest:
     another: 別のリクエストを送る
   PageTitle: Holodexチャンネルリクエスト
   intro: 審査は手作業で行っています。お急ぎの場合は、フォームを送信した後にDiscordで声をかけてください。
+placeholderForm:
+  create: 仮枠を作成
+  edit: 仮枠を編集
+  save: 変更を保存
+  intro: 配信やイベントを予定表に追加してHolodexでチェックしましょう。
+  what: 内容
+  when: 開始日時
+  extras: 仕上げ
+  channel: VTuber
+  channelSearch: 名前で検索
+  recent: 最近のVTuber
+  link: リンク
+  linkHint: 告知の出典やイベント開催ページへのリンク。
+  type: どの種類の仮枠ですか？
+  types:
+    youtube: YouTube配信
+    youtubeHint: 告知済みで、まだ待機所がない配信。
+    external: 他のプラットフォーム
+    externalHint: Twitch、ツイキャス、Bilibili、Xスペースなど。
+    event: イベント
+    eventHint: ライブ、作品のリリース、ゲスト出演など。
+  title: タイトル
+  jpTitle: 日本語タイトル（任意）
+  jpTitleHint: 英語名の表示をオフにしている人に表示されます。
+  date: 日付
+  previousMonth: 前の月
+  nextMonth: 次の月
+  busyDay: "{day}はすでに予定があります"
+  time: 開始時刻
+  timeHint: 24時間制で入力します。2130や、翌日午前1時を表す25:00も使えます。
+  earlier: 30分早める
+  later: 30分遅らせる
+  timeZone: タイムゾーン
+  certainty: 開始時刻は確定していますか？
+  certain: 確定
+  likely: 予定
+  likelyHint: 開始時刻が変わる可能性があることをカードに表示します。
+  length: 予定時間の長さ
+  lengthHint: イベントや外部配信は、この時間だけHolodexで「配信中」と表示されます。
+  minutes: 分
+  thumbnail: サムネイルのリンク（任意）
+  thumbnailHint: ライブの告知画像や予定表などの画像URL。空欄の場合はチャンネルのアイコンを表示します。
+  credit: 仮枠の登録者名
+  creditHint: 仮枠に表示され、誰でも見ることができます。ユーザー名以外でも構いません。
+  preview: プレビュー
+  previewEmpty: 不明なVTuber
+  untitled: ここにタイトルが入ります
+  laterOnHome: ホームには2日先までの予定が表示されるため、開始日が近づくと掲載されます。
+  scheduled: 登録済みの予定
+  scheduledNone: まだ予定はありません。これが最初の予定です。
+  justAdded: 追加したばかり
+  clash: "{time}には「{title}」が登録済みです。Holodexでは開始時刻を15分以上空ける必要があります。"
+  editClash: 登録済みの予定を編集
+  created: 予定表に追加しました
+  updated: 仮枠を更新しました
+  deleteHint: 全員の予定表から消えます。
+  invited: "{user}として追加します。"
+  invitedFrom: "{server}の{user}として追加します。"
+  inviteUntil: リンクは{time}まで有効です。
+  inviteExpired: リンクの期限が切れました。DiscordサーバーのHolodexボットから新しいリンクを取得してください。
+  signedOut: ログアウトしました。保存するには別のタブで再度ログインしてください。
+  editorsOnly: 仮枠の追加には編集権限が必要です
+  editorsOnlyHint: 編集者はログインして追加できます。予定表の更新に協力したい方は、私たちのDiscordでお声がけください。
+  expiredTitle: リンクの有効期限が切れました
+  expiredHint: Holodexボットのリンクは20分間有効です。Discordサーバーで /create を使うと新しいリンクを取得できます。
+  notFound: 仮枠が見つかりません
+  notFoundHint: すでに削除された可能性があります。
+  errors:
+    channelMissing: 対象のVTuberを選んでください。
+    titleShort: タイトルは{min}文字以上にしてください。
+    titleLong: タイトルは{max}文字以内にしてください。
+    linkMissing: 詳細を確認できるリンクを追加してください。
+    linkInvalid: 正しいURLを入力してください。
+    timeMissing: 開始日時を入力してください。
+    timeInvalid: 21:00のように入力してください。
+    timePast: 1日以上前の日時です。
+    minutesInvalid: 長さを分単位で入力してください。
+    creditMissing: 登録者名を入力してください。
+    failed: 保存できませんでした。少し待ってから再度お試しください。
+    deleteFailed: 仮枠を削除できませんでした。少し待ってから再度お試しください。
 tlClient:
   title: TLクライアント
   tagline: Holodexの利用者とYouTubeチャットに翻訳を届ける配信翻訳システムです。サードパーティのボットを通じてDiscordにも反映されます。

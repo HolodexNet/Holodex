@@ -9,10 +9,15 @@ talentHome:
   joinStream: Zum Stream
   openStream: Stream öffnen
   watchVideo: Video ansehen
+  noVideos: Noch keine Videos
   officialChannel: Offiziellen Kanal besuchen
   noVideosHint: Hier gibt es keine Videos
   uploadsHint: Neue Uploads
+  recentUploads: Neue Uploads
+  clipsTitle: Neue Clips
+  clipsHint: In deinen ausgewählten Sprachen.
   collabsTitle: Zusammen noch besser
+  collabsHint: Neue Videos anderer Kanäle, in denen dieser VTuber zu sehen ist.
   viewAll: Alle ansehen
   fullProfile: Vollständiges Profil lesen
   exploreHint: Entdecke Uploads, Community-Clips und Collabs oder besuche den offiziellen Kanal.
@@ -144,6 +149,19 @@ component:
     noMatch: Keine Treffer
     typeToSearch: Zum Suchen tippen
     searching: Suche läuft…
+    options: Suchoptionen
+    choose: Auswählen
+    hints:
+      search: Wörter im Titel oder Kanalnamen
+      channel: Videos mit einem Talent
+      org: Videos mit Talenten einer Organisation
+      topic: Worum es im Stream geht
+      type: Offizielle Streams oder Clips
+      from: Ab diesem Datum einschließlich
+      to: Bis zu diesem Datum einschließlich
+      song: Anzahl markierter Songs
+      lang: Sprache des Clips
+      comments: Wörter in Kommentaren mit Zeitstempeln
     type:
       channel: Kanal
       topic: Thema
@@ -185,6 +203,18 @@ component:
   orgMusic:
     monthlyTopForOrg: Top-Lieder des Monats von {0}
     weeklyTopForOrg: Top-Lieder der Woche von {0}
+  offline:
+    title: Holodex ist gerade offline
+    description: Unsere Server antworten nicht. Streams und Musik lassen sich momentan weder laden noch aktualisieren. Die angezeigten Daten können veraltet sein.
+    multiviewWorks: MultiView funktioniert weiterhin. Öffne es und füge YouTube- oder Twitch-Links ein, um weiterzuschauen.
+    openMultiview: MultiView öffnen
+    updates: Neuigkeiten auf Twitter
+    checkNow: Jetzt prüfen
+    lastChecked: Zuletzt um {time} geprüft. Wir prüfen alle 5 Minuten erneut.
+    moreInfo: Mehr erfährst du auf der {home} oder auf {twitter}.
+    mainPage: Startseite
+    loadsLater: Sobald Holodex wieder erreichbar ist, wird der Inhalt automatisch geladen.
+    backOnline: Holodex ist wieder online
   installPrompt:
     title: Holodex installieren
     callToAction: Das Anschauen von Videos auf Holodex funktioniert am besten, wenn du es zu deinem Startbildschirm hinzugefügst
@@ -260,7 +290,7 @@ component:
     eventPageBtn: Eventseite
     scheduledEvent: Geplant
     editorCredit: Event-Setup von Holodex-Editor/in {0}.
-    creditTitleText: 'Credits:'
+    creditTitleText: "Mitwirkende:"
     enlargeImage: Bild vergrößern
 views:
   channel:
@@ -286,6 +316,7 @@ views:
     blockedAreEmpty: Du hast keine Kanäle blockiert.
   home:
     collateCollabs: Collabs gruppieren
+    collateCollabsHint: Streams derselben Collab erscheinen auf einer gemeinsamen Karte
     collabPerspectives: '{n} Perspektive | {n} Perspektiven'
     collabViewers: '{0} über alle Streams'
     previewPerspective: Perspektive von {0} in der Vorschau
@@ -349,6 +380,7 @@ views:
       all: Alle
       official: Offiziell
       clip: Clip
+      placeholder: Platzhalter
     unsupportedQuery: >-
       Derzeit wird das Suchen von Clips nach <kbd>Thema</kbd> und <kbd>Organisation</kbd> nicht unterstützt. Es werden keine <b>Clips</b> angezeigt.
     sortByLabel: Sortieren nach
@@ -359,6 +391,9 @@ views:
     dateRange: Zeitraum
     dateFrom: Von
     dateTo: Bis
+    lastDays: Letzte {0} Tage
+    matchAll: Videos, die alle Kriterien erfüllen
+    matchAny: Videos, die mindestens ein Kriterium erfüllen
     songs: Songs
     songsAny: Beliebig
     songsNone: Keine Songs
@@ -369,6 +404,7 @@ views:
     resultCount: '{0} Ergebnisse'
     promptTitle: Holodex durchsuchen
     promptDescription: Tippe in die Suchleiste oder grenze die Suche mit den Filtern oben ein.
+    syntaxHint: Suche mit "Anführungszeichen" nach einer genauen Wortfolge und schließe mit -Wort ein Wort aus.
     noResults: Keine Ergebnisse
     noResultsHint: Versuch andere Wörter oder weniger Filter.
     clearFilters: Filter zurücksetzen
@@ -377,6 +413,7 @@ views:
     darkModeLabel: Dunkler Modus
     darkModeMsg: Ändert das Design zwischen dem hellen und dem dunklen Modus
     redirectModeLabel: In YouTube öffnen
+    redirectModeSettingLabel: Standardmäßig auf YouTube ansehen
     redirectModeMsg: >-
       Ein Klick auf das Video-Thumbnail öffnet es in YouTube, ein Klick auf den Videotitel öffnet es in Holodex
     useEnglishNameLabel: Englische Namen verwenden
@@ -388,9 +425,12 @@ views:
     autoplayVideoMsg: Automatische Wiedergabe von Videos aktivieren
     scrollModeLabel: Scroll-Modus
     scrollModeMsg: Blättern/Tippen zum Umblättern der Seiten verwenden
+    resetAllSettings: Alle Einstellungen zurücksetzen
+    resetAllSettingsWarning: Alle lokalen Daten gehen verloren. Wenn du angemeldet bist, bleiben deine auf dem Server gespeicherten Daten wie Favoriten, Playlists und Musicdex-Playlists erhalten. Fortfahren?
     clipLanguageSelection: 'Clips in diesen Sprachen anzeigen:'
     tlLanguageSelection: Live-Chat-Übersetzungen in diesen Sprachen anzeigen
     defaultPage: Standardseite
+    defaultPageMsg: Wähle die Seite, die sich beim Aufruf von holodex.net oder per Klick auf das Logo oben links öffnet.
     videoFeedSettings: Video-Feed Einstellungen
     siteNavigationSettings: Seite/Navigation
     musicSidebarMode: Musicdex als Menü / Liste in der Seitenleiste anzeigen
@@ -406,11 +446,20 @@ views:
       - Groß
       - Mittel
       - Klein
+    hideCollabStreamsLabel: Gastauftritte ausblenden
+    hideCollabStreamsMsg: Streams ausblenden, in denen deine Favoriten oder VTuber der aktuellen Organisation zu Gast sind
+    hideCollabStreamsMsgFavorites: Streams ausblenden, in denen deine Favoriten zu Gast sind
+    hideCollabStreamsMsgOrg: Streams ausblenden, in denen VTuber von {org} zu Gast sind
+    hidePlaceholderStreams: Platzhalter für Streams ausblenden
+    hideMissingStreams: Fehlende Streams ausblenden
+    ignoredTopicsLabel: Ausgeblendete Themen
+    ignoredTopicsMsg: Videos mit diesen Themen in Feeds ausblenden
     theme: Design
     moreSettings: Weitere Einstellungen
     interfaceLanguage: Sprache der Oberfläche
     timestampTooltips: Zeitstempel-Tooltips
     timestampTimeZonesLabel: Angezeigte Zeitzonen
+    timestampTimeZonesDescription: Wenn du mit der Maus über den Zeitstempel eines Videos fährst, siehst du diese Zeitzonen in einem Pop-up.
     timeZoneSearch: Zeitzonen suchen…
     localTimeZone: Ortszeit ({zone})
     themeMode: Darstellung
@@ -436,7 +485,11 @@ views:
     secondaryTriadB: Triadisch (−120°)
     secondaryComplementary: Komplementär (180°)
     surfaceTint: Flächentönung
+    surfaceTintLow: Neutral
+    surfaceTintHigh: Getönt
     contrast: Kontrast
+    contrastLower: Weich
+    contrastHigher: Stark
     shareTheme: Design teilen
     shareThemeMsg: Sichere dein Design oder übertrage es auf ein anderes Gerät. Teile es mit uns auf Discord, vielleicht wird es ja eine Vorlage!
     copyTheme: Design kopieren
@@ -497,11 +550,15 @@ views:
     paletteSurface: Fläche
     paletteBase: Basis
     scrollModeDescription: Lädt beim Scrollen automatisch weitere Videos. Wenn ausgeschaltet, lädt eine Schaltfläche die nächste Seite.
+    hidePlaceholderStreamsMsg: Für nicht erfasste Plattformen manuell hinzugefügt. Angaben können ungenau sein
+    hideMissingStreamsMsg: Meist gelöscht oder auf privat gestellt
+    hide247Streams: Dauerstreams ausblenden
+    hide247StreamsMsg: Streams mit mehr als 24 Stunden Laufzeit
     blockedDescription: Videos von blockierten Kanälen sind überall auf Holodex ausgeblendet.
     unblock: Nicht mehr blockieren
   app:
     update_available: Ein Update ist verfügbar
-    update_btn: Update
+    update_btn: Aktualisieren
     close_btn: Schließen
     check_about_page: Besuche die Info-Seite um neue Änderungen zu sehen
     nowSupportsMultiOrg: >-
@@ -511,13 +568,27 @@ views:
     add_my_channel: Kanalanfrage
   watch:
     loading: Video wird geladen…
+    details: Einzelheiten
+    timeline: Zeitleiste mit Songs und markierten Momenten
+    commentCount: 1 Kommentar | {count} Kommentare
+    showAll: Alle anzeigen ({count})
+    moreFrom: Mehr von {name}
+    showChat: Chat einblenden
+    hideChat: Chat ausblenden
+    reloadPlayer: Player neu laden
+    notInCatalog: Dieses Video ist nicht auf Holodex gelistet
+    notInCatalogHint: Du kannst es hier ansehen, aber wir haben keine weiteren Infos, Clips oder Songs dazu.
     theaterMode: Theatermodus (Alt + T)
+    editSong: Song bearbeiten
+    fullVideo: Ganzes Video
+    multipleSongs: Nutze den vollständigen Editor, um mehrere Songs zu markieren.
     mentionIconLabel: Erwähnungen
     chat:
       loading: Chat wird geladen...
       hideTLBtn: Übersetzungen ausblenden
       showTLBtn: Übersetzungen anzeigen
       TLSettingsTitle: Übersetzungseinstellungen
+      showSubtitle: Untertitel im Video anzeigen
       expandTL: TLdex aufklappen
       tlStart: Beginn der Nachrichten
       StickBottomSettingLabel: Unten anzeigen
@@ -527,6 +598,7 @@ views:
       showVtuberMessages: VTuber-Nachrichten anzeigen
       showLocalTime: Lokale Zeiten anzeigen
       tlFontSize: Schriftgröße
+      tlWindowSize: Größe des Übersetzungsfelds
       retryBtn: Erneut versuchen
       status:
         reconnecting: Automatisch neu verbinden...
@@ -538,6 +610,12 @@ views:
       archiveNeedExtension: >-
         Das Chatarchivieren funktioniert nicht ohne die {0} Erweiterung oder andere Erweiterungen Dritter.
       hideSpoiler: Spoiler ausblenden
+      hideSpoilerDesc: Bei Aufzeichnungen erscheinen Übersetzungen erst an der entsprechenden Stelle im Video
+      tlPreview:
+        translation: Guten Abend zusammen!
+        verified: Der neue Song ist da!
+        moderator: Bitte seid nett im Chat.
+        vtuber: Ich schaue auch zu!
     removeFromPlaylist: Video von aktueller Playlist entfernen
     saveToPlaylist: Video zu aktueller Playlist hinzufügen
     likeOnYoutube: Video auf YouTube mit "Mag ich" markieren
@@ -599,7 +677,7 @@ views:
   multiview:
     confirmOverwrite: Vorhandenes Layout überschreiben?
     confirmOverwriteYes: Bestätigen
-    permalink: Permalink
+    permalink: Dauerlink
     presets: Vorlagen
     addframe: Zelle hinzufügen
     muteAll: Alles stummschalten
@@ -800,7 +878,7 @@ views:
     sync:
       playbackRate: Wiedergabegeschwindigkeit
       shareAtTime: Link zu diesem Zeitpunkt kopieren
-      offset: Offset
+      offset: Versatz
       seconds: Sek.
       nothingToSync: >-
         Nichts zu synchronisieren, bitte öffne zwei überlappende Archive (z.B. Collab-Streams)
@@ -898,7 +976,7 @@ views:
       filterTranslator: Übersetzer filtern
   tlManager:
     title: Skript-Manager
-    headerID: Video ID
+    headerID: Video-ID
     headerEntries: Einträge
     download: Herunterladen
     delete: Löschen
@@ -1002,7 +1080,7 @@ about:
   gdpr: DSGVO und meine Daten
   gdprContent: >-
     Ein Google-Analytics-Cookie wird verwendet, um Seitenaufrufe für unsere analytischen Zwecke zu verfolgen. Nach dem Anmelden verknüpfen wir deinen Benutzernamen und die ID deines Social Media Accounts mit deinen Favoriten. Diese Daten können deine E-Mail (für Google), deine Discord-ID oder dein Twitter-Handle beinhalten.
-  gdprDeletion: Um deine Benutzerdaten löschen zu lassen, kontaktiere uns bitte auf Discord!
+  gdprDeletion: Um deine Benutzerdaten löschen zu lassen, kontaktiere uns bitte auf <a href="https://discord.gg/jctkgHBt4b">Discord</a>!
   feedback: Feedback / Fehlerberichte
   feedbackHtml: >-
     Du kannst einen Fehler im <a href="https://github.com/RiceCakess/Holodex/issues">Github Issue Tracker</a> melden oder das Holodex Team auf Discord kontaktieren. <br /> <br /> Reddit: <a href="https://www.reddit.com/user/Rice_Cakess/"> u/Rice_cakess </a>
@@ -1044,6 +1122,7 @@ about:
     title: Von Fans, für Fans.
     liveNow: Gerade ist {n} Talent von {org} live | Gerade sind {n} Talente von {org} live
     liveNowAll: Gerade ist {n} Talent live | Gerade sind {n} Talente live
+    summary: Folge deinen Lieblingstalenten, speichere Clips für später und entdecke neue Songs und Collabs. Mit Holodex kannst du deine liebsten VTuber-Momente leichter sortieren und verpasst weniger davon.
   general:
     credits:
       addRequest: (Du möchtest auf dieser Liste stehen? Stups uns auf Discord an!)
@@ -1181,12 +1260,16 @@ playlists:
   logInHint: Playlists werden in deinem Holodex-Konto gespeichert.
   added: Zu {name} hinzugefügt | {count} Videos zu {name} hinzugefügt
   alreadyIn: Bereits in {name} | Alle {count} Videos sind bereits in {name}
+  duplicatesSkipped: 1 Duplikat übersprungen. | {count} Duplikate übersprungen.
+  placeholdersSkipped: 1 Platzhalter kann nicht gespeichert werden. | {count} Platzhalter können nicht gespeichert werden.
   placeholdersOnly: Platzhalter können nicht in Playlists gespeichert werden.
   removed: Aus {name} entfernt | {count} Videos aus {name} entfernt
   saveFailed: Deine Änderungen an {name} konnten nicht gespeichert werden.
   saving: Wird gespeichert…
   empty: Noch keine Videos
+  emptyHint: Öffne das Menü eines Videos und wähle „Zur Playlist hinzufügen“ oder wähle mehrere Videos aus und füge alle auf einmal hinzu.
   emptyLibrary: Noch keine Playlists
+  emptyLibraryHint: Du kannst auch mehrere Videos auswählen und daraus eine Playlist erstellen.
   findVideos: Videos finden
   filterLists: Playlists filtern
   noMatches: Kein Treffer für „{query}“.
@@ -1369,6 +1452,7 @@ curation:
 videoEdit:
   undo: Rückgängig
   saved: Gespeichert
+  suggested: Vorgeschlagen
   logIn: Anmelden
   quick:
     menu: Schnell bearbeiten…
@@ -1389,11 +1473,21 @@ videoEdit:
   topic:
     title: Thema
     none: Noch kein Thema
+    change: Thema ändern
+    auto: Automatisch
+    autoHint: Aus dem Videotitel ermittelt
+    autoPick: "Aus dem Titel ermittelt: {topic}"
+    never: Kein Thema
+    neverHint: Nie automatisch ein Thema wählen
+    setAuto: Das Thema wird jetzt automatisch gewählt
+    setNone: Auf „Kein Thema“ gesetzt
     loadFailed: Das Thema dieses Videos konnte nicht geladen werden.
     locked: Dieses Thema hat jemand anderes festgelegt. Nur diese Person oder ein Editor kann es ändern.
+    ownHint: Du hast dieses Thema festgelegt und kannst es ändern. Nur Editoren können es entfernen.
   mentions:
     title: Teilnehmer
     host: Host
+    edit: Teilnehmer bearbeiten
     add: '{name} hinzufügen'
     remove: '{name} entfernen'
     removed: '{name} entfernt'
@@ -1605,6 +1699,12 @@ musicdex:
     documentTitle: Musiksuche
     sourceTitle: Musiksuche
     queryPlaceholder: Songs oder Interpreten suchen
+    hints:
+      channel: Songs eines Talents
+      org: Songs von Talenten einer Organisation
+      suborg: Songs einer Gruppe oder Generation
+      type: Musikvideos oder Gesangsstreams
+    matchAny: Songs, die mindestens ein Kriterium erfüllen
     songName: Songname
     songPlaceholder: Titel des Songs
     originalArtist: Original-Interpret
@@ -1637,7 +1737,7 @@ musicdex:
     radios: Radios
     playlists: Musicdex-Playlists
   hero:
-    title: Bei Music<span class="text-brand">dex</span> dreht sich alles um <span class="text-brand">{subject}</span>
+    title: Bei Music<strong>dex</strong> dreht sich alles um <strong>{subject}</strong>
     yourOshis: deine Oshis
     description: Höre ihre Singstreams und YouTube-Uploads und stelle Playlists daraus zusammen, dank der Tags aus unserer Community.
     favoritesDescription: Spring direkt zu deinen gemerkten Auftritten, gespeicherten Karaoke-Streams und liebsten VTuber-Titeln.
@@ -1912,6 +2012,86 @@ channelRequest:
     another: Weiteren Antrag senden
   PageTitle: Holodex Kanalanfrage
   intro: Die Prüfung läuft von Hand. Wenn es schneller gehen soll, stups uns nach dem Absenden auf Discord an.
+placeholderForm:
+  create: Platzhalter erstellen
+  edit: Platzhalter bearbeiten
+  save: Änderungen speichern
+  intro: Trage einen Stream oder ein Event in den Kalender ein, um es auf Holodex zu verfolgen.
+  what: Was steht an?
+  when: Wann geht es los?
+  extras: Letzte Details
+  channel: VTuber
+  channelSearch: Nach Namen suchen
+  recent: Letzte VTuber
+  link: Link
+  linkHint: Link zur Ankündigung oder zur Seite, auf der das Event stattfindet.
+  type: Was für ein Platzhalter ist das?
+  types:
+    youtube: YouTube-Stream
+    youtubeHint: Angekündigt, aber der Warteraum ist noch nicht verfügbar.
+    external: Andere Plattform
+    externalHint: Twitch, Twitcasting, Bilibili, X Spaces usw.
+    event: Event
+    eventHint: Ein Konzert, eine Veröffentlichung oder ein Gastauftritt.
+  title: Titel
+  jpTitle: Japanischer Titel (optional)
+  jpTitleHint: Wird angezeigt, wenn englische Namen deaktiviert sind.
+  date: Datum
+  previousMonth: Vorheriger Monat
+  nextMonth: Nächster Monat
+  busyDay: "{day}, es ist schon etwas geplant"
+  time: Startzeit
+  timeHint: 24-Stunden-Format. Auch 2130 oder 25:00 für 1 Uhr am Folgetag sind möglich.
+  earlier: 30 Minuten früher
+  later: 30 Minuten später
+  timeZone: Zeitzone
+  certainty: Wie sicher ist die Startzeit?
+  certain: Bestätigt
+  likely: Voraussichtlich
+  likelyHint: Auf der Karte steht dann, dass die Startzeit abweichen kann.
+  length: Geplante Dauer
+  lengthHint: So lange zeigt Holodex Events und externe Streams als „live“ an.
+  minutes: Minuten
+  thumbnail: Link zum Vorschaubild (optional)
+  thumbnailHint: Bild-URL, z. B. für das Konzertplakat oder den veröffentlichten Zeitplan. Ohne Angabe verwenden wir den Kanalavatar.
+  credit: Erstellt von
+  creditHint: Dieser Name ist auf dem Platzhalter öffentlich sichtbar. Es muss nicht dein Benutzername sein.
+  preview: Vorschau
+  previewEmpty: Unbekannter VTuber
+  untitled: Hier steht dein Titel
+  laterOnHome: Die Startseite zeigt die nächsten zwei Tage. Dein Eintrag erscheint dort kurz vor dem Termin.
+  scheduled: Bereits geplant
+  scheduledNone: Noch nichts geplant. Das wird der erste Eintrag.
+  justAdded: Gerade hinzugefügt
+  clash: „{title}“ ist schon für {time} geplant. Holodex verlangt mindestens 15 Minuten Abstand zwischen den Terminen.
+  editClash: Bestehenden Eintrag bearbeiten
+  created: In den Kalender eingetragen
+  updated: Platzhalter aktualisiert
+  deleteHint: Der Eintrag verschwindet für alle aus dem Kalender.
+  invited: Eintrag als {user}.
+  invitedFrom: Eintrag als {user} von {server}.
+  inviteUntil: Dein Link gilt bis {time}.
+  inviteExpired: Dein Link ist abgelaufen. Hol dir beim Holodex-Bot auf deinem Discord-Server einen neuen.
+  signedOut: Du wurdest abgemeldet. Melde dich in einem anderen Tab wieder an, um zu speichern.
+  editorsOnly: Editoren fügen Platzhalter hinzu
+  editorsOnlyHint: Als Editor kannst du dich anmelden und einen Platzhalter hinzufügen. Wenn du beim Pflegen des Kalenders helfen möchtest, frag uns auf Discord.
+  expiredTitle: Dieser Link ist abgelaufen
+  expiredHint: Links des Holodex-Bots gelten 20 Minuten. Mit /create erhältst du auf deinem Discord-Server einen neuen.
+  notFound: Platzhalter nicht gefunden
+  notFoundHint: Vielleicht wurde er inzwischen gelöscht.
+  errors:
+    channelMissing: Wähle den betreffenden VTuber aus.
+    titleShort: Gib einen Titel mit mindestens {min} Zeichen ein.
+    titleLong: Der Titel darf höchstens {max} Zeichen lang sein.
+    linkMissing: Füge einen Link hinzu, damit alle die Details prüfen können.
+    linkInvalid: Das sieht nicht nach einer Webadresse aus.
+    timeMissing: Gib an, wann es losgeht.
+    timeInvalid: Gib die Uhrzeit im Format 21:00 ein.
+    timePast: Das liegt mehr als einen Tag zurück.
+    minutesInvalid: Gib die Dauer in Minuten an.
+    creditMissing: Gib einen Namen für die Urheberangabe ein.
+    failed: Speichern fehlgeschlagen. Versuch es gleich noch einmal.
+    deleteFailed: Der Platzhalter konnte nicht gelöscht werden. Versuch es gleich noch einmal.
 tlClient:
   title: TL-Client
   tagline: Übersetzungssystem für Streams, das TLs an Holodex-Nutzer und den YouTube-Chat überträgt. Bots von Drittanbietern geben die Übersetzungen auch an Discord weiter.

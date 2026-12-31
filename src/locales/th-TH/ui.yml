@@ -9,10 +9,15 @@ talentHome:
   joinStream: เข้าร่วมสตรีม
   openStream: เปิดสตรีม
   watchVideo: ดูวิดีโอ
+  noVideos: ยังไม่มีวิดีโอ
   officialChannel: ไปที่ช่องทางการ
   noVideosHint: ไม่มีวิดีโอที่นี่
   uploadsHint: อัปโหลดล่าสุด
+  recentUploads: อัปโหลดล่าสุด
+  clipsTitle: คลิปล่าสุด
+  clipsHint: ในภาษาที่คุณเลือก
   collabsTitle: อยู่ด้วยกันสนุกกว่า
+  collabsHint: วิดีโอล่าสุดจากช่องอื่นที่มี VTuber คนนี้ร่วมรายการ
   viewAll: ดูทั้งหมด
   fullProfile: อ่านโปรไฟล์ฉบับเต็ม
   exploreHint: สำรวจวิดีโอ คลิปจากชุมชน และโคแลป หรือไปที่ช่องทางการ
@@ -146,6 +151,19 @@ component:
     noMatch: ไม่มีรายการที่ตรงกัน
     typeToSearch: พิมพ์เพื่อค้นหา
     searching: กำลังค้นหา…
+    options: ตัวเลือกการค้นหา
+    choose: เลือก
+    hints:
+      search: คำในชื่อวิดีโอหรือชื่อช่อง
+      channel: วิดีโอที่มี VTuber ที่ระบุ
+      org: วิดีโอที่มี VTuber จากสังกัดที่ระบุ
+      topic: หัวข้อของสตรีม
+      type: สตรีมทางการหรือคลิป
+      from: ตั้งแต่วันที่ระบุเป็นต้นไป
+      to: จนถึงวันที่ระบุ รวมวันนั้นด้วย
+      song: จำนวนเพลงที่ติดแท็ก
+      lang: ภาษาของคลิป
+      comments: คำในความคิดเห็นที่มีเวลาระบุ
     type:
       channel: ช่อง
       topic: หัวข้อ
@@ -187,6 +205,18 @@ component:
   orgMusic:
     monthlyTopForOrg: เพลงยอดนิยมรายเดือนจาก {0}
     weeklyTopForOrg: เพลงยอดนิยมรายสัปดาห์จาก {0}
+  offline:
+    title: ขณะนี้ Holodex ออฟไลน์อยู่
+    description: เซิร์ฟเวอร์ไม่ตอบสนอง จึงยังโหลดหรือรีเฟรชสตรีมและเพลงไม่ได้ ข้อมูลที่ยังแสดงอยู่ในหน้านี้อาจไม่ใช่ข้อมูลล่าสุด
+    multiviewWorks: MultiView ยังใช้งานได้ เปิดแล้ววางลิงก์ YouTube หรือ Twitch เพื่อรับชมต่อ
+    openMultiview: เปิด MultiView
+    updates: ข่าวสารบน Twitter
+    checkNow: ตรวจสอบตอนนี้
+    lastChecked: ตรวจสอบล่าสุดเมื่อ {time} เราจะตรวจสอบอีกครั้งทุก 5 นาที
+    moreInfo: ดูข้อมูลเพิ่มเติมได้ที่{home}หรือ {twitter}
+    mainPage: หน้าหลัก
+    loadsLater: ข้อมูลจะโหลดเองเมื่อ Holodex กลับมาใช้งานได้
+    backOnline: Holodex กลับมาออนไลน์แล้ว
   installPrompt:
     title: ติดตั้ง Holodex
     callToAction: การรับชมวิดีโอบน Holodex จะทำงานได้ดีที่สุดเมื่อเพิ่มลงในหน้าจอหลัก
@@ -288,6 +318,7 @@ views:
     blockedAreEmpty: คุณไม่มีช่องที่ถูกบล็อก
   home:
     collateCollabs: จัดกลุ่มโคแลป
+    collateCollabsHint: รวมสตรีมจากโคแลปเดียวกันไว้ในการ์ดเดียว
     collabPerspectives: '{n} มุมมอง'
     collabViewers: '{0} รวมทุกสตรีม'
     previewPerspective: ดูตัวอย่างมุมมองของ {0}
@@ -351,6 +382,7 @@ views:
       all: ทั้งหมด
       official: ออฟฟิเชียล
       clip: คลิป
+      placeholder: รายการชั่วคราว
     unsupportedQuery: >-
       ขณะนี้ไม่รองรับการค้นหาคลิปตาม <kbd>หัวข้อ</kbd> และ <kbd> สังกัด </kbd> ทำให้ไม่มี<b>คลิป</b>ปรากฏขึ้น
     sortByLabel: เรียงตาม
@@ -361,6 +393,9 @@ views:
     dateRange: ช่วงวันที่
     dateFrom: ตั้งแต่
     dateTo: ถึง
+    lastDays: "{0} วันที่ผ่านมา"
+    matchAll: วิดีโอที่ตรงทุกเงื่อนไข
+    matchAny: วิดีโอที่ตรงอย่างน้อยหนึ่งเงื่อนไข
     songs: เพลง
     songsAny: ใดก็ได้
     songsNone: ไม่มีเพลง
@@ -371,6 +406,7 @@ views:
     resultCount: '{0} ผลลัพธ์'
     promptTitle: ค้นหาใน Holodex
     promptDescription: พิมพ์ในแถบค้นหา หรือจำกัดผลด้วยตัวกรองด้านบน
+    syntaxHint: ใช้ "เครื่องหมายคำพูด" เพื่อค้นหาวลีที่ตรงกันทุกคำ และใช้ -คำ เพื่อตัดคำนั้นออก
     noResults: ไม่มีผลลัพธ์
     noResultsHint: ลองใช้คำอื่นหรือลดตัวกรอง
     clearFilters: ล้างตัวกรอง
@@ -379,6 +415,7 @@ views:
     darkModeLabel: โหมดมืด
     darkModeMsg: เปลี่ยนธีมระหว่างโหมดสว่างและโหมดมืด
     redirectModeLabel: เปิดบน Youtube
+    redirectModeSettingLabel: ดูบน YouTube เป็นค่าเริ่มต้น
     redirectModeMsg: >-
       การคลิกที่ภาพขนาดย่อของวิดีโอจะเปิดใน Youtube การคลิกที่ชื่อวิดีโอจะเปิดบน Holodex
     useEnglishNameLabel: ใช้ชื่อภาษาอังกฤษ
@@ -390,9 +427,12 @@ views:
     autoplayVideoMsg: เปิดใช้งานการเล่นวิดีโออัตโนมัติ
     scrollModeLabel: โหมดเลื่อน
     scrollModeMsg: ใช้การเลื่อน/แตะเพื่อเปลี่ยนหน้า
+    resetAllSettings: รีเซ็ตการตั้งค่าทั้งหมด
+    resetAllSettingsWarning: ข้อมูลทั้งหมดในเครื่องจะถูกลบ หากคุณเข้าสู่ระบบอยู่ ข้อมูลบนเซิร์ฟเวอร์ เช่น รายการโปรด เพลย์ลิสต์ และเพลย์ลิสต์ Musicdex จะยังอยู่ ต้องการดำเนินการต่อไหม
     clipLanguageSelection: 'ดูคลิปในภาษาเหล่านี้:'
     tlLanguageSelection: ดูการแปลแบบสดในภาษาเหล่านี้
     defaultPage: หน้าเริ่มต้น
+    defaultPageMsg: เลือกหน้าที่จะเปิดเมื่อเข้า holodex.net หรือคลิกโลโก้มุมซ้ายบน
     videoFeedSettings: การตั้งค่าฟีดวิดีโอ
     siteNavigationSettings: ไซต์/การนำทาง
     musicSidebarMode: แสดง Musicdex เป็นเมนู / รายการในแถบด้านข้าง
@@ -408,11 +448,20 @@ views:
       - ใหญ่
       - กลาง
       - เล็ก
+    hideCollabStreamsLabel: ซ่อนสตรีมที่ไปเป็นแขกรับเชิญ
+    hideCollabStreamsMsg: ซ่อนสตรีมที่ VTuber ในรายการโปรดหรือสังกัดปัจจุบันเป็นแขกรับเชิญ
+    hideCollabStreamsMsgFavorites: ซ่อนสตรีมที่ VTuber ในรายการโปรดเป็นแขกรับเชิญ
+    hideCollabStreamsMsgOrg: ซ่อนสตรีมที่ VTuber จาก {org} เป็นแขกรับเชิญ
+    hidePlaceholderStreams: ซ่อนรายการสตรีมชั่วคราว
+    hideMissingStreams: ซ่อนสตรีมที่ดูไม่ได้
+    ignoredTopicsLabel: หัวข้อที่ซ่อน
+    ignoredTopicsMsg: ซ่อนวิดีโอที่มีหัวข้อเหล่านี้จากฟีด
     theme: ธีม
     moreSettings: ตั้งค่าเพิ่มเติม
     interfaceLanguage: ภาษาของอินเทอร์เฟซ
     timestampTooltips: คำแนะนำเวลา
     timestampTimeZonesLabel: เขตเวลาที่แสดง
+    timestampTimeZonesDescription: เมื่อวางเมาส์เหนือเวลาของวิดีโอ จะมีหน้าต่างแสดงเวลาในเขตเวลาเหล่านี้
     timeZoneSearch: ค้นหาเขตเวลา…
     localTimeZone: เวลาท้องถิ่น ({zone})
     themeMode: รูปลักษณ์
@@ -438,7 +487,11 @@ views:
     secondaryTriadB: สามสี (−120°)
     secondaryComplementary: สีตรงข้าม (180°)
     surfaceTint: การย้อมสีพื้นผิว
+    surfaceTintLow: เป็นกลาง
+    surfaceTintHigh: มีโทนสี
     contrast: คอนทราสต์
+    contrastLower: นุ่มนวล
+    contrastHigher: คมชัด
     shareTheme: แชร์ธีม
     shareThemeMsg: สำรองธีมของคุณหรือย้ายไปยังอุปกรณ์อื่น แชร์ให้เราบน Discord แล้วอาจได้กลายเป็นธีมสำเร็จรูป!
     copyTheme: คัดลอกธีม
@@ -499,6 +552,10 @@ views:
     paletteSurface: พื้นผิว
     paletteBase: พื้นฐาน
     scrollModeDescription: โหลดวิดีโอเพิ่มโดยอัตโนมัติเมื่อคุณเลื่อน เมื่อปิดไว้ จะใช้ปุ่มเพื่อโหลดหน้าถัดไป
+    hidePlaceholderStreamsMsg: เพิ่มด้วยตนเองสำหรับแพลตฟอร์มที่ไม่ได้ติดตาม ข้อมูลอาจคลาดเคลื่อน
+    hideMissingStreamsMsg: มักถูกลบหรือตั้งเป็นส่วนตัว
+    hide247Streams: ซ่อนสตรีมตลอด 24 ชั่วโมง
+    hide247StreamsMsg: สตรีมที่ยาวเกิน 24 ชั่วโมง
     blockedDescription: วิดีโอจากช่องที่ถูกบล็อกจะถูกซ่อนทุกที่บน Holodex
     unblock: เลิกบล็อก
   app:
@@ -513,13 +570,27 @@ views:
     add_my_channel: คำขอช่อง
   watch:
     loading: กำลังโหลดวิดีโอ…
+    details: รายละเอียด
+    timeline: ไทม์ไลน์เพลงและช่วงที่ทำเครื่องหมายไว้
+    commentCount: 1 ความคิดเห็น | {count} ความคิดเห็น
+    showAll: แสดงทั้งหมด ({count})
+    moreFrom: เพิ่มเติมจาก {name}
+    showChat: แสดงแชท
+    hideChat: ซ่อนแชท
+    reloadPlayer: โหลดเครื่องเล่นใหม่
+    notInCatalog: ไม่มีวิดีโอนี้ใน Holodex
+    notInCatalogHint: คุณยังดูที่นี่ได้ แต่เราไม่มีรายละเอียด คลิป หรือเพลงของวิดีโอนี้
     theaterMode: โหมดภาพยนตร์ (alt + t)
+    editSong: แก้ไขเพลง
+    fullVideo: ทั้งวิดีโอ
+    multipleSongs: ใช้ตัวแก้ไขแบบเต็มเพื่อระบุหลายเพลง
     mentionIconLabel: กล่าวถึง
     chat:
       loading: กำลังโหลดแชท...
       hideTLBtn: ซ่อนการแปล
       showTLBtn: แสดงการแปล
       TLSettingsTitle: การตั้งค่าการแปล
+      showSubtitle: แสดงคำบรรยายบนวิดีโอ
       expandTL: ขยาย TLdex
       tlStart: จุดเริ่มตันของข้อความ
       StickBottomSettingLabel: ติดด้านล่าง (มือถือ)
@@ -529,6 +600,7 @@ views:
       showVtuberMessages: แสดงข้อความวีทูบเบอร์
       showLocalTime: แสดงเวลาท้องถิ่น
       tlFontSize: ขนาดตัวอักษร
+      tlWindowSize: ขนาดกล่องคำแปล
       retryBtn: ลองอีกครั้ง
       status:
         reconnecting: กำลังเชื่อมต่อใหม่อัตโนมัติ...
@@ -540,6 +612,12 @@ views:
       archiveNeedExtension: >-
         แชทที่ถูกบันทึกไว้จะไม่สามารถใช้งานได้หากไม่มีส่วนขยาย {0} หรือส่วนขยายโดยบุคคลที่สามอื่น  ๆ
       hideSpoiler: ซ่อน Spoiler
+      hideSpoilerDesc: เมื่อดูย้อนหลัง คำแปลจะแสดงเมื่อเล่นถึงช่วงเวลานั้นเท่านั้น
+      tlPreview:
+        translation: สวัสดีตอนเย็นทุกคน!
+        verified: เพลงใหม่ออกแล้ว!
+        moderator: โปรดใช้ถ้อยคำสุภาพในแชท
+        vtuber: ฉันก็ดูอยู่เหมือนกัน!
     removeFromPlaylist: นำวิดีโอออกจากเพลย์ลิสต์ปัจจุบัน
     saveToPlaylist: บันทึกวิดีโอลงในเพลย์ลิสต์ปัจจุบัน
     likeOnYoutube: ชอบวิดิโอบน Youtube
@@ -1006,7 +1084,7 @@ about:
   gdpr: GDPR และข้อมูลของฉัน
   gdprContent: >-
     คุกกี้ Google Analytics ใช้เพื่อติดตามการเปิดดูหน้าเว็บเพื่อวัตถุประสงค์ในการวิเคราะห์ของเรา หลังจากเข้าสู่ระบบ เราจะเชื่อมโยงชื่อผู้ใช้และรหัสบัญชีโซเชียลมีเดียของคุณกับรายการโปรดของคุณ ข้อมูลนี้อาจรวมถึงอีเมลของคุณ (สำหรับ Google), Discord ID หรือ Twitter ตามลำดับ
-  gdprDeletion: หากต้องการลบข้อมูลผู้ใช้ของคุณ โปรดติดต่อเราที่ Discord!
+  gdprDeletion: หากต้องการลบข้อมูลผู้ใช้ของคุณ โปรดติดต่อเราที่ <a href="https://discord.gg/jctkgHBt4b">Discord</a>!
   feedback: ข้อเสนอแนะ/รายงานข้อผิดพลาด
   feedbackHtml: >-
     คุณสร้างประเด็นได้ใน <a href="https://github.com/RiceCakess/Holodex/issues"> Github Issue Tracker</a> หรือค้นหาทีม Holodex ใน Discord <br /> <br /> Reddit : <a href="https://www.reddit.com/user/Rice_Cakess/"> u/Rice_cakess </a>
@@ -1048,6 +1126,7 @@ about:
     title: สร้างโดยแฟน ๆ เพื่อแฟน ๆ
     liveNow: ตอนนี้มีทาเลนต์ {n} คนใน {org} กำลังสด
     liveNowAll: ตอนนี้มีทาเลนต์ {n} คนกำลังสด
+    summary: ติดตาม VTuber ที่ชอบ บันทึกคลิปไว้ดูซ้ำ และค้นพบเพลงกับโคแลปใหม่ ๆ Holodex ช่วยให้คุณจัดระเบียบช่วงเวลาโปรดของ VTuber ได้ง่ายขึ้นและไม่พลาดช่วงสำคัญ
   general:
     credits:
       addRequest: (หากอยากเพิ่มชื่อของคุณในรายการนี้ สะกิดเราบน Discord ได้เลย!)
@@ -1185,12 +1264,16 @@ playlists:
   logInHint: เพลย์ลิสต์จะบันทึกไว้ในบัญชี Holodex ของคุณ
   added: เพิ่มลงใน {name} แล้ว | เพิ่มวิดีโอ {count} รายการลงใน {name} แล้ว
   alreadyIn: มีอยู่ใน {name} แล้ว | วิดีโอทั้ง {count} รายการมีอยู่ใน {name} แล้ว
+  duplicatesSkipped: ข้ามรายการซ้ำ 1 รายการแล้ว | ข้ามรายการซ้ำ {count} รายการแล้ว
+  placeholdersSkipped: บันทึกรายการชั่วคราว 1 รายการไม่ได้ | บันทึกรายการชั่วคราว {count} รายการไม่ได้
   placeholdersOnly: บันทึกรายการชั่วคราวลงในเพลย์ลิสต์ไม่ได้
   removed: นำออกจาก {name} แล้ว | นำวิดีโอ {count} รายการออกจาก {name} แล้ว
   saveFailed: บันทึกการเปลี่ยนแปลงของ {name} ไม่ได้
   saving: กำลังบันทึก…
   empty: ยังไม่มีวิดีโอ
+  emptyHint: เปิดเมนูของวิดีโอแล้วเลือก “เพิ่มลงในเพลย์ลิสต์” หรือเลือกหลายวิดีโอแล้วเพิ่มพร้อมกัน
   emptyLibrary: ยังไม่มีเพลย์ลิสต์
+  emptyLibraryHint: คุณยังเลือกหลายวิดีโอแล้วสร้างเพลย์ลิสต์จากวิดีโอที่เลือกได้ด้วย
   findVideos: ค้นหาวิดีโอ
   filterLists: กรองเพลย์ลิสต์
   noMatches: ไม่มีรายการที่ตรงกับ “{query}”
@@ -1373,6 +1456,7 @@ curation:
 videoEdit:
   undo: เลิกทำ
   saved: บันทึกแล้ว
+  suggested: แนะนำ
   logIn: เข้าสู่ระบบ
   quick:
     menu: แก้ไขด่วน…
@@ -1393,11 +1477,21 @@ videoEdit:
   topic:
     title: หัวข้อ
     none: ยังไม่มีหัวข้อ
+    change: เปลี่ยนหัวข้อ
+    auto: อัตโนมัติ
+    autoHint: เลือกจากชื่อวิดีโอ
+    autoPick: "หัวข้อจากชื่อวิดีโอ: {topic}"
+    never: ไม่มีหัวข้อ
+    neverHint: ไม่เลือกหัวข้ออัตโนมัติ
+    setAuto: ตั้งให้เลือกหัวข้ออัตโนมัติแล้ว
+    setNone: ตั้งเป็นไม่มีหัวข้อแล้ว
     loadFailed: โหลดหัวข้อของวิดีโอนี้ไม่ได้
     locked: ผู้ร่วมแก้ไขคนอื่นเป็นคนตั้งหัวข้อนี้ มีเพียงเขาหรือผู้แก้ไขเท่านั้นที่เปลี่ยนได้
+    ownHint: คุณเปลี่ยนหัวข้อนี้ได้เพราะคุณเป็นคนตั้ง เฉพาะผู้แก้ไขเท่านั้นที่นำหัวข้อออกได้
   mentions:
     title: ผู้เข้าร่วม
     host: โฮสต์
+    edit: แก้ไขผู้เข้าร่วม
     add: เพิ่ม {name}
     remove: นำ {name} ออก
     removed: นำ {name} ออกแล้ว
@@ -1609,6 +1703,12 @@ musicdex:
     documentTitle: ค้นหาเพลง
     sourceTitle: ค้นหาเพลง
     queryPlaceholder: ค้นหาเพลงหรือศิลปิน
+    hints:
+      channel: เพลงของ VTuber ที่ระบุ
+      org: เพลงของ VTuber จากสังกัดที่ระบุ
+      suborg: เพลงจากกลุ่มหรือรุ่นเดียวกัน
+      type: มิวสิกวิดีโอหรือสตรีมร้องเพลง
+    matchAny: เพลงที่ตรงอย่างน้อยหนึ่งเงื่อนไข
     songName: ชื่อเพลง
     songPlaceholder: ชื่อของเพลง
     originalArtist: ศิลปินต้นฉบับ
@@ -1641,7 +1741,7 @@ musicdex:
     radios: วิทยุ
     playlists: เพลย์ลิสต์ Musicdex
   hero:
-    title: Music<span class="text-brand">dex</span> คือเรื่องของ<span class="text-brand">{subject}</span>
+    title: Music<strong>dex</strong> คือเรื่องของ<strong>{subject}</strong>
     yourOshis: โอชิของคุณ
     description: ฟังและสร้างเพลย์ลิสต์จากสตรีมร้องเพลงและวิดีโอ YouTube ของพวกเขา ด้วยแท็กที่ชุมชนช่วยกันส่งเข้ามา
     favoritesDescription: ไปยังการแสดงที่บันทึกไว้ สตรีมคาราโอเกะที่เก็บไว้ และเพลง VTuber ที่ชอบได้ทันที
@@ -1916,6 +2016,86 @@ channelRequest:
   PageTitle: คำขอช่อง Holodex
   intro: การตรวจสอบทำด้วยคน หากต้องการความรวดเร็ว สะกิดเราบน Discord หลังส่งแบบฟอร์มได้เลย
   ChannelURLErrorFeedback: ต้องเป็น https://www.youtube.com/channel/UC_____ หรือ https://www.youtube.com/@_____
+placeholderForm:
+  create: สร้างรายการชั่วคราว
+  edit: แก้ไขรายการชั่วคราว
+  save: บันทึกการเปลี่ยนแปลง
+  intro: เพิ่มสตรีมหรือกิจกรรมลงในตารางเพื่อติดตามบน Holodex
+  what: รายละเอียดกิจกรรม
+  when: เวลาเริ่ม
+  extras: รายละเอียดเพิ่มเติม
+  channel: VTuber
+  channelSearch: ค้นหาตามชื่อ
+  recent: VTuber ล่าสุด
+  link: ลิงก์
+  linkHint: ลิงก์ประกาศกำหนดการหรือหน้าที่จะจัดกิจกรรม
+  type: รายการชั่วคราวนี้เป็นประเภทใด
+  types:
+    youtube: สตรีม YouTube
+    youtubeHint: ประกาศแล้วแต่ยังไม่เปิดห้องรอ
+    external: แพลตฟอร์มอื่น
+    externalHint: เช่น Twitch, Twitcasting, Bilibili และ X Spaces
+    event: กิจกรรม
+    eventHint: คอนเสิร์ต การเปิดตัวผลงาน หรือการเป็นแขกรับเชิญ
+  title: ชื่อเรื่อง
+  jpTitle: ชื่อภาษาญี่ปุ่น (ไม่บังคับ)
+  jpTitleHint: แสดงให้ผู้ที่ปิดการใช้ชื่อภาษาอังกฤษเห็น
+  date: วันที่
+  previousMonth: เดือนก่อนหน้า
+  nextMonth: เดือนถัดไป
+  busyDay: "{day} มีกำหนดการแล้ว"
+  time: เวลาเริ่ม
+  timeHint: ใช้เวลาแบบ 24 ชั่วโมง พิมพ์ 2130 ได้ หรือใช้ 25:00 แทนตีหนึ่งของวันถัดไป
+  earlier: เร็วขึ้น 30 นาที
+  later: ช้าลง 30 นาที
+  timeZone: เขตเวลา
+  certainty: เวลาเริ่มแน่นอนแค่ไหน
+  certain: ยืนยันแล้ว
+  likely: โดยประมาณ
+  likelyHint: การ์ดจะแจ้งว่าเวลาเริ่มอาจเปลี่ยนแปลงได้
+  length: ระยะเวลาที่คาดไว้
+  lengthHint: Holodex จะแสดงกิจกรรมและสตรีมจากแพลตฟอร์มอื่นว่า “กำลังสด” ตามระยะเวลานี้
+  minutes: นาที
+  thumbnail: ลิงก์ภาพขนาดย่อ (ไม่บังคับ)
+  thumbnailHint: URL รูปภาพ เช่น โปสเตอร์คอนเสิร์ตหรือภาพตารางสตรีม หากเว้นว่างจะแสดงรูปโปรไฟล์ช่อง
+  credit: ให้เครดิตผู้สร้างรายการชั่วคราว
+  creditHint: ทุกคนจะเห็นชื่อนี้ในรายการชั่วคราว ไม่จำเป็นต้องใช้ชื่อผู้ใช้ของคุณ
+  preview: ตัวอย่าง
+  previewEmpty: ไม่ทราบชื่อ VTuber
+  untitled: ชื่อเรื่องจะแสดงที่นี่
+  laterOnHome: หน้าหลักแสดงตารางล่วงหน้าสองวัน รายการนี้จะปรากฏเมื่อใกล้ถึงเวลาเริ่ม
+  scheduled: กำหนดไว้แล้ว
+  scheduledNone: ยังไม่มีรายการ นี่จะเป็นรายการแรก
+  justAdded: เพิ่งเพิ่ม
+  clash: มี “{title}” ในตารางเวลา {time} แล้ว Holodex กำหนดให้เวลาเริ่มห่างกันอย่างน้อย 15 นาที
+  editClash: แก้ไขรายการเดิมแทน
+  created: เพิ่มลงในตารางแล้ว
+  updated: อัปเดตรายการชั่วคราวแล้ว
+  deleteHint: รายการนี้จะหายไปจากตารางของทุกคน
+  invited: กำลังเพิ่มในชื่อ {user}
+  invitedFrom: กำลังเพิ่มในชื่อ {user} จาก {server}
+  inviteUntil: ลิงก์ของคุณใช้ได้ถึง {time}
+  inviteExpired: ลิงก์หมดอายุแล้ว ขอลิงก์ใหม่จากบอต Holodex ในเซิร์ฟเวอร์ Discord ของคุณ
+  signedOut: คุณออกจากระบบแล้ว เข้าสู่ระบบอีกครั้งในแท็บอื่นเพื่อบันทึก
+  editorsOnly: ผู้แก้ไขเป็นผู้เพิ่มรายการชั่วคราว
+  editorsOnlyHint: ผู้แก้ไขสามารถเข้าสู่ระบบเพื่อเพิ่มรายการได้ หากอยากช่วยอัปเดตตาราง โปรดสอบถามใน Discord ของเรา
+  expiredTitle: ลิงก์นี้หมดอายุแล้ว
+  expiredHint: ลิงก์จากบอต Holodex ใช้ได้ 20 นาที ใช้ /create ในเซิร์ฟเวอร์ Discord ของคุณเพื่อรับลิงก์ใหม่
+  notFound: ไม่พบรายการชั่วคราวนี้
+  notFoundHint: รายการนี้อาจถูกลบไปแล้ว
+  errors:
+    channelMissing: เลือก VTuber ที่เกี่ยวข้อง
+    titleShort: ตั้งชื่ออย่างน้อย {min} ตัวอักษร
+    titleLong: ชื่อเรื่องต้องไม่เกิน {max} ตัวอักษร
+    linkMissing: เพิ่มลิงก์เพื่อให้ทุกคนตรวจสอบรายละเอียดได้
+    linkInvalid: ดูเหมือนจะไม่ใช่ที่อยู่เว็บ
+    timeMissing: ระบุเวลาเริ่ม
+    timeInvalid: กรอกเวลาในรูปแบบ 21:00
+    timePast: เวลานั้นผ่านมาเกินหนึ่งวันแล้ว
+    minutesInvalid: กรอกระยะเวลาเป็นนาที
+    creditMissing: กรอกชื่อผู้รับเครดิต
+    failed: บันทึกไม่ได้ โปรดลองอีกครั้งในอีกสักครู่
+    deleteFailed: ลบรายการชั่วคราวไม่ได้ โปรดลองอีกครั้งในอีกสักครู่
 tlClient:
   title: โปรแกรม TL
   tagline: ระบบแปลสตรีมสำหรับส่ง TL ไปยังผู้ใช้ Holodex และแชท YouTube บอทของบุคคลที่สามยังส่งต่อคำแปลไปยัง Discord ด้วย

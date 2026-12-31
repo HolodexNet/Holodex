@@ -9,10 +9,15 @@ talentHome:
   joinStream: Entra nella live
   openStream: Apri la live
   watchVideo: Guarda il video
+  noVideos: Ancora nessun video
   officialChannel: Visita il canale ufficiale
   noVideosHint: Qui non ci sono video
   uploadsHint: Caricamenti recenti
+  recentUploads: Caricamenti recenti
+  clipsTitle: Clip recenti
+  clipsHint: Nelle lingue selezionate.
   collabsTitle: Insieme è meglio
+  collabsHint: Video recenti di altri canali in cui compare questo VTuber.
   viewAll: Vedi tutto
   fullProfile: Leggi il profilo completo
   exploreHint: Esplora i suoi video, le clip della community e le collaborazioni, o visita il canale ufficiale.
@@ -144,6 +149,19 @@ component:
     noMatch: Nessuna corrispondenza
     typeToSearch: Scrivi per cercare
     searching: Ricerca in corso…
+    options: Opzioni di ricerca
+    choose: Scegli
+    hints:
+      search: Parole nel titolo o nel nome del canale
+      channel: Video con un talento
+      org: Video con talenti di un'organizzazione
+      topic: Argomento della diretta
+      type: Dirette ufficiali o clip
+      from: Da una data inclusa
+      to: Fino a una data inclusa
+      song: Numero di brani contrassegnati
+      lang: Lingua della clip
+      comments: Parole nei commenti con riferimenti temporali
     type:
       channel: canale
       topic: argomento
@@ -185,6 +203,18 @@ component:
   orgMusic:
     monthlyTopForOrg: Più riprodotte di {0} durante questo mese
     weeklyTopForOrg: Più riprodotte di {0} durante questa settimana
+  offline:
+    title: Holodex è offline
+    description: I nostri server non rispondono. Al momento non possiamo caricare né aggiornare le dirette e la musica. Le informazioni ancora visibili potrebbero non essere aggiornate.
+    multiviewWorks: MultiView funziona ancora. Aprilo e incolla i link di YouTube o Twitch per continuare a guardare le dirette.
+    openMultiview: Apri MultiView
+    updates: Aggiornamenti su Twitter
+    checkNow: Verifica ora
+    lastChecked: Ultima verifica alle {time}. Ripetiamo il controllo ogni 5 minuti.
+    moreInfo: Visita la {home} o {twitter} per saperne di più.
+    mainPage: pagina principale
+    loadsLater: Il contenuto si caricherà automaticamente quando Holodex tornerà online.
+    backOnline: Holodex è di nuovo online
   installPrompt:
     title: Installa Holodex
     callToAction: Funziona meglio guardare i video su Holodex quando lo aggiungi alla schermata home
@@ -286,6 +316,7 @@ views:
     blockedAreEmpty: Non hai bloccato nessun canale.
   home:
     collateCollabs: Raggruppa collaborazioni
+    collateCollabsHint: Le dirette della stessa collaborazione condividono una scheda
     collabPerspectives: '{n} prospettiva | {n} prospettive'
     collabViewers: '{0} tra tutte le live'
     previewPerspective: Anteprima della prospettiva di {0}
@@ -349,6 +380,7 @@ views:
       all: Tutti
       official: Ufficiale
       clip: Clip
+      placeholder: Segnaposto
     unsupportedQuery: >-
       Attualmente non è supportata la ricerca di clip di un determinato <kbd>argomento</kbd> e di una determinata <kbd>Organizzazione</kbd>. Nessuna <b>clip</b> verrà mostrata.
     sortByLabel: Ordina per
@@ -359,6 +391,9 @@ views:
     dateRange: Intervallo di date
     dateFrom: Dal
     dateTo: Al
+    lastDays: Ultimi {0} giorni
+    matchAll: Video che soddisfano tutti i criteri
+    matchAny: Video che soddisfano almeno uno dei criteri
     songs: Canzoni
     songsAny: Qualsiasi
     songsNone: Nessuna canzone
@@ -369,6 +404,7 @@ views:
     resultCount: '{0} risultati'
     promptTitle: Cerca su Holodex
     promptDescription: Scrivi nella barra di ricerca o restringi il campo con i filtri qui sopra.
+    syntaxHint: Usa le "virgolette" per cercare una frase esatta e -parola per escludere una parola.
     noResults: Nessun risultato
     noResultsHint: Prova con parole diverse o meno filtri.
     clearFilters: Cancella filtri
@@ -377,6 +413,7 @@ views:
     darkModeLabel: Tema scuro
     darkModeMsg: Scegli il tema tra il "tema chiaro" e il "tema scuro"
     redirectModeLabel: Apri su YouTube
+    redirectModeSettingLabel: Guarda su YouTube per impostazione predefinita
     redirectModeMsg: >-
       Cliccando sulle copertine dei video, questi verranno aperti su YouTube, mentre, cliccando il titolo del video verrà aperto su Holodex
     useEnglishNameLabel: Utilizza Il Nome Inglese
@@ -388,9 +425,12 @@ views:
     autoplayVideoMsg: Abilità la riproduzione automatica dei video
     scrollModeLabel: Modalità Scorrimento
     scrollModeMsg: Usa lo scorrimento o un tocco per cambiare pagina
+    resetAllSettings: Ripristina tutte le impostazioni
+    resetAllSettingsWarning: Perderai tutti i dati locali. Se hai effettuato l'accesso, i dati sul server come i preferiti e le playlist, comprese quelle di Musicdex, verranno conservati. Continuare?
     clipLanguageSelection: 'Vedi Clip in queste lingue:'
     tlLanguageSelection: Vedi la traduzione automatica "live-chat TL" in queste lingue
     defaultPage: Pagina Predefinita
+    defaultPageMsg: Scegli quale pagina aprire quando visiti holodex.net o fai clic sul logo in alto a sinistra.
     videoFeedSettings: Impostazioni Video Feed
     siteNavigationSettings: Sito/Navigazione
     musicSidebarMode: Mostra Musicdex come menu / elenco nella barra laterale
@@ -406,11 +446,20 @@ views:
       - Largo
       - Medio
       - Piccolo
+    hideCollabStreamsLabel: Nascondi le ospitate
+    hideCollabStreamsMsg: Nascondi le dirette in cui i tuoi preferiti o i VTuber dell'organizzazione attuale sono ospiti
+    hideCollabStreamsMsgFavorites: Nascondi le dirette in cui i tuoi preferiti sono ospiti
+    hideCollabStreamsMsgOrg: Nascondi le dirette in cui i VTuber di {org} sono ospiti
+    hidePlaceholderStreams: Nascondi le dirette segnaposto
+    hideMissingStreams: Nascondi le dirette non disponibili
+    ignoredTopicsLabel: Argomenti nascosti
+    ignoredTopicsMsg: Nascondi dai feed i video su questi argomenti
     theme: Tema
     moreSettings: Altre impostazioni
     interfaceLanguage: Lingua dell'interfaccia
     timestampTooltips: Suggerimenti sugli orari
     timestampTimeZonesLabel: Fusi orari mostrati
+    timestampTimeZonesDescription: Passa il cursore sull'orario di un video per vedere questi fusi orari in una finestra a comparsa.
     timeZoneSearch: Cerca fusi orari…
     localTimeZone: Ora locale ({zone})
     themeMode: Aspetto
@@ -436,7 +485,11 @@ views:
     secondaryTriadB: Triadico (−120°)
     secondaryComplementary: Complementare (180°)
     surfaceTint: Tinta delle superfici
+    surfaceTintLow: Neutro
+    surfaceTintHigh: Tinto
     contrast: Contrasto
+    contrastLower: Tenue
+    contrastHigher: Netto
     shareTheme: Condividi tema
     shareThemeMsg: 'Fai un backup del tuo tema o spostalo su un altro dispositivo. Condividilo con noi su Discord: potrebbe diventare un preset!'
     copyTheme: Copia tema
@@ -497,6 +550,10 @@ views:
     paletteSurface: Superficie
     paletteBase: Base
     scrollModeDescription: Carica automaticamente altri video mentre scorri. Se disattivato, un pulsante carica la pagina successiva.
+    hidePlaceholderStreamsMsg: Aggiunte a mano per piattaforme non monitorate, possono contenere errori
+    hideMissingStreamsMsg: Di solito sono state eliminate o rese private
+    hide247Streams: Nascondi le dirette 24/7
+    hide247StreamsMsg: Dirette di oltre 24 ore
     blockedDescription: I video dei canali bloccati sono nascosti ovunque su Holodex.
     unblock: Sblocca
   app:
@@ -510,13 +567,27 @@ views:
     add_my_channel: Richiesta di aggiunta del Canale
   watch:
     loading: Caricamento del video…
+    details: Dettagli
+    timeline: Cronologia dei brani e dei momenti segnalati
+    commentCount: 1 commento | {count} commenti
+    showAll: Mostra tutti ({count})
+    moreFrom: Altro da {name}
+    showChat: Mostra chat
+    hideChat: Nascondi chat
+    reloadPlayer: Ricarica il lettore
+    notInCatalog: Questo video non è su Holodex
+    notInCatalogHint: Puoi guardarlo qui, ma non abbiamo dettagli, clip o brani per questo video.
     theaterMode: Modalità cinema (alt + t)
+    editSong: Modifica brano
+    fullVideo: Intero video
+    multipleSongs: Usa l’editor completo per contrassegnare più brani.
     mentionIconLabel: MENZIONI
     chat:
       loading: Caricamento della Chat...
       hideTLBtn: Nascondi le Traduzioni
       showTLBtn: Mostra le Traduzioni
       TLSettingsTitle: Impostazioni delle Traduzioni
+      showSubtitle: Mostra i sottotitoli sul video
       expandTL: Espandi TLdex
       tlStart: Inizio dei messaggi
       StickBottomSettingLabel: Fissa in basso
@@ -526,6 +597,7 @@ views:
       showVtuberMessages: Mostra messaggi dei VTuber
       showLocalTime: Mostra orari locali
       tlFontSize: Dimensione Carattere
+      tlWindowSize: Dimensioni del riquadro delle traduzioni
       retryBtn: Riprova
       status:
         reconnecting: Riconnessione automatica...
@@ -536,6 +608,12 @@ views:
         disconnectedToChat: Disconnesso
       archiveNeedExtension: La chat degli archivi non funziona senza l'estensione {0}
       hideSpoiler: Nascondi spoiler
+      hideSpoilerDesc: Nelle registrazioni le traduzioni appaiono solo al momento corrispondente del video
+      tlPreview:
+        translation: Buonasera a tutti!
+        verified: È uscito il nuovo brano!
+        moderator: Siate gentili in chat, per favore.
+        vtuber: Sto guardando anch'io!
     removeFromPlaylist: Rimuovi video dalla playlist corrente
     saveToPlaylist: Salva video nella playlist corrente
     likeOnYoutube: Metti Mi piace al video su YouTube
@@ -991,7 +1069,7 @@ about:
   gdpr: GDPR ed i miei dati
   gdprContent: >-
     Un cookie di Google Analytics è usato per tracciare le visualizzazioni della pagina a fini analitici. Dopo l'accesso associamo il tuo nome utente e l'ID del tuo account social media ai tuoi preferiti. Questi dati potrebbero includere la tua Email (per Google), il tuo ID di Discord o il tuo tag di Twitter.
-  gdprDeletion: Per l'eliminazione dei tuoi dati utente, contattaci su discord!
+  gdprDeletion: Per l'eliminazione dei tuoi dati utente, contattaci su <a href="https://discord.gg/jctkgHBt4b">Discord</a>!
   feedback: Inviaci un Feedback / Segnala un Bug
   feedbackHtml: >-
     Puoi segnalare un problema sull'<a href="https://github.com/RiceCakess/Holodex/issues"> Issue Tracker di Github </a> o contattare il team di Holodex su Discord <br /> <br /> Reddit: <a href="https://www.reddit.com/user/Rice_Cakess/"> u/Rice_cakess </a>
@@ -1032,6 +1110,7 @@ about:
     title: Fatto dai fan, per i fan.
     liveNow: '{n} talent di {org} in diretta ora | {n} talent di {org} in diretta ora'
     liveNowAll: '{n} talent in diretta ora | {n} talent in diretta ora'
+    summary: Segui i talenti che ami, salva le clip da rivedere e scopri nuovi brani e collaborazioni. Con Holodex è più facile organizzare i tuoi momenti VTuber preferiti senza perderne nessuno.
   general:
     credits:
       addRequest: (Se vuoi aggiungere il tuo nome a questo elenco, facci un cenno su Discord!)
@@ -1169,12 +1248,16 @@ playlists:
   logInHint: Le playlist vengono salvate nel tuo account Holodex.
   added: Aggiunto a {name} | {count} video aggiunti a {name}
   alreadyIn: Già in {name} | Tutti i {count} video sono già in {name}
+  duplicatesSkipped: 1 duplicato ignorato. | {count} duplicati ignorati.
+  placeholdersSkipped: Impossibile salvare 1 segnaposto. | Impossibile salvare {count} segnaposto.
   placeholdersOnly: I segnaposto non possono essere salvati nelle playlist.
   removed: Rimosso da {name} | {count} video rimossi da {name}
   saveFailed: Impossibile salvare le modifiche a {name}.
   saving: Salvataggio…
   empty: Ancora nessun video
+  emptyHint: Apri il menu di un video e scegli “Aggiungi alla playlist” oppure seleziona più video e aggiungili tutti insieme.
   emptyLibrary: Ancora nessuna playlist
+  emptyLibraryHint: Puoi anche selezionare più video e creare una playlist dalla selezione.
   findVideos: Trova video
   filterLists: Filtra playlist
   noMatches: Nessun risultato per “{query}”.
@@ -1357,6 +1440,7 @@ curation:
 videoEdit:
   undo: Annulla
   saved: Salvato
+  suggested: Suggerito
   logIn: Accedi
   quick:
     menu: Modifica rapida…
@@ -1377,11 +1461,21 @@ videoEdit:
   topic:
     title: Argomento
     none: Ancora nessun argomento
+    change: Cambia argomento
+    auto: Automatico
+    autoHint: Ricavato dal titolo del video
+    autoPick: "Dal titolo: {topic}"
+    never: Nessun argomento
+    neverHint: Non scegliere mai un argomento in automatico
+    setAuto: Scelta automatica dell'argomento attivata
+    setNone: Nessun argomento impostato
     loadFailed: Impossibile caricare l'argomento di questo video.
     locked: Questo argomento è stato impostato da un altro contributore. Solo lui o un editor può cambiarlo.
+    ownHint: Puoi modificare questo argomento perché l'hai scelto tu. Solo gli editor possono rimuoverlo.
   mentions:
     title: Partecipanti
     host: Host
+    edit: Modifica partecipanti
     add: Aggiungi {name}
     remove: Rimuovi {name}
     removed: '{name} rimosso'
@@ -1593,6 +1687,12 @@ musicdex:
     documentTitle: Ricerca musicale
     sourceTitle: Ricerca musicale
     queryPlaceholder: Cerca canzoni o artisti
+    hints:
+      channel: Brani di un talento
+      org: Brani di talenti di un'organizzazione
+      suborg: Brani di un gruppo o di una generazione
+      type: Videoclip o dirette di canto
+    matchAny: Brani che soddisfano almeno uno dei criteri
     songName: Nome della canzone
     songPlaceholder: Titolo della canzone
     originalArtist: Artista originale
@@ -1625,7 +1725,7 @@ musicdex:
     radios: Radio
     playlists: Playlist di Musicdex
   hero:
-    title: Music<span class="text-brand">dex</span> è tutto per <span class="text-brand">{subject}</span>
+    title: Music<strong>dex</strong> è tutto per <strong>{subject}</strong>
     yourOshis: le tue oshi
     description: Ascolta e crea playlist dalle loro live di canto e dai video di YouTube, grazie ai tag inviati dalla community.
     favoritesDescription: Vai subito alle tue esibizioni salvate, ai karaoke e ai brani dei tuoi VTuber preferiti.
@@ -1897,6 +1997,86 @@ channelRequest:
     title: Richiesta inviata
     body: Grazie! Un moderatore esamina ogni richiesta a mano. Può volerci un po', e non tutte vengono accettate.
     another: Invia un'altra richiesta
+placeholderForm:
+  create: Crea segnaposto
+  edit: Modifica segnaposto
+  save: Salva modifiche
+  intro: Aggiungi una diretta o un evento al calendario per seguirlo su Holodex.
+  what: Cosa succede
+  when: Quando inizia
+  extras: Ultimi ritocchi
+  channel: VTuber
+  channelSearch: Cerca per nome
+  recent: VTuber recenti
+  link: Link
+  linkHint: Link all'annuncio dell'evento o alla pagina in cui si svolgerà.
+  type: Che tipo di segnaposto è?
+  types:
+    youtube: Diretta YouTube
+    youtubeHint: Già annunciata, ma la sala d'attesa non è ancora disponibile.
+    external: Altra piattaforma
+    externalHint: Twitch, Twitcasting, Bilibili, X Spaces e simili.
+    event: Evento
+    eventHint: Un concerto, un'uscita o un'ospitata.
+  title: Titolo
+  jpTitle: Titolo giapponese (facoltativo)
+  jpTitleHint: Visibile a chi ha disattivato i nomi in inglese.
+  date: Data
+  previousMonth: Mese precedente
+  nextMonth: Mese successivo
+  busyDay: "{day}, c'è già qualcosa in programma"
+  time: Ora di inizio
+  timeHint: Formato 24 ore. Puoi scrivere 2130 o anche 25:00 per l'una del giorno dopo.
+  earlier: 30 minuti prima
+  later: 30 minuti dopo
+  timeZone: Fuso orario
+  certainty: Quanto è sicura l'ora di inizio?
+  certain: Confermata
+  likely: Probabile
+  likelyHint: La scheda indicherà che l'ora di inizio può variare.
+  length: Durata prevista
+  lengthHint: Per questo intervallo Holodex mostra gli eventi e le dirette esterne come “in diretta”.
+  minutes: minuti
+  thumbnail: Link alla miniatura (facoltativo)
+  thumbnailHint: URL di un'immagine, come la locandina del concerto o il programma. Se vuoto, useremo l'avatar del canale.
+  credit: Attribuisci il segnaposto a
+  creditHint: Il nome sarà pubblico sul segnaposto. Può essere diverso dal tuo nome utente.
+  preview: Anteprima
+  previewEmpty: VTuber sconosciuto
+  untitled: Qui va il titolo
+  laterOnHome: La home mostra i prossimi due giorni. L'evento apparirà lì quando si avvicinerà l'inizio.
+  scheduled: Già in programma
+  scheduledNone: Ancora niente. Sarà il primo.
+  justAdded: Appena aggiunto
+  clash: “{title}” è già in programma alle {time}. Holodex richiede almeno 15 minuti di distanza tra gli eventi.
+  editClash: Modifica quello esistente
+  created: Aggiunto al calendario
+  updated: Segnaposto aggiornato
+  deleteHint: Scomparirà dal calendario di tutti.
+  invited: Aggiunta come {user}.
+  invitedFrom: Aggiunta come {user} da {server}.
+  inviteUntil: Il link è valido fino alle {time}.
+  inviteExpired: Il link è scaduto. Chiedine un altro al bot di Holodex sul tuo server Discord.
+  signedOut: La sessione è terminata. Accedi di nuovo in un'altra scheda per salvare.
+  editorsOnly: Gli editor aggiungono i segnaposto
+  editorsOnlyHint: Se sei un editor, accedi per aggiungerne uno. Se vuoi aiutarci a tenere aggiornato il calendario, chiedi sul nostro Discord.
+  expiredTitle: Questo link è scaduto
+  expiredHint: I link del bot di Holodex durano 20 minuti. Usa /create sul tuo server Discord per ottenerne un altro.
+  notFound: Segnaposto non trovato
+  notFoundHint: Potrebbe essere stato eliminato.
+  errors:
+    channelMissing: Scegli il VTuber interessato.
+    titleShort: Il titolo deve avere almeno {min} caratteri.
+    titleLong: Il titolo non può superare i {max} caratteri.
+    linkMissing: Aggiungi un link per consentire a tutti di verificare i dettagli.
+    linkInvalid: Non sembra un indirizzo web valido.
+    timeMissing: Indica quando inizia.
+    timeInvalid: Scrivi l'ora nel formato 21:00.
+    timePast: È passato più di un giorno da quell'ora.
+    minutesInvalid: Inserisci una durata in minuti.
+    creditMissing: Indica un nome per i crediti.
+    failed: Salvataggio non riuscito. Riprova tra poco.
+    deleteFailed: Impossibile eliminare il segnaposto. Riprova tra poco.
 tlClient:
   title: Client TL
   tagline: Sistema di traduzione delle live per trasmettere le TL agli utenti di Holodex e nella chat di YouTube. I bot di terze parti riportano le traduzioni anche su Discord.

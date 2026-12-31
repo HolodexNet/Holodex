@@ -9,10 +9,15 @@ talentHome:
   joinStream: 进入直播
   openStream: 打开直播
   watchVideo: 观看视频
+  noVideos: 还没有视频
   officialChannel: 访问官方频道
   noVideosHint: 这里没有视频
   uploadsHint: 最近上传
+  recentUploads: 最近上传
+  clipsTitle: 最近的剪辑
+  clipsHint: 仅显示你选择的语言。
   collabsTitle: 一起更精彩
+  collabsHint: 这位 VTuber 最近在其他频道出现的视频。
   viewAll: 查看全部
   fullProfile: 阅读完整简介
   exploreHint: 浏览TA的视频、社区剪辑和联动，或访问官方频道。
@@ -146,6 +151,19 @@ component:
     noMatch: 没有匹配项
     typeToSearch: 输入以搜索
     searching: 正在搜索…
+    options: 搜索选项
+    choose: 选择
+    hints:
+      search: 标题或频道名称中的关键词
+      channel: 有指定 VTuber 参与的视频
+      org: 有指定团体成员参与的视频
+      topic: 直播的主题
+      type: 官方直播或剪辑
+      from: 从指定日期起（含当天）
+      to: 截至指定日期（含当天）
+      song: 已标记的歌曲数量
+      lang: 剪辑的语言
+      comments: 含时间戳的评论中的关键词
     type:
       channel: 频道
       topic: 标签
@@ -187,6 +205,18 @@ component:
   orgMusic:
     monthlyTopForOrg: '{0}本月最多播放'
     weeklyTopForOrg: '{0}本周最多播放'
+  offline:
+    title: Holodex 当前离线中
+    description: 服务器没有响应，暂时无法加载或更新直播与音乐。此页面上仍显示的信息可能已过时。
+    multiviewWorks: MultiView 仍可使用。打开后粘贴 YouTube 或 Twitch 链接，即可继续观看。
+    openMultiview: 打开 MultiView
+    updates: 查看 Twitter 最新消息
+    checkNow: 立即检查
+    lastChecked: 上次检查时间为 {time}。每 5 分钟会自动重新检查。
+    moreInfo: 如需详细信息，请查看{home}或 {twitter}。
+    mainPage: 首页
+    loadsLater: Holodex 恢复连接后会自动加载。
+    backOnline: Holodex 已恢复连接
   installPrompt:
     title: 安装Holodex
     callToAction: 将Holodex添加到主屏幕后，观看效果更佳
@@ -288,6 +318,7 @@ views:
     blockedAreEmpty: 您没有添加任何频道进黑名单
   home:
     collateCollabs: 合并联动
+    collateCollabsHint: 同一场联动的直播会合并显示在同一张卡片上
     collabPerspectives: '{n}个视角'
     collabViewers: 所有直播共{0}
     previewPerspective: 预览{0}的视角
@@ -351,6 +382,7 @@ views:
       all: 全部
       official: 官方
       clip: 剪辑
+      placeholder: 占位视频
     unsupportedQuery: >-
       目前无法通过 <kbd>视频内容</kbd> 与 <kbd>所属团体</kbd> 搜索<b>剪辑</b>视频。
     sortByLabel: 排序方式
@@ -361,6 +393,9 @@ views:
     dateRange: 日期范围
     dateFrom: 从
     dateTo: 至
+    lastDays: 最近 {0} 天
+    matchAll: 符合所有条件的视频
+    matchAny: 符合任一条件的视频
     songs: 歌曲
     songsAny: 不限
     songsNone: 没有歌曲
@@ -371,6 +406,7 @@ views:
     resultCount: '{0}条结果'
     promptTitle: 搜索Holodex
     promptDescription: 在搜索栏中输入，或使用上方的筛选条件缩小范围。
+    syntaxHint: 用 "双引号" 搜索完整词组，或输入 -关键词 来排除特定字词。
     noResults: 没有结果
     noResultsHint: 请尝试其他关键词或减少筛选条件。
     clearFilters: 清除筛选
@@ -379,6 +415,7 @@ views:
     darkModeLabel: 深色模式
     darkModeMsg: 设定本站要以浅色模式还是深色模式呈现
     redirectModeLabel: 在Youtube上打开
+    redirectModeSettingLabel: 默认在 YouTube 观看
     redirectModeMsg: >-
       点击视频缩略图时在YouTube上打开，点击视频标题时在Holodex上打开。
     useEnglishNameLabel: 使用英文名称
@@ -390,9 +427,12 @@ views:
     autoplayVideoMsg: 启用视频自动播放
     scrollModeLabel: 滚动模式
     scrollModeMsg: 选择列表要使用分页/无限卷轴模式
+    resetAllSettings: 重置所有设置
+    resetAllSettingsWarning: 所有本地数据都会被清除。如果你已登录，服务器上的数据（包括播放列表、收藏夹和 Musicdex 播放列表）会保留。要继续吗？
     clipLanguageSelection: '显示以下语言的剪辑视频：'
     tlLanguageSelection: 在聊天窗口中显示以下语言的实时翻译
     defaultPage: 默认页面
+    defaultPageMsg: 设置前往 holodex.net 或点击左上角标志时默认打开的页面。
     videoFeedSettings: 视频相关设置
     siteNavigationSettings: 全局设定
     musicSidebarMode: 在侧边栏中以菜单／列表形式显示Musicdex
@@ -408,11 +448,20 @@ views:
       - 大
       - 中
       - 小
+    hideCollabStreamsLabel: 隐藏嘉宾直播
+    hideCollabStreamsMsg: 隐藏你收藏的 VTuber 或当前团体的 VTuber 作为嘉宾参与的直播
+    hideCollabStreamsMsgFavorites: 隐藏你收藏的 VTuber 作为嘉宾参与的直播
+    hideCollabStreamsMsgOrg: 隐藏 {org} 的 VTuber 担任嘉宾的直播
+    hidePlaceholderStreams: 隐藏直播占位视频
+    hideMissingStreams: 隐藏无法观看的直播
+    ignoredTopicsLabel: 已隐藏的标签
+    ignoredTopicsMsg: 在动态中隐藏含有这些标签的视频
     theme: 主题
     moreSettings: 更多设置
     interfaceLanguage: 界面语言
     timestampTooltips: 时间提示
     timestampTimeZonesLabel: 显示的时区
+    timestampTimeZonesDescription: 将鼠标移到视频的时间戳上，即可在弹出窗口中查看这些时区的时间。
     timeZoneSearch: 搜索时区…
     localTimeZone: 本地时间（{zone}）
     themeMode: 外观
@@ -438,7 +487,11 @@ views:
     secondaryTriadB: 三等分色 (−120°)
     secondaryComplementary: 互补色 (180°)
     surfaceTint: 表面着色
+    surfaceTintLow: 中性
+    surfaceTintHigh: 带色
     contrast: 对比度
+    contrastLower: 柔和
+    contrastHigher: 鲜明
     shareTheme: 分享主题
     shareThemeMsg: 备份你的主题，或转移到其他设备。在Discord上分享给我们，说不定会成为预设！
     copyTheme: 复制主题
@@ -499,6 +552,10 @@ views:
     paletteSurface: 表面
     paletteBase: 基底
     scrollModeDescription: 滚动时自动加载更多视频。关闭后，需点击按钮加载下一页。
+    hidePlaceholderStreamsMsg: 手动添加的未收录平台直播，信息可能不准确
+    hideMissingStreamsMsg: 通常已删除或设为私密
+    hide247Streams: 隐藏全天候直播
+    hide247StreamsMsg: 直播时间超过 24 小时
     blockedDescription: 被屏蔽频道的视频在Holodex的任何地方都不会显示。
     unblock: 取消屏蔽
   app:
@@ -513,13 +570,27 @@ views:
     add_my_channel: 将我的频道加入Holodex
   watch:
     loading: 正在加载视频…
+    details: 详细信息
+    timeline: 歌曲与标记片段的时间轴
+    commentCount: 1 条评论 | {count} 条评论
+    showAll: 全部显示（{count}）
+    moreFrom: 更多来自 {name} 的视频
+    showChat: 显示聊天
+    hideChat: 隐藏聊天
+    reloadPlayer: 重新加载播放器
+    notInCatalog: Holodex 尚未收录这个视频
+    notInCatalogHint: 你仍可在此观看，但我们没有这个视频的详细信息、剪辑或歌曲。
     theaterMode: 剧院模式（Alt + T）
+    editSong: 编辑歌曲
+    fullVideo: 整个视频
+    multipleSongs: 请使用完整编辑器标记多首歌曲。
     mentionIconLabel: 提及
     chat:
       loading: 加载聊天中……
       hideTLBtn: 隐藏翻译
       showTLBtn: 显示翻译
       TLSettingsTitle: 翻译设置
+      showSubtitle: 在视频上显示字幕
       expandTL: 展开翻译聊天室
       tlStart: 消息起始处
       StickBottomSettingLabel: 翻译留言置底
@@ -529,6 +600,7 @@ views:
       showVtuberMessages: 显示Vtuber的留言
       showLocalTime: 显示本地时间
       tlFontSize: 字体大小
+      tlWindowSize: 翻译框大小
       retryBtn: 重试
       status:
         reconnecting: 正在重新连接……
@@ -540,6 +612,12 @@ views:
       archiveNeedExtension: >-
         如果没有启用{0}或其他第三方扩展程序，视频存档中的聊天记录就无法加载。
       hideSpoiler: 隐藏剧透
+      hideSpoilerDesc: 观看回放时，播放到对应时间才会显示翻译
+      tlPreview:
+        translation: 大家晚上好！
+        verified: 新歌已经发布啦！
+        moderator: 请在聊天时友善发言。
+        vtuber: 我也在看！
     removeFromPlaylist: 将视频从当前播放队列中删除
     saveToPlaylist: 将视频保存到当前播放列表
     likeOnYoutube: 在Youtube上给视频点赞
@@ -1006,7 +1084,7 @@ about:
   gdpr: GDPR与我的数据
   gdprContent: >-
     Google分析的cookie将用于跟踪页面浏览量，供我们分析之用。在您登录之后，我们会将您的社交媒体账户用户名和ID与您的收藏夹绑定。这些数据可能包括您的电子邮件（Google账号）、Discord ID或Twitter。
-  gdprDeletion: 如需删除您的用户数据，请在Discord上与我们联系!
+  gdprDeletion: 如需删除您的用户数据，请在<a href="https://discord.gg/jctkgHBt4b">Discord</a>上与我们联系!
   feedback: 意见反馈/Bug提交
   feedbackHtml: >-
     您可以在<a href="https://github.com/RiceCakess/Holodex/issues">Github Issue Tracker</a>中创建一个Issue，或者在Discord上联系Holodex团队 <br /> <br /> Reddit: <a href="https://www.reddit.com/user/Rice_Cakess/"> u/Rice_cakess </a>
@@ -1048,6 +1126,7 @@ about:
     title: 由粉丝打造，为粉丝服务。
     liveNow: '{org}目前有{n}位艺人正在直播'
     liveNowAll: 目前有{n}位艺人正在直播
+    summary: 关注喜欢的 VTuber、保存想重看的剪辑，还能发现新歌与联动。Holodex 让你轻松整理喜爱的 VTuber 精彩片段，不再错过任何精彩时刻。
   general:
     credits:
       addRequest: （如果你想把自己的名字加入此名单，请在Discord上戳我们一下！）
@@ -1185,12 +1264,16 @@ playlists:
   logInHint: 播放列表会保存到你的Holodex账号。
   added: 已添加到{name} | 已将{count}个视频添加到{name}
   alreadyIn: 已在{name}中 | 全部{count}个视频均已在{name}中
+  duplicatesSkipped: 已跳过 1 个重复项目。 | 已跳过 {count} 个重复项目。
+  placeholdersSkipped: 无法保存 1 个占位视频。 | 无法保存 {count} 个占位视频。
   placeholdersOnly: 占位视频无法保存到播放列表。
   removed: 已从{name}移除 | 已从{name}移除{count}个视频
   saveFailed: 无法保存对{name}的更改。
   saving: 正在保存…
   empty: 还没有视频
+  emptyHint: 打开任一视频的菜单并选择“添加到播放列表”，或选择多个视频一次加入。
   emptyLibrary: 还没有播放列表
+  emptyLibraryHint: 你也可以选择多个视频，再用选择的视频创建播放列表。
   findVideos: 查找视频
   filterLists: 筛选播放列表
   noMatches: 没有与“{query}”匹配的内容。
@@ -1373,6 +1456,7 @@ curation:
 videoEdit:
   undo: 撤销
   saved: 已保存
+  suggested: 建议
   logIn: 登录
   quick:
     menu: 快速编辑…
@@ -1393,11 +1477,21 @@ videoEdit:
   topic:
     title: 标签
     none: 还没有标签
+    change: 更改标签
+    auto: 自动
+    autoHint: 根据视频标题自动判断
+    autoPick: 根据标题判断为“{topic}”
+    never: 无标签
+    neverHint: 永不自动选择标签
+    setAuto: 已改为自动选择标签
+    setNone: 已设为无标签
     loadFailed: 无法加载此视频的标签。
     locked: 该标签由其他贡献者设置。只有本人或编辑可以更改。
+    ownHint: 这个标签是你设置的，因此你可以修改。只有编辑者能移除标签。
   mentions:
     title: 参与者
     host: 频道主
+    edit: 编辑参与者
     add: 添加{name}
     remove: 移除{name}
     removed: 已移除{name}
@@ -1609,6 +1703,12 @@ musicdex:
     documentTitle: 音乐搜索
     sourceTitle: 音乐搜索
     queryPlaceholder: 搜索歌曲或歌手
+    hints:
+      channel: 指定 VTuber 的歌曲
+      org: 指定团体成员的歌曲
+      suborg: 来自某个小组或世代的歌曲
+      type: 音乐视频或歌回直播
+    matchAny: 符合任一条件的歌曲
     songName: 歌名
     songPlaceholder: 歌曲标题
     originalArtist: 原唱
@@ -1641,7 +1741,7 @@ musicdex:
     radios: 电台
     playlists: Musicdex播放列表
   hero:
-    title: Music<span class="text-brand">dex</span>，一切为了<span class="text-brand">{subject}</span>
+    title: Music<strong>dex</strong>，一切为了<strong>{subject}</strong>
     yourOshis: 你的推
     description: 借助社区提交的标记，收听她们的歌回和YouTube视频中的歌曲，并组成播放列表。
     favoritesDescription: 直接进入你收藏的演出、保存的歌回和最爱的VTuber曲目。
@@ -1916,6 +2016,86 @@ channelRequest:
   PageTitle: Holodex频道追踪申请表
   intro: 审核由人工进行，如果你比较着急，可以在提交表单后到Discord上戳我们一下。
   ChannelURLErrorFeedback: 网址格式必须是 https://www.youtube.com/channel/UC_____ 或 https://www.youtube.com/@_____
+placeholderForm:
+  create: 创建占位视频
+  edit: 编辑占位视频
+  save: 保存更改
+  intro: 将直播或活动加入日程表，方便在 Holodex 上关注。
+  what: 活动内容
+  when: 开始时间
+  extras: 最后设置
+  channel: VTuber
+  channelSearch: 按名称搜索
+  recent: 最近的 VTuber
+  link: 链接
+  linkHint: 活动预告或活动举办页面的链接。
+  type: 这是哪一类占位视频？
+  types:
+    youtube: YouTube 直播
+    youtubeHint: 已发布预告，但尚未开设等候室。
+    external: 其他平台
+    externalHint: Twitch、Twitcasting、Bilibili、X Spaces 等。
+    event: 活动
+    eventHint: 演唱会、作品发布或嘉宾演出。
+  title: 标题
+  jpTitle: 日文标题（选填）
+  jpTitleHint: 显示给已关闭英文名称的用户。
+  date: 日期
+  previousMonth: 上个月
+  nextMonth: 下个月
+  busyDay: "{day} 已有日程"
+  time: 开始时间
+  timeHint: 采用 24 小时制。可输入 2130，也能用 25:00 表示隔天凌晨 1 点。
+  earlier: 提前 30 分钟
+  later: 推迟 30 分钟
+  timeZone: 时区
+  certainty: 开始时间确定了吗？
+  certain: 已确定
+  likely: 暂定
+  likelyHint: 卡片上会注明开始时间可能变动。
+  length: 预计时长
+  lengthHint: 活动与外部直播会在这段时间内于 Holodex 上显示为“直播中”。
+  minutes: 分钟
+  thumbnail: 缩略图链接（选填）
+  thumbnailHint: 图片网址，例如演唱会海报或日程表图片。留空时会显示频道头像。
+  credit: 占位视频署名
+  creditHint: 所有人都能在占位视频上看到这个名字，不一定要用你的用户名。
+  preview: 预览
+  previewEmpty: 未知的 VTuber
+  untitled: 在这里输入标题
+  laterOnHome: 首页只显示未来两天的日程，接近开始时间时才会显示。
+  scheduled: 已排定的日程
+  scheduledNone: 尚无日程。这将是第一项。
+  justAdded: 刚刚添加
+  clash: “{title}”已排定于 {time} 开始。Holodex 要求两项日程至少相隔 15 分钟。
+  editClash: 改为编辑该日程
+  created: 已加入日程表
+  updated: 已更新占位视频
+  deleteHint: 所有人的日程表上都会移除这项日程。
+  invited: 正以 {user} 的身份添加。
+  invitedFrom: 正以 {server} 的 {user} 身份添加。
+  inviteUntil: 你的链接有效至 {time}。
+  inviteExpired: 你的链接已过期。请在 Discord 服务器上向 Holodex 机器人索取新链接。
+  signedOut: 你已退出登录。请在另一个标签页重新登录后再保存。
+  editorsOnly: 占位视频由编辑者添加
+  editorsOnlyHint: 编辑者登录后即可添加。若想协助更新日程表，欢迎到我们的 Discord 询问。
+  expiredTitle: 此链接已过期
+  expiredHint: Holodex 机器人的链接有效期限为 20 分钟。请在 Discord 服务器输入 /create 获取新链接。
+  notFound: 找不到这个占位视频
+  notFoundHint: 可能已被删除。
+  errors:
+    channelMissing: 请选择相关的 VTuber。
+    titleShort: 标题至少需要 {min} 个字符。
+    titleLong: 标题不能超过 {max} 个字符。
+    linkMissing: 请添加链接，让大家查看详情。
+    linkInvalid: 这似乎不是有效的网址。
+    timeMissing: 请输入开始时间。
+    timeInvalid: 请以 21:00 的格式输入时间。
+    timePast: 这个时间已超过一天了。
+    minutesInvalid: 请以分钟为单位输入时长。
+    creditMissing: 请输入署名。
+    failed: 无法保存，请稍后再试。
+    deleteFailed: 无法删除占位视频，请稍后再试。
 tlClient:
   title: 翻译客户端
   tagline: 将翻译推送给Holodex用户和YouTube聊天的直播翻译系统。第三方机器人也会将翻译转发到Discord。

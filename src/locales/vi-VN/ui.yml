@@ -9,10 +9,15 @@ talentHome:
   joinStream: Vào xem stream
   openStream: Mở stream
   watchVideo: Xem video
+  noVideos: Chưa có video nào
   officialChannel: Đến kênh chính thức
   noVideosHint: Không có video nào ở đây
   uploadsHint: Video tải lên gần đây
+  recentUploads: Video tải lên gần đây
+  clipsTitle: Clip gần đây
+  clipsHint: Bằng các ngôn ngữ bạn đã chọn.
   collabsTitle: Cùng nhau vui hơn
+  collabsHint: Video gần đây có VTuber này góp mặt trên các kênh khác.
   viewAll: Xem tất cả
   fullProfile: Đọc toàn bộ hồ sơ
   exploreHint: Khám phá video, clip cộng đồng và các buổi collab, hoặc ghé thăm kênh chính thức.
@@ -37,7 +42,7 @@ channelPages:
   totalViews: Tổng lượt xem
 component:
   apiError:
-    title: Gomenasorry!
+    title: Xin lỗi nhé!
     generic: Không thể tải nội dung. Hãy kiểm tra kết nối rồi thử lại.
     rateLimited: Quá nhiều yêu cầu cùng lúc. Hãy đợi một chút rồi thử lại.
     retry: Thử lại
@@ -144,6 +149,19 @@ component:
     noMatch: Không có kết quả khớp
     typeToSearch: Nhập để tìm kiếm
     searching: Đang tìm…
+    options: Tùy chọn tìm kiếm
+    choose: Chọn
+    hints:
+      search: Từ trong tiêu đề hoặc tên kênh
+      channel: Video có một tài năng góp mặt
+      org: Video có các tài năng của một tổ chức góp mặt
+      topic: Chủ đề của stream
+      type: Stream chính thức hoặc clip
+      from: Từ ngày đã chọn, tính cả ngày đó
+      to: Đến hết ngày đã chọn
+      song: Số bài hát được gắn thẻ
+      lang: Ngôn ngữ của clip
+      comments: Từ trong bình luận có mốc thời gian
     type:
       channel: kênh
       topic: chủ đề
@@ -185,6 +203,18 @@ component:
   orgMusic:
     monthlyTopForOrg: Top lượt nghe trong tháng của {0}
     weeklyTopForOrg: Top lượt nghe trong tuần của {0}
+  offline:
+    title: Holodex đang ngoại tuyến
+    description: Máy chủ không phản hồi nên tạm thời không thể tải hoặc làm mới stream và nhạc. Thông tin còn hiển thị trên trang này có thể đã cũ.
+    multiviewWorks: MultiView vẫn hoạt động. Mở MultiView rồi dán liên kết YouTube hoặc Twitch để tiếp tục xem.
+    openMultiview: Mở MultiView
+    updates: Tin mới trên Twitter
+    checkNow: Kiểm tra ngay
+    lastChecked: Lần kiểm tra gần nhất lúc {time}. Chúng tôi kiểm tra lại mỗi 5 phút.
+    moreInfo: Xem thêm thông tin tại {home} hoặc {twitter}.
+    mainPage: trang chủ
+    loadsLater: Nội dung sẽ tự tải khi Holodex hoạt động trở lại.
+    backOnline: Holodex đã hoạt động trở lại
   installPrompt:
     title: Cài đặt Holodex
     callToAction: Holodex đem lại trải nghiệm tốt nhất nếu bạn thêm trang vào màn hình chính
@@ -286,6 +316,7 @@ views:
     blockedAreEmpty: Bạn không có kênh đã chặn nào.
   home:
     collateCollabs: Gộp collab
+    collateCollabsHint: Các stream của cùng một buổi collab được gộp vào một thẻ
     collabPerspectives: '{n} góc nhìn'
     collabViewers: '{0} trên tất cả các stream'
     previewPerspective: Xem trước góc nhìn của {0}
@@ -349,6 +380,7 @@ views:
       all: Tất cả
       official: Chính thức
       clip: Clip
+      placeholder: Mục giữ chỗ
     unsupportedQuery: >-
       Tìm kiếm clip dựa trên <kbd>Chủ đề</kbd> và <kbd>Tổ chức</kbd> hiện không được hỗ trợ. Sẽ không có <b>clip</b> nào được hiển thị.
     sortByLabel: Sắp xếp theo
@@ -359,6 +391,9 @@ views:
     dateRange: Khoảng ngày
     dateFrom: Từ
     dateTo: Đến
+    lastDays: "{0} ngày qua"
+    matchAll: Video khớp với tất cả điều kiện này
+    matchAny: Video khớp với ít nhất một điều kiện này
     songs: Bài hát
     songsAny: Bất kỳ
     songsNone: Không có bài hát
@@ -369,6 +404,7 @@ views:
     resultCount: '{0} kết quả'
     promptTitle: Tìm trên Holodex
     promptDescription: Nhập vào thanh tìm kiếm hoặc thu hẹp bằng các bộ lọc phía trên.
+    syntaxHint: Dùng "dấu ngoặc kép" để tìm chính xác cụm từ và -từ để loại trừ một từ.
     noResults: Không có kết quả
     noResultsHint: Hãy thử từ khác hoặc bớt bộ lọc.
     clearFilters: Xóa bộ lọc
@@ -377,6 +413,7 @@ views:
     darkModeLabel: Chế độ Tối
     darkModeMsg: Chuyển đổi giao diện sáng và tối
     redirectModeLabel: Mở trên Youtube
+    redirectModeSettingLabel: Mặc định xem trên YouTube
     redirectModeMsg: >-
       Nhấn vào hình thu nhỏ của video sẽ mở video trên YouTube, nhấn vào tiêu đề sẽ mở video trên Holodex
     useEnglishNameLabel: Sử dụng tên tiếng Anh
@@ -388,9 +425,12 @@ views:
     autoplayVideoMsg: Bật tự động phát lại các video
     scrollModeLabel: Chế độ Cuộn
     scrollModeMsg: Sử dụng thanh cuộn/nhấn để sang trang
+    resetAllSettings: Đặt lại mọi cài đặt
+    resetAllSettingsWarning: Toàn bộ dữ liệu trên thiết bị sẽ bị xóa. Nếu bạn đã đăng nhập, dữ liệu trên máy chủ như mục yêu thích và danh sách phát, kể cả danh sách phát Musicdex, vẫn được giữ lại. Tiếp tục?
     clipLanguageSelection: 'Hiển thị những clip trong các ngôn ngữ sau:'
     tlLanguageSelection: Hiển thị bản dịch trực tiếp trong các ngôn ngữ sau
     defaultPage: Trang mặc định
+    defaultPageMsg: Chọn trang mặc định khi truy cập holodex.net hoặc nhấp vào logo ở góc trên bên trái.
     videoFeedSettings: Cài đặt trang Video
     siteNavigationSettings: Trang/Điều hướng
     musicSidebarMode: Hiện Musicdex dưới dạng Menu / Danh sách ở thanh bên
@@ -406,11 +446,20 @@ views:
       - Lớn
       - Vừa
       - Nhỏ
+    hideCollabStreamsLabel: Ẩn stream có khách mời
+    hideCollabStreamsMsg: Ẩn stream có VTuber bạn yêu thích hoặc VTuber thuộc tổ chức hiện tại làm khách mời
+    hideCollabStreamsMsgFavorites: Ẩn stream có VTuber bạn yêu thích làm khách mời
+    hideCollabStreamsMsgOrg: Ẩn stream có VTuber thuộc {org} làm khách mời
+    hidePlaceholderStreams: Ẩn mục giữ chỗ cho stream
+    hideMissingStreams: Ẩn stream không còn xem được
+    ignoredTopicsLabel: Chủ đề đã ẩn
+    ignoredTopicsMsg: Ẩn video có các chủ đề này khỏi bảng tin
     theme: Giao diện
     moreSettings: Các cài đặt bổ sung
     interfaceLanguage: Ngôn ngữ giao diện
     timestampTooltips: Chú thích thời gian
     timestampTimeZonesLabel: Múi giờ hiển thị
+    timestampTimeZonesDescription: Di chuột lên mốc thời gian của video để xem các múi giờ này trong cửa sổ bật lên.
     timeZoneSearch: Tìm múi giờ…
     localTimeZone: Giờ địa phương ({zone})
     themeMode: Giao diện
@@ -436,7 +485,11 @@ views:
     secondaryTriadB: Bộ ba (−120°)
     secondaryComplementary: Bổ túc (180°)
     surfaceTint: Sắc nền
+    surfaceTintLow: Trung tính
+    surfaceTintHigh: Có màu
     contrast: Độ tương phản
+    contrastLower: Dịu
+    contrastHigher: Sắc nét
     shareTheme: Chia sẻ giao diện
     shareThemeMsg: Sao lưu giao diện của bạn hoặc chuyển sang thiết bị khác. Hãy chia sẻ với chúng tôi trên Discord, biết đâu nó sẽ thành mẫu có sẵn!
     copyTheme: Sao chép giao diện
@@ -497,6 +550,10 @@ views:
     paletteSurface: Bề mặt
     paletteBase: Cơ sở
     scrollModeDescription: Tự động tải thêm video khi bạn cuộn. Khi tắt, trang tiếp theo được tải bằng nút bấm.
+    hidePlaceholderStreamsMsg: Được thêm thủ công cho các nền tảng chưa được theo dõi nên có thể không chính xác
+    hideMissingStreamsMsg: Thường đã bị xóa hoặc chuyển sang riêng tư
+    hide247Streams: Ẩn stream 24/7
+    hide247StreamsMsg: Stream kéo dài hơn 24 giờ
     blockedDescription: Video từ các kênh bị chặn sẽ bị ẩn ở mọi nơi trên Holodex.
     unblock: Bỏ chặn
   app:
@@ -510,13 +567,27 @@ views:
     add_my_channel: Yêu cầu thêm kênh
   watch:
     loading: Đang tải video…
+    details: Chi tiết
+    timeline: Dòng thời gian các bài hát và khoảnh khắc được đánh dấu
+    commentCount: 1 bình luận | {count} bình luận
+    showAll: Hiện tất cả ({count})
+    moreFrom: Xem thêm từ {name}
+    showChat: Hiện trò chuyện
+    hideChat: Ẩn trò chuyện
+    reloadPlayer: Tải lại trình phát
+    notInCatalog: Video này chưa có trên Holodex
+    notInCatalogHint: Bạn vẫn có thể xem tại đây nhưng chúng tôi chưa có thông tin chi tiết, clip hay bài hát của video này.
     theaterMode: Chế độ Rạp chiếu phim (Alt + T)
+    editSong: Sửa bài hát
+    fullVideo: Toàn bộ video
+    multipleSongs: Dùng trình chỉnh sửa đầy đủ để gắn thẻ nhiều bài hát.
     mentionIconLabel: ĐỀ CẬP
     chat:
       loading: Đang tải Chat...
       hideTLBtn: Ẩn dịch trực tiếp
       showTLBtn: Hiện dịch trực tiếp
       TLSettingsTitle: Cài đặt dịch trực tiếp
+      showSubtitle: Hiện phụ đề trên video
       expandTL: Mở rộng TLdex
       tlStart: Khởi đầu tin nhắn
       StickBottomSettingLabel: Di chuyển xuống dưới
@@ -526,6 +597,7 @@ views:
       showVtuberMessages: Hiển thị tin nhắn từ Vtuber
       showLocalTime: Hiển thị giờ tại địa phương
       tlFontSize: Cỡ chữ
+      tlWindowSize: Kích thước khung dịch
       retryBtn: Thử lại
       status:
         reconnecting: Tự động kết nối lại...
@@ -537,6 +609,12 @@ views:
       archiveNeedExtension: >-
         Chat từ các stream đã kết thúc sẽ không hoạt động mà không có tiện ích mở rộng {0} hoặc các tiện ích mở rộng từ nguồn thứ 3 khác.
       hideSpoiler: Ẩn nội dung tiết lộ trước
+      hideSpoilerDesc: Khi xem lại, bản dịch chỉ hiện khi video phát đến đúng thời điểm
+      tlPreview:
+        translation: Chào buổi tối cả nhà!
+        verified: Bài hát mới ra mắt rồi!
+        moderator: Hãy trò chuyện lịch sự nhé.
+        vtuber: Mình cũng đang xem!
     removeFromPlaylist: Xoá video khỏi playlist hiện tại
     saveToPlaylist: Lưu video vào playlist hiện tại
     likeOnYoutube: Thích video này trên Youtube
@@ -767,8 +845,8 @@ views:
       custom: Bố cục của tôi
       toggleAutoLayout: Bật/tắt sử dụng bố cục này trong chế độ tự động
       remove: Xoá
-      desktop: Desktop
-      mobile: Mobile
+      desktop: Máy tính
+      mobile: Điện thoại
       autoLayout: AutoLayout
     presetEditor:
       title: Lưu bố cục
@@ -997,7 +1075,7 @@ about:
   gdpr: GDPR và dữ liệu của tôi
   gdprContent: >-
     Google Analytics sẽ được sử dụng cho việc theo dõi lượng truy cập trang nhằm mục đích phân tích của chúng tôi. Danh sách mục Yêu thích của bạn sẽ được liên kết với tên người dùng hoặc ID tài khoản mạng xã hội mà bạn dùng để đăng nhập. Dữ liệu này có thể bao gồm email của bạn (nếu đăng nhập bằng Google), Discord ID, hoặc tên đăng nhập Twitter tuỳ thuộc vào cách thức đăng nhập của bạn.
-  gdprDeletion: Để xoá mọi dữ liệu người dùng của bạn, xin hãy liên hệ với chúng tôi trên Discord!
+  gdprDeletion: Để xoá mọi dữ liệu người dùng của bạn, xin hãy liên hệ với chúng tôi trên <a href="https://discord.gg/jctkgHBt4b">Discord</a>!
   feedback: Phản hồi / Báo cáo lỗi
   feedbackHtml: >-
     Bạn có thể tạo một issue mới tại <a href="https://github.com/RiceCakess/Holodex/issues"> Github Issue Tracker </a> hoặc liên hệ với Holodex trên Discord <br /> <br /> Reddit: <a href="https://www.reddit.com/user/Rice_Cakess/"> u/Rice_cakess </a>
@@ -1039,6 +1117,7 @@ about:
     title: Do fan làm, dành cho fan.
     liveNow: '{n} talent của {org} đang phát trực tiếp'
     liveNowAll: '{n} talent đang phát trực tiếp'
+    summary: Theo dõi những tài năng bạn yêu thích, lưu clip để xem lại và khám phá các bài hát cùng những buổi collab mới. Holodex giúp bạn dễ dàng sắp xếp và không bỏ lỡ những khoảnh khắc VTuber yêu thích.
   general:
     credits:
       addRequest: (Nếu bạn muốn thêm tên mình vào danh sách này, hãy gọi chúng tôi trên Discord!)
@@ -1176,12 +1255,16 @@ playlists:
   logInHint: Danh sách phát được lưu vào tài khoản Holodex của bạn.
   added: Đã thêm vào {name} | Đã thêm {count} video vào {name}
   alreadyIn: Đã có trong {name} | Cả {count} video đều đã có trong {name}
+  duplicatesSkipped: Đã bỏ qua 1 mục trùng lặp. | Đã bỏ qua {count} mục trùng lặp.
+  placeholdersSkipped: Không thể lưu 1 mục giữ chỗ. | Không thể lưu {count} mục giữ chỗ.
   placeholdersOnly: Không thể lưu mục giữ chỗ vào danh sách phát.
   removed: Đã xóa khỏi {name} | Đã xóa {count} video khỏi {name}
   saveFailed: Không thể lưu thay đổi của bạn với {name}.
   saving: Đang lưu…
   empty: Chưa có video nào
+  emptyHint: Mở menu của video bất kỳ rồi chọn “Thêm vào danh sách phát”, hoặc chọn nhiều video và thêm cùng lúc.
   emptyLibrary: Chưa có danh sách phát nào
+  emptyLibraryHint: Bạn cũng có thể chọn nhiều video rồi tạo danh sách phát từ các video đã chọn.
   findVideos: Tìm video
   filterLists: Lọc danh sách phát
   noMatches: Không có gì khớp với “{query}”.
@@ -1364,6 +1447,7 @@ curation:
 videoEdit:
   undo: Hoàn tác
   saved: Đã lưu
+  suggested: Đề xuất
   logIn: Đăng nhập
   quick:
     menu: Chỉnh sửa nhanh…
@@ -1384,11 +1468,21 @@ videoEdit:
   topic:
     title: Chủ đề
     none: Chưa có chủ đề
+    change: Đổi chủ đề
+    auto: Tự động
+    autoHint: Chọn theo tiêu đề video
+    autoPick: "Chọn theo tiêu đề: {topic}"
+    never: Không có chủ đề
+    neverHint: Không bao giờ tự động chọn chủ đề
+    setAuto: Đã bật chế độ tự động chọn chủ đề
+    setNone: Đã đặt thành không có chủ đề
     loadFailed: Không thể tải chủ đề của video này.
     locked: Chủ đề này do người đóng góp khác đặt. Chỉ họ hoặc biên tập viên mới đổi được.
+    ownHint: Bạn có thể đổi chủ đề này vì bạn là người đặt. Chỉ biên tập viên mới có thể gỡ chủ đề.
   mentions:
     title: Người tham gia
     host: Chủ kênh
+    edit: Sửa người tham gia
     add: Thêm {name}
     remove: Xóa {name}
     removed: Đã xóa {name}
@@ -1600,6 +1694,12 @@ musicdex:
     documentTitle: Tìm kiếm âm nhạc
     sourceTitle: Tìm kiếm âm nhạc
     queryPlaceholder: Tìm bài hát hoặc nghệ sĩ
+    hints:
+      channel: Bài hát của một tài năng
+      org: Bài hát của các tài năng thuộc một tổ chức
+      suborg: Bài hát của một nhóm hoặc thế hệ
+      type: Video âm nhạc hoặc stream ca hát
+    matchAny: Bài hát khớp với ít nhất một điều kiện này
     songName: Tên bài hát
     songPlaceholder: Tựa đề của bài hát
     originalArtist: Nghệ sĩ gốc
@@ -1632,7 +1732,7 @@ musicdex:
     radios: Radio
     playlists: Danh sách phát Musicdex
   hero:
-    title: Music<span class="text-brand">dex</span> là tất cả về <span class="text-brand">{subject}</span>
+    title: Music<strong>dex</strong> là tất cả về <strong>{subject}</strong>
     yourOshis: các oshi của bạn
     description: Nghe và tạo danh sách phát từ các stream hát và video YouTube của họ, nhờ phần gắn thẻ do cộng đồng đóng góp.
     favoritesDescription: Vào thẳng các màn trình diễn đã đánh dấu, stream karaoke đã lưu và những bài hát VTuber yêu thích.
@@ -1904,8 +2004,88 @@ channelRequest:
     title: Đã gửi yêu cầu
     body: Cảm ơn bạn! Người kiểm duyệt xem xét từng yêu cầu bằng tay. Việc này có thể mất một thời gian, và không phải yêu cầu nào cũng được chấp nhận.
     another: Gửi yêu cầu khác
+placeholderForm:
+  create: Tạo mục giữ chỗ
+  edit: Sửa mục giữ chỗ
+  save: Lưu thay đổi
+  intro: Thêm stream hoặc sự kiện vào lịch để theo dõi trên Holodex.
+  what: Nội dung
+  when: Thời gian bắt đầu
+  extras: Hoàn tất thông tin
+  channel: VTuber
+  channelSearch: Tìm theo tên
+  recent: VTuber gần đây
+  link: Liên kết
+  linkHint: Liên kết đến thông báo sự kiện hoặc trang sẽ diễn ra sự kiện.
+  type: Đây là loại mục giữ chỗ nào?
+  types:
+    youtube: Stream YouTube
+    youtubeHint: Đã thông báo nhưng chưa có phòng chờ.
+    external: Nền tảng khác
+    externalHint: Twitch, Twitcasting, Bilibili, X Spaces, v.v.
+    event: Sự kiện
+    eventHint: Buổi hòa nhạc, ra mắt sản phẩm hoặc tham gia với tư cách khách mời.
+  title: Tiêu đề
+  jpTitle: Tiêu đề tiếng Nhật (không bắt buộc)
+  jpTitleHint: Hiển thị cho người đã tắt tên tiếng Anh.
+  date: Ngày
+  previousMonth: Tháng trước
+  nextMonth: Tháng sau
+  busyDay: "{day}, đã có lịch"
+  time: Giờ bắt đầu
+  timeHint: Định dạng 24 giờ. Bạn có thể nhập 2130 hoặc dùng 25:00 để chỉ 1 giờ sáng hôm sau.
+  earlier: Sớm hơn 30 phút
+  later: Muộn hơn 30 phút
+  timeZone: Múi giờ
+  certainty: Giờ bắt đầu đã chắc chắn chưa?
+  certain: Đã xác nhận
+  likely: Dự kiến
+  likelyHint: Thẻ sẽ ghi rõ giờ bắt đầu có thể thay đổi.
+  length: Thời lượng dự kiến
+  lengthHint: Holodex sẽ hiển thị sự kiện và stream bên ngoài là “đang trực tiếp” trong khoảng thời gian này.
+  minutes: phút
+  thumbnail: Liên kết ảnh thu nhỏ (không bắt buộc)
+  thumbnailHint: URL hình ảnh, chẳng hạn như áp phích buổi hòa nhạc hoặc ảnh lịch phát sóng. Nếu để trống, ảnh đại diện kênh sẽ được dùng.
+  credit: Ghi công tạo mục giữ chỗ cho
+  creditHint: Mọi người đều thấy tên này trên mục giữ chỗ. Không nhất thiết phải dùng tên người dùng của bạn.
+  preview: Xem trước
+  previewEmpty: VTuber không xác định
+  untitled: Tiêu đề của bạn ở đây
+  laterOnHome: Trang chủ chỉ hiển thị lịch hai ngày tới nên mục này sẽ xuất hiện khi gần đến giờ.
+  scheduled: Đã lên lịch
+  scheduledNone: Chưa có gì. Đây sẽ là mục đầu tiên.
+  justAdded: Vừa thêm
+  clash: “{title}” đã được lên lịch lúc {time}. Holodex yêu cầu các mục cách nhau ít nhất 15 phút.
+  editClash: Sửa mục đã có
+  created: Đã thêm vào lịch
+  updated: Đã cập nhật mục giữ chỗ
+  deleteHint: Mục này sẽ biến mất khỏi lịch của mọi người.
+  invited: Đang thêm với tên {user}.
+  invitedFrom: Đang thêm với tên {user} từ {server}.
+  inviteUntil: Liên kết có hiệu lực đến {time}.
+  inviteExpired: Liên kết đã hết hạn. Hãy lấy liên kết mới từ bot Holodex trong máy chủ Discord của bạn.
+  signedOut: Bạn đã đăng xuất. Hãy đăng nhập lại ở thẻ khác để lưu.
+  editorsOnly: Biên tập viên thêm mục giữ chỗ
+  editorsOnlyHint: Biên tập viên có thể đăng nhập để thêm mục. Nếu muốn giúp cập nhật lịch, hãy liên hệ với chúng tôi trên Discord.
+  expiredTitle: Liên kết này đã hết hạn
+  expiredHint: Liên kết từ bot Holodex có hiệu lực trong 20 phút. Dùng /create trong máy chủ Discord của bạn để lấy liên kết mới.
+  notFound: Không tìm thấy mục giữ chỗ
+  notFoundHint: Có thể mục này đã bị xóa.
+  errors:
+    channelMissing: Chọn VTuber cho mục này.
+    titleShort: Tiêu đề phải có ít nhất {min} ký tự.
+    titleLong: Tiêu đề không được vượt quá {max} ký tự.
+    linkMissing: Thêm liên kết để mọi người xem chi tiết.
+    linkInvalid: Đây có vẻ không phải là địa chỉ web.
+    timeMissing: Nhập thời gian bắt đầu.
+    timeInvalid: Nhập giờ theo dạng 21:00.
+    timePast: Thời điểm này đã qua hơn một ngày.
+    minutesInvalid: Nhập thời lượng theo phút.
+    creditMissing: Nhập tên để ghi công.
+    failed: Không thể lưu. Vui lòng thử lại sau giây lát.
+    deleteFailed: Không thể xóa mục giữ chỗ. Vui lòng thử lại sau giây lát.
 tlClient:
-  title: TL Client
+  title: Công cụ dịch
   tagline: Hệ thống dịch stream để truyền TL tới người dùng Holodex và trò chuyện YouTube. Bot của bên thứ ba cũng chuyển bản dịch sang Discord.
   finding: Đang tìm stream…
   errors:

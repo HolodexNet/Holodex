@@ -1,6 +1,7 @@
 import { Link } from "react-router"
 import { toast } from "sonner"
 import { cn } from "cn"
+import { RichText } from "@/components/about/shared"
 import {
   CaretRightIcon,
   MagnifyingGlassIcon,
@@ -129,17 +130,15 @@ export function MusicHero({
     : scope.type === "org"
       ? scope.name
       : t("component.mainNav.favorites")
-  const titleHtml = {
-    __html: t("musicdex.hero.title", { subject: escapeHtml(subject) }),
-  }
   return (
     <section className="relative isolate grid min-h-87.5 grid-cols-[1.1fr_1fr] overflow-clip rounded-[22px] border border-[color-mix(in_oklch,var(--complement)_13%,var(--border))] bg-[color-mix(in_oklch,var(--complement-soft)_22%,var(--card))] before:absolute before:right-[-8%] before:bottom-[-65%] before:-z-1 before:aspect-square before:w-[45%] before:rounded-full before:bg-primary before:opacity-[0.14] before:blur-[100px] before:content-[''] max-md:grid-cols-[minmax(0,1fr)]">
       <div className="relative z-5 flex flex-col items-start px-[clamp(24px,3vw,48px)] py-12 max-md:px-6">
         {/* Bold Title */}
-        <h1
-          className="mt-4 max-w-2xl text-[clamp(36px,4.5vw,64px)] leading-[1.05] font-black tracking-tight text-balance"
-          dangerouslySetInnerHTML={titleHtml}
-        />
+        <h1 className="mt-4 max-w-2xl text-[clamp(36px,4.5vw,64px)] leading-[1.05] font-black tracking-tight text-balance [&_strong]:font-black [&_strong]:text-brand">
+          <RichText
+            html={t("musicdex.hero.title", { subject: escapeHtml(subject) })}
+          />
+        </h1>
 
         {/* Detailed Metadata Subtext */}
         <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-muted-foreground/90 max-md:hidden">

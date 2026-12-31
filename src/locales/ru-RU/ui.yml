@@ -9,10 +9,15 @@ talentHome:
   joinStream: Присоединиться к стриму
   openStream: Открыть стрим
   watchVideo: Смотреть видео
+  noVideos: Видео пока нет
   officialChannel: Перейти на официальный канал
   noVideosHint: Здесь нет видео
   uploadsHint: Недавние видео
+  recentUploads: Недавние видео
+  clipsTitle: Недавние клипы
+  clipsHint: На выбранных вами языках.
   collabsTitle: Вместе веселее
+  collabsHint: Недавние видео с участием этого витубера на других каналах.
   viewAll: Показать все
   fullProfile: Читать полный профиль
   exploreHint: Смотрите видео, клипы сообщества и коллабы или загляните на официальный канал.
@@ -144,6 +149,19 @@ component:
     noMatch: Нет совпадений
     typeToSearch: Начните вводить запрос
     searching: Поиск…
+    options: Параметры поиска
+    choose: Выбрать
+    hints:
+      search: Слова в заголовке или названии канала
+      channel: Видео с участием конкретного витубера
+      org: Видео с участием витуберов из агентства
+      topic: Тема стрима
+      type: Официальные стримы или клипы
+      from: Начиная с указанной даты
+      to: До указанной даты включительно
+      song: Количество отмеченных песен
+      lang: Язык клипа
+      comments: Слова в комментариях с таймкодами
     type:
       channel: канал
       topic: тема
@@ -185,6 +203,18 @@ component:
   orgMusic:
     monthlyTopForOrg: Топ {0} за месяц
     weeklyTopForOrg: Топ {0} за неделю
+  offline:
+    title: Holodex временно недоступен
+    description: Наши серверы не отвечают. Пока нельзя загрузить или обновить стримы и музыку. Данные, которые всё ещё видны на странице, могут быть устаревшими.
+    multiviewWorks: MultiView по-прежнему работает. Откройте его и вставьте ссылки с YouTube или Twitch, чтобы продолжить просмотр.
+    openMultiview: Открыть MultiView
+    updates: Новости в Twitter
+    checkNow: Проверить сейчас
+    lastChecked: Последняя проверка в {time}. Проверяем каждые 5 минут.
+    moreInfo: Подробнее на {home} или в {twitter}.
+    mainPage: главной странице
+    loadsLater: Содержимое загрузится автоматически, когда Holodex снова заработает.
+    backOnline: Holodex снова в сети
   installPrompt:
     title: Установить Holodex
     callToAction: Просмотр видео на Holodex лучше всего работает при добавлении на домашний экран
@@ -286,6 +316,7 @@ views:
     blockedAreEmpty: У вас нет заблокированных каналов.
   home:
     collateCollabs: Группировать коллабы
+    collateCollabsHint: Стримы одного коллаба объединяются в одну карточку
     collabPerspectives: 'Ракурсов: {n}'
     collabViewers: '{0} на всех стримах'
     previewPerspective: 'Предпросмотр: {0}'
@@ -349,6 +380,7 @@ views:
       all: Все
       official: Официальные
       clip: Клипы
+      placeholder: Анонс
     unsupportedQuery: >-
       На данный момент поиск клипов по <kbd>теме</kbd> и <kbd>агентствам</kbd> не поддерживается. Ни одного <b>клипа</b> не выйдет в результатах.
     sortByLabel: Сортировать по
@@ -359,6 +391,9 @@ views:
     dateRange: Период
     dateFrom: С
     dateTo: По
+    lastDays: Последние {0} дн.
+    matchAll: Видео, соответствующие всем условиям
+    matchAny: Видео, соответствующие хотя бы одному условию
     songs: Песни
     songsAny: Любое количество
     songsNone: Без песен
@@ -369,6 +404,7 @@ views:
     resultCount: 'Результатов: {0}'
     promptTitle: Поиск по Holodex
     promptDescription: Введите запрос в строку поиска или уточните его фильтрами выше.
+    syntaxHint: Используйте "кавычки" для поиска точной фразы и -слово, чтобы исключить слово.
     noResults: Ничего не найдено
     noResultsHint: Попробуйте другие слова или уберите часть фильтров.
     clearFilters: Сбросить фильтры
@@ -377,6 +413,7 @@ views:
     darkModeLabel: Ночная тема
     darkModeMsg: Изменяет тему сайта
     redirectModeLabel: Открыть на YouTube
+    redirectModeSettingLabel: По умолчанию смотреть на YouTube
     redirectModeMsg: >-
       Нажатие по любому видео откроет его на YouTube
     useEnglishNameLabel: Использовать английские имена
@@ -388,9 +425,12 @@ views:
     autoplayVideoMsg: Включить автоматическое воспроизведение видео
     scrollModeLabel: Режим прокрутки
     scrollModeMsg: Используйте прокрутку для переворачивания страниц
+    resetAllSettings: Сбросить все настройки
+    resetAllSettingsWarning: Все данные на устройстве будут удалены. Если вы вошли в аккаунт, данные на сервере, включая избранное, плейлисты и плейлисты Musicdex, сохранятся. Продолжить?
     clipLanguageSelection: 'Посмотрите клипы на этих языках:'
     tlLanguageSelection: Языки для перевода трансляций
     defaultPage: Страница по умолчанию
+    defaultPageMsg: Выберите страницу, которая открывается при переходе на holodex.net или нажатии на логотип в левом верхнем углу.
     videoFeedSettings: Настройки видеопотока
     siteNavigationSettings: Навигация по сайту
     musicSidebarMode: Показывать Musicdex на боковой панели как меню / список
@@ -406,11 +446,20 @@ views:
       - Крупный
       - Средний
       - Маленький
+    hideCollabStreamsLabel: Скрыть гостевые стримы
+    hideCollabStreamsMsg: Скрывать стримы, где витуберы из избранного или выбранного агентства выступают в роли гостей
+    hideCollabStreamsMsgFavorites: Скрывать стримы, где витуберы из избранного выступают в роли гостей
+    hideCollabStreamsMsgOrg: Скрывать стримы, где витуберы из {org} выступают в роли гостей
+    hidePlaceholderStreams: Скрыть анонсы стримов
+    hideMissingStreams: Скрыть недоступные стримы
+    ignoredTopicsLabel: Скрытые темы
+    ignoredTopicsMsg: Не показывать видео на эти темы в лентах
     theme: Тема
     moreSettings: Дополнительные параметры
     interfaceLanguage: Язык интерфейса
     timestampTooltips: Подсказки времени
     timestampTimeZonesLabel: Показываемые часовые пояса
+    timestampTimeZonesDescription: При наведении на отметку времени видео появится подсказка со временем в этих часовых поясах.
     timeZoneSearch: Поиск часовых поясов…
     localTimeZone: Местное время ({zone})
     themeMode: Оформление
@@ -436,7 +485,11 @@ views:
     secondaryTriadB: Триада (−120°)
     secondaryComplementary: Комплементарный (180°)
     surfaceTint: Оттенок поверхностей
+    surfaceTintLow: Нейтральный
+    surfaceTintHigh: С оттенком
     contrast: Контраст
+    contrastLower: Мягкий
+    contrastHigher: Резкий
     shareTheme: Поделиться темой
     shareThemeMsg: Сохраните тему или перенесите её на другое устройство. Поделитесь ею с нами в Discord — возможно, она станет пресетом!
     copyTheme: Скопировать тему
@@ -497,6 +550,10 @@ views:
     paletteSurface: Поверхность
     paletteBase: База
     scrollModeDescription: Автоматически загружает ещё видео при прокрутке. Если выключено, следующую страницу загружает кнопка.
+    hidePlaceholderStreamsMsg: Добавляются вручную для площадок, которые мы не отслеживаем. Возможны неточности
+    hideMissingStreamsMsg: Обычно удалены или закрыты для просмотра
+    hide247Streams: Скрыть круглосуточные стримы
+    hide247StreamsMsg: Стримы длительностью более 24 часов
     blockedDescription: Видео заблокированных каналов скрыты на всём Holodex.
     unblock: Разблокировать
   app:
@@ -510,13 +567,27 @@ views:
     add_my_channel: Запрос на добавление канала
   watch:
     loading: Загрузка видео…
+    details: Подробности
+    timeline: Песни и отмеченные моменты на шкале времени
+    commentCount: "1 комментарий | Комментариев: {count}"
+    showAll: Показать все ({count})
+    moreFrom: Ещё от {name}
+    showChat: Показать чат
+    hideChat: Скрыть чат
+    reloadPlayer: Перезагрузить плеер
+    notInCatalog: Этого видео нет на Holodex
+    notInCatalogHint: Его можно посмотреть здесь, но у нас нет сведений о нём, клипов или песен.
     theaterMode: Театральный режим (alt + t)
+    editSong: Изменить песню
+    fullVideo: Всё видео
+    multipleSongs: Чтобы отметить несколько песен, откройте полную версию редактора.
     mentionIconLabel: УПОМИНАНИЯ
     chat:
       loading: Загрузка чата...
       hideTLBtn: Скрыть переводы
       showTLBtn: Показывать перевод
       TLSettingsTitle: Настройки перевода
+      showSubtitle: Показывать субтитры на видео
       expandTL: Развернуть TLdex
       tlStart: Начало сообщений
       StickBottomSettingLabel: Расположить снизу
@@ -526,6 +597,7 @@ views:
       showVtuberMessages: Показать сообщения от витуберов
       showLocalTime: Показывать местное время
       tlFontSize: Размер шрифта
+      tlWindowSize: Размер окна перевода
       retryBtn: Повторить
       status:
         reconnecting: Переподключение...
@@ -537,6 +609,12 @@ views:
       archiveNeedExtension: >-
         Архивный чат не работает без расширения {0} или других сторонних расширений.
       hideSpoiler: Скрыть спойлеры
+      hideSpoilerDesc: В записях перевод появляется только при воспроизведении соответствующего момента
+      tlPreview:
+        translation: Всем добрый вечер!
+        verified: Новая песня уже вышла!
+        moderator: Будьте вежливы в чате.
+        vtuber: Я тоже смотрю!
     removeFromPlaylist: Удалить видео из текущего плейлиста
     saveToPlaylist: Сохранить видео в текущий плейлист
     likeOnYoutube: Лайкнуть видео на Youtube
@@ -996,7 +1074,7 @@ about:
   gdpr: GDPR и мои данные
   gdprContent: >-
     Куки Google Analytics используются для отслеживания просмотров страниц в наших аналитических целях. После входа мы свяжем имя пользователя и ID с избранным. Эти данные могут включать ваш адрес электронной почты (для Google), Discord ID или имя пользователя в Twitter соответственно.
-  gdprDeletion: Для удаления пользовательских данных, пожалуйста, свяжитесь с нами в Discord!
+  gdprDeletion: Для удаления пользовательских данных, пожалуйста, свяжитесь с нами в <a href="https://discord.gg/jctkgHBt4b">Discord</a>!
   feedback: Отзывы/Сообщения об ошибках
   feedbackHtml: >-
     Вы можете создать тикет в <a href="https://github.com/RiceCakess/Holodex/issues"> трекере проблем на Github</a> или найти команду Holodex в Discord <br /> <br /> Reddit: <a href="https://www.reddit.com/user/Rice_Cakess/"> u/Rice_cakess </a>
@@ -1038,6 +1116,7 @@ about:
     title: Сделано фанатами для фанатов.
     liveNow: 'Сейчас в эфире из {org}: {n}'
     liveNowAll: 'Талантов сейчас в эфире: {n}'
+    summary: Следите за любимыми витуберами, сохраняйте клипы для повторного просмотра и открывайте новые песни и коллабы. С Holodex проще упорядочить любимые моменты со стримов и не пропустить новые.
   general:
     credits:
       addRequest: (Если хотите добавить своё имя в этот список, дайте нам знать в Discord!)
@@ -1175,12 +1254,16 @@ playlists:
   logInHint: Плейлисты сохраняются в вашем аккаунте Holodex.
   added: Добавлено в {name} | Добавлено {count} видео в {name}
   alreadyIn: Уже в {name} | Все видео ({count}) уже в {name}
+  duplicatesSkipped: "Пропущен 1 дубликат. | Пропущено дубликатов: {count}."
+  placeholdersSkipped: "Не удалось сохранить 1 анонс. | Не удалось сохранить анонсы: {count}."
   placeholdersOnly: Анонсы нельзя сохранять в плейлисты.
   removed: Удалено из {name} | Удалено {count} видео из {name}
   saveFailed: Не удалось сохранить изменения в {name}.
   saving: Сохранение…
   empty: Видео пока нет
+  emptyHint: Откройте меню видео и выберите «Добавить в плейлист» или выделите несколько видео и добавьте их сразу.
   emptyLibrary: Плейлистов пока нет
+  emptyLibraryHint: Можно также выделить несколько видео и создать из них плейлист.
   findVideos: Найти видео
   filterLists: Фильтр плейлистов
   noMatches: Ничего не найдено по запросу «{query}».
@@ -1363,6 +1446,7 @@ curation:
 videoEdit:
   undo: Отменить
   saved: Сохранено
+  suggested: Предложено
   logIn: Войти
   quick:
     menu: Быстрое редактирование…
@@ -1383,11 +1467,21 @@ videoEdit:
   topic:
     title: Тема
     none: Темы пока нет
+    change: Изменить тему
+    auto: Автоматически
+    autoHint: Определяется по названию видео
+    autoPick: По названию выбрана тема «{topic}»
+    never: Без темы
+    neverHint: Никогда не выбирать тему автоматически
+    setAuto: Теперь тема определяется автоматически
+    setNone: Выбрано «Без темы»
     loadFailed: Не удалось загрузить тему этого видео.
     locked: Эту тему задал другой участник сообщества. Изменить её может только он или редактор.
+    ownHint: Вы сами указали эту тему, поэтому можете её изменить. Удалять темы могут только редакторы.
   mentions:
     title: Участники
     host: Ведущий
+    edit: Изменить список участников
     add: Добавить {name}
     remove: Убрать {name}
     removed: '{name}: удалено'
@@ -1599,6 +1693,12 @@ musicdex:
     documentTitle: Поиск музыки
     sourceTitle: Поиск музыки
     queryPlaceholder: Поиск песен или исполнителей
+    hints:
+      channel: Песни витубера
+      org: Песни витуберов из агентства
+      suborg: Песни группы или поколения
+      type: Музыкальные клипы или песенные стримы
+    matchAny: Песни, соответствующие хотя бы одному условию
     songName: Название песни
     songPlaceholder: Как называется песня
     originalArtist: Оригинальный исполнитель
@@ -1631,7 +1731,7 @@ musicdex:
     radios: Радио
     playlists: Плейлисты Musicdex
   hero:
-    title: Music<span class="text-brand">dex</span> — это всё про <span class="text-brand">{subject}</span>
+    title: Music<strong>dex</strong> — это всё про <strong>{subject}</strong>
     yourOshis: ваших оши
     description: Слушайте их певческие стримы и видео с YouTube и собирайте плейлисты благодаря разметке от сообщества.
     favoritesDescription: Сразу к сохранённым выступлениям, караоке-стримам и любимым трекам витуберов.
@@ -1905,6 +2005,86 @@ channelRequest:
     another: Отправить ещё одну заявку
   PageTitle: Запрос на добавление канала в Holodex
   intro: Заявки проверяются вручную, поэтому, если вы торопитесь, напишите нам в Discord после отправки формы.
+placeholderForm:
+  create: Создать анонс
+  edit: Изменить анонс
+  save: Сохранить изменения
+  intro: Добавьте стрим или событие в расписание, чтобы следить за ним на Holodex.
+  what: Что планируется
+  when: Когда начнётся
+  extras: Последние штрихи
+  channel: VTuber
+  channelSearch: Поиск по имени
+  recent: Недавние витуберы
+  link: Ссылка
+  linkHint: Ссылка на объявление о событии или страницу, где оно пройдёт.
+  type: Что вы анонсируете?
+  types:
+    youtube: Стрим на YouTube
+    youtubeHint: Уже объявлен, но комнаты ожидания ещё нет.
+    external: Другая площадка
+    externalHint: Twitch, Twitcasting, Bilibili, X Spaces и другие.
+    event: Событие
+    eventHint: Концерт, релиз или участие в качестве гостя.
+  title: Название
+  jpTitle: Название на японском (необязательно)
+  jpTitleHint: Для тех, кто отключил имена на английском.
+  date: Дата
+  previousMonth: Предыдущий месяц
+  nextMonth: Следующий месяц
+  busyDay: "{day}, уже есть планы"
+  time: Время начала
+  timeHint: 24-часовой формат. Можно ввести 2130 или даже 25:00 для часа ночи следующего дня.
+  earlier: На 30 минут раньше
+  later: На 30 минут позже
+  timeZone: Часовой пояс
+  certainty: Насколько точно известно время начала?
+  certain: Подтверждено
+  likely: Предварительно
+  likelyHint: На карточке будет указано, что время начала может измениться.
+  length: Ожидаемая длительность
+  lengthHint: В течение этого времени Holodex показывает события и стримы на других площадках как идущие в прямом эфире.
+  minutes: мин.
+  thumbnail: Ссылка на обложку (необязательно)
+  thumbnailHint: Адрес изображения, например афиши концерта или расписания. Если оставить поле пустым, появится аватар канала.
+  credit: Автор анонса
+  creditHint: Это имя увидят все, кто откроет анонс. Оно может отличаться от имени пользователя.
+  preview: Предпросмотр
+  previewEmpty: Неизвестный витубер
+  untitled: Здесь будет название
+  laterOnHome: На главной странице показаны ближайшие два дня. Анонс появится там ближе к началу.
+  scheduled: Уже в расписании
+  scheduledNone: Пока ничего нет. Это будет первая запись.
+  justAdded: Только что добавлено
+  clash: На {time} уже запланировано «{title}». Между началами событий на Holodex должно быть не менее 15 минут.
+  editClash: Изменить существующую запись
+  created: Добавлено в расписание
+  updated: Анонс обновлён
+  deleteHint: Анонс исчезнет из расписания у всех.
+  invited: Добавление от имени {user}.
+  invitedFrom: Добавление от имени {user} с сервера {server}.
+  inviteUntil: Ссылка действует до {time}.
+  inviteExpired: Срок действия ссылки истёк. Получите новую у бота Holodex на своём сервере Discord.
+  signedOut: Вы вышли из аккаунта. Для сохранения войдите снова в другой вкладке.
+  editorsOnly: Анонсы добавляют редакторы
+  editorsOnlyHint: Если вы редактор, войдите в аккаунт, чтобы добавить анонс. Если хотите помочь с обновлением расписания, напишите нам в Discord.
+  expiredTitle: Срок действия ссылки истёк
+  expiredHint: Ссылки бота Holodex действуют 20 минут. Чтобы получить новую, введите /create на своём сервере Discord.
+  notFound: Анонс не найден
+  notFoundHint: Возможно, его уже удалили.
+  errors:
+    channelMissing: Выберите витубера для этого анонса.
+    titleShort: "Минимальная длина названия в символах: {min}."
+    titleLong: "Максимальная длина названия в символах: {max}."
+    linkMissing: Добавьте ссылку, чтобы все могли уточнить подробности.
+    linkInvalid: Это не похоже на веб-адрес.
+    timeMissing: Укажите время начала.
+    timeInvalid: Введите время в формате 21:00.
+    timePast: Это было больше суток назад.
+    minutesInvalid: Укажите длительность в минутах.
+    creditMissing: Укажите имя автора.
+    failed: Не удалось сохранить. Попробуйте чуть позже.
+    deleteFailed: Не удалось удалить анонс. Попробуйте чуть позже.
 tlClient:
   title: TL-клиент
   tagline: 'Система перевода стримов: передаёт TL пользователям Holodex и в чат YouTube. Сторонние боты также пересылают переводы в Discord.'

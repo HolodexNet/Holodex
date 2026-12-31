@@ -9,10 +9,15 @@ talentHome:
   joinStream: Csatlakozás a streamhez
   openStream: Stream megnyitása
   watchVideo: Videó megnézése
+  noVideos: Még nincsenek videók
   officialChannel: Hivatalos csatorna megnyitása
   noVideosHint: Itt nincsenek videók
   uploadsHint: Friss feltöltések
+  recentUploads: Friss feltöltések
+  clipsTitle: Friss klipek
+  clipsHint: A kiválasztott nyelveken.
   collabsTitle: Együtt jobb
+  collabsHint: Más csatornák friss videói, amelyekben ez a VTuber is szerepel.
   viewAll: Összes megtekintése
   fullProfile: Teljes profil elolvasása
   exploreHint: Fedezd fel a feltöltéseit, a közösségi klipeket és a collabokat, vagy látogasd meg a hivatalos csatornáját.
@@ -146,6 +151,19 @@ component:
     noMatch: Nincs találat
     typeToSearch: Kezdj el gépelni a kereséshez
     searching: Keresés…
+    options: Keresési beállítások
+    choose: Kiválasztás
+    hints:
+      search: Szavak a címben vagy a csatorna nevében
+      channel: Egy adott VTuber videói és szereplései
+      org: Egy szervezet tagjait szerepeltető videók
+      topic: Miről szól a stream?
+      type: Hivatalos streamek vagy klipek
+      from: A megadott napon vagy később
+      to: A megadott napon vagy korábban
+      song: Megjelölt dalok száma
+      lang: A klip nyelve
+      comments: Szavak az időbélyeges hozzászólásokban
     type:
       channel: csatorna
       topic: téma
@@ -187,6 +205,18 @@ component:
   orgMusic:
     monthlyTopForOrg: Havi legjátszottabbak {0}-tól/től
     weeklyTopForOrg: Heti legjátszottabbak {0}-tól/től
+  offline:
+    title: A Holodex jelenleg nem érhető el
+    description: A szervereink nem válaszolnak, így a streameket és a zenéket most nem lehet betölteni vagy frissíteni. Az itt látható adatok elavultak lehetnek.
+    multiviewWorks: A MultiView továbbra is működik. Nyisd meg, és illessz be YouTube- vagy Twitch-linkeket a folytatáshoz.
+    openMultiview: MultiView megnyitása
+    updates: Hírek a Twitteren
+    checkNow: Ellenőrzés most
+    lastChecked: "Legutóbbi ellenőrzés: {time}. Ötpercenként újra ellenőrizzük."
+    moreInfo: "További információ: {home} vagy {twitter}."
+    mainPage: főoldal
+    loadsLater: A tartalom automatikusan betöltődik, amint a Holodex újra elérhető.
+    backOnline: A Holodex újra elérhető
   installPrompt:
     title: Holodex telepítése
     callToAction: Videók nézése Holodexen akkor a legjobb ha a kezdőlaphoz vannak adva
@@ -288,6 +318,7 @@ views:
     blockedAreEmpty: Még egy csatornát sem blokkoltál.
   home:
     collateCollabs: Collabok csoportosítása
+    collateCollabsHint: Az azonos collabhoz tartozó streamek egy kártyán jelennek meg
     collabPerspectives: '{n} nézőpont'
     collabViewers: '{0} az összes streamen'
     previewPerspective: '{0} nézőpontjának előnézete'
@@ -351,6 +382,7 @@ views:
       all: Összes
       official: Hivatalos
       clip: Klip
+      placeholder: Helyőrző
     unsupportedQuery: >-
       Jelenleg klipek keresése <kbd>Téma</kbd> és <kbd>Szervezet</kbd> által nem támogatott. Nem lesznek <b>klipek</b> előhozva.
     sortByLabel: Rendezés
@@ -361,6 +393,9 @@ views:
     dateRange: Időszak
     dateFrom: Ettől
     dateTo: Eddig
+    lastDays: Az elmúlt {0} nap
+    matchAll: Az összes feltételnek megfelelő videók
+    matchAny: Legalább egy feltételnek megfelelő videók
     songs: Dalok
     songsAny: Bármennyi
     songsNone: Nincs dal
@@ -371,6 +406,7 @@ views:
     resultCount: '{0} találat'
     promptTitle: Keresés a Holodexen
     promptDescription: Írj a keresősávba, vagy szűkíts a fenti szűrőkkel.
+    syntaxHint: 'Pontos kifejezéshez használj "idézőjelet", egy szó kizárásához pedig írd elé a mínuszjelet: -szó.'
     noResults: Nincs találat
     noResultsHint: Próbálj más szavakat vagy kevesebb szűrőt.
     clearFilters: Szűrők törlése
@@ -379,6 +415,7 @@ views:
     darkModeLabel: Sötét mód
     darkModeMsg: Átváltja az oldal témáját világos módról sötét módra.
     redirectModeLabel: Megnyitás a YouTube-on
+    redirectModeSettingLabel: Alapértelmezett lejátszás a YouTube-on
     redirectModeMsg: >-
       A videó indeképére kattintva a Youtube-on nyitja meg, a videó címére kattintva a Holodex-en nyitja meg.
     useEnglishNameLabel: Angol vtuber nevek
@@ -390,9 +427,12 @@ views:
     autoplayVideoMsg: Videók automatikus visszajátszásának bekapcsolása
     scrollModeLabel: Görgő mód
     scrollModeMsg: Görgetés/érintés használata lapozáshoz
+    resetAllSettings: Minden beállítás visszaállítása
+    resetAllSettingsWarning: Minden helyben tárolt adat törlődik. Ha be vagy jelentkezve, a szerveren tárolt adataid, például a kedvenceid, a lejátszási listáid és a Musicdex-listáid megmaradnak. Folytatod?
     clipLanguageSelection: 'Klipek megjelenítése az alábbi nyelveken:'
     tlLanguageSelection: Élő chatek fordítása az alábbi nyelveken
     defaultPage: Alapértelmezett oldal
+    defaultPageMsg: Válaszd ki, melyik oldal nyíljon meg a holodex.net címen és a bal felső logóra kattintva.
     videoFeedSettings: Videó beállítások
     siteNavigationSettings: Oldal navigáció
     musicSidebarMode: A Musicdex megjelenítése menüként / listaként az oldalsávban
@@ -408,11 +448,20 @@ views:
       - Nagy
       - Közepes
       - Kicsi
+    hideCollabStreamsLabel: Vendégszereplések elrejtése
+    hideCollabStreamsMsg: Azon streamek elrejtése, ahol a kedvenceid vagy a kiválasztott szervezet VTuberei vendégek
+    hideCollabStreamsMsgFavorites: Azon streamek elrejtése, ahol a kedvenceid vendégek
+    hideCollabStreamsMsgOrg: Azon streamek elrejtése, ahol a(z) {org} VTuberei vendégek
+    hidePlaceholderStreams: Streamek helyőrzőinek elrejtése
+    hideMissingStreams: Hiányzó streamek elrejtése
+    ignoredTopicsLabel: Rejtett témák
+    ignoredTopicsMsg: Az ilyen témájú videók elrejtése a hírfolyamokból
     theme: Téma
     moreSettings: További beállítások
     interfaceLanguage: Felület nyelve
     timestampTooltips: Időpontok súgóbuborékjai
     timestampTimeZonesLabel: Megjelenített időzónák
+    timestampTimeZonesDescription: Ha a videó időbélyegére viszed az egeret, ezek az időzónák jelennek meg egy felugró ablakban.
     timeZoneSearch: Időzónák keresése…
     localTimeZone: Helyi idő ({zone})
     themeMode: Megjelenés
@@ -438,7 +487,11 @@ views:
     secondaryTriadB: Triád (−120°)
     secondaryComplementary: Kiegészítő (180°)
     surfaceTint: Felületek árnyalása
+    surfaceTintLow: Semleges
+    surfaceTintHigh: Színezett
     contrast: Kontraszt
+    contrastLower: Lágy
+    contrastHigher: Éles
     shareTheme: Téma megosztása
     shareThemeMsg: Készíts biztonsági mentést a témádról, vagy vidd át másik eszközre. Oszd meg velünk Discordon, és talán előre beállított téma lesz belőle!
     copyTheme: Téma másolása
@@ -499,6 +552,10 @@ views:
     paletteSurface: Felület
     paletteBase: Alap
     scrollModeDescription: Görgetés közben automatikusan további videókat tölt be. Kikapcsolva egy gomb tölti be a következő oldalt.
+    hidePlaceholderStreamsMsg: Nem követett platformokhoz kézzel felvett, esetenként pontatlan adatok
+    hideMissingStreamsMsg: Általában törölték vagy privátra állították őket
+    hide247Streams: Folyamatos streamek elrejtése
+    hide247StreamsMsg: A 24 óránál hosszabb streamekre vonatkozik
     blockedDescription: A blokkolt csatornák videói mindenhol rejtve vannak a Holodexen.
     unblock: Feloldás
   app:
@@ -513,13 +570,27 @@ views:
     add_my_channel: Csatorna igénylés
   watch:
     loading: Videó betöltése…
+    details: Részletek
+    timeline: Dalok és megjelölt pillanatok az idővonalon
+    commentCount: 1 hozzászólás | {count} hozzászólás
+    showAll: Összes megjelenítése ({count})
+    moreFrom: "További videók tőle: {name}"
+    showChat: Csevegés megjelenítése
+    hideChat: Csevegés elrejtése
+    reloadPlayer: Lejátszó újratöltése
+    notInCatalog: Ez a videó nem szerepel a Holodexen
+    notInCatalogHint: Itt megnézheted, de nincsenek hozzá részletes adataink, klipjeink vagy dalaink.
     theaterMode: Mozi mód (alt + t)
+    editSong: Dal szerkesztése
+    fullVideo: Teljes videó
+    multipleSongs: Több dal megjelöléséhez használd a teljes szerkesztőt.
     mentionIconLabel: EMLÍTÉSEK
     chat:
       loading: Chat betöltése...
       hideTLBtn: Fordítások elrejtése
       showTLBtn: Fordítások megjelenítése
       TLSettingsTitle: Fordítás beállítások
+      showSubtitle: Felirat megjelenítése a videón
       expandTL: TLdex kiterjesztése
       tlStart: Üzenetek kezdete
       StickBottomSettingLabel: Alulra rögzítés
@@ -529,6 +600,7 @@ views:
       showVtuberMessages: Vtuber üzenetek megjelenítése
       showLocalTime: Helyi idők mutatása
       tlFontSize: Betű méret
+      tlWindowSize: Fordítási ablak mérete
       retryBtn: Újra
       status:
         reconnecting: Újracsatlakozás...
@@ -540,6 +612,12 @@ views:
       archiveNeedExtension: >-
         Az archive chat nem működik a {0} bővítménnyel vagy más harmadik féltől származó bővítményekkel.
       hideSpoiler: Spoiler elrejtése
+      hideSpoilerDesc: Felvételeknél a fordítás csak akkor jelenik meg, amikor a videó az adott részhez ér
+      tlPreview:
+        translation: Jó estét mindenkinek!
+        verified: Megjelent az új dal!
+        moderator: Kérlek, legyetek kedvesek egymással a csevegésben!
+        vtuber: Én is nézem!
     removeFromPlaylist: Videó eltávolítása a lejátszási listából
     saveToPlaylist: Videó mentése a lejátszási listába
     likeOnYoutube: Hüvelykujj Youtubeon
@@ -601,7 +679,7 @@ views:
   multiview:
     confirmOverwrite: Felülírod a meglévő elrendezést?
     confirmOverwriteYes: Megerősítés
-    permalink: Permalink
+    permalink: Állandó hivatkozás
     presets: Előrendezések
     addframe: Cella hozzáadása
     muteAll: Minden némítása
@@ -845,7 +923,7 @@ views:
       unloadChat: Lecsatolása YT chatről
     tlControl:
       enterBtn: Enter
-      prefix: Prefix
+      prefix: Előtag
       suffix: Utótag
       fontColour: Betűszín
       outlineColour: Körvonal színe
@@ -1004,7 +1082,7 @@ about:
   gdpr: GDPR és az adataim
   gdprContent: >-
     Egy Google Analytics cookiet használunk, hogy nyomon tartsuk az oldal látogatóit, kizárólag elemzési célokkal. Bejelentkezés után társítjuk a közösségi fiókod felhasználónevét és ID-jét a kedvenceiddel. Ez az adat lehet az e-mail címed (Google), Discord ID vagy a Twittered illően kezelve.
-  gdprDeletion: A felhasználói adataid törléséhez kérlek vedd fel velünk a kapcsolatot Discordon!
+  gdprDeletion: A felhasználói adataid törléséhez kérlek vedd fel velünk a kapcsolatot <a href="https://discord.gg/jctkgHBt4b">Discord</a>on!
   feedback: Visszajelzés/Hiba jelentés
   feedbackHtml: >-
     Létrehozhatsz egy ügyet a <a href="https://github.com/RiceCakess/Holodex/issues"> Github Issue Tracker-en </a> vagy felkeresve a Holodex csapatot Discordon <br /> <br /> Reddit: <a href="https://www.reddit.com/user/Rice_Cakess/"> u/Rice_cakess </a>
@@ -1046,6 +1124,7 @@ about:
     title: Rajongóktól rajongóknak.
     liveNow: '{n} talent élőben itt: {org}'
     liveNowAll: '{n} talent élőben most'
+    summary: Kövesd a kedvenceidet, mentsd el az újranézendő klipeket, és fedezz fel új dalokat és collabokat. A Holodex segít rendszerezni kedvenc VTuber-pillanataidat, hogy egyről se maradj le.
   general:
     credits:
       addRequest: (Ha szeretnéd, hogy a neved felkerüljön erre a listára, bökj meg minket Discordon!)
@@ -1183,12 +1262,16 @@ playlists:
   logInHint: A lejátszási listák a Holodex-fiókodba mentődnek.
   added: 'Hozzáadva ide: {name} | {count} videó hozzáadva ide: {name}'
   alreadyIn: 'Már szerepel itt: {name} | Mind a(z) {count} videó már szerepel itt: {name}'
+  duplicatesSkipped: 1 ismétlődő elem kihagyva. | {count} ismétlődő elem kihagyva.
+  placeholdersSkipped: 1 helyőrző nem menthető. | {count} helyőrző nem menthető.
   placeholdersOnly: A helyőrzők nem menthetők lejátszási listába.
   removed: 'Eltávolítva innen: {name} | {count} videó eltávolítva innen: {name}'
   saveFailed: 'Nem sikerült menteni a módosításokat itt: {name}.'
   saving: Mentés…
   empty: Még nincsenek videók
+  emptyHint: Nyisd meg egy videó menüjét, és válaszd a „Hozzáadás lejátszási listához” lehetőséget, vagy jelölj ki több videót, és add hozzá őket egyszerre.
   emptyLibrary: Még nincsenek lejátszási listák
+  emptyLibraryHint: Több videót is kijelölhetsz, majd a kijelölésből létrehozhatsz egy lejátszási listát.
   findVideos: Videók keresése
   filterLists: Lejátszási listák szűrése
   noMatches: 'Nincs találat erre: „{query}”.'
@@ -1371,6 +1454,7 @@ curation:
 videoEdit:
   undo: Visszavonás
   saved: Mentve
+  suggested: Javasolt
   logIn: Bejelentkezés
   quick:
     menu: Gyors szerkesztés…
@@ -1391,11 +1475,21 @@ videoEdit:
   topic:
     title: Téma
     none: Még nincs téma
+    change: Téma módosítása
+    auto: Automatikus
+    autoHint: A videó címe alapján
+    autoPick: "A címből választott téma: {topic}"
+    never: Nincs téma
+    neverHint: Soha ne válasszon automatikusan témát
+    setAuto: A témaválasztás mostantól automatikus
+    setNone: Beállítva téma nélkül
     loadFailed: Nem sikerült betölteni a videó témáját.
     locked: Ezt a témát egy másik közreműködő állította be. Csak ő vagy egy szerkesztő módosíthatja.
+    ownHint: Te adtad meg ezt a témát, így módosíthatod. Csak szerkesztők távolíthatnak el témát.
   mentions:
     title: Résztvevők
     host: Házigazda
+    edit: Résztvevők szerkesztése
     add: '{name} hozzáadása'
     remove: '{name} eltávolítása'
     removed: '{name} eltávolítva'
@@ -1607,6 +1701,12 @@ musicdex:
     documentTitle: Zenekereső
     sourceTitle: Zenekereső
     queryPlaceholder: Dalok vagy előadók keresése
+    hints:
+      channel: Egy VTuber dalai
+      org: Egy szervezet tagjainak dalai
+      suborg: Egy csoport vagy generáció dalai
+      type: Zenei videók vagy éneklős streamek
+    matchAny: Legalább egy feltételnek megfelelő dalok
     songName: Dal neve
     songPlaceholder: A dal címe
     originalArtist: Eredeti előadó
@@ -1639,7 +1739,7 @@ musicdex:
     radios: Rádiók
     playlists: Musicdex lejátszási listák
   hero:
-    title: 'A Music<span class="text-brand">dex</span> lényege: <span class="text-brand">{subject}</span>'
+    title: 'A Music<strong>dex</strong> lényege: <strong>{subject}</strong>'
     yourOshis: az oshijaid
     description: Hallgasd az énekes streamjeiket és YouTube-feltöltéseiket, és állíts össze belőlük lejátszási listákat a közösség által beküldött címkéknek köszönhetően.
     favoritesDescription: Ugorj egyből az elmentett előadásaidhoz, karaoke streamjeidhez és kedvenc VTuber-dalaidhoz.
@@ -1914,6 +2014,86 @@ channelRequest:
   PageTitle: Holodex Csatorna Kérés
   intro: Az elbírálás kézzel történik, ezért ha sürgős, az űrlap elküldése után bökj meg minket Discordon.
   ChannelURLErrorFeedback: Muszáj https://www.youtube.com/channel/UC_____ vagy https://www.youtube.com/@_____
+placeholderForm:
+  create: Helyőrző létrehozása
+  edit: Helyőrző szerkesztése
+  save: Módosítások mentése
+  intro: Adj hozzá egy streamet vagy eseményt a naptárhoz, hogy követhesd a Holodexen.
+  what: Mi lesz?
+  when: Mikor kezdődik?
+  extras: Utolsó simítások
+  channel: VTuber
+  channelSearch: Keresés név alapján
+  recent: Legutóbbi VTuberek
+  link: Hivatkozás
+  linkHint: A bejelentés vagy az esemény oldalának hivatkozása.
+  type: Milyen típusú a helyőrző?
+  types:
+    youtube: YouTube-stream
+    youtubeHint: Már bejelentették, de még nincs várószoba.
+    external: Másik platform
+    externalHint: Twitch, Twitcasting, Bilibili, X Spaces stb.
+    event: Esemény
+    eventHint: Koncert, megjelenés vagy vendégszereplés.
+  title: Cím
+  jpTitle: Japán cím (nem kötelező)
+  jpTitleHint: Azok látják, akik kikapcsolták az angol neveket.
+  date: Dátum
+  previousMonth: Előző hónap
+  nextMonth: Következő hónap
+  busyDay: "{day}, már van program erre a napra"
+  time: Kezdési idő
+  timeHint: 24 órás formátum. A 2130 is működik, a másnap hajnali 1 órát pedig 25:00 alakban is megadhatod.
+  earlier: 30 perccel korábban
+  later: 30 perccel később
+  timeZone: Időzóna
+  certainty: Mennyire biztos a kezdés időpontja?
+  certain: Megerősítve
+  likely: Valószínű
+  likelyHint: A kártyán jelezzük, hogy a kezdési idő változhat.
+  length: Várható időtartam
+  lengthHint: Az eseményeket és külső streameket ennyi ideig jelzi élőként a Holodex.
+  minutes: perc
+  thumbnail: Bélyegkép hivatkozása (nem kötelező)
+  thumbnailHint: Egy kép URL-je, például a koncert plakátja vagy a műsorterv. Ha üresen hagyod, a csatorna profilképe jelenik meg.
+  credit: A helyőrző készítője
+  creditHint: Ezt a nevet bárki láthatja a helyőrzőn. Nem kell a felhasználónevedet megadnod.
+  preview: Előnézet
+  previewEmpty: Ismeretlen VTuber
+  untitled: Ide kerül a cím
+  laterOnHome: A főoldal két napra előre mutatja a programot, így az esemény a kezdéshez közeledve jelenik meg.
+  scheduled: Már beütemezve
+  scheduledNone: Még nincs program. Ez lesz az első.
+  justAdded: Most hozzáadva
+  clash: "„{title}” már szerepel a naptárban ekkor: {time}. A Holodexen legalább 15 perc különbség kell a kezdések között."
+  editClash: Meglévő bejegyzés szerkesztése
+  created: Hozzáadva a naptárhoz
+  updated: Helyőrző frissítve
+  deleteHint: Mindenki naptárából eltűnik.
+  invited: Hozzáadás {user} néven.
+  invitedFrom: Hozzáadás {user} néven a(z) {server} szerverről.
+  inviteUntil: "A hivatkozás lejárata: {time}."
+  inviteExpired: A hivatkozás lejárt. Kérj újat a Holodex bottól a Discord-szervereden.
+  signedOut: Kijelentkeztél. A mentéshez jelentkezz be újra egy másik lapon.
+  editorsOnly: Helyőrzőket a szerkesztők adhatnak hozzá
+  editorsOnlyHint: Szerkesztőként jelentkezz be a hozzáadáshoz. Ha segítenél naprakészen tartani a naptárt, keress minket a Discordon!
+  expiredTitle: Ez a hivatkozás lejárt
+  expiredHint: A Holodex bot hivatkozásai 20 percig érvényesek. Újat a /create paranccsal kérhetsz a Discord-szervereden.
+  notFound: Nem található a helyőrző
+  notFoundHint: Lehet, hogy azóta törölték.
+  errors:
+    channelMissing: Válaszd ki az érintett VTubert.
+    titleShort: A cím legalább {min} karakter legyen.
+    titleLong: A cím legfeljebb {max} karakter lehet.
+    linkMissing: Adj meg egy hivatkozást, ahol bárki ellenőrizheti a részleteket.
+    linkInvalid: Ez nem tűnik webcímnek.
+    timeMissing: Add meg a kezdés időpontját.
+    timeInvalid: "Így add meg az időt: 21:00."
+    timePast: Ez több mint egy napja volt.
+    minutesInvalid: Add meg az időtartamot percben.
+    creditMissing: Add meg a készítő nevét.
+    failed: Nem sikerült menteni. Próbáld újra egy kicsit később.
+    deleteFailed: Nem sikerült törölni a helyőrzőt. Próbáld újra egy kicsit később.
 tlClient:
   title: TL kliens
   tagline: Streamfordító rendszer, amely a Holodex felhasználóinak és a YouTube-chatnek közvetíti a TL-t. Külső botok a Discordra is továbbítják a fordításokat.

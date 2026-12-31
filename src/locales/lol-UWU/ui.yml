@@ -9,10 +9,15 @@ talentHome:
   joinStream: Join da stweam
   openStream: Open stweam
   watchVideo: Watch bideo
+  noVideos: No bideos yet
   officialChannel: Visit officiaw channew
   noVideosHint: Dewe awe no bideos hewe
   uploadsHint: Wecent upwoads
+  recentUploads: Wecent Upwoads
+  clipsTitle: Wecent cwips
+  clipsHint: In youw sewected wanguages.
   collabsTitle: Bettew togedew
+  collabsHint: Wecent bideos featuwing dis vtuber on othew channews.
   viewAll: View aww
   fullProfile: Wead da fuww pwofiwe
   exploreHint: Expwowe deiw upwoads, community cwips and cowwabowations, ow visit deiw officiaw channew.
@@ -144,6 +149,19 @@ component:
     noMatch: No matches
     typeToSearch: Type to seawch
     searching: Seawching…
+    options: Seawch options
+    choose: Choose
+    hints:
+      search: Wowds in da title ow channew names
+      channel: Bideos with a tawent
+      org: Bideos with tawents fwom an owganization
+      topic: What da stweam ish about
+      type: Officiaw stweams ow cwips
+      from: On ow aftew a date
+      to: On ow befowe a date
+      song: Numbew of songs tagged
+      lang: Wanguage of a cwip
+      comments: Wowds in timestamp comments
     type:
       channel: channew
       topic: topic
@@ -185,6 +203,18 @@ component:
   orgMusic:
     monthlyTopForOrg: Monthwy top pways fow {0}
     weeklyTopForOrg: Weekwy top pways fow {0}
+  offline:
+    title: Oh nyo! Holodex ish offwine
+    description: Ouw sewvews awe not wesponding, so stweams and music can't be woaded ow wefweshed wight now. Anything stiww shown on dis page may be out of date.
+    multiviewWorks: MultiView stiww wowks. Open it and paste YouTube ow Twitch winks to keep watching.
+    openMultiview: Open MultiView
+    updates: Updates on Twitter
+    checkNow: Check now
+    lastChecked: Wast checked at {time}. We check again evewy 5 minutes.
+    moreInfo: Visit da {home} ow {twitter} fow mowe infowmation.
+    mainPage: main page
+    loadsLater: Dis wiww woad by itsewf once Holodex ish back.
+    backOnline: Yay! Holodex ish back onwine!
   installPrompt:
     title: Instaww howodex
     callToAction: Watching bideos on howodex wowks best when added to home scween
@@ -286,6 +316,7 @@ views:
     blockedAreEmpty: U have no bwocked channews.
   home:
     collateCollabs: Gwoup cowwabs
+    collateCollabsHint: Matching cowwab stweams shawe one cawd
     collabPerspectives: '{n} pewspective | {n} pewspectives'
     collabViewers: '{0} acwoss stweams'
     previewPerspective: Pweview {0} pewspective
@@ -349,6 +380,7 @@ views:
       all: Aww
       official: Officiaw
       clip: Cwip
+      placeholder: Pwacehowdew
     unsupportedQuery: >-
       Cuwwentwy seawching cwips by <kbd>topic</kbd> and <kbd>owganization</kbd> ish not suppowted. No <b>cwips</b> wiww show up.
     sortByLabel: Sowt by
@@ -359,6 +391,9 @@ views:
     dateRange: Date wange
     dateFrom: Fwom
     dateTo: To
+    lastDays: Wast {0} days
+    matchAll: Bideos with aww of dese
+    matchAny: Bideos with any of dese
     songs: Songs
     songsAny: Any
     songsNone: No songs
@@ -369,6 +404,7 @@ views:
     resultCount: '{0} wesuwts'
     promptTitle: Seawch Howodex
     promptDescription: Type in da seawch baw, ow nawwow dings down with da fiwtews above.
+    syntaxHint: Use "quotes" fow an exact phwase and -word to weave a wowd out.
     noResults: No wesuwts
     noResultsHint: Twy diffewent wowds ow fewew fiwtews.
     clearFilters: Cweaw fiwtews
@@ -377,6 +413,7 @@ views:
     darkModeLabel: Dawk mode
     darkModeMsg: Changes da theme between wight mode and dawk mode
     redirectModeLabel: Open on youtube
+    redirectModeSettingLabel: Watch on YouTube by defauwt
     redirectModeMsg: >-
       Cwicking on bideo thumbnaiws wiww open it in youtube, cwicking da bideo titwe wiww open on howodex
     useEnglishNameLabel: Use engwish name
@@ -388,9 +425,12 @@ views:
     autoplayVideoMsg: Enabwe automatic pwayback of bideos
     scrollModeLabel: Scwoww mode
     scrollModeMsg: Use scwoww/tap to tuwn pages
+    resetAllSettings: Weset Aww Settings
+    resetAllSettingsWarning: Yoo’ww wose aww wocaw data. If yoo’we wogged in, youw onwine pwaywists, favowites and Musicdex pwaywists awe safe. Continue?
     clipLanguageSelection: 'See cwips in these wanguages:'
     tlLanguageSelection: See wive-chat tl in these wanguages
     defaultPage: Defauwt page
+    defaultPageMsg: Configuwe which page holodex.net and da top-weft wogo go to by defauwt.
     videoFeedSettings: Bideo feed settings
     siteNavigationSettings: Site/navigation
     musicSidebarMode: Show Musicdex as a Menu / Wist in da sidebaw
@@ -406,11 +446,20 @@ views:
       - Lawge
       - Medium
       - Smaww
+    hideCollabStreamsLabel: Hide guest stweams
+    hideCollabStreamsMsg: Hide stweams whewe youw favowites / vtubers fwom cuwwent owg awe guests
+    hideCollabStreamsMsgFavorites: Hide stweams whewe youw favowites awe guests
+    hideCollabStreamsMsgOrg: Hide stweams whewe {org} VTubers awe guests
+    hidePlaceholderStreams: Hide pwacehowdew stweams
+    hideMissingStreams: Hide missing stweams
+    ignoredTopicsLabel: Hidden topics
+    ignoredTopicsMsg: Hide bideos with dese topics fwom feeds
     theme: Theme
     moreSettings: Mowe settings
     interfaceLanguage: Intewface wanguage
     timestampTooltips: Timestamp toowtips
     timestampTimeZonesLabel: Time zones shown
+    timestampTimeZonesDescription: When yoo hovew a bideo timestamp, we'ww show a popup with dese timezones.
     timeZoneSearch: Seawch time zones…
     localTimeZone: Wocaw time ({zone})
     themeMode: Appeawance
@@ -436,7 +485,11 @@ views:
     secondaryTriadB: Twiadic (−120°)
     secondaryComplementary: Compwementawy (180°)
     surfaceTint: Suwface tint
+    surfaceTintLow: Neutwaw
+    surfaceTintHigh: Tinted
     contrast: Contwast
+    contrastLower: Soft
+    contrastHigher: Shawp
     shareTheme: Shawe deme
     shareThemeMsg: Back up youw deme ow move it to anodew device. Shawe it with us on Discowd and it might become a pweset!
     copyTheme: Copy deme
@@ -497,6 +550,10 @@ views:
     paletteSurface: Suwface
     paletteBase: Base
     scrollModeDescription: Woad mowe bideos automaticawwy as u scwoww. When off, a button woads da next page.
+    hidePlaceholderStreamsMsg: Manuawwy added fow untwacked pwatfowms; may be inaccuwate
+    hideMissingStreamsMsg: Usuawwy deweted ow made pwivate
+    hide247Streams: Hide 24/7 stweams
+    hide247StreamsMsg: Stweams wongew dan 24 houws
     blockedDescription: Bideos fwom bwocked channews awe hidden evewywhewe on Howodex.
     unblock: Unbwock
   app:
@@ -511,13 +568,27 @@ views:
     add_my_channel: Channew request
   watch:
     loading: Woading bideo…
+    details: Detaiws
+    timeline: Timewine of songs and timestamped moments
+    commentCount: 1 comment | {count} comments
+    showAll: Show aww ({count})
+    moreFrom: Mowe fwom {name}
+    showChat: Show chat
+    hideChat: Hide chat
+    reloadPlayer: Wewoad pwayew
+    notInCatalog: Dis bideo isn't on Holodex
+    notInCatalogHint: Yoo can stiww watch it hewe, but we don’t hab any detaiws, cwips ow songs fow it.
     theaterMode: Theatew mode (alt + t)
+    editSong: Edit song
+    fullVideo: Fuww bideo
+    multipleSongs: Use da fuww editow to wabew muwtipwe songs.
     mentionIconLabel: MENTIONS
     chat:
       loading: Loading chat...
       hideTLBtn: Hide tls
       showTLBtn: Show tls
       TLSettingsTitle: Tl settings
+      showSubtitle: Show Subtitle on Bideo
       expandTL: Expand tldex
       tlStart: Stawt of messages
       StickBottomSettingLabel: Stick bottom
@@ -527,6 +598,7 @@ views:
       showVtuberMessages: Show vtubew messages
       showLocalTime: Show locaw times
       tlFontSize: Font size
+      tlWindowSize: TL Box Size
       retryBtn: Retwy
       status:
         reconnecting: Auto reconnecting...
@@ -538,6 +610,12 @@ views:
       archiveNeedExtension: >-
         Awchive chat does not wowk without da {0} extension ow othew thiwd pawty extensions.
       hideSpoiler: Hide spoiwew
+      hideSpoilerDesc: In awchives, twanswations appeaw onwy once da bideo weaches dem
+      tlPreview:
+        translation: Good evening, evewyone! UwU
+        verified: Da new song ish out now!
+        moderator: Pwease be kind in chat.
+        vtuber: I’m watching too! OwO
     removeFromPlaylist: Remove bideo fwom cuwwent pwaywist
     saveToPlaylist: Save bideo to cuwwent pwaywist
     likeOnYoutube: Like bideo on youtube
@@ -1002,7 +1080,7 @@ about:
   gdpr: Gdpr and my data
   gdprContent: >-
     A googwe anawytics cookie ish used to twack pageviews fow ouw anawyticaw puwposes. Aftew wogin, we associate youw sociaw media account usewname and id with youw favowites. Dis data may incwude youw emaiw (fow googwe), discowd id, ow twittew handwe wespectivewy.
-  gdprDeletion: Fow dewetion of youw usew data, pwease contact us on discowd!
+  gdprDeletion: Fow dewetion of youw usew data, pwease contact us on <a href="https://discord.gg/jctkgHBt4b">Discord</a>!
   feedback: Feedback/bug repowts
   feedbackHtml: >-
     U can cweate an issue in da <a href="https://github.com/RiceCakess/Holodex/issues"> github issue twackew </a> ow find da howodex team on discowd <br /> <br /> reddit: <a href="https://www.reddit.com/user/Rice_Cakess/"> u/rice_cakess </a>
@@ -1044,6 +1122,7 @@ about:
     title: Made by fans, fow fans.
     liveNow: '{n} tawent wive in {org} wight now | {n} tawents wive in {org} wight now'
     liveNowAll: '{n} tawent wive wight now | {n} tawents wive wight now'
+    summary: Fowwow da tawents yoo wove, save da cwips yoo want to wevisit, and discovew new songs and cowwabs awong da way. Holodex makes youw favowite VTuber moments easiew to owganize and hawdew to miss.
   general:
     credits:
       addRequest: (If you'd wike to add youw name to dis wist, dwop us a poke on Discowd!)
@@ -1181,12 +1260,16 @@ playlists:
   logInHint: Pwaywists awe saved to youw Howodex account.
   added: Added to {name} | Added {count} bideos to {name}
   alreadyIn: Awweady in {name} | Aww {count} bideos awe awweady in {name}
+  duplicatesSkipped: Skipped 1 dupwicate. | Skipped {count} dupwicates.
+  placeholdersSkipped: 1 pwacehowdew can't be saved. | {count} pwacehowdews can't be saved.
   placeholdersOnly: Pwacehowdews can't be saved to pwaywists.
   removed: Wemoved fwom {name} | Wemoved {count} bideos fwom {name}
   saveFailed: Couwdn't save youw changes to {name}.
   saving: Saving…
   empty: No bideos yet
+  emptyHint: Open da menu on any bideo and choose “Add to pwaywist”, ow sewect sevewaw and add dem aww at once.
   emptyLibrary: No pwaywists yet
+  emptyLibraryHint: Yoo can awso cweate pwaywists by sewecting a bunch of bideos and cweating a pwaywist fwom da sewection.
   findVideos: Find bideos
   filterLists: Fiwtew pwaywists
   noMatches: Noding matches “{query}”.
@@ -1369,6 +1452,7 @@ curation:
 videoEdit:
   undo: Undo
   saved: Saved
+  suggested: Suggested
   logIn: Wog in
   quick:
     menu: Quick edit…
@@ -1389,11 +1473,21 @@ videoEdit:
   topic:
     title: Topic
     none: No topic yet
+    change: Change topic
+    auto: Automatic
+    autoHint: Picked fwom da bideo's title
+    autoPick: "Picked fwom da title: {topic}"
+    never: Nyo topic
+    neverHint: Nevew pick one automaticawwy
+    setAuto: Topic ish now automatic
+    setNone: Set to nyo topic
     loadFailed: Couwdn't woad dis video's topic.
     locked: Anodew contwibutow set dis topic. Onwy dey ow an editow can change it.
+    ownHint: Yoo set dis topic, so yoo can change it. Onwy editows can unset a topic.
   mentions:
     title: Pawticipants
     host: Host
+    edit: Edit pawticipants
     add: Add {name}
     remove: Wemove {name}
     removed: '{name} wemoved'
@@ -1605,6 +1699,12 @@ musicdex:
     documentTitle: Music Seawch
     sourceTitle: Music seawch
     queryPlaceholder: Seawch songs ow awtists
+    hints:
+      channel: Songs by a tawent
+      org: Songs by tawents fwom an owganization
+      suborg: Songs fwom a gwoup ow genewation
+      type: Music bideos ow singing stweams
+    matchAny: Songs fwom any of dese
     songName: Song name
     songPlaceholder: Titwe of da song
     originalArtist: Owiginaw awtist
@@ -1637,7 +1737,7 @@ musicdex:
     radios: Wadios
     playlists: Musicdex pwaywists
   hero:
-    title: Music<span class="text-brand">dex</span> ish aww about <span class="text-brand">{subject}</span>
+    title: Music<strong>dex</strong> ish aww about <strong>{subject}</strong>
     yourOshis: youw oshis
     description: Wisten and assembwe pwaywists fwom deiw singing stweams and Youtube upwoads, thankies to ouw community-submitted tagging.
     favoritesDescription: Jump stwaight into youw bookmawked pewfowmances, saved kawaoke stweams, and favowite Vtubew twacks.
@@ -1912,6 +2012,86 @@ channelRequest:
     another: Send anodew wequest
   PageTitle: Howodex channew request
   intro: Da weview pwocess ish manuaw, so if u wike to wush it, dwop a poke in da discowd aftew submitting da fowm.
+placeholderForm:
+  create: Cweate pwacehowdew
+  edit: Edit pwacehowdew
+  save: Save changes
+  intro: Put a stweam ow event on da scheduwe to twack it on Holodex.
+  what: What's happening
+  when: When it stawts
+  extras: Finishing touches
+  channel: VTuber
+  channelSearch: Seawch by name
+  recent: Wecent VTubers
+  link: Wink
+  linkHint: Citation of a scheduwed event, ow da page whewe da event wiww happen.
+  type: What kind of pwacehowdew ish dis?
+  types:
+    youtube: YouTube stweam
+    youtubeHint: Announced, but waiting woom isn't up yet.
+    external: Anothew pwatfowm
+    externalHint: Twitch, Twitcasting, Bilibili, X Spaces and so on.
+    event: Event
+    eventHint: A concewt, wewease ow guest appeawance.
+  title: Title
+  jpTitle: Japanese title (optionaw)
+  jpTitleHint: Shown to peopwe who hab Engwish names tuwned off.
+  date: Date
+  previousMonth: Pwevious month
+  nextMonth: Next month
+  busyDay: "{day}, something ish awweady scheduwed"
+  time: Stawt time
+  timeHint: 24-houw cwock. Twy 2130, ow 25:00 fow 1 AM da next day.
+  earlier: 30 minutes eawwiew
+  later: 30 minutes watew
+  timeZone: Time zone
+  certainty: How cewtain ish da stawt time?
+  certain: Confiwmed
+  likely: Wikewy
+  likelyHint: Da cawd wiww say dat da stawt time may vawy.
+  length: Expected wength
+  lengthHint: Fow events and extewnaw stweams, holodex shows it as 'wive' fow dis duwation.
+  minutes: minutes
+  thumbnail: Thumbnaiw wink (optionaw)
+  thumbnailHint: An image URL, such as da concewt awtwowk ow scheduwe post. Without setting it we show da channew avataw.
+  credit: Cwedit da pwacehowdew to
+  creditHint: Anyone can see dis on da pwacehowdew. It doesn't hab to be youw usewname.
+  preview: Pweview
+  previewEmpty: Unknown VTuber
+  untitled: Youw title goes hewe
+  laterOnHome: Home wooks two days ahead, so it wiww show up dewe cwosew to da stawt.
+  scheduled: Awweady scheduwed
+  scheduledNone: Nothing yet. Dis wiww be da fiwst.
+  justAdded: Just added
+  clash: “{title}” ish awweady down fow {time}. Holodex won't take anothew one within 15 minutes of it.
+  editClash: Edit dat one instead
+  created: Added to da scheduwe
+  updated: Pwacehowdew updated
+  deleteHint: It wiww disappeaw fwom da scheduwe fow evewyone.
+  invited: Adding as {user}.
+  invitedFrom: Adding as {user} fwom {server}.
+  inviteUntil: Youw wink wowks untiw {time}.
+  inviteExpired: Youw wink haz expiwed. Get a new one fwom da Holodex bot in youw Discord sewvew.
+  signedOut: Yoo've been signed out. Wog in again in anothew tab to save dis.
+  editorsOnly: Pwacehowdews awe added by editows
+  editorsOnlyHint: Editows can wog in to add one. If yoo'd wike to hewp keep da scheduwe up to date, come and ask on ouw Discord.
+  expiredTitle: Dis wink haz expiwed
+  expiredHint: Winks fwom da Holodex bot wowk fow 20 minutes. Use /create in youw Discord sewvew to get a new one.
+  notFound: Nyo such pwacehowdew
+  notFoundHint: It may hab been deweted since.
+  errors:
+    channelMissing: Pick da VTuber dis ish fow.
+    titleShort: Give it a title of at weast {min} chawactews.
+    titleLong: Keep da title within {max} chawactews.
+    linkMissing: Add a wink, so dat peopwe can check da detaiws.
+    linkInvalid: Dat doesn't wook wike a web addwess.
+    timeMissing: Entew when it stawts.
+    timeInvalid: Type da time wike 21:00.
+    timePast: Dat was mowe dan a day ago.
+    minutesInvalid: Entew a wength in minutes.
+    creditMissing: Entew a name to cwedit.
+    failed: Couwdn't save it. Twy again in a moment, pwease.
+    deleteFailed: Couwdn't dewete da pwacehowdew. Twy again in a moment.
 tlClient:
   title: TL Cwient
   tagline: Stweam twanswation system fow bwoadcasting TL to howodex usews and youtube chat. 3wd Pawty bots awso wefwect twanswations to discowd.

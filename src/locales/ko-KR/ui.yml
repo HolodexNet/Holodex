@@ -9,10 +9,15 @@ talentHome:
   joinStream: 방송 보러 가기
   openStream: 방송 열기
   watchVideo: 동영상 보기
+  noVideos: 아직 동영상이 없습니다
   officialChannel: 공식 채널 방문
   noVideosHint: 여기에는 동영상이 없습니다
   uploadsHint: 최근 업로드
+  recentUploads: 최근 업로드
+  clipsTitle: 최근 클립
+  clipsHint: 선택한 언어의 클립입니다.
   collabsTitle: 함께라서 더 좋은
+  collabsHint: 이 VTuber가 최근 다른 채널에 출연한 동영상입니다.
   viewAll: 모두 보기
   fullProfile: 전체 프로필 읽기
   exploreHint: 업로드와 커뮤니티 키리누키, 콜라보를 둘러보거나 공식 채널을 방문해보세요.
@@ -146,6 +151,19 @@ component:
     noMatch: 일치하는 항목 없음
     typeToSearch: 입력하여 검색
     searching: 검색 중…
+    options: 검색 옵션
+    choose: 선택
+    hints:
+      search: 제목이나 채널 이름에 포함된 단어
+      channel: 특정 탤런트가 출연한 동영상
+      org: 특정 소속사의 탤런트가 출연한 동영상
+      topic: 방송 주제
+      type: 공식 방송 또는 클립
+      from: 지정일 이후(당일 포함)
+      to: 지정일 이전(당일 포함)
+      song: 태그된 노래 수
+      lang: 클립 언어
+      comments: 타임스탬프가 있는 댓글에 포함된 단어
     type:
       channel: 채널
       topic: 주제
@@ -187,6 +205,18 @@ component:
   orgMusic:
     monthlyTopForOrg: '{0}의 월간 최고 조회수'
     weeklyTopForOrg: '{0}의 주간 최고 조회수'
+  offline:
+    title: 현재 Holodex가 오프라인입니다
+    description: 서버가 응답하지 않아 지금은 방송과 음악을 불러오거나 새로고침할 수 없습니다. 현재 표시되는 정보는 최신 정보가 아닐 수 있습니다.
+    multiviewWorks: MultiView는 계속 사용할 수 있습니다. MultiView를 열고 YouTube나 Twitch 링크를 붙여넣어 계속 시청하세요.
+    openMultiview: MultiView 열기
+    updates: Twitter에서 소식 보기
+    checkNow: 지금 확인
+    lastChecked: 마지막 확인 시각은 {time}입니다. 5분마다 다시 확인합니다.
+    moreInfo: 자세한 내용은 {home} 또는 {twitter}에서 확인하세요.
+    mainPage: 메인 페이지
+    loadsLater: Holodex가 복구되면 자동으로 불러옵니다.
+    backOnline: Holodex가 다시 온라인 상태입니다
   installPrompt:
     title: Holodex 설치
     callToAction: Holodex를 홈 화면에 추가하면 더 편하게 이용할 수 있습니다
@@ -288,6 +318,7 @@ views:
     blockedAreEmpty: 차단한 채널이 없습니다.
   home:
     collateCollabs: 콜라보 묶기
+    collateCollabsHint: 같은 합방의 여러 시점을 카드 하나에 모아 표시합니다
     collabPerspectives: 시점 {n}개
     collabViewers: 전체 방송 합계 {0}
     previewPerspective: '{0} 시점 미리보기'
@@ -351,6 +382,7 @@ views:
       all: 모두
       official: 공식
       clip: 클립
+      placeholder: 임시 항목
     unsupportedQuery: >-
       아직 <kbd>주제</kbd>와 <kbd>소속</kbd>으로 클립을 검색할 수 없습니다. <b>클립</b>이 표시되지 않습니다.
     sortByLabel: 정렬 기준
@@ -361,6 +393,9 @@ views:
     dateRange: 기간
     dateFrom: 시작일
     dateTo: 종료일
+    lastDays: 최근 {0}일
+    matchAll: 모든 조건을 만족하는 동영상
+    matchAny: 한 가지 이상 조건을 만족하는 동영상
     songs: 노래
     songsAny: 전체
     songsNone: 노래 없음
@@ -371,6 +406,7 @@ views:
     resultCount: 결과 {0}개
     promptTitle: Holodex 검색
     promptDescription: 검색창에 입력하거나 위의 필터로 범위를 좁혀보세요.
+    syntaxHint: 정확한 문구는 "따옴표"로 묶고 제외할 단어는 -단어처럼 입력하세요.
     noResults: 결과 없음
     noResultsHint: 다른 단어를 쓰거나 필터를 줄여보세요.
     clearFilters: 필터 지우기
@@ -379,6 +415,7 @@ views:
     darkModeLabel: 다크 모드
     darkModeMsg: 라이트 모드와 다크 모드 간에 테마를 변경합니다
     redirectModeLabel: YouTube에서 열기
+    redirectModeSettingLabel: 기본적으로 YouTube에서 시청
     redirectModeMsg: >-
       동영상 미리보기 이미지를 누르면 YouTube에서 열리고 동영상 제목을 누르면 Holodex에서 열립니다
     useEnglishNameLabel: 영어 이름으로 표시하기
@@ -390,9 +427,12 @@ views:
     autoplayVideoMsg: 동영상 자동 재생을 활성화합니다
     scrollModeLabel: 스크롤 모드
     scrollModeMsg: 스크롤/탭하여 페이지를 이동합니다
+    resetAllSettings: 모든 설정 초기화
+    resetAllSettingsWarning: 기기에 저장된 데이터가 모두 삭제됩니다. 로그인한 경우 즐겨찾기, 재생목록, Musicdex 재생목록 등 서버에 저장된 데이터는 유지됩니다. 계속할까요?
     clipLanguageSelection: '다음 언어로 된 클립 보기:'
     tlLanguageSelection: 해당 언어로 실시간 채팅 번역 보기
     defaultPage: 기본 페이지
+    defaultPageMsg: holodex.net에 접속하거나 왼쪽 위 로고를 누르면 열릴 기본 페이지를 설정하세요.
     videoFeedSettings: 동영상 피드 설정
     siteNavigationSettings: 사이트/메뉴
     musicSidebarMode: 사이드바에 Musicdex를 메뉴/목록으로 표시
@@ -408,11 +448,20 @@ views:
       - 크게
       - 중간
       - 작게
+    hideCollabStreamsLabel: 게스트 출연 방송 숨기기
+    hideCollabStreamsMsg: 즐겨찾기에 있는 VTuber 또는 현재 소속사의 VTuber가 게스트로 출연하는 방송을 숨깁니다
+    hideCollabStreamsMsgFavorites: 즐겨찾기에 있는 VTuber가 게스트로 출연하는 방송을 숨깁니다
+    hideCollabStreamsMsgOrg: "{org} 소속 VTuber가 게스트로 출연하는 방송을 숨깁니다"
+    hidePlaceholderStreams: 임시 방송 항목 숨기기
+    hideMissingStreams: 볼 수 없는 방송 숨기기
+    ignoredTopicsLabel: 숨긴 주제
+    ignoredTopicsMsg: 피드에서 이 주제의 동영상을 숨깁니다
     theme: 테마
     moreSettings: 추가 설정
     interfaceLanguage: 인터페이스 언어
     timestampTooltips: 타임스탬프 툴팁
     timestampTimeZonesLabel: 표시할 시간대
+    timestampTimeZonesDescription: 동영상 타임스탬프에 마우스를 올리면 선택한 시간대의 시각이 팝업에 표시됩니다.
     timeZoneSearch: 시간대 검색…
     localTimeZone: 현지 시간 ({zone})
     themeMode: 화면 모드
@@ -438,7 +487,11 @@ views:
     secondaryTriadB: 삼색 조화 (−120°)
     secondaryComplementary: 보색 (180°)
     surfaceTint: 표면 색조
+    surfaceTintLow: 중립
+    surfaceTintHigh: 색조 적용
     contrast: 대비
+    contrastLower: 부드럽게
+    contrastHigher: 선명하게
     shareTheme: 테마 공유
     shareThemeMsg: 테마를 백업하거나 다른 기기로 옮기세요. Discord에서 공유해주시면 프리셋이 될지도 모릅니다!
     copyTheme: 테마 복사
@@ -499,6 +552,10 @@ views:
     paletteSurface: 표면
     paletteBase: 바탕
     scrollModeDescription: 스크롤하면 동영상을 자동으로 더 불러옵니다. 끄면 버튼을 눌러 다음 페이지를 불러옵니다.
+    hidePlaceholderStreamsMsg: 추적하지 않는 플랫폼의 방송을 직접 추가한 항목으로, 부정확할 수 있습니다
+    hideMissingStreamsMsg: 대개 삭제되었거나 비공개로 전환된 방송입니다
+    hide247Streams: 상시 방송 숨기기
+    hide247StreamsMsg: 방송 시간이 24시간을 초과한 경우
     blockedDescription: 차단한 채널의 동영상은 Holodex 어디에도 표시되지 않습니다.
     unblock: 차단 해제
   app:
@@ -513,13 +570,27 @@ views:
     add_my_channel: 채널 요청
   watch:
     loading: 동영상 불러오는 중…
+    details: 상세 정보
+    timeline: 노래와 주요 장면 타임라인
+    commentCount: 댓글 1개 | 댓글 {count}개
+    showAll: "{count}개 모두 보기"
+    moreFrom: "{name}의 다른 동영상"
+    showChat: 채팅 표시
+    hideChat: 채팅 숨기기
+    reloadPlayer: 플레이어 새로고침
+    notInCatalog: Holodex에 등록되지 않은 동영상입니다
+    notInCatalogHint: 여기서 시청할 수 있지만 상세 정보나 클립, 노래 정보는 없습니다.
     theaterMode: 영화관 모드 (alt + t)
+    editSong: 노래 편집
+    fullVideo: 동영상 전체
+    multipleSongs: 여러 곡을 표시하려면 전체 편집기를 사용하세요.
     mentionIconLabel: 언급
     chat:
       loading: 채팅을 불러오는 중...
       hideTLBtn: 번역 숨기기
       showTLBtn: 번역 표시
       TLSettingsTitle: 번역 설정
+      showSubtitle: 동영상에 자막 표시
       expandTL: TLdex 확장
       tlStart: 메시지 시작
       StickBottomSettingLabel: 하단 고정
@@ -529,6 +600,7 @@ views:
       showVtuberMessages: 버튜버의 메시지 표시
       showLocalTime: 로컬 시간 표시
       tlFontSize: 글꼴 크기
+      tlWindowSize: 번역창 크기
       retryBtn: 재시도
       status:
         reconnecting: 자동으로 다시 연결하는 중...
@@ -540,6 +612,12 @@ views:
       archiveNeedExtension: >-
         아카이브 채팅은 {0} 확장 프로그램 또는 다른 서드파티 확장 프로그램 없이는 작동하지 않습니다.
       hideSpoiler: 스포일러 숨기기
+      hideSpoilerDesc: 다시보기에서는 해당 시점에 도달해야 번역이 표시됩니다
+      tlPreview:
+        translation: 여러분, 좋은 저녁이에요!
+        verified: 신곡이 나왔어요!
+        moderator: 채팅에서 서로 배려해 주세요.
+        vtuber: 저도 보고 있어요!
     removeFromPlaylist: 현재 재생목록에서 동영상 제거
     saveToPlaylist: 현재 재생목록에 동영상 저장
     likeOnYoutube: YouTube에서 동영상 좋아요하기
@@ -1004,7 +1082,7 @@ about:
   gdpr: GDPR과 내 데이터
   gdprContent: >-
     Google Analytics 쿠키는 페이지뷰 추적을 위해 분석 목적으로 사용됩니다. 로그인 이후에 우리는 소셜 미디어 계정 사용자명과 아이디를 즐겨찾기와 연결시킵니다. 이 데이터에는 (Google) 이메일, Discord ID, 또는 Twitter 아이디가 포함될 수 있습니다.
-  gdprDeletion: 자신의 사용자 데이터를 제거하려면 저희 Discord에 문의해주세요!
+  gdprDeletion: 자신의 사용자 데이터를 제거하려면 저희 <a href="https://discord.gg/jctkgHBt4b">Discord</a>에 문의해주세요!
   feedback: 피드백/버그 제보
   feedbackHtml: >-
     <a href="https://github.com/RiceCakess/Holodex/issues"> Github 이슈 트레커</a>에서 이슈를 생성하거나 Discord 내의 Holodex 팀을 찾을 수 있습니다 <br /> <br /> Reddit: <a href="https://www.reddit.com/user/Rice_Cakess/"> u/Rice_cakess </a>
@@ -1046,6 +1124,7 @@ about:
     title: 팬이 만든, 팬을 위한 사이트.
     liveNow: 지금 {org}에서 탤런트 {n}명 방송 중
     liveNowAll: 지금 탤런트 {n}명 방송 중
+    summary: 좋아하는 탤런트를 팔로우하고 다시 보고 싶은 클립을 저장하며 새로운 노래와 합방을 발견하세요. Holodex에서 좋아하는 VTuber의 명장면을 쉽게 정리하고 놓치지 마세요.
   general:
     credits:
       addRequest: (이 목록에 이름을 올리고 싶다면 Discord에서 콕 찔러주세요!)
@@ -1183,12 +1262,16 @@ playlists:
   logInHint: 재생목록은 Holodex 계정에 저장됩니다.
   added: '{name}에 추가했습니다 | 동영상 {count}개를 {name}에 추가했습니다'
   alreadyIn: 이미 {name}에 있습니다 | 동영상 {count}개가 모두 이미 {name}에 있습니다
+  duplicatesSkipped: 중복 항목 1개를 건너뛰었습니다. | 중복 항목 {count}개를 건너뛰었습니다.
+  placeholdersSkipped: 임시 항목 1개를 저장할 수 없습니다. | 임시 항목 {count}개를 저장할 수 없습니다.
   placeholdersOnly: 임시 항목은 재생목록에 저장할 수 없습니다.
   removed: '{name}에서 제거했습니다 | {name}에서 동영상 {count}개를 제거했습니다'
   saveFailed: '{name}의 변경 사항을 저장하지 못했습니다.'
   saving: 저장 중…
   empty: 아직 동영상이 없습니다
+  emptyHint: 동영상 메뉴에서 ‘재생목록에 추가’를 선택하거나 동영상 여러 개를 선택해 한 번에 추가하세요.
   emptyLibrary: 아직 재생목록이 없습니다
+  emptyLibraryHint: 동영상 여러 개를 선택한 뒤 선택한 동영상으로 재생목록을 만들 수도 있습니다.
   findVideos: 동영상 찾기
   filterLists: 재생목록 필터
   noMatches: “{query}”와(과) 일치하는 항목이 없습니다.
@@ -1371,6 +1454,7 @@ curation:
 videoEdit:
   undo: 실행 취소
   saved: 저장됨
+  suggested: 추천
   logIn: 로그인
   quick:
     menu: 빠른 편집…
@@ -1391,11 +1475,21 @@ videoEdit:
   topic:
     title: 주제
     none: 아직 주제가 없습니다
+    change: 주제 변경
+    auto: 자동
+    autoHint: 동영상 제목에서 자동 선택
+    autoPick: "제목에서 선택한 주제: {topic}"
+    never: 주제 없음
+    neverHint: 주제를 자동으로 선택하지 않음
+    setAuto: 주제를 자동으로 선택하도록 설정했습니다
+    setNone: 주제 없음으로 설정했습니다
     loadFailed: 이 동영상의 주제를 불러오지 못했습니다.
     locked: 다른 기여자가 설정한 주제입니다. 본인이나 편집자만 바꿀 수 있습니다.
+    ownHint: 직접 설정한 주제라 변경할 수 있습니다. 주제 삭제는 편집자만 할 수 있습니다.
   mentions:
     title: 참여자
     host: 호스트
+    edit: 참여자 편집
     add: '{name} 추가'
     remove: '{name} 제거'
     removed: '{name} 제거됨'
@@ -1607,6 +1701,12 @@ musicdex:
     documentTitle: 음악 검색
     sourceTitle: 음악 검색
     queryPlaceholder: 노래 또는 아티스트 검색
+    hints:
+      channel: 특정 탤런트의 노래
+      org: 특정 소속사 탤런트의 노래
+      suborg: 그룹 또는 기수별 노래
+      type: 뮤직비디오 또는 노래 방송
+    matchAny: 한 가지 이상 조건을 만족하는 노래
     songName: 노래 이름
     songPlaceholder: 노래 제목
     originalArtist: 원곡 가수
@@ -1639,7 +1739,7 @@ musicdex:
     radios: 라디오
     playlists: Musicdex 재생목록
   hero:
-    title: Music<span class="text-brand">dex</span>의 주인공은 <span class="text-brand">{subject}</span>
+    title: Music<strong>dex</strong>의 주인공은 <strong>{subject}</strong>
     yourOshis: 당신의 오시
     description: 커뮤니티가 직접 등록한 태그 덕분에 노래 방송과 YouTube 업로드를 듣고 재생목록을 만들 수 있습니다.
     favoritesDescription: 북마크한 공연, 저장한 노래 방송, 좋아하는 버튜버의 트랙으로 바로 가보세요.
@@ -1914,6 +2014,86 @@ channelRequest:
   PageTitle: Holodex 채널 요청
   intro: 검토는 수작업으로 이루어집니다. 급하다면 양식을 제출한 뒤 Discord에서 콕 찔러주세요.
   ChannelURLErrorFeedback: 반드시 https://www.youtube.com/channel/UC_____ 또는 https://www.youtube.com/@_____ 형식이여야 함
+placeholderForm:
+  create: 임시 항목 만들기
+  edit: 임시 항목 편집
+  save: 변경 사항 저장
+  intro: 방송이나 이벤트를 일정에 추가하여 Holodex에서 확인하세요.
+  what: 일정 내용
+  when: 시작 일시
+  extras: 마무리 설정
+  channel: VTuber
+  channelSearch: 이름으로 검색
+  recent: 최근 VTuber
+  link: 링크
+  linkHint: 일정 공지 출처 또는 이벤트가 열릴 페이지의 링크입니다.
+  type: 어떤 종류의 임시 항목인가요?
+  types:
+    youtube: YouTube 방송
+    youtubeHint: 공지는 올라왔지만 아직 대기방이 없습니다.
+    external: 다른 플랫폼
+    externalHint: Twitch, Twitcasting, Bilibili, X Spaces 등
+    event: 이벤트
+    eventHint: 콘서트, 신작 출시, 게스트 출연 등
+  title: 제목
+  jpTitle: 일본어 제목(선택 사항)
+  jpTitleHint: 영어 이름 표시를 끈 사용자에게 표시됩니다.
+  date: 날짜
+  previousMonth: 이전 달
+  nextMonth: 다음 달
+  busyDay: "{day}, 이미 일정이 있습니다"
+  time: 시작 시간
+  timeHint: 24시간제로 입력하세요. 2130이나 다음 날 새벽 1시를 뜻하는 25:00도 가능합니다.
+  earlier: 30분 앞당기기
+  later: 30분 늦추기
+  timeZone: 시간대
+  certainty: 시작 시간이 확정되었나요?
+  certain: 확정
+  likely: 예정
+  likelyHint: 시작 시간이 바뀔 수 있다고 카드에 표시됩니다.
+  length: 예상 소요 시간
+  lengthHint: 이벤트와 외부 방송은 이 시간 동안 Holodex에서 ‘방송 중’으로 표시됩니다.
+  minutes: 분
+  thumbnail: 썸네일 링크(선택 사항)
+  thumbnailHint: 콘서트 포스터나 일정표 등의 이미지 URL입니다. 비워 두면 채널 프로필 사진을 표시합니다.
+  credit: 임시 항목 작성자 이름
+  creditHint: 임시 항목에서 누구나 볼 수 있습니다. 사용자 이름과 달라도 됩니다.
+  preview: 미리보기
+  previewEmpty: 알 수 없는 VTuber
+  untitled: 여기에 제목이 표시됩니다
+  laterOnHome: 홈에는 이틀 뒤까지의 일정이 표시되므로 시작일이 가까워지면 나타납니다.
+  scheduled: 등록된 일정
+  scheduledNone: 아직 일정이 없습니다. 이번이 첫 일정입니다.
+  justAdded: 방금 추가됨
+  clash: "{time}에 이미 ‘{title}’ 일정이 있습니다. Holodex에서는 시작 시간에 최소 15분의 간격을 두어야 합니다."
+  editClash: 기존 일정 편집
+  created: 일정에 추가했습니다
+  updated: 임시 항목을 업데이트했습니다
+  deleteHint: 모든 사용자의 일정에서 사라집니다.
+  invited: "{user} 이름으로 추가합니다."
+  invitedFrom: "{server}의 {user} 이름으로 추가합니다."
+  inviteUntil: 링크는 {time}까지 유효합니다.
+  inviteExpired: 링크가 만료되었습니다. Discord 서버의 Holodex 봇에서 새 링크를 받으세요.
+  signedOut: 로그아웃되었습니다. 저장하려면 다른 탭에서 다시 로그인하세요.
+  editorsOnly: 임시 항목은 편집자가 추가합니다
+  editorsOnlyHint: 편집자는 로그인하여 추가할 수 있습니다. 일정 업데이트를 돕고 싶으시면 저희 Discord에서 문의해 주세요.
+  expiredTitle: 링크가 만료되었습니다
+  expiredHint: Holodex 봇의 링크는 20분간 유효합니다. Discord 서버에서 /create 명령어로 새 링크를 받으세요.
+  notFound: 임시 항목을 찾을 수 없습니다
+  notFoundHint: 이미 삭제되었을 수 있습니다.
+  errors:
+    channelMissing: 해당 VTuber를 선택하세요.
+    titleShort: 제목을 {min}자 이상 입력하세요.
+    titleLong: 제목은 {max}자 이내로 입력하세요.
+    linkMissing: 자세한 내용을 확인할 수 있는 링크를 추가하세요.
+    linkInvalid: 올바른 웹 주소가 아닌 것 같습니다.
+    timeMissing: 시작 일시를 입력하세요.
+    timeInvalid: 시간은 21:00 형식으로 입력하세요.
+    timePast: 하루 이상 지난 시간입니다.
+    minutesInvalid: 길이를 분 단위로 입력하세요.
+    creditMissing: 작성자 이름을 입력하세요.
+    failed: 저장하지 못했습니다. 잠시 후 다시 시도하세요.
+    deleteFailed: 임시 항목을 삭제하지 못했습니다. 잠시 후 다시 시도하세요.
 tlClient:
   title: 번역 클라이언트
   tagline: Holodex 사용자와 YouTube 채팅에 번역을 전달하는 방송 번역 시스템입니다. 서드파티 봇을 통해 Discord에도 번역이 전달됩니다.

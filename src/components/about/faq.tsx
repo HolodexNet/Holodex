@@ -215,7 +215,7 @@ export function Faq() {
             <p>
               {t("about.gdprContent")}{" "}
               <strong className="text-foreground">
-                {t("about.gdprDeletion")}
+                <RichText html={t("about.gdprDeletion")} />
               </strong>
             </p>
             <p>

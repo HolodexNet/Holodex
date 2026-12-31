@@ -9,10 +9,15 @@ talentHome:
   joinStream: Yayına katıl
   openStream: Yayını aç
   watchVideo: Videoyu izle
+  noVideos: Henüz video yok
   officialChannel: Resmî kanala git
   noVideosHint: Burada video yok
   uploadsHint: Son yüklemeler
+  recentUploads: Son yüklemeler
+  clipsTitle: Son klipler
+  clipsHint: Seçtiğiniz dillerde.
   collabsTitle: Birlikte daha güzel
+  collabsHint: Bu VTuber'ın diğer kanallarda yer aldığı son videolar.
   viewAll: Tümünü gör
   fullProfile: Profilin tamamını oku
   exploreHint: Yüklemelerini, topluluk kliplerini ve collablarını keşfedin ya da resmî kanalını ziyaret edin.
@@ -144,6 +149,19 @@ component:
     noMatch: Eşleşme yok
     typeToSearch: Aramak için yazın
     searching: Aranıyor…
+    options: Arama seçenekleri
+    choose: Seç
+    hints:
+      search: Başlıktaki veya kanal adındaki kelimeler
+      channel: Belirli bir yayıncının yer aldığı videolar
+      org: Bir organizasyona bağlı yayıncıların yer aldığı videolar
+      topic: Yayının konusu
+      type: Resmî yayınlar veya klipler
+      from: Belirtilen tarih ve sonrası
+      to: Belirtilen tarih ve öncesi
+      song: Etiketlenen şarkı sayısı
+      lang: Klibin dili
+      comments: Zaman damgalı yorumlardaki kelimeler
     type:
       channel: kanal
       topic: konu
@@ -185,6 +203,18 @@ component:
   orgMusic:
     monthlyTopForOrg: '{0} Ayın En Çok Dinlenenleri'
     weeklyTopForOrg: '{0} Haftanın En Çok Dinlenenleri'
+  offline:
+    title: Holodex şu anda çevrimdışı
+    description: Sunucularımız yanıt vermediği için yayınlar ve müzikler şu anda yüklenemiyor veya yenilenemiyor. Sayfada hâlâ görünen bilgiler güncel olmayabilir.
+    multiviewWorks: MultiView çalışmaya devam ediyor. İzlemeye devam etmek için MultiView'ı açıp YouTube veya Twitch bağlantılarını yapıştırın.
+    openMultiview: MultiView'ı aç
+    updates: Twitter'daki gelişmeler
+    checkNow: Şimdi kontrol et
+    lastChecked: Son kontrol saati {time}. Her 5 dakikada bir yeniden kontrol ediyoruz.
+    moreInfo: Ayrıntılar için {home} veya {twitter} bağlantısını ziyaret edin.
+    mainPage: ana sayfa
+    loadsLater: Holodex geri geldiğinde içerik otomatik olarak yüklenecek.
+    backOnline: Holodex yeniden çevrimiçi
   installPrompt:
     title: Holodex'i Yükle
     callToAction: Holodex'te video izlemek en iyi ana ekrana eklenince çalışır
@@ -286,6 +316,7 @@ views:
     blockedAreEmpty: Engellediğiz kanal yok.
   home:
     collateCollabs: Collabları grupla
+    collateCollabsHint: Aynı ortak yayının farklı bakış açıları tek kartta gösterilir
     collabPerspectives: '{n} bakış açısı'
     collabViewers: Tüm yayınlarda {0}
     previewPerspective: '{0} bakış açısını önizle'
@@ -349,6 +380,7 @@ views:
       all: Tümü
       official: Resmi
       clip: Klip
+      placeholder: Yer tutucu
     unsupportedQuery: >-
       <kbd>Konu</kbd> ve <kbd>Organizasyon</kbd> ile arama şu an desteklenmemektedir. Hiçbir <b>clip</b> gösterilmeyecek.
     sortByLabel: Sıralama türü
@@ -359,6 +391,9 @@ views:
     dateRange: Tarih aralığı
     dateFrom: Başlangıç
     dateTo: Bitiş
+    lastDays: Son {0} gün
+    matchAll: Tüm koşulları karşılayan videolar
+    matchAny: Koşullardan en az birini karşılayan videolar
     songs: Şarkılar
     songsAny: Farketmez
     songsNone: Şarkı yok
@@ -369,6 +404,7 @@ views:
     resultCount: '{0} sonuç'
     promptTitle: Holodex'te ara
     promptDescription: Arama çubuğuna yazın ya da yukarıdaki filtrelerle daraltın.
+    syntaxHint: Bir ifadeyi aynen aramak için "tırnak işareti", bir kelimeyi hariç tutmak için -kelime kullanın.
     noResults: Sonuç yok
     noResultsHint: Başka kelimeler ya da daha az filtre deneyin.
     clearFilters: Filtreleri temizle
@@ -377,6 +413,7 @@ views:
     darkModeLabel: Koyu tema
     darkModeMsg: Temayı açık mod ve karanlık mod arasında değiştirir
     redirectModeLabel: Youtube'da aç
+    redirectModeSettingLabel: Varsayılan olarak YouTube'da izle
     redirectModeMsg: >-
       Video küçük resimlerine tıklamak videoyu Youtube'da açar, video başlıklarına tıklamak videoyu Holodex'te açar
     useEnglishNameLabel: İngilizce isimleri kullan
@@ -388,9 +425,12 @@ views:
     autoplayVideoMsg: Videoların otomatik oynatılmasını etkinleştirir
     scrollModeLabel: Kaydırma Modu
     scrollModeMsg: Sayfa çevirmek için kaydırmayı kullanın
+    resetAllSettings: Tüm ayarları sıfırla
+    resetAllSettingsWarning: Cihazda saklanan tüm veriler silinecek. Oturumunuz açıksa favorileriniz, oynatma listeleriniz ve Musicdex listeleriniz gibi sunucuda saklanan veriler korunacak. Devam edilsin mi?
     clipLanguageSelection: 'Klipleri şu dillerde görüntüle:'
     tlLanguageSelection: Canlı-sohbet çevirilerini bu dilde görüntüle
     defaultPage: Varsayılan sayfa
+    defaultPageMsg: holodex.net adresine gittiğinizde veya sol üstteki logoya tıkladığınızda açılacak sayfayı seçin.
     videoFeedSettings: Video Akışı Ayaraları
     siteNavigationSettings: Site/Navigasyon
     musicSidebarMode: Musicdex'i kenar çubuğunda Menü / Liste olarak göster
@@ -406,11 +446,20 @@ views:
       - Büyük
       - Orta
       - Küçük
+    hideCollabStreamsLabel: Konuk olunan yayınları gizle
+    hideCollabStreamsMsg: Favorilerinizin veya seçili organizasyondaki VTuber'ların konuk olduğu yayınları gizle
+    hideCollabStreamsMsgFavorites: Favorilerinizin konuk olduğu yayınları gizle
+    hideCollabStreamsMsgOrg: "{org} bünyesindeki VTuber'ların konuk olduğu yayınları gizle"
+    hidePlaceholderStreams: Yayın yer tutucularını gizle
+    hideMissingStreams: Erişilemeyen yayınları gizle
+    ignoredTopicsLabel: Gizli konular
+    ignoredTopicsMsg: Bu konulardaki videoları akışlarda gizle
     theme: Tema
     moreSettings: Daha Fazla Ayar
     interfaceLanguage: Arayüz dili
     timestampTooltips: Zaman ipuçları
     timestampTimeZonesLabel: Gösterilen saat dilimleri
+    timestampTimeZonesDescription: Videonun zaman damgasının üzerine geldiğinizde bu saat dilimleri açılır pencerede gösterilir.
     timeZoneSearch: Saat dilimi ara…
     localTimeZone: Yerel saat ({zone})
     themeMode: Görünüm
@@ -436,7 +485,11 @@ views:
     secondaryTriadB: Üçlü (−120°)
     secondaryComplementary: Tamamlayıcı (180°)
     surfaceTint: Yüzey tonu
+    surfaceTintLow: Nötr
+    surfaceTintHigh: Renkli
     contrast: Kontrast
+    contrastLower: Yumuşak
+    contrastHigher: Keskin
     shareTheme: Temayı paylaş
     shareThemeMsg: Temanızı yedekleyin ya da başka bir cihaza taşıyın. Discord'da bizimle paylaşın, belki hazır bir temaya dönüşür!
     copyTheme: Temayı kopyala
@@ -497,6 +550,10 @@ views:
     paletteSurface: Yüzey
     paletteBase: Taban
     scrollModeDescription: Siz kaydırdıkça daha fazla videoyu otomatik yükler. Kapalıyken sonraki sayfa bir düğmeyle yüklenir.
+    hidePlaceholderStreamsMsg: Takip edilmeyen platformlar için elle eklenir, bilgiler hatalı olabilir
+    hideMissingStreamsMsg: Genellikle silinmiş veya gizliye alınmış yayınlardır
+    hide247Streams: 7/24 yayınları gizle
+    hide247StreamsMsg: 24 saatten uzun süren yayınlar
     blockedDescription: Engellenen kanalların videoları Holodex'in her yerinde gizlenir.
     unblock: Engeli kaldır
   app:
@@ -511,13 +568,27 @@ views:
     add_my_channel: Kanal Talebi
   watch:
     loading: Video yükleniyor…
+    details: Ayrıntılar
+    timeline: Şarkıların ve işaretlenen anların zaman çizelgesi
+    commentCount: 1 yorum | {count} yorum
+    showAll: Tümünü göster ({count})
+    moreFrom: "{name} kanalından daha fazlası"
+    showChat: Sohbeti göster
+    hideChat: Sohbeti gizle
+    reloadPlayer: Oynatıcıyı yeniden yükle
+    notInCatalog: Bu video Holodex'te yok
+    notInCatalogHint: Videoyu burada izleyebilirsiniz ancak ayrıntıları, klipleri veya şarkıları elimizde yok.
     theaterMode: Tiyatro Modu (alt + t)
+    editSong: Şarkıyı düzenle
+    fullVideo: Videonun tamamı
+    multipleSongs: Birden fazla şarkıyı etiketlemek için tam düzenleyiciyi kullanın.
     mentionIconLabel: Söz edilenler
     chat:
       loading: Sohbet yükleniyor...
       hideTLBtn: Çevirileri gizle
       showTLBtn: Çevirileri göster
       TLSettingsTitle: Çeviri Ayarları
+      showSubtitle: Videoda altyazı göster
       expandTL: TLdex'i genişlet
       tlStart: Mesajların başı
       StickBottomSettingLabel: Alta Yapıştır
@@ -527,6 +598,7 @@ views:
       showVtuberMessages: Vtuber Mesajlarını Görüntüle
       showLocalTime: Yerel saatleri göster
       tlFontSize: Yazı Tipi Büyüklüğü
+      tlWindowSize: Çeviri kutusu boyutu
       retryBtn: Yeniden Dene
       status:
         reconnecting: Otomatik Yeniden Bağlanıyor...
@@ -538,6 +610,12 @@ views:
       archiveNeedExtension: >-
         Arşiv sohbeti {0} eklentisi veya diğer üçüncü taraf eklentileri olmadan çalışmaz.
       hideSpoiler: Spoiler'ı Gizle
+      hideSpoilerDesc: Kayıtlarda çeviriler yalnızca video ilgili ana geldiğinde görünür
+      tlPreview:
+        translation: Herkese iyi akşamlar!
+        verified: Yeni şarkı çıktı!
+        moderator: Lütfen sohbette nazik olun.
+        vtuber: Ben de izliyorum!
     removeFromPlaylist: Videoyu mevcut oynatma listesinden çıkar
     saveToPlaylist: Videoyu mevcut oynatma listesine ekle
     likeOnYoutube: Videoyu Youtube'da beğen
@@ -1002,7 +1080,7 @@ about:
   gdpr: GVKY ve verilerim
   gdprContent: >-
     Analitik amaçlarımız için sayfa görüntülemelerini takip etmek için bir Google Analitics çerezi kullanıyoruz. Girişten sonra, sosyal medya hesabı kullanıcı adınızı ve ID'nizi favorilerinizle ilişkilendiriyoruz. Bu verilere her biri ayrı olarak Email adresiniz (Google için), Discord ID'niz veya Twitter kullanıcı adınız dahil olabilir.
-  gdprDeletion: Kullanıcı verilerinizin silinmesi için, lütfen bizimle discord üzerinden iletişime geçin!
+  gdprDeletion: Kullanıcı verilerinizin silinmesi için, lütfen bizimle <a href="https://discord.gg/jctkgHBt4b">Discord</a> üzerinden iletişime geçin!
   feedback: Geri Bildirim/Hata raporu
   feedbackHtml: >-
     <a href="https://github.com/RiceCakess/Holodex/issues"> Github Issue Tracker </a> üzerinde bir Issue oluşturabilir veya Holodex takımını Discord üzerinden bulabilirsiniz. <br /> <br /> Reddit: <a href="https://www.reddit.com/user/Rice_Cakess/"> u/Rice_cakess </a>
@@ -1044,6 +1122,7 @@ about:
     title: Hayranlardan hayranlara.
     liveNow: '{org} bünyesinde şu an {n} yetenek canlı yayında'
     liveNowAll: Şu an {n} yetenek canlı yayında
+    summary: Sevdiğiniz yayıncıları takip edin, tekrar izlemek istediğiniz klipleri kaydedin ve yeni şarkılarla ortak yayınları keşfedin. Holodex ile en sevdiğiniz VTuber anlarını kolayca düzenleyin ve hiçbirini kaçırmayın.
   general:
     credits:
       addRequest: (Adınızı bu listeye eklemek isterseniz Discord'da bizi dürtün!)
@@ -1181,12 +1260,16 @@ playlists:
   logInHint: Oynatma listeleri Holodex hesabınıza kaydedilir.
   added: 'Eklendi: {name} | {count} video eklendi: {name}'
   alreadyIn: 'Zaten şurada: {name} | {count} videonun tümü zaten şurada: {name}'
+  duplicatesSkipped: 1 yinelenen öğe atlandı. | {count} yinelenen öğe atlandı.
+  placeholdersSkipped: 1 yer tutucu kaydedilemiyor. | {count} yer tutucu kaydedilemiyor.
   placeholdersOnly: Yer tutucular oynatma listelerine kaydedilemez.
   removed: 'Listeden kaldırıldı: {name} | {count} video listeden kaldırıldı: {name}'
   saveFailed: '{name} için yaptığınız değişiklikler kaydedilemedi.'
   saving: Kaydediliyor…
   empty: Henüz video yok
+  emptyHint: Bir videonun menüsünden “Oynatma listesine ekle”yi seçin veya birkaç video seçip hepsini aynı anda ekleyin.
   emptyLibrary: Henüz oynatma listesi yok
+  emptyLibraryHint: Birden fazla video seçip bunlardan bir oynatma listesi de oluşturabilirsiniz.
   findVideos: Video bul
   filterLists: Oynatma listelerini filtrele
   noMatches: “{query}” ile eşleşen bir şey yok.
@@ -1369,6 +1452,7 @@ curation:
 videoEdit:
   undo: Geri al
   saved: Kaydedildi
+  suggested: Önerilen
   logIn: Giriş yap
   quick:
     menu: Hızlı düzenle…
@@ -1389,11 +1473,21 @@ videoEdit:
   topic:
     title: Konu
     none: Henüz konu yok
+    change: Konuyu değiştir
+    auto: Otomatik
+    autoHint: Video başlığına göre seçilir
+    autoPick: "Başlıktan seçilen konu: {topic}"
+    never: Konu yok
+    neverHint: Asla otomatik konu seçme
+    setAuto: Konu artık otomatik seçiliyor
+    setNone: Konu yok olarak ayarlandı
     loadFailed: Bu videonun konusu yüklenemedi.
     locked: Bu konuyu başka bir katkıcı belirledi. Yalnızca o kişi ya da bir editör değiştirebilir.
+    ownHint: Bu konuyu siz belirlediğiniz için değiştirebilirsiniz. Yalnızca editörler konuyu kaldırabilir.
   mentions:
     title: Katılımcılar
     host: Ev sahibi
+    edit: Katılımcıları düzenle
     add: 'Ekle: {name}'
     remove: 'Kaldır: {name}'
     removed: '{name} kaldırıldı'
@@ -1605,6 +1699,12 @@ musicdex:
     documentTitle: Müzik Araması
     sourceTitle: Müzik araması
     queryPlaceholder: Şarkı ya da sanatçı ara
+    hints:
+      channel: Bir yayıncının şarkıları
+      org: Bir organizasyona bağlı yayıncıların şarkıları
+      suborg: Bir grup veya neslin şarkıları
+      type: Müzik videoları veya şarkı yayınları
+    matchAny: Koşullardan en az birini karşılayan şarkılar
     songName: Şarkı adı
     songPlaceholder: Şarkının adı
     originalArtist: Orijinal sanatçı
@@ -1637,7 +1737,7 @@ musicdex:
     radios: Radyolar
     playlists: Musicdex oynatma listeleri
   hero:
-    title: Music<span class="text-brand">dex</span> demek <span class="text-brand">{subject}</span> demek
+    title: Music<strong>dex</strong> demek <strong>{subject}</strong> demek
     yourOshis: oshi'leriniz
     description: Topluluğumuzun eklediği etiketler sayesinde şarkı yayınlarından ve YouTube yüklemelerinden dinleyin, oynatma listeleri oluşturun.
     favoritesDescription: Kaydettiğiniz performanslara, karaoke yayınlarına ve favori VTuber parçalarınıza hemen geçin.
@@ -1912,6 +2012,86 @@ channelRequest:
     another: Başka bir istek gönder
   PageTitle: Holodex Kanal Talebi
   intro: İnceleme elle yapılıyor; aceleniz varsa formu gönderdikten sonra Discord'da bizi dürtün.
+placeholderForm:
+  create: Yer tutucu oluştur
+  edit: Yer tutucuyu düzenle
+  save: Değişiklikleri kaydet
+  intro: Holodex'te takip etmek için takvime bir yayın veya etkinlik ekleyin.
+  what: Etkinlik bilgileri
+  when: Başlangıç zamanı
+  extras: Son dokunuşlar
+  channel: VTuber
+  channelSearch: Ada göre ara
+  recent: Son VTuber'lar
+  link: Bağlantı
+  linkHint: Etkinlik duyurusunun veya etkinliğin yapılacağı sayfanın bağlantısı.
+  type: Bu ne tür bir yer tutucu?
+  types:
+    youtube: YouTube yayını
+    youtubeHint: Duyuruldu ancak bekleme odası henüz açılmadı.
+    external: Başka bir platform
+    externalHint: Twitch, Twitcasting, Bilibili, X Spaces vb.
+    event: Etkinlik
+    eventHint: Konser, yeni bir eserin çıkışı veya konuk olarak katılım.
+  title: Başlık
+  jpTitle: Japonca başlık (isteğe bağlı)
+  jpTitleHint: İngilizce adları kapatanlara gösterilir.
+  date: Tarih
+  previousMonth: Önceki ay
+  nextMonth: Sonraki ay
+  busyDay: "{day}, takvimde zaten bir etkinlik var"
+  time: Başlangıç saati
+  timeHint: 24 saatlik biçim kullanın. 2130 veya ertesi gün gece 1 için 25:00 yazabilirsiniz.
+  earlier: 30 dakika önce
+  later: 30 dakika sonra
+  timeZone: Saat dilimi
+  certainty: Başlangıç saati ne kadar kesin?
+  certain: Kesin
+  likely: Tahmini
+  likelyHint: Kartta başlangıç saatinin değişebileceği belirtilir.
+  length: Tahmini süre
+  lengthHint: Holodex, etkinlikleri ve harici yayınları bu süre boyunca “canlı” olarak gösterir.
+  minutes: dakika
+  thumbnail: Küçük resim bağlantısı (isteğe bağlı)
+  thumbnailHint: Konser afişi veya program görseli gibi bir resmin URL'si. Boş bırakırsanız kanalın profil resmi gösterilir.
+  credit: Yer tutucuyu ekleyenin adı
+  creditHint: Bu adı yer tutucuda herkes görebilir. Kullanıcı adınız olması gerekmez.
+  preview: Önizleme
+  previewEmpty: Bilinmeyen VTuber
+  untitled: Başlığınız buraya gelecek
+  laterOnHome: Ana sayfa önümüzdeki iki günü gösterir. Başlangıç yaklaştığında burada görünecek.
+  scheduled: Takvimde olanlar
+  scheduledNone: Henüz bir şey yok. Bu ilk olacak.
+  justAdded: Yeni eklendi
+  clash: “{title}” zaten {time} için planlanmış. Holodex'te başlangıç saatleri arasında en az 15 dakika olmalıdır.
+  editClash: Mevcut kaydı düzenle
+  created: Takvime eklendi
+  updated: Yer tutucu güncellendi
+  deleteHint: Herkesin takviminden kaldırılacak.
+  invited: "{user} olarak ekleniyor."
+  invitedFrom: "{server} sunucusundan {user} olarak ekleniyor."
+  inviteUntil: Bağlantınızın geçerlilik süresi {time} itibarıyla sona eriyor.
+  inviteExpired: Bağlantınızın süresi doldu. Discord sunucunuzdaki Holodex botundan yeni bir bağlantı alın.
+  signedOut: Oturumunuz kapandı. Kaydetmek için başka bir sekmede tekrar oturum açın.
+  editorsOnly: Yer tutucuları editörler ekler
+  editorsOnlyHint: Editörler oturum açıp yer tutucu ekleyebilir. Takvimi güncel tutmaya yardımcı olmak isterseniz Discord'dan bize ulaşın.
+  expiredTitle: Bu bağlantının süresi doldu
+  expiredHint: Holodex botunun bağlantıları 20 dakika geçerlidir. Yeni bir bağlantı için Discord sunucunuzda /create komutunu kullanın.
+  notFound: Yer tutucu bulunamadı
+  notFoundHint: Silinmiş olabilir.
+  errors:
+    channelMissing: İlgili VTuber'ı seçin.
+    titleShort: Başlık en az {min} karakter olmalıdır.
+    titleLong: Başlık en fazla {max} karakter olabilir.
+    linkMissing: Herkesin ayrıntıları görebilmesi için bağlantı ekleyin.
+    linkInvalid: Bu geçerli bir web adresine benzemiyor.
+    timeMissing: Başlangıç zamanını girin.
+    timeInvalid: Saati 21:00 biçiminde yazın.
+    timePast: Bu zamanın üzerinden bir günden fazla geçti.
+    minutesInvalid: Süreyi dakika olarak girin.
+    creditMissing: Kaydı ekleyen kişinin adını girin.
+    failed: Kaydedilemedi. Biraz sonra tekrar deneyin.
+    deleteFailed: Yer tutucu silinemedi. Biraz sonra tekrar deneyin.
 tlClient:
   title: TL İstemcisi
   tagline: TL'leri Holodex kullanıcılarına ve YouTube sohbetine ileten yayın çeviri sistemi. Üçüncü taraf botlar çevirileri Discord'a da aktarır.
