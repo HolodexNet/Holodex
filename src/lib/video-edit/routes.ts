@@ -32,7 +32,6 @@ export function editableParts(video: Video) {
     video.type === "placeholder" || video.type === "legacy-placeholder"
   return {
     topic: video.type === "stream" || placeholder,
-    mentions: !placeholder,
     // Songs are timed against a player, YouTube's is the one that can be read,
     // and there's nothing to time until a stream has started.
     songs:

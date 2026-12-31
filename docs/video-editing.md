@@ -37,7 +37,7 @@ These live in `lib/permissions.ts` as capabilities plus `canEditSong` and `canCh
 
 The address always says what's on screen, so any view can be linked to. `/edit/video/:id` redirects to the songs for a singing stream and to details for anything else. The previous UI's `/topic` and `/mentions` redirect to `details`, and `?t=seconds` opens at a moment.
 
-Songs need a stream on YouTube that has started. Clips only have participants, as in the previous UI, and placeholders only have a topic.
+Songs need a stream on YouTube that has started. Clips and placeholders have participants too; only songs are limited to streams.
 
 ## Adding songs
 

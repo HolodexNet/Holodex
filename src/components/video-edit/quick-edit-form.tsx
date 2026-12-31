@@ -21,7 +21,7 @@ export function QuickEditForm({
   return (
     <>
       {parts.topic && <TopicEditor video={video} />}
-      {parts.mentions && <MentionEditor video={video} />}
+      <MentionEditor video={video} />
       <DialogFooter>
         <Button
           nativeButton={false}

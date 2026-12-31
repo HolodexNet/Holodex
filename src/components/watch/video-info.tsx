@@ -51,13 +51,12 @@ export function VideoInfo({
   // Whatever opens the participants editor is gone while it's open, so the
   // keyboard has to be given back to it afterwards.
   const [edited, setEdited] = useState(false)
-  const onEdit =
-    editor && parts.mentions
-      ? () => {
-          setEditing(true)
-          setEdited(true)
-        }
-      : undefined
+  const onEdit = editor
+    ? () => {
+        setEditing(true)
+        setEdited(true)
+      }
+    : undefined
   return (
     <>
       <header className="space-y-2">
