@@ -12,9 +12,9 @@
 .music-artwork-image > img { transition: transform 0.4s; }
 .group:hover .music-artwork-image > img { transform: scale(1.04); }
 .music-artwork-fallback { position: absolute; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 12px; inset: 0; padding: 18px; overflow: hidden; background: linear-gradient(145deg, #fff1, #0004); }
-.music-artwork-fallback > svg { width: 32px; height: 32px; opacity: 0.65; }
+.music-artwork-fallback > svg { position: relative; width: 32px; height: 32px; opacity: 0.65; }
 .music-artwork-fallback > strong { position: relative; z-index: 1; max-width: 100%; font-size: clamp(16px, 2vw, 24px); line-height: 1.12; font-weight: 750; letter-spacing: -0.04em; overflow-wrap: anywhere; }
-.music-artwork-orbit { position: absolute; width: 110%; aspect-ratio: 1; right: -35%; top: -25%; border: 22px solid #ffffff12; border-radius: 50%; box-shadow: 0 0 0 22px #ffffff08; }
+.music-artwork svg.music-artwork-mark { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 1; }
 .music-artwork-label { position: absolute; z-index: 3; bottom: 0; left: 0; right: 0; padding: 40px 14px 14px; font-size: clamp(20px, 2.5vw, 32px); font-weight: 850; letter-spacing: -0.055em; line-height: 0.95; text-shadow: 0 1px 10px #0006; background: linear-gradient(transparent, #0009); }
 .music-artwork-mix .music-artwork-fallback { align-items: center; justify-content: center; padding-bottom: 35%; }
 .music-artwork-mix .music-artwork-image { inset: 12% 24% auto; aspect-ratio: 1; border-radius: 50%; border: 3px solid #ffffff50; box-shadow: 0 8px 18px #0003; }

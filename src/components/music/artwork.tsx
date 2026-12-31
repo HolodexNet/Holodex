@@ -1,5 +1,6 @@
-import { useState, type CSSProperties, type ReactNode } from "react"
+import { useId, useState, type CSSProperties, type ReactNode } from "react"
 import { cn } from "cn"
+import { LOGO_FRONT_PATH } from "@/components/common/logo"
 import {
   LogoTwitchIcon,
   MusicNotesFillIcon,
@@ -14,6 +15,43 @@ import type { Org } from "@/lib/types"
 const JACKET_EDITIONS: Partial<Record<string, "indie" | "twitch">> = {
   Independents: "indie",
   "Twitch Independents": "twitch",
+}
+
+/** Back to front: [scale, opacity at the lit corner, opacity at the far one]. */
+const MARK_LAYERS = [
+  [5.6, 0.1, 0.02],
+  [3.8, 0.16, 0.03],
+  [2.3, 0.22, 0.05],
+] as const
+
+/** One oversized logo triangle in nested layers, bleeding off the right edge. */
+function ArtworkMark() {
+  const id = "mark" + useId().replace(/[^a-zA-Z0-9_-]/g, "")
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      aria-hidden="true"
+      className="music-artwork-mark"
+    >
+      <defs>
+        {MARK_LAYERS.map(([scale, lit, far]) => (
+          <linearGradient key={scale} id={`${id}-${scale}`} x2="1" y2="1">
+            <stop stopColor="#fff" stopOpacity={lit} />
+            <stop offset="1" stopColor="#fff" stopOpacity={far} />
+          </linearGradient>
+        ))}
+      </defs>
+      {MARK_LAYERS.map(([scale]) => (
+        <path
+          key={scale}
+          d={LOGO_FRONT_PATH}
+          // The last translate puts the triangle's centroid at the origin.
+          transform={`translate(62 37) rotate(-19) scale(${scale}) translate(-7.1 -11.35)`}
+          fill={`url(#${id}-${scale})`}
+        />
+      ))}
+    </svg>
+  )
 }
 
 /** The pressed-CD jacket for an org's "Best of" mix; music.css draws the print. */
@@ -47,9 +85,7 @@ function BestOfJacket({
           : undefined
       }
     >
-      <div className="music-jacket-art">
-        {children || <span className="music-artwork-orbit" />}
-      </div>
+      <div className="music-jacket-art">{children || <ArtworkMark />}</div>
       <div className="music-jacket-obi" aria-hidden="true">
         <span className="music-jacket-mark">
           {edition === "indie" ? (
@@ -123,7 +159,7 @@ export function MusicArtwork({
       style={{ "--art-tone": tone } as CSSProperties}
     >
       <div className="music-artwork-fallback" aria-hidden="true">
-        <span className="music-artwork-orbit" />
+        <ArtworkMark />
         {radio ? <RadioIcon /> : <MusicNotesFillIcon />}
         {!hasImage && title && !label && <strong>{title}</strong>}
       </div>
