@@ -180,7 +180,9 @@ export function HomeTabsLayout({
         </Tabs>
         {controls}
       </div>
-      <div className="flex flex-1 flex-col pt-6 md:pt-9">{children}</div>
+      <div data-pull-content className="flex flex-1 flex-col pt-6 md:pt-9">
+        {children}
+      </div>
     </div>
   )
 }

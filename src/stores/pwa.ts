@@ -47,7 +47,7 @@ export const usePwa = create<PwaStore>()(
   )
 )
 
-const standalone =
+export const standalone =
   window.matchMedia("(display-mode: standalone)").matches ||
   (navigator as { standalone?: boolean }).standalone === true
 

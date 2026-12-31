@@ -160,6 +160,11 @@
     @apply bg-background text-foreground antialiased;
     overscroll-behavior-y: contain;
   }
+  /* Keep the app chrome out of the document's rubber band. */
+  html:has([data-standalone]),
+  body:has([data-standalone]) {
+    overscroll-behavior-y: none;
+  }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
@@ -226,6 +231,23 @@
    the reported top inset can grow and push the sticky header down a second time. */
 [data-ios-browser] {
   --safe-top: 0px;
+}
+
+/* A relative offset leaves fixed descendants anchored to the viewport. */
+[data-standalone] :is([data-slot="sidebar-inset"], [data-pull-content]) {
+  position: relative;
+  top: var(--pull-distance, 0px);
+  transition: top 220ms ease-out;
+}
+
+[data-standalone] [data-pulling] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-standalone] :is([data-slot="sidebar-inset"], [data-pull-content]) {
+    transition: none;
+  }
 }
 
 @media (max-width: 639px) {

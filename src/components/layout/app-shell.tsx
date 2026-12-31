@@ -11,12 +11,13 @@ import { ReportHost } from "@/components/video/report"
 import { readSessionParams } from "@/lib/tlclient/session-params"
 import { useUi } from "@/stores/ui"
 import { useMusicPlayer } from "@/stores/music-player"
-import { isIosBrowser, isIosStandalone } from "@/stores/pwa"
+import { isIosBrowser, isIosStandalone, standalone } from "@/stores/pwa"
 import { useSettings } from "@/stores/settings"
 import { AppSidebar } from "./app-sidebar"
 import { BottomNav } from "./bottom-nav"
 import { BottomPattern } from "./bottom-pattern"
 import { Header } from "./header"
+import { PullToRefresh } from "./pull-to-refresh"
 
 /** The header, sidebar and everything else around an ordinary page. */
 export function AppShell() {
@@ -36,6 +37,7 @@ export function AppShell() {
   return (
     <SidebarProvider
       open={sidebarOpen}
+      data-standalone={standalone || undefined}
       data-ios-browser={isIosBrowser || undefined}
       data-ios-standalone={isIosStandalone || undefined}
       data-music-playing={hasMusic || undefined}
@@ -55,6 +57,7 @@ export function AppShell() {
         {/* Transparent so the pattern shows; the body has the same colour. */}
         <SidebarInset className="min-w-0 bg-transparent pb-[calc(var(--music-player-height,0px)+3.5rem+var(--safe-bottom))] md:pb-(--music-player-height,0px)">
           <BottomPattern className="fixed bottom-[calc(var(--music-player-height,0px)+3.5rem+var(--safe-bottom))] left-0 -z-10 md:bottom-(--music-player-height,0px)" />
+          {standalone && <PullToRefresh key={location.key} />}
           <Outlet />
         </SidebarInset>
       </div>
