@@ -1,5 +1,4 @@
 import { ALL_VTUBERS } from "@/lib/consts"
-import { compareLists, type Run, type Timing } from "@/lib/api-compare"
 import { apiRequestBudget } from "@/lib/api-rate-limit"
 import type { ChannelRequestBody } from "@/lib/channel-request"
 import type {
@@ -37,7 +36,6 @@ import type {
   SiteStats,
   StaticChannel,
   User,
-  V3VideoList,
   Video,
   VideoComment,
 } from "@/lib/types"
@@ -48,8 +46,8 @@ import { apiFetch } from "@/stores/backend"
 
 /**
  * Holodex API client. The newest route is used wherever there is one: v4 for
- * video search, v3 for live, video lists and autocomplete. Account-scoped
- * routes are v2 only. Contracts: dev-docs-handoff/.
+ * videos, live, search and bulk edits, which also covers Twitch. The rest is
+ * v2, including everything account-scoped. Contracts: dev-docs-handoff/.
  */
 
 const API = "/api"
@@ -100,15 +98,13 @@ interface RequestOptions {
   /** Attach the login token. "required" rejects locally when logged out. */
   auth?: boolean | "required"
   signal?: AbortSignal
-  /** Filled in once the response is read. Also skips the browser's cache. */
-  timing?: Timing
 }
 
 async function request<T>(
   path: string,
   options: RequestOptions = {}
 ): Promise<T> {
-  const { method = "GET", query, body, auth, signal, timing } = options
+  const { method = "GET", query, body, auth, signal } = options
   const isApi = path.startsWith(API + "/")
   if (isApi) await apiRequestBudget.acquire(signal)
   const headers: Record<string, string> = {}
@@ -121,23 +117,16 @@ async function request<T>(
     else if (auth === "required") throw new ApiError(401, "Not logged in")
   }
 
-  const started = performance.now()
   const res = await (isApi ? apiFetch : fetch)(`${path}${toQuery(query)}`, {
     method,
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
     signal,
-    cache: timing ? "no-store" : undefined,
   })
   if (isApi) apiRequestBudget.observe(res.headers, res.status)
 
   // Responses are not uniformly JSON (plain-text errors, HTML fallbacks).
   const text = await res.text()
-  if (timing) {
-    timing.ms = performance.now() - started
-    timing.bytes = new Blob([text]).size
-    timing.cache = res.headers.get("X-Cache") ?? "none"
-  }
   let data: unknown = text
   if (res.headers.get("content-type")?.includes("json")) {
     try {
@@ -227,52 +216,8 @@ function roomChatsPath(room: TlRoom): string {
 const roomQuery = (room: TlRoom): Query =>
   room.kind === "custom" ? { custom_video_id: room.customId } : {}
 
-/** v3 has no "All Vtubers" pseudo-org; the filter is simply omitted. */
+/** "All Vtubers" is not an organization, so it is no filter at all. */
 const orgParam = (org: string) => (org === ALL_VTUBERS ? undefined : org)
-
-/** Where each v3 cursor is in its list, as v2 pages by offset. */
-const cursorOffsets = new Map<string, number>()
-
-/**
- * Loads a list from v3. In development, v2 is asked for the same list and the
- * console shows how they compare; the page never waits for it.
- */
-function listV3(
-  route: "live" | "videos",
-  { nextPage, ...query }: Query,
-  signal?: AbortSignal
-): Promise<V3VideoList> {
-  const v3Path = `${API}/v3/${route}`
-  const v3Query = { ...query, nextPage }
-  if (!import.meta.env.DEV)
-    return request<V3VideoList>(v3Path, { query: v3Query, signal })
-
-  const run = <T>(path: string, query: Query): Run<T> => {
-    const timing = { ms: 0, bytes: 0, cache: "none" }
-    return { timing, result: request<T>(path, { query, signal, timing }) }
-  }
-  const v3 = run<V3VideoList>(v3Path, v3Query)
-
-  const list = JSON.stringify([route, query])
-  const offset = nextPage ? cursorOffsets.get(`${list}${nextPage}`) : 0
-  if (offset === undefined) return v3.result
-  v3.result.then(
-    (page) =>
-      page.nextPage &&
-      cursorOffsets.set(
-        `${list}${page.nextPage}`,
-        offset + (page.items?.length ?? 0)
-      ),
-    () => {}
-  )
-  const v2 = run<Video[]>(`${API}/v2/${route}`, {
-    ...query,
-    offset: offset || undefined,
-  })
-  const label = `${query.org ?? ALL_VTUBERS}, ${query.type}, offset ${offset}`
-  void compareLists(route, label, v3, v2, signal)
-  return v3.result
-}
 
 export interface VideoListQuery {
   org?: string
@@ -384,45 +329,44 @@ export const api = {
 
   video: async (id: string, signal?: AbortSignal) =>
     withMentionAdditions(
-      await request<Video>(`${API}/v3/videos/${encodeURIComponent(id)}`, {
+      await request<Video>(`${API}/v4/videos/${encodeURIComponent(id)}`, {
         signal,
       })
     ),
 
   // -- Schedules and lists ---------------------------------------------------
   async live(org: string, signal?: AbortSignal): Promise<Video[]> {
-    const res = await listV3(
-      "live",
-      {
+    const res = await request<Video[]>(`${API}/v4/live`, {
+      query: {
         org: orgParam(org),
         type: "placeholder,stream",
         include: "mentions",
       },
-      signal
-    )
-    return normalizeLive(res.items ?? [])
+      signal,
+    })
+    return normalizeLive(res)
   },
 
-  async videos(query: VideoListQuery, cursor?: string, signal?: AbortSignal) {
-    const result = await listV3(
-      "videos",
-      {
+  async videos(
+    query: VideoListQuery,
+    offset: number,
+    signal?: AbortSignal
+  ): Promise<Video[]> {
+    const res = await request<Video[]>(`${API}/v4/videos`, {
+      query: {
         ...query,
         org: query.org ? orgParam(query.org) : undefined,
-        nextPage: cursor,
+        offset,
       },
-      signal
-    )
-    return {
-      ...result,
-      items: result.items?.map((video) => withMentionAdditions(video)) ?? [],
-    }
+      signal,
+    })
+    return res.map((video) => withMentionAdditions(video))
   },
 
   /** One video in full, with its description and saved timestamp comments. */
   videoWithComments: async (id: string, signal?: AbortSignal) =>
     withMentionAdditions(
-      await request<Video>(`${API}/v2/videos/${encodeURIComponent(id)}`, {
+      await request<Video>(`${API}/v4/videos/${encodeURIComponent(id)}`, {
         query: { c: 1 },
         signal,
       })
@@ -430,21 +374,19 @@ export const api = {
 
   /**
    * Everything the watch page shows. `clipLangs` picks the clips of the same
-   * source. Twitch's native ids are asked of v3, the catalog that lists them.
+   * source.
    */
-  watchVideo: async (id: string, clipLangs: string[], signal?: AbortSignal) => {
-    const version = id.startsWith("tw:") ? "v3" : "v2"
-    return withMentionAdditions(
-      await request<Video>(
-        `${API}/${version}/videos/${encodeURIComponent(id)}`,
-        { query: { c: 1, lang: clipLangs.join(",") }, signal }
-      )
-    )
-  },
+  watchVideo: async (id: string, clipLangs: string[], signal?: AbortSignal) =>
+    withMentionAdditions(
+      await request<Video>(`${API}/v4/videos/${encodeURIComponent(id)}`, {
+        query: { c: 1, lang: clipLangs.join(",") },
+        signal,
+      })
+    ),
 
   /** Details for specific videos, by id; unknown ids are simply absent. */
   videosById: async (ids: string[], signal?: AbortSignal) => {
-    const res = await request<Video[]>(`${API}/v2/videos`, {
+    const res = await request<Video[]>(`${API}/v4/videos`, {
       query: { id: ids.join(","), include: "live_info", limit: ids.length },
       signal,
     })
@@ -690,7 +632,7 @@ export const api = {
   // -- Placeholders ----------------------------------------------------------
   /** All that a channel has coming up; the live routes stop at 48 hours. */
   channelSchedule: async (id: string, signal?: AbortSignal) => {
-    const res = await request<Video[]>(`${API}/v2/videos`, {
+    const res = await request<Video[]>(`${API}/v4/videos`, {
       query: {
         channel_id: id,
         status: "live,upcoming",
@@ -707,7 +649,7 @@ export const api = {
 
   /** A unique query, so that editing never starts from a cached copy. */
   placeholder: (id: string, signal?: AbortSignal) =>
-    request<Video>(`${API}/v2/videos/${encodeURIComponent(id)}`, {
+    request<Video>(`${API}/v4/videos/${encodeURIComponent(id)}`, {
       query: { _curation: crypto.randomUUID() },
       signal,
     }),
@@ -922,7 +864,7 @@ export const api = {
           const batch = await Promise.all(
             toRead.slice(offset, offset + 3).map(async (id) => {
               const video = await request<Video>(
-                `${API}/v2/videos/${encodeURIComponent(id)}`,
+                `${API}/v4/videos/${encodeURIComponent(id)}`,
                 { query: { _curation: crypto.randomUUID() }, signal }
               )
               if (

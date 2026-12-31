@@ -164,12 +164,6 @@ export interface User {
   twitter_id?: string | null
 }
 
-export interface V3VideoList {
-  approximateTotal?: number
-  items: Video[]
-  nextPage?: string
-}
-
 export interface AutocompleteChannel {
   id: string
   name: string

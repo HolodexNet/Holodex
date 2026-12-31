@@ -127,14 +127,9 @@ export function useFavoritesLive(enabled = true) {
 
 export const PAGE_SIZE = 24
 
-interface VideoPage {
-  items: Video[]
-  next?: string
-}
-
 /**
- * Past videos for an organization (v3, cursor paginated) or, with
- * `favorites`, for the logged-in user's favorites (v2, offset paginated).
+ * Past videos for an organization or, with `favorites`, for the logged-in
+ * user's favorites.
  */
 export function useVideoFeed(
   query: Omit<VideoListQuery, "limit">,
@@ -145,27 +140,17 @@ export function useVideoFeed(
   return useInfiniteQuery({
     queryKey: ["videos", favorites ? ["favorites", userId] : "org", query],
     enabled,
-    initialPageParam: undefined as string | undefined,
-    queryFn: async ({ pageParam, signal }): Promise<VideoPage> => {
+    initialPageParam: 0,
+    queryFn: async ({ pageParam, signal }) => {
       const full = { ...query, limit: PAGE_SIZE }
-      if (favorites) {
-        const offset = Number(pageParam ?? 0)
-        const items = await api.favoritesVideos(full, offset, signal)
-        return {
-          items,
-          next:
-            items.length >= PAGE_SIZE ? String(offset + PAGE_SIZE) : undefined,
-        }
+      return {
+        items: favorites
+          ? await api.favoritesVideos(full, pageParam, signal)
+          : await api.videos(full, pageParam, signal),
       }
-      const res = await api.videos(full, pageParam, signal)
-      return { items: res.items ?? [], next: res.nextPage }
     },
-    // A cursor is not a promise of more results: stop on an empty page, and
-    // never follow a cursor we have already used.
-    getNextPageParam: (last, _pages, lastParam) =>
-      last.items.length > 0 && last.next && last.next !== lastParam
-        ? last.next
-        : undefined,
+    getNextPageParam: (last, _pages, offset) =>
+      last.items.length >= PAGE_SIZE ? offset + PAGE_SIZE : undefined,
     staleTime: 3 * 60_000,
   })
 }

@@ -85,7 +85,7 @@ const server = await createServer({
           if (path === "/api/v2/user/refresh") return send({ user, jwt })
           if (path === "/api/v2/users/favorites")
             return send(videos.map((video) => video.channel))
-          if (path === "/api/v3/live") return send({ items: videos })
+          if (path === "/api/v4/live") return send(videos)
           if (path === "/api/v2/users/live") return send(videos)
           if (path === "/statics/orgsV2.json")
             return send([{ name: "Hololive" }])
@@ -153,7 +153,7 @@ const server = await createServer({
               rows.push(guest)
             return send(1)
           }
-          const detail = /^\/api\/v2\/videos\/([^/]+)$/.exec(path)
+          const detail = /^\/api\/v4\/videos\/([^/]+)$/.exec(path)
           if (detail) {
             const video = videos.find((entry) => entry.id === detail[1])
             if (video)
