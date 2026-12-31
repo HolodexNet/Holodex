@@ -531,20 +531,20 @@ export const api = {
 
   // -- Search ----------------------------------------------------------------
   autocomplete: (q: string, signal?: AbortSignal) =>
-    request<AutocompleteResult>(`${API}/v3/search/autocomplete`, {
+    request<AutocompleteResult>(`${API}/v4/search/autocomplete`, {
       query: { q, n: 6 },
       signal,
     }),
 
   autocompleteVtubers: (q: string, signal?: AbortSignal) =>
-    request<AutocompleteResult>(`${API}/v3/search/autocomplete`, {
+    request<AutocompleteResult>(`${API}/v4/search/autocomplete`, {
       query: { q, n: 10, t: "vtuber" },
       signal,
     }),
 
   autocompleteChannels: async (q: string, signal?: AbortSignal) => {
     const res = await request<AutocompleteResult>(
-      `${API}/v3/search/autocomplete`,
+      `${API}/v4/search/autocomplete`,
       { query: { q, n: 8, t: "any_channel" }, signal }
     )
     return res.any_channel ?? []
@@ -911,7 +911,7 @@ export const api = {
       signal: AbortSignal
     ): Promise<unknown> {
       const response = await request<{ success: boolean; result: unknown }>(
-        `${API}/v3/smart/${action}`,
+        `${API}/v4/smart/${action}`,
         { method: "POST", body, auth: "required", signal }
       )
       if (
@@ -929,7 +929,7 @@ export const api = {
     ): Promise<Record<string, ChannelSummary[]>> {
       if (!ids.length) return {}
       const result = await request<Record<string, ChannelSummary[]>>(
-        `${API}/v3/mentions/get`,
+        `${API}/v4/mentions/get`,
         {
           method: "POST",
           body: { ids },

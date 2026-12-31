@@ -134,9 +134,9 @@ const server = await createServer({
                 .find((channel) => path.endsWith(`/${channel.id}.json`)) ??
                 guest
             )
-          if (path === "/api/v3/search/autocomplete")
+          if (path === "/api/v4/search/autocomplete")
             return send({ vtuber: [guest] })
-          if (path === "/api/v3/mentions/get")
+          if (path === "/api/v4/mentions/get")
             return send(
               Object.fromEntries(
                 body.ids
@@ -163,7 +163,7 @@ const server = await createServer({
                 mentions: mentions[video.id] ?? [],
               })
           }
-          if (path.startsWith("/api/v3/smart/")) {
+          if (path.startsWith("/api/v4/smart/")) {
             if (!["editor", "admin"].includes(user.role)) {
               response.statusCode = 403
               return send({ message: "Insufficient permissions" })
