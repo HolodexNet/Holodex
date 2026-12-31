@@ -13,6 +13,7 @@ import {
   MusicNotesFillIcon,
   PlaylistIcon,
 } from "@/components/icons"
+import { LogoPattern } from "@/components/common/logo"
 import { MusicArtwork } from "@/components/music/artwork"
 import {
   PLAYER_BAR_CLASS,
@@ -526,10 +527,20 @@ function MusicPlayerBar({ slideIn }: { slideIn: boolean }) {
           className="pointer-events-none absolute -z-1 h-full w-full object-cover blur-[90px]"
         />
       )}
+      {expanded && (
+        <m.div
+          aria-hidden="true"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="pointer-events-none absolute inset-0 -z-1"
+        >
+          <LogoPattern className="size-full mask-[radial-gradient(closest-side,transparent_80%,black_130%)] opacity-12 dark:opacity-10" />
+        </m.div>
+      )}
       <div
         className={cn(
           expanded
-            ? "relative mx-auto grid h-full max-w-[1600px] grid-cols-[minmax(0,1fr)_300px] grid-rows-[minmax(0,1fr)_auto_auto_auto] gap-[18px_40px] px-12 pt-22.5 pb-10 [grid-template-areas:'video_queue'_'track_queue'_'transport_queue'_'seek_queue'] max-[1101px]:grid-cols-[minmax(0,1fr)_260px] max-[1101px]:gap-[18px_24px] max-[1101px]:px-7 max-md:grid-cols-[minmax(0,1fr)] max-md:grid-rows-[auto_auto_auto_auto_minmax(180px,1fr)] max-md:gap-4.5 max-md:overflow-y-auto max-md:px-5 max-md:pt-20 max-md:pb-6 max-md:[grid-template-areas:'video'_'track'_'transport'_'seek'_'queue']"
+            ? "relative mx-auto grid h-full max-w-[1600px] grid-cols-[minmax(0,1fr)_300px] grid-rows-[3fr_minmax(0,auto)_3fr_auto_auto_auto_7fr] gap-[18px_40px] px-12 pt-18 pb-5.5 [grid-template-areas:'._queue'_'video_queue'_'._queue'_'track_queue'_'transport_queue'_'seek_queue'_'._queue'] max-[1101px]:grid-cols-[minmax(0,1fr)_260px] max-[1101px]:gap-[18px_24px] max-[1101px]:px-7 max-md:grid-cols-[minmax(0,1fr)] max-md:grid-rows-[auto_auto_auto_auto_minmax(180px,1fr)] max-md:gap-4.5 max-md:overflow-y-auto max-md:px-5 max-md:pt-20 max-md:pb-6 max-md:[grid-template-areas:'video'_'track'_'transport'_'seek'_'queue']"
             : "grid h-full w-full grid-cols-[minmax(180px,1fr)_minmax(260px,1.15fr)_minmax(180px,1fr)] grid-rows-[42px_18px] items-center gap-x-6 px-6 py-2 [grid-template-areas:'track_transport_tools'_'track_seek_tools'] max-md:grid-cols-[minmax(0,1fr)_auto_auto] max-md:grid-rows-[minmax(0,1fr)] max-md:gap-0.5 max-md:px-2.5 max-md:py-2.25 max-md:[grid-template-areas:'track_transport_tools']"
         )}
       >
@@ -672,7 +683,7 @@ function MusicPlayerBar({ slideIn }: { slideIn: boolean }) {
           layout
           layoutDependency={expanded}
           className={cn(
-            "flex items-center justify-center justify-self-center",
+            "flex items-center justify-center justify-self-center [grid-area:transport]",
             expanded ? "gap-5" : "gap-2.25 max-md:gap-0"
           )}
         >
