@@ -1402,7 +1402,6 @@ videoEdit:
   topic:
     title: 标签
     none: 还没有标签
-    cleared: 标签已清除
     loadFailed: 无法加载此视频的标签。
     locked: 该标签由其他贡献者设置。只有本人或编辑可以更改。
   mentions:

@@ -1400,7 +1400,6 @@ videoEdit:
   topic:
     title: 주제
     none: 아직 주제가 없습니다
-    cleared: 주제를 지웠습니다
     loadFailed: 이 동영상의 주제를 불러오지 못했습니다.
     locked: 다른 기여자가 설정한 주제입니다. 본인이나 편집자만 바꿀 수 있습니다.
   mentions:

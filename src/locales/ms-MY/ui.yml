@@ -1400,7 +1400,6 @@ videoEdit:
   topic:
     title: Topik
     none: Belum ada topik
-    cleared: Topik telah dibuang
     loadFailed: Topik video ini tidak dapat dimuatkan.
     locked: Penyumbang lain telah menetapkan topik ini. Hanya dia atau penyunting boleh mengubahnya.
   mentions:

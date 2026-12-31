@@ -1386,7 +1386,6 @@ videoEdit:
   topic:
     title: Argomento
     none: Ancora nessun argomento
-    cleared: Argomento rimosso
     loadFailed: Impossibile caricare l'argomento di questo video.
     locked: Questo argomento è stato impostato da un altro contributore. Solo lui o un editor può cambiarlo.
   mentions:

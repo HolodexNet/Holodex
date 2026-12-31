@@ -1398,7 +1398,6 @@ videoEdit:
   topic:
     title: Thema
     none: Noch kein Thema
-    cleared: Thema entfernt
     loadFailed: Das Thema dieses Videos konnte nicht geladen werden.
     locked: Dieses Thema hat jemand anderes festgelegt. Nur diese Person oder ein Editor kann es ändern.
   mentions:

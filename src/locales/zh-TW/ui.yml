@@ -1400,7 +1400,6 @@ videoEdit:
   topic:
     title: 內容標籤
     none: 還沒有內容標籤
-    cleared: 已清除內容標籤
     loadFailed: 無法載入這部影片的內容標籤。
     locked: 這個內容標籤由其他貢獻者設定。只有本人或編輯可以變更。
   mentions:

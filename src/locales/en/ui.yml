@@ -1525,6 +1525,7 @@ curation:
 videoEdit:
   undo: Undo
   saved: Saved
+  suggested: Suggested
   logIn: Log in
   quick:
     menu: Quick edit…
@@ -1545,13 +1546,21 @@ videoEdit:
   topic:
     title: Topic
     none: No topic yet
-    cleared: Topic cleared
+    change: Change topic
+    auto: Automatic
+    autoHint: Picked from the video's title
+    autoPick: 'Picked from the title: {topic}'
+    never: No topic
+    neverHint: Never pick one automatically
+    setAuto: Topic is now automatic
+    setNone: Set to no topic
     loadFailed: Couldn't load this video's topic.
     locked: Another contributor set this topic. Only they or an editor can change it.
     ownHint: You set this topic, so you can change it. Only editors can unset a topic.
   mentions:
     title: Participants
     host: Host
+    edit: Edit participants
     add: 'Add {name}'
     remove: 'Remove {name}'
     removed: '{name} removed'

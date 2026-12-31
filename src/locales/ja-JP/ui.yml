@@ -1398,7 +1398,6 @@ videoEdit:
   topic:
     title: トピック
     none: まだトピックがありません
-    cleared: トピックを消去しました
     loadFailed: この動画のトピックを読み込めませんでした。
     locked: このトピックは他の人が設定したものです。変更できるのは設定した本人か編集者だけです。
   mentions:

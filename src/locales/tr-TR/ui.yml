@@ -1398,7 +1398,6 @@ videoEdit:
   topic:
     title: Konu
     none: Henüz konu yok
-    cleared: Konu kaldırıldı
     loadFailed: Bu videonun konusu yüklenemedi.
     locked: Bu konuyu başka bir katkıcı belirledi. Yalnızca o kişi ya da bir editör değiştirebilir.
   mentions:

@@ -1398,7 +1398,6 @@ videoEdit:
   topic:
     title: Topik
     none: Belum ada topik
-    cleared: Topik dihapus
     loadFailed: Topik video ini tidak bisa dimuat.
     locked: Topik ini diatur kontributor lain. Hanya dia atau editor yang bisa mengubahnya.
   mentions:

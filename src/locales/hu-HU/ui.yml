@@ -1400,7 +1400,6 @@ videoEdit:
   topic:
     title: Téma
     none: Még nincs téma
-    cleared: Téma törölve
     loadFailed: Nem sikerült betölteni a videó témáját.
     locked: Ezt a témát egy másik közreműködő állította be. Csak ő vagy egy szerkesztő módosíthatja.
   mentions:

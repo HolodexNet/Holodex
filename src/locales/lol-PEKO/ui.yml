@@ -1342,7 +1342,6 @@ videoEdit:
   topic:
     title: Topic
     none: Topic mada nai
-    cleared: Topic cliar ok
     loadFailed: Kono video no topic roodo dame datta.
     locked: Ader hito ga settei shita topic peko. Sono hito or editaa dake change ok.
   mentions:

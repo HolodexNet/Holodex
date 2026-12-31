@@ -13,6 +13,7 @@ The server enforces all of this. The client only mirrors it so that people aren'
 | Topic, when there is none | Read only | Set | Set |
 | Topic they set themselves | | Change, not clear | Change, clear |
 | Topic someone else set | | Locked, says why | Change, clear |
+| Leave without a topic, or hand back to the topic rules | | No | Yes |
 | Add a participant | | Yes | Yes |
 | Remove a participant they added | | Yes | Yes |
 | Remove one someone else added | | Refused, says why | Yes |
@@ -140,7 +141,20 @@ Clicking inside the YouTube embed moves the keyboard into it, where the page can
 
 ## Quick edit, for editors
 
-Editors also get **Quick edit…** on every video's menu: a small dialog with the same topic and participant editors, so a feed can be corrected without leaving it. It takes the place of the quick editor the previous UI had inside the card menu. Selecting a video and opening the editor reaches the same place in a few more clicks, so this is a convenience and nothing depends on it. It lives in `quick-edit.tsx` and `quick-edit-dialog.tsx`, plus one line each in `video-menu.tsx` and `app-shell.tsx`, and arrived as a single commit that can be reverted cleanly.
+On the watch page, editors and admins edit what's already there. The topic badge has a pencil on its end that opens the list of topics (`editable-topic.tsx`), and a pencil after the last participant opens that list for editing where it is (`participants-editor.tsx`). A video without a topic or participants gets a small dashed chip beside its date instead, so nothing takes up room until it's wanted. Both load only for editors.
+
+**Quick edit…** in the video menu opens the topic and participant cards in a dialog, for editing from a feed. Everything saves as it's made. The logic is shared through `use-topic-edit.ts` and `use-mention-edit.ts`.
+
+### No topic, or not yet
+
+A video without a topic can mean two things, and the topic list has a choice for each:
+
+| Choice | Means | Saved with |
+| --- | --- | --- |
+| Automatic | The topic rules pick from the title, now and whenever it changes | `POST /api/editor/videos/topics/unset` |
+| No topic | Someone decided there is none, and the rules leave the video alone | `POST /v2/topics/videos` with a null topic |
+
+They can be told apart by the approver, which only the rules leave empty or at -1 (`topicChoice`). **No topic** can be chosen before a video ever gets one. Undo goes back to the same choice, so an automatic topic becomes automatic again and not pinned.
 
 ## Testing status
 

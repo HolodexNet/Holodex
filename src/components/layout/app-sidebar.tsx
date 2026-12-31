@@ -438,7 +438,7 @@ function SidebarBottoms(lang: string) {
       >
         <CoffeeIcon className="size-4" />
       </a>
-      <span className="shrink-0">© Holodex</span>
+      <span className="shrink-0 mx-auto">© Holodex</span>
       <Link
         to="/settings"
         className="ml-auto flex min-w-0 items-center gap-1 rounded-md p-1 hover:text-foreground"

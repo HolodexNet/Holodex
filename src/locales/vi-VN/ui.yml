@@ -1393,7 +1393,6 @@ videoEdit:
   topic:
     title: Chủ đề
     none: Chưa có chủ đề
-    cleared: Đã xóa chủ đề
     loadFailed: Không thể tải chủ đề của video này.
     locked: Chủ đề này do người đóng góp khác đặt. Chỉ họ hoặc biên tập viên mới đổi được.
   mentions:

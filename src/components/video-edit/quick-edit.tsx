@@ -3,7 +3,6 @@ import { create } from "zustand"
 
 import { LazyDialogBody } from "@/components/common/lazy-dialog-body"
 import { PencilSimpleIcon } from "@/components/icons"
-import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -18,14 +17,6 @@ import type { Video } from "@/lib/types"
 import { channelName, videoTitle } from "@/lib/video"
 import { useAuth } from "@/stores/auth"
 import { useSettings } from "@/stores/settings"
-
-/**
- * The editors' shortcut: fix a video's topic and participants right from its card,
- * without leaving the feed. Selecting the video and opening the editor gets to the
- * same place in a few more clicks, so this is a convenience and nothing depends on
- * it: this file, quick-edit-form.tsx, and one line each in the video menu, the watch
- * page and the app shell are all there is.
- */
 
 const useQuickEdit = create<{
   video: Video | null
@@ -55,25 +46,6 @@ export function QuickEditItem({ video }: { video: Video }) {
       <PencilSimpleIcon className="text-muted-foreground" />
       {t("videoEdit.quick.menu")}
     </DropdownMenuItem>
-  )
-}
-
-/** For beside the topic and participants themselves. */
-export function QuickEditButton({ video }: { video: Video }) {
-  const { t } = useT()
-  const user = useAuth((state) => state.user)
-  if (!canQuickEdit(user)) return null
-  return (
-    <Button
-      variant="ghost"
-      size="icon-xs"
-      className="text-muted-foreground"
-      aria-label={t("videoEdit.quick.menu")}
-      title={t("videoEdit.quick.menu")}
-      onClick={() => useQuickEdit.getState().open(video)}
-    >
-      <PencilSimpleIcon />
-    </Button>
   )
 }
 

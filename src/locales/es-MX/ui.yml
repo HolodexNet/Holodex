@@ -1393,7 +1393,6 @@ videoEdit:
   topic:
     title: Tema
     none: Sin tema todavía
-    cleared: Tema quitado
     loadFailed: No se pudo cargar el tema de este video.
     locked: Otra persona asignó este tema. Solo ella o un editor pueden cambiarlo.
   mentions:

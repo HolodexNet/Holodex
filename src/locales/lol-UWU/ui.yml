@@ -1398,7 +1398,6 @@ videoEdit:
   topic:
     title: Topic
     none: No topic yet
-    cleared: Topic cweawed
     loadFailed: Couwdn't woad dis video's topic.
     locked: Anodew contwibutow set dis topic. Onwy dey ow an editow can change it.
   mentions:

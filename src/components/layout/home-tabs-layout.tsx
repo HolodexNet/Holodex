@@ -142,7 +142,7 @@ export function HomeTabsLayout({
           On Duo, move the top inset below the tabs to keep the feed in place. */}
       <div
         ref={toolbarRef}
-        className="group/toolbar sticky top-(--header-offset) z-30 -mx-3 -mt-(--header-lift) mb-(--header-lift) flex items-center border-b border-border/50 bg-background/95 px-3 backdrop-blur-md md:-mx-8 md:border-border md:pr-[max(2rem,var(--header-right)+0.75rem)] md:pl-8 md:transition-[margin-bottom] md:duration-200 md:data-stuck:mb-5 md:motion-reduce:transition-none"
+        className="group/toolbar sticky top-(--header-offset) z-30 -mx-3 -mt-(--header-lift) mb-(--header-lift) flex items-center border-b border-border/50 bg-background/95 pr-[calc(var(--header-right)+0.75rem)] pl-3 backdrop-blur-md md:-mx-8 md:border-border md:pr-[max(2rem,var(--header-right)+0.75rem)] md:pl-8 md:transition-[margin-bottom] md:duration-200 md:data-stuck:mb-5 md:motion-reduce:transition-none"
       >
         <Tabs
           value={tab}

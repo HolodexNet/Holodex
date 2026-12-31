@@ -1385,7 +1385,6 @@ videoEdit:
   topic:
     title: Sujet
     none: Pas encore de sujet
-    cleared: Sujet retiré
     loadFailed: Impossible de charger le sujet de cette vidéo.
     locked: Un autre contributeur a défini ce sujet. Seul lui ou un éditeur peut le modifier.
   mentions:

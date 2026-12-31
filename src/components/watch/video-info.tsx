@@ -1,25 +1,37 @@
-import { useState, type ReactNode } from "react"
+import { lazy, Suspense, useState, type ReactNode } from "react"
 import { Link } from "react-router"
 import { cn } from "cn"
 
 import { ChannelActions } from "@/components/common/channel-actions"
 import { ChannelAvatar } from "@/components/common/channel-avatar"
-import { TagIcon } from "@/components/icons"
+import { PencilSimpleIcon, PlusIcon } from "@/components/icons"
 import { Card } from "@/components/ui/card"
 import { Chip } from "@/components/ui/chip"
-import { QuickEditButton } from "@/components/video-edit/quick-edit"
+import { canQuickEdit } from "@/components/video-edit/quick-edit"
 import { TimestampedText } from "@/components/video/timestamped-text"
 import { VideoTime } from "@/components/video/video-time"
 import { useNowSeconds } from "@/hooks/use-now"
 import { useChannel } from "@/lib/channel-queries"
 import { useT } from "@/lib/i18n"
-import { emptySearch, searchHref } from "@/lib/search-query"
 import { formatCount, formatDuration } from "@/lib/time"
 import type { Video, WireDate } from "@/lib/types"
 import { channelName, decodeEntities, videoTitle } from "@/lib/video"
-import { topicLabel } from "@/lib/video-edit/suggestions"
+import { editableParts } from "@/lib/video-edit/routes"
+import { useAuth } from "@/stores/auth"
 import { useSettings } from "@/stores/settings"
 import { seekTo } from "./playback"
+import { TopicChip } from "./topic-chip"
+
+const EditableTopic = lazy(() =>
+  import("./editable-topic").then((module) => ({
+    default: module.EditableTopic,
+  }))
+)
+const ParticipantsEditor = lazy(() =>
+  import("./participants-editor").then((module) => ({
+    default: module.ParticipantsEditor,
+  }))
+)
 
 /** Participants shown before asking for the rest. */
 const FIRST_PARTICIPANTS = 8
@@ -31,20 +43,59 @@ export function VideoInfo({
   video: Video
   actions: ReactNode
 }) {
+  const { t } = useT()
   const preferEnglish = useSettings((s) => s.useEnglishName)
+  const editor = useAuth((state) => canQuickEdit(state.user))
+  const parts = editableParts(video)
+  const [editing, setEditing] = useState(false)
+  // Whatever opens the participants editor is gone while it's open, so the
+  // keyboard has to be given back to it afterwards.
+  const [edited, setEdited] = useState(false)
+  const onEdit =
+    editor && parts.mentions
+      ? () => {
+          setEditing(true)
+          setEdited(true)
+        }
+      : undefined
   return (
     <>
       <header className="space-y-2">
         <h1 className="text-xl leading-snug font-semibold text-pretty wrap-anywhere md:text-2xl">
           {videoTitle(video, preferEnglish)}
         </h1>
-        <Facts video={video} />
+        <Facts video={video}>
+          {editor && parts.topic ? (
+            <Suspense fallback={<TopicChip video={video} />}>
+              <EditableTopic video={video} />
+            </Suspense>
+          ) : (
+            <TopicChip video={video} />
+          )}
+          {onEdit && !editing && !video.mentions?.length && (
+            <Chip
+              size="sm"
+              className="border-dashed text-muted-foreground hover:bg-muted hover:text-foreground"
+              render={<button type="button" autoFocus={edited} />}
+              onClick={onEdit}
+            >
+              <PlusIcon className="size-3" />
+              {t("videoEdit.mentions.title")}
+            </Chip>
+          )}
+        </Facts>
       </header>
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <Uploader video={video} />
         {actions}
       </div>
-      <Participants video={video} />
+      {onEdit && editing ? (
+        <Suspense fallback={<Participants video={video} />}>
+          <ParticipantsEditor video={video} onDone={() => setEditing(false)} />
+        </Suspense>
+      ) : (
+        <Participants video={video} onEdit={onEdit} autoFocus={edited} />
+      )}
       {video.description && (
         <Card padding="md" className="text-sm leading-relaxed">
           <TimestampedText
@@ -92,8 +143,7 @@ function Viewers({ count }: { count: number }) {
   )
 }
 
-function Facts({ video }: { video: Video }) {
-  const { topic_id: topic, channel } = video
+function Facts({ video, children }: { video: Video; children: ReactNode }) {
   const live = video.status === "live"
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
@@ -113,25 +163,9 @@ function Facts({ video }: { video: Video }) {
           {formatDuration(video.duration * 1000)}
         </span>
       )}
-      {topic && (
-        <Chip
-          size="sm"
-          tone="muted"
-          className="text-foreground capitalize hover:bg-accent"
-          render={
-            <Link
-              to={searchHref({
-                ...emptySearch(),
-                topics: [topic],
-                orgs: channel.org ? [channel.org] : [],
-              })}
-            />
-          }
-        >
-          <TagIcon className="size-3.5 text-muted-foreground" />
-          {topicLabel(topic)}
-        </Chip>
-      )}
+      <div className="flex flex-wrap items-center gap-2 empty:hidden">
+        {children}
+      </div>
     </div>
   )
 }
@@ -174,7 +208,16 @@ function Uploader({ video }: { video: Video }) {
   )
 }
 
-function Participants({ video }: { video: Video }) {
+function Participants({
+  video,
+  onEdit,
+  autoFocus,
+}: {
+  video: Video
+  onEdit?: () => void
+  /** Moves the keyboard to the edit button. */
+  autoFocus?: boolean
+}) {
   const { t } = useT()
   const preferEnglish = useSettings((s) => s.useEnglishName)
   const [expanded, setExpanded] = useState(false)
@@ -184,12 +227,9 @@ function Participants({ video }: { video: Video }) {
   const hidden = mentions.length - shown.length
   return (
     <section>
-      <div className="mb-2 flex items-center gap-1">
-        <h2 className="text-sm font-semibold">
-          {t("videoEdit.mentions.title")}
-        </h2>
-        <QuickEditButton video={video} />
-      </div>
+      <h2 className="mb-2 text-sm font-semibold">
+        {t("videoEdit.mentions.title")}
+      </h2>
       <ul className="flex flex-wrap gap-2">
         {shown.map((channel) => (
           <li key={channel.id} className="min-w-0">
@@ -214,6 +254,20 @@ function Participants({ video }: { video: Video }) {
               onClick={() => setExpanded(true)}
             >
               +{hidden}
+            </Chip>
+          </li>
+        )}
+        {onEdit && (
+          <li>
+            <Chip
+              tone="muted"
+              className="w-8 justify-center px-0 text-muted-foreground hover:bg-accent hover:text-foreground"
+              render={<button type="button" autoFocus={autoFocus} />}
+              aria-label={t("videoEdit.mentions.edit")}
+              title={t("videoEdit.mentions.edit")}
+              onClick={onEdit}
+            >
+              <PencilSimpleIcon className="size-3.5" />
             </Chip>
           </li>
         )}

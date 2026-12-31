@@ -1372,7 +1372,6 @@ videoEdit:
   topic:
     title: Tópico
     none: Nenhum tópico ainda
-    cleared: Tópico removido
     loadFailed: Não foi possível carregar o tópico deste vídeo.
     locked: Outro colaborador definiu este tópico. Só ele ou um editor pode mudá-lo.
   mentions:
