@@ -32,6 +32,11 @@ export const editorApi: typeof api.editor & {
   unsetVideoTopics: (...args) =>
     call(() => api.editor.unsetVideoTopics(...args)),
   setTopics: (...args) => call(() => api.curation.setTopics(...args)),
+  channels: (...args) => call(() => api.editor.channels(...args)),
+  channel: (...args) => call(() => api.editor.channel(...args)),
+  updateChannel: (...args) => call(() => api.editor.updateChannel(...args)),
+  orgs: (...args) => call(() => api.editor.orgs(...args)),
+  suborgs: (...args) => call(() => api.editor.suborgs(...args)),
 }
 
 export function errorMessage(error: unknown): string {

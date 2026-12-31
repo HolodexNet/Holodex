@@ -115,7 +115,13 @@ function GoogleButton({
     }
   }, [mode])
 
-  return <div ref={ref} className="flex min-h-11 w-full justify-center" />
+  // Google's iframe gets an opaque white backdrop if its color-scheme is dark.
+  return (
+    <div
+      ref={ref}
+      className="flex min-h-11 w-full justify-center scheme-light"
+    />
+  )
 }
 
 export default function LoginPage() {

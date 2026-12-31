@@ -11,14 +11,15 @@ An internal toolbox inside Holodex for editors and admins, many of whom are not 
 1. Toolbox shell and access control
 2. Regex Lab
 3. Quick Ops
+4. Channels (admin only, section 10)
 
-**Not now** (do not build): channel approval queue (later addition), topic manager, placeholder management (will be public-side and contributable), audit log, channel metadata editor, report inbox.
+**Not now** (do not build): channel approval queue (later addition), topic manager, placeholder management (will be public-side and contributable), audit log, report inbox.
 
 **Product rules**
 
 - English only. No i18n: write strings inline, add nothing to `ui.yml`.
 - Desktop only. Design for widths of 1024px and up; narrower screens only need to not break (horizontal scroll on the results table is fine). No bottom-nav entry.
-- No admin-only features. Editors and admins see the same things.
+- Editors and admins see the same things, except Channels, which is for admins.
 - It ships to production, so the UI quality bar is the same as the public site.
 
 ## 2. Access control
@@ -41,6 +42,7 @@ Routes in `src/main.tsx`, inside `AppShell`:
 | `/editor` | Redirects to `/editor/regex` |
 | `/editor/regex` | Regex Lab |
 | `/editor/ops` | Quick Ops |
+| `/editor/channels` | Channels (admin only; Not Found for editors) |
 
 - Layout: a narrow secondary side navigation (about 12rem) listing the tools, with the tool filling the remaining width. `PageShell` tops out at `6xl`; the Lab needs the full width, so add a `full` width variant or skip `PageShell`.
 - Define tools in one array (`id`, `path`, `label`, `description`, `icon`, lazy component) that drives both the routes and the side navigation. Adding the approval queue later should mean adding one entry and one page.
@@ -315,3 +317,25 @@ These are assumptions from the old tool's columns and the maintainer's descripti
 2. Which operator, flags and columns the engine matches against.
 3. The Postgres version: code-point match positions are simplest with `regexp_instr` (Postgres 15+).
 4. Whether "all time" is fast enough to offer in "Since".
+
+## 10. Channels (admin only)
+
+Edits the VTubers and clippers Holodex indexes. Replaces the external admin tool and covers what the Discord bot's `/vtuber`, `/clipper`, `/setactive` and `/setinactive` change. It does not create or delete channels, and does not list external channels.
+
+- Capability `channel.manage`, held by admins only. The tool is absent from the side navigation and its route for anyone else.
+- Every route below also requires the stored role to be `admin` (401 logged out, 403 otherwise, editors included).
+
+| Method and path | Purpose |
+|---|---|
+| GET `/api/editor/channels` | One page of a tab. `view` = `vtuber`, `ungrouped` (VTubers without an org) or `subber`; `q`, `org`, `status` = `all`/`active`/`inactive`, `sort` = `name`/`subscribers`/`videos`/`added`, `order`, `offset`, `limit` (max 100). Returns `{channels, total, counts}`; `counts` is the search's matches per tab |
+| GET `/api/editor/channels/{id}` | One channel |
+| PATCH `/api/editor/channels/{id}` | `{changes, expected}` for `english_name`, `org`, `suborg`, `lang`, `twitter`, `twitch`, `inactive`. Returns `{channel, retagged_videos}`; 409 `{message, current}` if an `expected` value is stale |
+| GET `/api/editor/orgs` | Every organization with its VTuber count |
+| GET `/api/editor/suborgs?org=` | The org's groups from `view_org_rollup`: `{group, min, max, count}` |
+
+Write rules:
+
+- `null` unsets a field. `org` must exist. `suborg` is two ordering characters followed by the group name.
+- Handles are stored without `@`; links are rejected by the server (the page strips them before sending).
+- Clippers cannot be given an org or group.
+- Changing a clipper's `lang` also sets it on their videos and queues them for analysis, as `/clipper` does.

@@ -11,6 +11,7 @@ export type Capability =
   | "smart.edit"
   | "placeholder.write"
   | "toolbox.access"
+  | "channel.manage"
 
 /** What any logged-in account may do. Ownership checks are below. */
 const CONTRIBUTOR: readonly Capability[] = [
@@ -32,7 +33,7 @@ const CURATOR: readonly Capability[] = [
 const ROLE_CAPABILITIES: Record<User["role"], ReadonlySet<Capability>> = {
   user: new Set(CONTRIBUTOR),
   editor: new Set(CURATOR),
-  admin: new Set(CURATOR),
+  admin: new Set([...CURATOR, "channel.manage"]),
 }
 
 export function can(user: User | null, capability: Capability): boolean {

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 
+import { editDraft, patchOf } from "../src/lib/editor/channel-draft.ts"
 import { segmentTitle } from "../src/lib/editor/highlight.ts"
 import {
   parseChannelLines,
@@ -64,4 +65,31 @@ test("channel lines normalise handles and reject videos", () => {
   assert.deepEqual(parsed.ids, [id, "@someone"])
   assert.equal(parsed.duplicates, 2)
   assert.equal(parsed.invalid.length, 2)
+})
+
+const channel = {
+  english_name: "Gawr Gura",
+  org: "Hololive",
+  suborg: "03English",
+  lang: "en",
+  twitter: null,
+  twitch: "",
+  inactive: false,
+}
+
+test("leaving an org drops its group, and returning restores it", () => {
+  const moved = editDraft(channel, {}, { org: "Nijisanji" })
+  assert.deepEqual(moved, { org: "Nijisanji", suborg: null })
+  assert.deepEqual(editDraft(channel, moved, { org: "Hololive" }), {})
+})
+
+test("a channel patch holds only real changes, with the stored values", () => {
+  let draft = editDraft(channel, {}, { english_name: "Gawr Gura " })
+  // Kept while typing, so the next word can follow the space.
+  assert.equal(draft.english_name, "Gawr Gura ")
+  draft = editDraft(channel, draft, { twitch: null, inactive: true })
+  assert.deepEqual(patchOf(channel, draft), {
+    changes: { inactive: true },
+    expected: { inactive: false },
+  })
 })

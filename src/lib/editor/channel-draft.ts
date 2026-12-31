@@ -1,0 +1,142 @@
+/** Unsaved edits to a channel, and what they turn into when saved. */
+import type {
+  ChannelFields,
+  ChannelPatch,
+  EditorChannel,
+  Suborg,
+} from "./types.ts"
+
+export type ChannelField = keyof ChannelFields
+/** Holds only the fields that were typed away from what was loaded. */
+export type ChannelDraft = Partial<ChannelFields>
+
+export const CHANNEL_LANGS = [
+  { value: "en", label: "English" },
+  { value: "ja", label: "日本語" },
+  { value: "zh", label: "中文" },
+  { value: "ko", label: "한국어" },
+  { value: "es", label: "Español" },
+  { value: "fr", label: "Français" },
+  { value: "th", label: "ไทย" },
+  { value: "id", label: "Bahasa Indonesia / Melayu" },
+  { value: "ru", label: "Русский" },
+  { value: "vi", label: "Tiếng Việt" },
+]
+
+export function fieldsOf(channel: EditorChannel): ChannelFields {
+  return {
+    english_name: channel.english_name || null,
+    org: channel.org || null,
+    suborg: channel.suborg || null,
+    lang: channel.lang || null,
+    twitter: channel.twitter || null,
+    twitch: channel.twitch || null,
+    inactive: !!channel.inactive,
+  }
+}
+
+const saved = (value: string | boolean | null | undefined) =>
+  typeof value === "string" ? value.trim() || null : (value ?? null)
+
+/** The fields whose saved value would differ from the channel's. */
+export function changedFields(
+  channel: EditorChannel,
+  draft: ChannelDraft
+): ChannelField[] {
+  const original = fieldsOf(channel)
+  return (Object.keys(draft) as ChannelField[]).filter(
+    (field) => saved(draft[field]) !== saved(original[field])
+  )
+}
+
+export function editDraft(
+  channel: EditorChannel,
+  draft: ChannelDraft,
+  change: ChannelDraft
+): ChannelDraft {
+  const original = fieldsOf(channel)
+  const next: ChannelDraft = { ...draft, ...change }
+  // A group belongs to its org, so leaving the org leaves the group.
+  if ("org" in change && change.org !== (draft.org ?? original.org)) {
+    if (change.org === original.org) delete next.suborg
+    else next.suborg = null
+  }
+  for (const field of Object.keys(next) as ChannelField[]) {
+    // Compared untrimmed: trimming here would eat the space being typed.
+    if ((next[field] || null) === (original[field] || null)) delete next[field]
+  }
+  return next
+}
+
+export function patchOf(
+  channel: EditorChannel,
+  draft: ChannelDraft
+): ChannelPatch {
+  const fields = changedFields(channel, draft)
+  return {
+    changes: Object.fromEntries(
+      fields.map((field) => [field, saved(draft[field])])
+    ),
+    expected: Object.fromEntries(
+      fields.map((field) => [field, channel[field] ?? null])
+    ),
+  }
+}
+
+/** Takes a handle, @handle or profile link, as pasted from a browser. */
+export function normalizeHandle(input: string): string {
+  return input
+    .trim()
+    .replace(
+      /^(?:https?:\/\/)?(?:www\.)?(?:twitter\.com|x\.com|twitch\.tv)\//i,
+      ""
+    )
+    .replace(/^@/, "")
+    .replace(/[/?#].*$/, "")
+}
+
+export function handleError(value: string | null, max: number): string | null {
+  if (!value) return null
+  if (!/^\w+$/.test(value)) return "Only letters, numbers and underscores."
+  return value.length > max ? `At most ${max} characters.` : null
+}
+
+export function splitSuborg(suborg: string) {
+  return { order: suborg.slice(0, 2), name: suborg.slice(2) }
+}
+
+export function joinSuborg(order: string, name: string): string | null {
+  return name.trim() ? order.trim().padStart(2, "0") + name : null
+}
+
+/** The next free two-digit position after the groups that use digits. */
+export function nextSuborgOrder(groups: readonly Suborg[]): string {
+  const used = groups
+    .map((group) => splitSuborg(group.max).order)
+    .filter((order) => /^\d\d$/.test(order))
+    .map(Number)
+  const next = used.length ? Math.max(...used) + 1 : 0
+  return String(Math.min(next, 99)).padStart(2, "0")
+}
+
+export function channelTitle(channel: EditorChannel): string {
+  return channel.english_name || channel.name || channel.id
+}
+
+/** A pasted channel link searches for what identifies the channel in it. */
+export function searchTerm(input: string): string {
+  const linked = input.match(
+    /youtube\.com\/(?:channel\/(UC[\w-]{22})|(@[^/?#\s]+))/
+  )
+  return linked?.[1] ?? linked?.[2] ?? input.trim()
+}
+
+export function shortDate(value: string | null): string {
+  return value
+    ? new Date(value).toLocaleDateString("en", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      })
+    : "—"
+}

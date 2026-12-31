@@ -98,3 +98,84 @@ export interface OpsResult {
 export interface OpsResponse {
   results: OpsResult[]
 }
+
+/* Channel management (admin only). */
+
+export type ChannelView = "vtuber" | "ungrouped" | "subber"
+export type ChannelStatus = "all" | "active" | "inactive"
+export type ChannelSort = "name" | "subscribers" | "videos" | "added"
+
+export interface EditorChannel {
+  id: string
+  type: "vtuber" | "subber"
+  name: string | null
+  english_name: string | null
+  org: string | null
+  /** Two ordering characters followed by the group's name. */
+  suborg: string | null
+  lang: string | null
+  twitter: string | null
+  twitch: string | null
+  inactive: boolean | null
+  photo: string | null
+  banner: string | null
+  yt_handle: string[] | null
+  view_count: string | number | null
+  video_count: string | number | null
+  subscriber_count: string | number | null
+  clip_count: string | number | null
+  created_at: string | null
+  updated_at: string | null
+}
+
+export interface ChannelListQuery {
+  view: ChannelView
+  q?: string
+  org?: string
+  status?: ChannelStatus
+  sort?: ChannelSort
+  order?: "asc" | "desc"
+  offset?: number
+  limit?: number
+}
+
+export interface ChannelList {
+  channels: EditorChannel[]
+  total: number
+  /** Matches of the search in each tab, ignoring the other filters. */
+  counts: Record<ChannelView, number>
+}
+
+export interface ChannelFields {
+  english_name: string | null
+  org: string | null
+  suborg: string | null
+  lang: string | null
+  twitter: string | null
+  twitch: string | null
+  inactive: boolean
+}
+
+export interface ChannelPatch {
+  changes: Partial<ChannelFields>
+  /** What was loaded for those fields; the server answers 409 if it changed. */
+  expected: Partial<ChannelFields>
+}
+
+export interface ChannelSaveResult {
+  channel: EditorChannel
+  retagged_videos: number
+}
+
+export interface OrgSummary {
+  name: string
+  count: number
+}
+
+export interface Suborg {
+  group: string | null
+  /** Differs from `max` when members disagree on the ordering characters. */
+  min: string
+  max: string
+  count: number
+}

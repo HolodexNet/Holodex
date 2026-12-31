@@ -3,6 +3,13 @@ import { compareLists, type Run, type Timing } from "@/lib/api-compare"
 import { apiRequestBudget } from "@/lib/api-rate-limit"
 import type { ChannelRequestBody } from "@/lib/channel-request"
 import type {
+  ChannelList,
+  ChannelListQuery,
+  ChannelPatch,
+  ChannelSaveResult,
+  EditorChannel,
+  OrgSummary,
+  Suborg,
   EditorTopic,
   OpsResponse,
   RegexTestRequest,
@@ -182,6 +189,9 @@ const hasResults = (data: unknown) =>
 
 const hasVideoTopics = (data: unknown) =>
   Array.isArray((data as VideoTopicsResponse).videos)
+
+const isChannel = (data: unknown) =>
+  typeof (data as EditorChannel | undefined)?.id === "string"
 
 /**
  * A stream that never started stays "upcoming"/"live" in the index. Hide
@@ -815,6 +825,37 @@ export const api = {
         "videos/topics/unset",
         hasVideoTopics,
         { method: "POST", body: { ids }, signal }
+      ),
+    // Admin only.
+    channels: (query: ChannelListQuery, signal?: AbortSignal) =>
+      editorRequest<ChannelList>(
+        "channels",
+        (data) => Array.isArray((data as ChannelList).channels),
+        { query: { ...query }, signal }
+      ),
+    channel: (id: string, signal?: AbortSignal) =>
+      editorRequest<EditorChannel>(
+        `channels/${encodeURIComponent(id)}`,
+        isChannel,
+        { signal }
+      ),
+    updateChannel: (id: string, body: ChannelPatch, signal?: AbortSignal) =>
+      editorRequest<ChannelSaveResult>(
+        `channels/${encodeURIComponent(id)}`,
+        (data) => isChannel((data as ChannelSaveResult).channel),
+        { method: "PATCH", body, signal }
+      ),
+    orgs: (signal?: AbortSignal) =>
+      editorRequest<{ orgs: OrgSummary[] }>(
+        "orgs",
+        (data) => Array.isArray((data as { orgs: OrgSummary[] }).orgs),
+        { signal }
+      ),
+    suborgs: (org: string, signal?: AbortSignal) =>
+      editorRequest<{ suborgs: Suborg[] }>(
+        "suborgs",
+        (data) => Array.isArray((data as { suborgs: Suborg[] }).suborgs),
+        { query: { org }, signal }
       ),
   },
 

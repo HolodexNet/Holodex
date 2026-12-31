@@ -4,20 +4,26 @@ import { cn } from "cn"
 
 import { Spinner } from "@/components/ui/spinner"
 import { useDocumentTitle } from "@/hooks/use-document-title"
+import { can } from "@/lib/permissions"
 import { NotFoundPage } from "@/pages/not-ready"
+import { useAuth } from "@/stores/auth"
 import { TOOLS } from "./tools"
 
 /** The toolbox shell: the tools down the side, one of them filling the rest. */
 export default function EditorApp() {
   const { pathname, search } = useLocation()
-  const current = TOOLS.find((tool) => pathname === `/editor/${tool.path}`)
+  const user = useAuth((s) => s.user)
+  const tools = TOOLS.filter(
+    (tool) => !tool.capability || can(user, tool.capability)
+  )
+  const current = tools.find((tool) => pathname === `/editor/${tool.path}`)
   useDocumentTitle(current ? `${current.label} · Editor` : "Editor Toolbox")
 
   return (
     <div className="flex w-full gap-6 px-4 pt-4 pb-16 md:px-6">
       <nav aria-label="Editor tools" className="w-36 shrink-0 xl:w-48">
         <ul className="sticky top-[calc(var(--header-height)+1rem)] grid gap-1">
-          {TOOLS.map((tool) => (
+          {tools.map((tool) => (
             <li key={tool.id}>
               <Link
                 to={`/editor/${tool.path}`}
@@ -54,10 +60,10 @@ export default function EditorApp() {
             <Route
               index
               element={
-                <Navigate to={`/editor/${TOOLS[0].path}${search}`} replace />
+                <Navigate to={`/editor/${tools[0].path}${search}`} replace />
               }
             />
-            {TOOLS.map((tool) => (
+            {tools.map((tool) => (
               <Route
                 key={tool.id}
                 path={tool.path}

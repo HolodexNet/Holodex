@@ -1,6 +1,7 @@
 import { lazy, type ComponentType } from "react"
 
-import { FlaskIcon, LightningIcon } from "@/components/icons"
+import { FlaskIcon, LightningIcon, UsersThreeIcon } from "@/components/icons"
+import type { Capability } from "@/lib/permissions"
 
 export interface EditorTool {
   id: string
@@ -10,6 +11,8 @@ export interface EditorTool {
   description: string
   icon: ComponentType<{ className?: string }>
   component: ComponentType
+  /** Needed on top of toolbox access; without it the tool is not there. */
+  capability?: Capability
 }
 
 /** Drives both the routes and the side navigation; the first is the default. */
@@ -29,5 +32,14 @@ export const TOOLS: readonly EditorTool[] = [
     description: "Refresh videos and channels, unset topics",
     icon: LightningIcon,
     component: lazy(() => import("./quick-ops")),
+  },
+  {
+    id: "channels",
+    path: "channels",
+    label: "Channels",
+    description: "Edit VTubers and clippers",
+    icon: UsersThreeIcon,
+    component: lazy(() => import("./channels")),
+    capability: "channel.manage",
   },
 ]
