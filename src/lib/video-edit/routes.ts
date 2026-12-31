@@ -1,5 +1,6 @@
 import type { Video } from "../types.ts"
 import { videoSource } from "../video-source.ts"
+import { MIN_SONG_SECONDS } from "./songs.ts"
 
 /**
  * The editor's address space:
@@ -40,6 +41,18 @@ export function editableParts(video: Video) {
       video.status !== "upcoming" &&
       video.status !== "new",
   }
+}
+
+/** A single song that can reasonably span the whole video. */
+export function canQuickLabelSong(video: Video): boolean {
+  const duration = video.duration ?? 0
+  return (
+    editableParts(video).songs &&
+    video.status === "past" &&
+    duration >= MIN_SONG_SECONDS &&
+    duration < 600 &&
+    /^(Music_Cover|Original_Song|singing)$/i.test(video.topic_id ?? "")
+  )
 }
 
 const SINGING_TOPICS = /^(music|singing|karaoke|original_song|cover)/i

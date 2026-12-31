@@ -578,6 +578,9 @@ views:
     notInCatalog: This video isn't on Holodex
     notInCatalogHint: You can still watch it here, but we have no details, clips or songs for it.
     theaterMode: Theater Mode (alt + t)
+    editSong: Edit song
+    fullVideo: Full video
+    multipleSongs: Use the full editor to label multiple songs.
     mentionIconLabel: MENTIONS
     chat:
       loading: Loading Chat...

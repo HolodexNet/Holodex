@@ -1,19 +1,22 @@
-import type { ReactNode } from "react"
+import { lazy, useState, type ReactNode } from "react"
 import { Link } from "react-router"
 import { cn } from "cn"
 import { toast } from "sonner"
 
+import { LazyDialogBody } from "@/components/common/lazy-dialog-body"
 import {
   ArrowClockwiseIcon,
   ArrowsOutLineHorizontalIcon,
   ChatbubblesIcon,
   LinkIcon,
+  MusicNotesFillIcon,
   PlaylistIcon,
   SquaresFourIcon,
   ThumbsUpIcon,
 } from "@/components/icons"
 import { PlaylistMenuItems } from "@/components/playlist/playlist-menu-items"
 import { Button } from "@/components/ui/button"
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -24,12 +27,59 @@ import { VideoMenu } from "@/components/video/video-menu"
 import { useT } from "@/lib/i18n"
 import { singleVideoPath } from "@/lib/multiview/codec"
 import { toMultiviewVideo } from "@/lib/multiview/stream"
+import { can } from "@/lib/permissions"
 import { isSavable } from "@/lib/playlists/edits"
 import { extensionDetected } from "@/lib/tlclient/relay"
 import type { Video } from "@/lib/types"
 import { watchPath } from "@/lib/video"
+import { canQuickLabelSong } from "@/lib/video-edit/routes"
 import { videoSource } from "@/lib/video-source"
+import { useAuth } from "@/stores/auth"
 import { PLAYER_ELEMENT, position } from "./playback"
+
+const QuickSongForm = lazy(() => import("./quick-song-form"))
+
+function QuickSongButton({ video }: { video: Video }) {
+  const { t } = useT()
+  const user = useAuth((state) => state.user)
+  const [open, setOpen] = useState(false)
+  const [saving, setSaving] = useState(false)
+  if (!user || !can(user, "song.add")) return null
+  const label =
+    Number(video.songs?.length ?? video.songcount) > 0
+      ? t("views.watch.editSong")
+      : t("videoEdit.songs.add")
+  return (
+    <Dialog open={open} onOpenChange={(next) => !saving && setOpen(next)}>
+      <DialogTrigger
+        render={
+          <Button
+            variant="secondary"
+            className="mr-1 bg-brand/10 text-brand hover:bg-brand/20"
+          />
+        }
+      >
+        <MusicNotesFillIcon data-icon="inline-start" />
+        {label}
+      </DialogTrigger>
+      <DialogContent
+        showCloseButton={!saving}
+        className="max-h-[calc(100dvh-2rem)] grid-cols-[minmax(0,1fr)] gap-0 overflow-y-auto p-0 shadow-2xl sm:max-w-md"
+      >
+        <LazyDialogBody>
+          <QuickSongForm
+            key={user.id}
+            video={video}
+            user={user}
+            saving={saving}
+            setSaving={setSaving}
+            onClose={() => setOpen(false)}
+          />
+        </LazyDialogBody>
+      </DialogContent>
+    </Dialog>
+  )
+}
 
 /** The Holodex+ extension listens for this inside the player's frame. */
 function sendLike() {
@@ -79,6 +129,9 @@ export function WatchActions({
 
   return (
     <div className="flex flex-wrap items-center gap-1">
+      {canQuickLabelSong(video) && (
+        <QuickSongButton key={video.id} video={video} />
+      )}
       {chat && (
         <Button variant="secondary" className="mr-1" onClick={chat.toggle}>
           <ChatbubblesIcon data-icon="inline-start" />

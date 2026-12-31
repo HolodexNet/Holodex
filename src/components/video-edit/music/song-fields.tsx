@@ -151,6 +151,94 @@ function useTrackSearch(query: string, active: boolean) {
   }
 }
 
+export function TrackNameInput({
+  value,
+  onValueChange,
+  onPick,
+  onBlur,
+  autoHighlight,
+  ...props
+}: Pick<
+  React.ComponentProps<typeof SuggestField<Track>>,
+  | "id"
+  | "value"
+  | "onValueChange"
+  | "onPick"
+  | "onBlur"
+  | "onPaste"
+  | "autoHighlight"
+  | "autoFocus"
+  | "invalid"
+  | "disabled"
+  | "className"
+  | "marker"
+  | "popupClassName"
+>) {
+  const { t } = useT()
+  // Only for someone actively looking: a name that's just sitting there, or
+  // that matching already filled in, shouldn't spend Apple's search allowance.
+  const [looking, setLooking] = useState(false)
+  const name = value.trim()
+  const query = useDebounced(name, SEARCH_DEBOUNCE_MS)
+  const search = useTrackSearch(query, looking)
+  const stale = name !== query || search.outdated
+  return (
+    <SuggestField
+      {...props}
+      value={value}
+      items={search.tracks}
+      itemKey={(track) => track.key}
+      itemText={(track) => track.name}
+      renderItem={(track) => <TrackOption track={track} />}
+      placeholder={t("videoEdit.songs.namePlaceholder")}
+      autoHighlight={autoHighlight}
+      stale={stale}
+      busy={search.busy}
+      searchLabel={t("videoEdit.songs.searchTracks")}
+      leaveOnSettle
+      onOpenChange={setLooking}
+      onBlur={() => {
+        setLooking(false)
+        onBlur?.()
+      }}
+      // Nothing at all on a first letter, rather than a popup flashing up to
+      // say that there's nothing to say yet.
+      empty={
+        !name
+          ? t("component.search.typeToSearch")
+          : !isSearchable(name)
+            ? undefined
+            : search.busy || stale
+              ? t("component.search.searching")
+              : search.partial
+                ? t("videoEdit.songs.searchPartial")
+                : t("videoEdit.songs.noTracks")
+      }
+      footer={
+        <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+          <span className="flex items-center gap-1 pointer-coarse:hidden">
+            <Kbd>{SONG_SHORTCUT_KEYS.confirm}</Kbd>
+            {t(
+              autoHighlight
+                ? "videoEdit.songs.enterTakes"
+                : "videoEdit.songs.enterKeeps"
+            )}
+          </span>
+          {search.partial && <span>{t("videoEdit.songs.searchPartial")}</span>}
+        </span>
+      }
+      onValueChange={(next) => {
+        setLooking(true)
+        onValueChange(next)
+      }}
+      onPick={(track) => {
+        setLooking(false)
+        onPick(track)
+      }}
+    />
+  )
+}
+
 /**
  * The song's name doubles as the search for it: start typing and real tracks are
  * offered, take one and everything else fills itself in, or ignore them and what
@@ -175,15 +263,8 @@ export function SongNameField({
   const { t } = useT()
   const fieldId = useId()
   const workspace = useSongWorkspace()
-  // Only for someone actively looking: a name that's just sitting there, or
-  // that matching already filled in, shouldn't spend Apple's search allowance.
-  const [looking, setLooking] = useState(false)
   const edited = useRef(false)
   const attemptedSave = useSongEditor((state) => state.attemptedSave)
-  const name = song.name.trim()
-  const query = useDebounced(name, SEARCH_DEBOUNCE_MS)
-  const search = useTrackSearch(query, looking)
-  const stale = name !== query || search.outdated
   return (
     <div className="grid min-w-40 flex-1 gap-1">
       <label
@@ -193,66 +274,25 @@ export function SongNameField({
         {t("editor.music.trackNameInput")}
         <ShortcutHint shortcut="search" />
       </label>
-      <SuggestField
+      <TrackNameInput
         id={fieldId}
         value={song.name}
-        items={search.tracks}
-        itemKey={(track) => track.key}
-        itemText={(track) => track.name}
-        renderItem={(track) => <TrackOption track={track} />}
-        placeholder={t("videoEdit.songs.namePlaceholder")}
         disabled={disabled}
         autoFocus={autoFocus}
         autoHighlight={autoHighlight}
-        stale={stale}
-        busy={search.busy}
-        searchLabel={t("videoEdit.songs.searchTracks")}
-        leaveOnSettle
-        invalid={attemptedSave && !name}
+        invalid={attemptedSave && !song.name.trim()}
         className="h-8 pointer-coarse:h-9"
         marker="song-name-field"
-        onOpenChange={setLooking}
         onBlur={() => {
-          setLooking(false)
           workspace.settleText(song.id, "name", edited.current)
           edited.current = false
         }}
-        // Nothing at all on a first letter, rather than a popup flashing up to
-        // say that there's nothing to say yet.
-        empty={
-          !name
-            ? t("component.search.typeToSearch")
-            : !isSearchable(name)
-              ? undefined
-              : search.busy || stale
-                ? t("component.search.searching")
-                : search.partial
-                  ? t("videoEdit.songs.searchPartial")
-                  : t("videoEdit.songs.noTracks")
-        }
-        footer={
-          <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
-            <span className="flex items-center gap-1 pointer-coarse:hidden">
-              <Kbd>{SONG_SHORTCUT_KEYS.confirm}</Kbd>
-              {t(
-                autoHighlight
-                  ? "videoEdit.songs.enterTakes"
-                  : "videoEdit.songs.enterKeeps"
-              )}
-            </span>
-            {search.partial && (
-              <span>{t("videoEdit.songs.searchPartial")}</span>
-            )}
-          </span>
-        }
         onValueChange={(next) => {
           edited.current = true
-          setLooking(true)
           workspace.rename(song.id, next)
         }}
         onPick={(track) => {
           edited.current = false
-          setLooking(false)
           workspace.pickTrack(song.id, track)
         }}
         onPaste={(event) => {

@@ -1,9 +1,9 @@
-import type { ChannelSummary, Video, VideoRef } from "./types"
+import type { ChannelSummary, Video, VideoRef, VideoSong } from "./types"
 
 export type RelationshipField = "simulcasts" | "refers" | "sources" | "clips"
 export interface VideoCurationEdit {
   topicId?: string | null
-  songCount?: number
+  songs?: VideoSong[]
   addMentions?: ChannelSummary[]
   removeMentions?: string[]
   relationships?: Partial<
@@ -59,11 +59,7 @@ export function rememberVideoEdit(
         : "topicId" in previous
           ? { topicId: previous.topicId }
           : {}),
-      ...("songCount" in edit
-        ? { songCount: edit.songCount }
-        : "songCount" in previous
-          ? { songCount: previous.songCount }
-          : {}),
+      songs: edit.songs ?? previous.songs,
       addMentions: mentions.add,
       removeMentions: mentions.remove,
       relationships,
@@ -105,7 +101,10 @@ export function withMentionAdditions(video: Video, now = Date.now()): Video {
   const edit = stored.edit
   const next = { ...video }
   if ("topicId" in edit) next.topic_id = edit.topicId
-  if (edit.songCount !== undefined) next.songcount = edit.songCount
+  if (edit.songs) {
+    next.songs = edit.songs
+    next.songcount = edit.songs.length
+  }
   if (Array.isArray(video.mentions) || edit.addMentions?.length)
     next.mentions = applyChanges(video.mentions ?? [], {
       add: edit.addMentions,

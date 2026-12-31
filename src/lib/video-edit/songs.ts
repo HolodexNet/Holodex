@@ -320,6 +320,20 @@ export const NO_TRACK = {
   trackName: null,
 } satisfies Partial<SongDraft>
 
+/** Suggest the track title without crediting the cover singer as the original artist. */
+export function quickSongName(title: string): string {
+  const quoted = /[「『]([^」』]+)[」』]/.exec(title)
+  if (quoted) return quoted[1].trim()
+  return title
+    .replace(/【[^】]*】|\[[^\]]*\]/g, " ")
+    .replace(
+      /[(（]\s*(?:cover|歌ってみた|original song|official (?:mv|music video))[^)）]*[)）]/gi,
+      ""
+    )
+    .split(/\s+[-–—/|]\s+|[／｜]|\s+(?:cover(?:ed)? by\b|歌ってみた)/i)[0]
+    .trim()
+}
+
 export const hasTrack = (song: Pick<SongDraft, "itunesid" | "art" | "amUrl">) =>
   !!(song.itunesid || song.art || song.amUrl)
 

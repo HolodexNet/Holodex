@@ -8,6 +8,8 @@ import { canEditSong } from "@/lib/permissions"
 import type { Video } from "@/lib/types"
 import {
   runSongSave,
+  type SongSavePlan,
+  type SongSaveServices,
   type SongSaveState,
   type SongSaveStop,
 } from "@/lib/video-edit/save-songs"
@@ -22,6 +24,31 @@ import {
   type Track,
 } from "@/lib/video-edit/songs"
 import { useAuth } from "@/stores/auth"
+
+/** Save from either editor and keep the watch timeline in sync with Musicdex. */
+export async function saveVideoSongs(
+  video: Video,
+  changes: Omit<SongSavePlan, "videoId">,
+  progress: SongSaveServices["progress"] = () => {}
+) {
+  const outcome = await runSongSave(
+    { videoId: video.id, ...changes },
+    {
+      put: musicApi.saveSong,
+      remove: musicApi.deleteSong,
+      read: (signal) => musicApi.videoSongs(video.channel.id, video.id, signal),
+      refreshSession: async () => {
+        const session = await api.refreshSession(AbortSignal.timeout(10_000))
+        useAuth.getState().setSession(session)
+      },
+      progress,
+    },
+    new AbortController().signal
+  )
+  if (outcome.songs)
+    reconcileVideoEdits({ [video.id]: { songs: outcome.songs } })
+  return outcome
+}
 
 /**
  * One video's songs while they're being edited. Nothing reaches the server until
@@ -407,26 +434,15 @@ export const useSongEditor = create<SongEditorState>((set, get) => ({
     const planned = new Map(ready.map((row) => [row.song.id, row.song]))
     const scope = state.scope
     set({ saving: true, saveResults: {} })
-    const outcome = await runSongSave(
+    const outcome = await saveVideoSongs(
+      video,
       {
-        videoId: video.id,
         upserts: ready.map((row) => songPayload(row.song, video)),
         removals,
       },
-      {
-        put: (song, signal) => musicApi.saveSong(song, signal),
-        remove: (target, signal) => musicApi.deleteSong(target, signal),
-        read: (signal) =>
-          musicApi.videoSongs(video.channel.id, video.id, signal),
-        refreshSession: async () => {
-          const session = await api.refreshSession(AbortSignal.timeout(10_000))
-          useAuth.getState().setSession(session)
-        },
-        progress: (results) => {
-          if (get().scope === scope) set({ saveResults: { ...results } })
-        },
-      },
-      new AbortController().signal
+      (results) => {
+        if (get().scope === scope) set({ saveResults: { ...results } })
+      }
     )
 
     const entries = Object.entries(outcome.results)
@@ -463,8 +479,6 @@ export const useSongEditor = create<SongEditorState>((set, get) => ({
           restored: 0,
         }
       })
-    if (outcome.songs)
-      reconcileVideoEdits({ [video.id]: { songCount: outcome.songs.length } })
     return {
       saved: entries.filter(([, result]) => result === "saved").length,
       notSaved: entries.filter(([, result]) => result !== "saved").length,
