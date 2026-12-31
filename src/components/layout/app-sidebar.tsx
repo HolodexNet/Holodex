@@ -200,25 +200,18 @@ function FavoritesSection() {
   // <SidebarGroup>
   //   <SidebarGroupLabel>{t("component.mainNav.favorites")}</SidebarGroupLabel>
   //   <SidebarGroupContent>
+  if (entries.length === 0 && !loggedIn) return null
+
   return entries.length === 0 ? (
     <div className="flex flex-col items-start gap-2 px-3 pb-2 text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">
-      {loggedIn
-        ? t("views.channels.favoritesAreEmpty")
-        : t("views.app.loginCallToAction")}
+      {t("views.channels.favoritesAreEmpty")}
       <Button
         nativeButton={false}
         variant="outline"
         size="sm"
-        render={
-          <Link
-            to={loggedIn ? "/channel" : "/login"}
-            onClick={() => setOpenMobile(false)}
-          />
-        }
+        render={<Link to="/channel" onClick={() => setOpenMobile(false)} />}
       >
-        {loggedIn
-          ? t("views.favorites.manageFavorites")
-          : t("component.mainNav.login")}
+        {t("views.favorites.manageFavorites")}
       </Button>
     </div>
   ) : (
