@@ -286,7 +286,6 @@ views:
     blockedAreEmpty: Kamu tidak memblokir channel manapun.
   home:
     collateCollabs: Kelompokkan kolaborasi
-    collateCollabsHint: Merapikan tampilan dengan mengelompokkan siaran yang tampak seperti kolaborasi
     collabPerspectives: '{n} perspektif'
     collabViewers: '{0} di semua siaran'
     previewPerspective: Pratinjau perspektif {0}
@@ -407,11 +406,6 @@ views:
       - Besar
       - Sedang
       - Kecil
-    hideCollabStreamsLabel: Sembunyikan Siaran Kolaborasi
-    hidePlaceholderStreams: Sembunyikan Jadwal Siaran Sementara
-    hideMissingStreams: Sembunyikan Siaran Hilang
-    ignoredTopicsLabel: Topik yang Diabaikan
-    ignoredTopicsMsg: Menyembunyikan video yang berkaitan dengan topik yang dipilih dari halaman Beranda dan Favorit
     theme: Tema
     moreSettings: Pengaturan Lainnya
     interfaceLanguage: Bahasa antarmuka
@@ -503,9 +497,6 @@ views:
     paletteSurface: Permukaan
     paletteBase: Dasar
     scrollModeDescription: Memuat lebih banyak video otomatis saat kamu menggulir. Jika dimatikan, halaman berikutnya dimuat lewat tombol.
-    hideMissingStreamsMsg: Menyembunyikan siaran yang sudah dihapus atau dijadikan privat.
-    hide247Streams: Sembunyikan Siaran 24/7
-    hide247StreamsMsg: Menyembunyikan siaran yang sudah live lebih dari 24 jam.
     blockedDescription: Video dari saluran yang diblokir disembunyikan di seluruh Holodex.
     unblock: Buka blokir
   app:

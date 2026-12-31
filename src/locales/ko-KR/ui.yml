@@ -288,7 +288,6 @@ views:
     blockedAreEmpty: 차단한 채널이 없습니다.
   home:
     collateCollabs: 콜라보 묶기
-    collateCollabsHint: 콜라보로 보이는 방송을 묶어 목록을 깔끔하게 정리합니다
     collabPerspectives: 시점 {n}개
     collabViewers: 전체 방송 합계 {0}
     previewPerspective: '{0} 시점 미리보기'
@@ -409,11 +408,6 @@ views:
       - 크게
       - 중간
       - 작게
-    hideCollabStreamsLabel: 콜라보 방송 숨기기
-    hidePlaceholderStreams: 예약된 YouTube 방송만 표시하기
-    hideMissingStreams: 사라진 방송 숨기기
-    ignoredTopicsLabel: 무시된 주제
-    ignoredTopicsMsg: 홈과 즐겨찾기 페이지에서 해당 주제의 동영상을 숨깁니다
     theme: 테마
     moreSettings: 추가 설정
     interfaceLanguage: 인터페이스 언어
@@ -505,9 +499,6 @@ views:
     paletteSurface: 표면
     paletteBase: 바탕
     scrollModeDescription: 스크롤하면 동영상을 자동으로 더 불러옵니다. 끄면 버튼을 눌러 다음 페이지를 불러옵니다.
-    hideMissingStreamsMsg: 삭제되었거나 비공개로 전환된 방송을 숨깁니다.
-    hide247Streams: 24시간 방송 숨기기
-    hide247StreamsMsg: 24시간 넘게 계속되고 있는 방송을 숨깁니다.
     blockedDescription: 차단한 채널의 동영상은 Holodex 어디에도 표시되지 않습니다.
     unblock: 차단 해제
   app:

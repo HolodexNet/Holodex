@@ -286,7 +286,6 @@ views:
     blockedAreEmpty: ブロックしているチャンネルはありません
   home:
     collateCollabs: コラボをまとめる
-    collateCollabsHint: コラボと思われる配信をまとめて、一覧をすっきりさせます
     collabPerspectives: '{n}視点'
     collabViewers: '全配信の合計: {0}'
     previewPerspective: '{0}の視点をプレビュー'
@@ -407,11 +406,6 @@ views:
       - 大
       - 中
       - 小
-    hideCollabStreamsLabel: コラボ配信を表示しない
-    hidePlaceholderStreams: プレースホルダーの配信を隠す
-    hideMissingStreams: 欠落した配信を表示しない
-    ignoredTopicsLabel: 除外するトピック
-    ignoredTopicsMsg: これらのトピックの動画はホームとお気に入りに表示されなくなります
     theme: テーマ
     moreSettings: その他の設定
     interfaceLanguage: 表示言語
@@ -503,9 +497,6 @@ views:
     paletteSurface: サーフェス
     paletteBase: ベース
     scrollModeDescription: スクロールに合わせて動画を自動で読み込みます。オフの場合はボタンで次のページを読み込みます。
-    hideMissingStreamsMsg: 削除または非公開になった配信を非表示にします。
-    hide247Streams: 24時間配信を非表示
-    hide247StreamsMsg: 24時間以上続いている配信を非表示にします。
     blockedDescription: ブロックしたチャンネルの動画は、Holodexのどこにも表示されません。
     unblock: ブロック解除
   app:

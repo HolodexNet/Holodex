@@ -273,7 +273,6 @@ views:
     blockedAreEmpty: No brokku.
   home:
     collateCollabs: Corabo matomeru
-    collateCollabsHint: Corabo ppoi raibu matomete sukkiri peko
     collabPerspectives: '{n} shiten'
     collabViewers: Zenbu no raibu de {0}
     previewPerspective: '{0} shiten chotto miru'
@@ -387,11 +386,6 @@ views:
       - Big
       - Not big, not small
       - Small
-    hideCollabStreamsLabel: Corabo stream no show
-    hidePlaceholderStreams: Yotei waku raibu no show
-    hideMissingStreams: Kieta raibu no show
-    ignoredTopicsLabel: No see
-    ignoredTopicsMsg: Kono topic no video wa Hoomu and Feibaritto de kakusu
     theme: Tema
     moreSettings: Motto settei
     interfaceLanguage: Gamen no ranguige
@@ -483,9 +477,6 @@ views:
     paletteSurface: Hyoumen
     paletteBase: Beesu
     scrollModeDescription: Sukurooru shitara video oto roodo peko. Off nara botan de next peeji.
-    hideMissingStreamsMsg: Kesareta or himitsu no raibu kakusu peko.
-    hide247Streams: 24/7 raibu no show
-    hide247StreamsMsg: 24 jikan ijou no raibu kakusu peko.
     blockedDescription: Brokku channeru no video wa doko ni mo denai peko.
     unblock: No block
   app:

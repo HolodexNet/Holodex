@@ -286,7 +286,6 @@ views:
     blockedAreEmpty: У вас нет заблокированных каналов.
   home:
     collateCollabs: Группировать коллабы
-    collateCollabsHint: 'Меньше лишнего: стримы, похожие на коллабы, объединяются в группы'
     collabPerspectives: 'Ракурсов: {n}'
     collabViewers: '{0} на всех стримах'
     previewPerspective: 'Предпросмотр: {0}'
@@ -407,11 +406,6 @@ views:
       - Крупный
       - Средний
       - Маленький
-    hideCollabStreamsLabel: Скрыть коллабы
-    hidePlaceholderStreams: Скрыть стримы без комнат ожидания
-    hideMissingStreams: Скрыть пропавшие стримы
-    ignoredTopicsLabel: Игнорируемые темы
-    ignoredTopicsMsg: Скрыть видео по этим темам на главной странице и в Избранном
     theme: Тема
     moreSettings: Дополнительные параметры
     interfaceLanguage: Язык интерфейса
@@ -503,9 +497,6 @@ views:
     paletteSurface: Поверхность
     paletteBase: База
     scrollModeDescription: Автоматически загружает ещё видео при прокрутке. Если выключено, следующую страницу загружает кнопка.
-    hideMissingStreamsMsg: Скрывает удалённые и закрытые стримы.
-    hide247Streams: Скрыть стримы 24/7
-    hide247StreamsMsg: Скрывает стримы, которые идут дольше 24 часов.
     blockedDescription: Видео заблокированных каналов скрыты на всём Holodex.
     unblock: Разблокировать
   app:

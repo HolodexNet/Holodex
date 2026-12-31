@@ -286,7 +286,6 @@ views:
     blockedAreEmpty: Engellediğiz kanal yok.
   home:
     collateCollabs: Collabları grupla
-    collateCollabsHint: Collab gibi görünen yayınları gruplayarak kalabalığı azaltır
     collabPerspectives: '{n} bakış açısı'
     collabViewers: Tüm yayınlarda {0}
     previewPerspective: '{0} bakış açısını önizle'
@@ -407,11 +406,6 @@ views:
       - Büyük
       - Orta
       - Küçük
-    hideCollabStreamsLabel: Collab yayınları sakla
-    hidePlaceholderStreams: Yer Tutucu Yayınları Gizle
-    hideMissingStreams: Kayıp Yayınları Gizle
-    ignoredTopicsLabel: Yok Sayılan Konular
-    ignoredTopicsMsg: Ana Sayfadan ve Favorilerden seçili konulara sahip videolar kaldırılır
     theme: Tema
     moreSettings: Daha Fazla Ayar
     interfaceLanguage: Arayüz dili
@@ -503,9 +497,6 @@ views:
     paletteSurface: Yüzey
     paletteBase: Taban
     scrollModeDescription: Siz kaydırdıkça daha fazla videoyu otomatik yükler. Kapalıyken sonraki sayfa bir düğmeyle yüklenir.
-    hideMissingStreamsMsg: Silinen ya da gizliye alınan yayınları gizler.
-    hide247Streams: 7/24 Yayınları Gizle
-    hide247StreamsMsg: 24 saatten uzun süredir canlı olan yayınları gizler.
     blockedDescription: Engellenen kanalların videoları Holodex'in her yerinde gizlenir.
     unblock: Engeli kaldır
   app:

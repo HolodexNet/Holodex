@@ -288,7 +288,6 @@ views:
     blockedAreEmpty: 您没有添加任何频道进黑名单
   home:
     collateCollabs: 合并联动
-    collateCollabsHint: 将看起来像联动的直播归为一组，让列表更清爽
     collabPerspectives: '{n}个视角'
     collabViewers: 所有直播共{0}
     previewPerspective: 预览{0}的视角
@@ -409,11 +408,6 @@ views:
       - 大
       - 中
       - 小
-    hideCollabStreamsLabel: 隐藏联动直播
-    hidePlaceholderStreams: 隐藏直播活动资讯
-    hideMissingStreams: 隐藏缺失的直播
-    ignoredTopicsLabel: 忽略以下标签
-    ignoredTopicsMsg: 在主页和收藏夹页面中隐藏以下标签的视频
     theme: 主题
     moreSettings: 更多设置
     interfaceLanguage: 界面语言
@@ -505,9 +499,6 @@ views:
     paletteSurface: 表面
     paletteBase: 基底
     scrollModeDescription: 滚动时自动加载更多视频。关闭后，需点击按钮加载下一页。
-    hideMissingStreamsMsg: 隐藏已删除或设为私享的直播。
-    hide247Streams: 隐藏24小时直播
-    hide247StreamsMsg: 隐藏持续直播超过24小时的直播。
     blockedDescription: 被屏蔽频道的视频在Holodex的任何地方都不会显示。
     unblock: 取消屏蔽
   app:

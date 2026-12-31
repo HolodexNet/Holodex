@@ -136,12 +136,14 @@ function LiveSortControl({
 
 function FilterPopover({
   tab,
+  favorites,
   liveSort,
   onLiveSort,
   before,
   onBefore,
 }: {
   tab: HomeTab
+  favorites: boolean
   liveSort: LiveSort
   onLiveSort: (sort: LiveSort) => void
   before: string
@@ -172,7 +174,7 @@ function FilterPopover({
       </PopoverTrigger>
       <PopoverContent
         align="end"
-        className="w-[min(22rem,calc(100vw-1.5rem))] gap-3"
+        className="max-h-(--available-height) w-[min(22rem,calc(100vw-1.5rem))] gap-3 overflow-y-auto overscroll-contain max-sm:**:data-[slot=hint]:hidden"
       >
         {tab === "live" ? (
           <div className="xl:hidden">
@@ -208,7 +210,7 @@ function FilterPopover({
             </div>
           }
         >
-          <FeedFilters />
+          <FeedFilters favorites={favorites} />
         </Suspense>
       </PopoverContent>
     </Popover>
@@ -398,6 +400,7 @@ export function HomePage({ favorites = false }: { favorites?: boolean }) {
       )}
       <FilterPopover
         tab={tab}
+        favorites={favorites}
         liveSort={liveSort}
         onLiveSort={setLiveSort}
         before={before}

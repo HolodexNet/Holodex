@@ -26,7 +26,10 @@ export function SwitchRow({
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-medium">{label}</span>
         {description && (
-          <span className="block text-[13px] text-muted-foreground">
+          <span
+            data-slot="hint"
+            className="block text-[13px] text-muted-foreground"
+          >
             {description}
           </span>
         )}

@@ -288,7 +288,6 @@ views:
     blockedAreEmpty: Tiada saluran yang disekat.
   home:
     collateCollabs: Kumpulkan siarsama
-    collateCollabsHint: Kemaskan paparan dengan mengumpulkan siaran yang kelihatan seperti siarsama
     collabPerspectives: '{n} perspektif'
     collabViewers: '{0} merentas semua siaran'
     previewPerspective: Pratonton perspektif {0}
@@ -409,11 +408,6 @@ views:
       - Besar
       - Sederhana
       - Kecil
-    hideCollabStreamsLabel: Sembunyikan Siarsama
-    hidePlaceholderStreams: Sembunyikan Siaran Sementara
-    hideMissingStreams: Siaran Tak Tersedia Disorok
-    ignoredTopicsLabel: Topik Diketepikan
-    ignoredTopicsMsg: Video yang bertopik berikut disembunyikan di laman Utama dan Kegemaran
     theme: Warna tema
     moreSettings: Tetapan Lanjutan
     interfaceLanguage: Bahasa antara muka
@@ -505,9 +499,6 @@ views:
     paletteSurface: Permukaan
     paletteBase: Asas
     scrollModeDescription: Memuatkan lebih banyak video secara automatik semasa anda menatal. Apabila dimatikan, butang akan memuatkan laman seterusnya.
-    hideMissingStreamsMsg: Sembunyikan siaran yang telah dipadam atau dijadikan peribadi.
-    hide247Streams: Sembunyikan Siaran 24/7
-    hide247StreamsMsg: Sembunyikan siaran yang telah berlangsung lebih daripada 24 jam.
     blockedDescription: Video daripada saluran yang disekat disembunyikan di seluruh Holodex.
     unblock: Nyahsekat
   app:

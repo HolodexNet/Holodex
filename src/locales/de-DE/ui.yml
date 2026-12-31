@@ -286,7 +286,6 @@ views:
     blockedAreEmpty: Du hast keine Kanäle blockiert.
   home:
     collateCollabs: Collabs gruppieren
-    collateCollabsHint: Fasst Streams zusammen, die nach Collabs aussehen, damit alles übersichtlicher ist
     collabPerspectives: '{n} Perspektive | {n} Perspektiven'
     collabViewers: '{0} über alle Streams'
     previewPerspective: Perspektive von {0} in der Vorschau
@@ -407,11 +406,6 @@ views:
       - Groß
       - Mittel
       - Klein
-    hideCollabStreamsLabel: Collab-Streams ausblenden
-    hidePlaceholderStreams: Platzhalter-Streams ausblenden
-    hideMissingStreams: Fehlende Streams ausblenden
-    ignoredTopicsLabel: Ignorierte Themen
-    ignoredTopicsMsg: Videos mit diesen Themen von der Startseite und deinen Favoriten ausblenden
     theme: Design
     moreSettings: Weitere Einstellungen
     interfaceLanguage: Sprache der Oberfläche
@@ -503,9 +497,6 @@ views:
     paletteSurface: Fläche
     paletteBase: Basis
     scrollModeDescription: Lädt beim Scrollen automatisch weitere Videos. Wenn ausgeschaltet, lädt eine Schaltfläche die nächste Seite.
-    hideMissingStreamsMsg: Blendet Streams aus, die gelöscht oder auf privat gestellt wurden.
-    hide247Streams: 24/7-Streams ausblenden
-    hide247StreamsMsg: Blendet Streams aus, die seit mehr als 24 Stunden live sind.
     blockedDescription: Videos von blockierten Kanälen sind überall auf Holodex ausgeblendet.
     unblock: Nicht mehr blockieren
   app:

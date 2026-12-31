@@ -285,7 +285,6 @@ views:
     blockedAreEmpty: Você não bloqueou nenhum canal.
   home:
     collateCollabs: Agrupar collabs
-    collateCollabsHint: Reduz a bagunça agrupando lives que parecem ser collabs
     collabPerspectives: '{n} perspectiva | {n} perspectivas'
     collabViewers: '{0} em todas as lives'
     previewPerspective: Pré-visualizar a perspectiva de {0}
@@ -406,11 +405,6 @@ views:
       - Grande
       - Médio
       - Pequeno
-    hideCollabStreamsLabel: Ocultar Collab Streams
-    hidePlaceholderStreams: Ocultar lives provisórias
-    hideMissingStreams: Ocultar lives indisponíveis
-    ignoredTopicsLabel: Tópicos Ignorados
-    ignoredTopicsMsg: Ocultar vídeos com esses tópicos das páginas Início e Favoritos
     theme: Tema
     moreSettings: Mais configurações
     interfaceLanguage: Idioma da interface
@@ -502,9 +496,6 @@ views:
     paletteSurface: Superfície
     paletteBase: Base
     scrollModeDescription: Carrega mais vídeos automaticamente ao rolar. Quando desativado, um botão carrega a próxima página.
-    hideMissingStreamsMsg: Oculta lives que foram excluídas ou ficaram privadas.
-    hide247Streams: Ocultar lives 24/7
-    hide247StreamsMsg: Oculta lives que estão no ar há mais de 24 horas.
     blockedDescription: Os vídeos de canais bloqueados ficam ocultos em todo o Holodex.
     unblock: Desbloquear
   app:

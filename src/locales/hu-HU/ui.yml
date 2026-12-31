@@ -288,7 +288,6 @@ views:
     blockedAreEmpty: Még egy csatornát sem blokkoltál.
   home:
     collateCollabs: Collabok csoportosítása
-    collateCollabsHint: 'Átláthatóbb nézet: összevonja a collabnak tűnő streameket'
     collabPerspectives: '{n} nézőpont'
     collabViewers: '{0} az összes streamen'
     previewPerspective: '{0} nézőpontjának előnézete'
@@ -409,11 +408,6 @@ views:
       - Nagy
       - Közepes
       - Kicsi
-    hideCollabStreamsLabel: Vendégkénti streamek elrejtése
-    hidePlaceholderStreams: Tervezett streamek elrejtése
-    hideMissingStreams: Hiányzó streamek elrejtése
-    ignoredTopicsLabel: Figyelmen kívül hagyott témák
-    ignoredTopicsMsg: Elrejti a Kezdőlapból és a Kedvencekből a videókat ebben a témában
     theme: Téma
     moreSettings: További beállítások
     interfaceLanguage: Felület nyelve
@@ -505,9 +499,6 @@ views:
     paletteSurface: Felület
     paletteBase: Alap
     scrollModeDescription: Görgetés közben automatikusan további videókat tölt be. Kikapcsolva egy gomb tölti be a következő oldalt.
-    hideMissingStreamsMsg: Elrejti a törölt vagy priváttá tett streameket.
-    hide247Streams: 24/7 streamek elrejtése
-    hide247StreamsMsg: Elrejti a több mint 24 órája élő streameket.
     blockedDescription: A blokkolt csatornák videói mindenhol rejtve vannak a Holodexen.
     unblock: Feloldás
   app:

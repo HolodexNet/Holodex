@@ -286,7 +286,6 @@ views:
     blockedAreEmpty: U have no bwocked channews.
   home:
     collateCollabs: Gwoup cowwabs
-    collateCollabsHint: Weduce cwuttew by gwouping stweams dat wook wike cowwabs
     collabPerspectives: '{n} pewspective | {n} pewspectives'
     collabViewers: '{0} acwoss stweams'
     previewPerspective: Pweview {0} pewspective
@@ -407,11 +406,6 @@ views:
       - Lawge
       - Medium
       - Smaww
-    hideCollabStreamsLabel: Hide cowwab stweams
-    hidePlaceholderStreams: Hide pwacehowdew stweams
-    hideMissingStreams: Hide Missing Stweams
-    ignoredTopicsLabel: Ignowed topics
-    ignoredTopicsMsg: Hide bideos with these topics fwom da home and favowites pages
     theme: Theme
     moreSettings: Mowe settings
     interfaceLanguage: Intewface wanguage
@@ -503,9 +497,6 @@ views:
     paletteSurface: Suwface
     paletteBase: Base
     scrollModeDescription: Woad mowe bideos automaticawwy as u scwoww. When off, a button woads da next page.
-    hideMissingStreamsMsg: Hide stweams dat wewe deweted ow made pwivate.
-    hide247Streams: Hide 24/7 Stweams
-    hide247StreamsMsg: Hide stweams dat haz been wive fow mowe dan 24 houws.
     blockedDescription: Bideos fwom bwocked channews awe hidden evewywhewe on Howodex.
     unblock: Unbwock
   app:

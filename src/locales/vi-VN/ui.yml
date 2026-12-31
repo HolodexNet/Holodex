@@ -286,7 +286,6 @@ views:
     blockedAreEmpty: Bạn không có kênh đã chặn nào.
   home:
     collateCollabs: Gộp collab
-    collateCollabsHint: Giảm lộn xộn bằng cách gộp các stream có vẻ là collab
     collabPerspectives: '{n} góc nhìn'
     collabViewers: '{0} trên tất cả các stream'
     previewPerspective: Xem trước góc nhìn của {0}
@@ -407,11 +406,6 @@ views:
       - Lớn
       - Vừa
       - Nhỏ
-    hideCollabStreamsLabel: Ẩn Stream Collab
-    hidePlaceholderStreams: Ẩn các stream đã lên lịch
-    hideMissingStreams: Ẩn stream bị thiếu
-    ignoredTopicsLabel: Topic đã bỏ qua
-    ignoredTopicsMsg: Ẩn các video có các topic này khỏi Trang chủ và Trang ưa thích
     theme: Giao diện
     moreSettings: Các cài đặt bổ sung
     interfaceLanguage: Ngôn ngữ giao diện
@@ -503,9 +497,6 @@ views:
     paletteSurface: Bề mặt
     paletteBase: Cơ sở
     scrollModeDescription: Tự động tải thêm video khi bạn cuộn. Khi tắt, trang tiếp theo được tải bằng nút bấm.
-    hideMissingStreamsMsg: Ẩn các stream đã bị xóa hoặc chuyển sang riêng tư.
-    hide247Streams: Ẩn stream 24/7
-    hide247StreamsMsg: Ẩn các stream đã phát trực tiếp hơn 24 giờ.
     blockedDescription: Video từ các kênh bị chặn sẽ bị ẩn ở mọi nơi trên Holodex.
     unblock: Bỏ chặn
   app:

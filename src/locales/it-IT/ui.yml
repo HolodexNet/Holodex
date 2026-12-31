@@ -286,7 +286,6 @@ views:
     blockedAreEmpty: Non hai bloccato nessun canale.
   home:
     collateCollabs: Raggruppa collaborazioni
-    collateCollabsHint: Riduce la confusione raggruppando le live che sembrano collaborazioni
     collabPerspectives: '{n} prospettiva | {n} prospettive'
     collabViewers: '{0} tra tutte le live'
     previewPerspective: Anteprima della prospettiva di {0}
@@ -407,11 +406,6 @@ views:
       - Largo
       - Medio
       - Piccolo
-    hideCollabStreamsLabel: Nascondi Collaborazioni
-    hidePlaceholderStreams: Nascondi live segnaposto
-    hideMissingStreams: Nascondi live mancanti
-    ignoredTopicsLabel: Argomenti Ignorati
-    ignoredTopicsMsg: Nascondi video con questi argomenti dalle pagine Home e Preferiti
     theme: Tema
     moreSettings: Altre impostazioni
     interfaceLanguage: Lingua dell'interfaccia
@@ -503,9 +497,6 @@ views:
     paletteSurface: Superficie
     paletteBase: Base
     scrollModeDescription: Carica automaticamente altri video mentre scorri. Se disattivato, un pulsante carica la pagina successiva.
-    hideMissingStreamsMsg: Nasconde le live eliminate o rese private.
-    hide247Streams: Nascondi live 24/7
-    hide247StreamsMsg: Nasconde le live in corso da più di 24 ore.
     blockedDescription: I video dei canali bloccati sono nascosti ovunque su Holodex.
     unblock: Sblocca
   app:

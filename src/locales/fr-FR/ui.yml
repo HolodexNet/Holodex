@@ -285,7 +285,6 @@ views:
     blockedAreEmpty: Vous n'avez bloqué aucune chaine.
   home:
     collateCollabs: Regrouper les collaborations
-    collateCollabsHint: Allège l'affichage en regroupant les streams qui ressemblent à des collaborations
     collabPerspectives: '{n} point de vue | {n} points de vue'
     collabViewers: "{0} sur l'ensemble des streams"
     previewPerspective: Prévisualiser le point de vue de {0}
@@ -406,11 +405,6 @@ views:
       - Grande
       - Moyenne
       - Petite
-    hideCollabStreamsLabel: Masquer les streams en collaborations
-    hidePlaceholderStreams: Masquer les streams provisoires
-    hideMissingStreams: Masquer les streams manquants
-    ignoredTopicsLabel: Sujets ignorés
-    ignoredTopicsMsg: Cacher les vidéos avec ces sujets de la page d'accueil et des favoris
     theme: Thème
     moreSettings: Plus de paramètres
     interfaceLanguage: Langue de l'interface
@@ -502,9 +496,6 @@ views:
     paletteSurface: Surface
     paletteBase: Base
     scrollModeDescription: Charge automatiquement plus de vidéos au défilement. Si désactivé, un bouton charge la page suivante.
-    hideMissingStreamsMsg: Masque les streams supprimés ou passés en privé.
-    hide247Streams: Masquer les streams 24h/24
-    hide247StreamsMsg: Masque les streams en direct depuis plus de 24 heures.
     blockedDescription: Les vidéos des chaines bloquées sont masquées partout sur Holodex.
     unblock: Débloquer
   app:

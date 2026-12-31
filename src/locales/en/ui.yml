@@ -317,7 +317,7 @@ views:
     blockedAreEmpty: You have no blocked channels.
   home:
     collateCollabs: Group collabs
-    collateCollabsHint: Reduce clutter by grouping streams that look like collabs
+    collateCollabsHint: Matching collab streams share one card
     collabPerspectives: '{n} perspective | {n} perspectives'
     collabViewers: '{0} across streams'
     previewPerspective: 'Preview {0} perspective'
@@ -445,12 +445,14 @@ views:
       - Large
       - Medium
       - Small
-    hideCollabStreamsLabel: Hide Collab Streams
-    hideCollabStreamsMsg: When toggled, your favorites feed will only show videos streamed by your oshis, and hide streams where your faves show up but is streamed by someone else.
-    hidePlaceholderStreams: Hide Placeholder Streams
-    hideMissingStreams: Hide Missing Streams
-    ignoredTopicsLabel: Ignored Topics
-    ignoredTopicsMsg: Hide videos with these topics from the Home and Favorites pages
+    hideCollabStreamsLabel: Hide guest streams
+    hideCollabStreamsMsg: Hide streams where your favorites / vtubers from current org are guests
+    hideCollabStreamsMsgFavorites: Hide streams where your favorites are guests
+    hideCollabStreamsMsgOrg: Hide streams where {org} VTubers are guests
+    hidePlaceholderStreams: Hide placeholder streams
+    hideMissingStreams: Hide missing streams
+    ignoredTopicsLabel: Hidden topics
+    ignoredTopicsMsg: Hide videos with these topics from feeds
     theme: Theme
     moreSettings: More Settings
     interfaceLanguage: Interface language
@@ -547,10 +549,10 @@ views:
     paletteSurface: Surface
     paletteBase: Base
     scrollModeDescription: Load more videos automatically as you scroll. When off, a button loads the next page.
-    hidePlaceholderStreamsMsg: Placeholders track events and streams on non-tracked platforms (e.g. SPWN / bilibili), but are curated by editors manually and might contain inaccurate information.
-    hideMissingStreamsMsg: Hide streams that were deleted or made private.
-    hide247Streams: Hide 24/7 Streams
-    hide247StreamsMsg: Hide streams that have been live for more than 24 hours.
+    hidePlaceholderStreamsMsg: Manually added for untracked platforms; may be inaccurate
+    hideMissingStreamsMsg: Usually deleted or made private
+    hide247Streams: Hide 24/7 streams
+    hide247StreamsMsg: Criteria is >24 hrs streamed
     blockedDescription: Videos from blocked channels are hidden everywhere on Holodex.
     unblock: Unblock
   app:

@@ -2,8 +2,10 @@ import { useId, useState } from "react"
 
 import { MultiCombobox } from "@/components/common/multi-combobox"
 import { SwitchRow } from "@/components/common/switch-row"
+import { ALL_VTUBERS } from "@/lib/consts"
 import { useT } from "@/lib/i18n"
 import { useTopics } from "@/lib/queries"
+import { useOrgStore } from "@/stores/org"
 import { useSettings } from "@/stores/settings"
 
 const prettyTopic = (id: string) => id.replace(/_/g, " ")
@@ -12,8 +14,15 @@ const prettyTopic = (id: string) => id.replace(/_/g, " ")
  * What the Home and Favorites feeds leave out. Shared between the quick
  * filter popover on those pages and the Settings page.
  */
-export function FeedFilters() {
+export function FeedFilters({ favorites }: { favorites?: boolean }) {
   const { t } = useT()
+  const orgName = useOrgStore((s) => s.currentOrg.name)
+  // `favorites` is undefined on the Settings page, which covers both feeds.
+  const collabHint = favorites
+    ? t("views.settings.hideCollabStreamsMsgFavorites")
+    : favorites === false && orgName !== ALL_VTUBERS
+      ? t("views.settings.hideCollabStreamsMsgOrg", { org: orgName })
+      : t("views.settings.hideCollabStreamsMsg")
   const topicsId = useId()
   const [wantTopics, setWantTopics] = useState(false)
   const topics = useTopics(wantTopics)
@@ -41,13 +50,13 @@ export function FeedFilters() {
           placeholder={t("component.search.searchLabel")}
           onOpen={() => setWantTopics(true)}
         />
-        <p className="text-[13px] text-muted-foreground">
+        <p data-slot="hint" className="text-[13px] text-muted-foreground">
           {t("views.settings.ignoredTopicsMsg")}
         </p>
       </div>
       <SwitchRow
         label={t("views.settings.hideCollabStreamsLabel")}
-        description={t("views.settings.hideCollabStreamsMsg")}
+        description={collabHint}
         checked={hideCollabStreams}
         onChange={(v) => set("hideCollabStreams", v)}
       />

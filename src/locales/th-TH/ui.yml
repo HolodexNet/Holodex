@@ -288,7 +288,6 @@ views:
     blockedAreEmpty: คุณไม่มีช่องที่ถูกบล็อก
   home:
     collateCollabs: จัดกลุ่มโคแลป
-    collateCollabsHint: ลดความรกด้วยการจัดกลุ่มสตรีมที่ดูเหมือนเป็นโคแลป
     collabPerspectives: '{n} มุมมอง'
     collabViewers: '{0} รวมทุกสตรีม'
     previewPerspective: ดูตัวอย่างมุมมองของ {0}
@@ -409,11 +408,6 @@ views:
       - ใหญ่
       - กลาง
       - เล็ก
-    hideCollabStreamsLabel: ซ่อนสตรีมโคแลป
-    hidePlaceholderStreams: ซ่อนสตรีมที่ยังไม่ถูกสร้าง
-    hideMissingStreams: ซ่อนสตรีมที่หายไป
-    ignoredTopicsLabel: หัวข้อที่ถูกละเว้น
-    ignoredTopicsMsg: ซ่อนวิดีโอที่มีหัวข้อเหล่านี้จากหน้าแรกและหน้ารายการโปรด
     theme: ธีม
     moreSettings: ตั้งค่าเพิ่มเติม
     interfaceLanguage: ภาษาของอินเทอร์เฟซ
@@ -505,9 +499,6 @@ views:
     paletteSurface: พื้นผิว
     paletteBase: พื้นฐาน
     scrollModeDescription: โหลดวิดีโอเพิ่มโดยอัตโนมัติเมื่อคุณเลื่อน เมื่อปิดไว้ จะใช้ปุ่มเพื่อโหลดหน้าถัดไป
-    hideMissingStreamsMsg: ซ่อนสตรีมที่ถูกลบหรือเปลี่ยนเป็นส่วนตัว
-    hide247Streams: ซ่อนสตรีม 24 ชั่วโมง
-    hide247StreamsMsg: ซ่อนสตรีมที่สดมานานกว่า 24 ชั่วโมง
     blockedDescription: วิดีโอจากช่องที่ถูกบล็อกจะถูกซ่อนทุกที่บน Holodex
     unblock: เลิกบล็อก
   app:
