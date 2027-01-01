@@ -95,9 +95,9 @@ export function OrgSelector({
               className={cn(
                 "group flex h-9 min-w-0 items-center rounded-lg border border-border bg-background/40 text-sm font-medium focus-ring outline-none hover:bg-foreground/5 aria-expanded:bg-foreground/5",
                 // In the sidebar, match menu rows: 24px icon column at the
-                // same inset (pl-4 minus the 1px border) and gap-3.
+                // same inset (px-3 minus the 1px border) and gap-2.
                 sidebar
-                  ? "w-full gap-3 pr-3 pl-3.75 group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"
+                  ? "w-full gap-2 pr-3 pl-2.75 group-data-[collapsible=icon]:relative group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:border-foreground/40 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:hover:border-foreground/60"
                   : "max-w-44 gap-2 px-3"
               )}
             />
@@ -118,7 +118,8 @@ export function OrgSelector({
           <CaretDownIcon
             className={cn(
               "size-3.5 shrink-0 text-muted-foreground transition-transform group-aria-expanded:rotate-180",
-              sidebar && "group-data-[collapsible=icon]:hidden"
+              sidebar &&
+                "group-data-[collapsible=icon]:absolute group-data-[collapsible=icon]:-top-1.5 group-data-[collapsible=icon]:-right-1.5 group-data-[collapsible=icon]:size-4 group-data-[collapsible=icon]:rounded-full group-data-[collapsible=icon]:border group-data-[collapsible=icon]:border-foreground/40 group-data-[collapsible=icon]:bg-sidebar group-data-[collapsible=icon]:p-px group-data-[collapsible=icon]:text-foreground"
             )}
           />
         </PopoverTrigger>
