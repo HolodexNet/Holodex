@@ -97,7 +97,7 @@ export function OrgSelector({
                 // In the sidebar, match menu rows: 24px icon column at the
                 // same inset (px-3 minus the 1px border) and gap-2.
                 sidebar
-                  ? "w-full gap-2 pr-3 pl-2.75 group-data-[collapsible=icon]:relative group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:border-foreground/40 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:hover:border-foreground/60"
+                  ? "w-full gap-2 pr-3 pl-2.75 group-data-[collapsible=icon]:relative group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:h-9.5 group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:overflow-hidden group-data-[collapsible=icon]:border-foreground/40 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:pb-1.5 group-data-[collapsible=icon]:hover:border-foreground/60"
                   : "max-w-44 gap-2 px-3"
               )}
             />
@@ -115,13 +115,21 @@ export function OrgSelector({
           >
             {selected.name}
           </span>
-          <CaretDownIcon
+          <span
             className={cn(
-              "size-3.5 shrink-0 text-muted-foreground transition-transform group-aria-expanded:rotate-180",
+              "flex shrink-0 items-center justify-center text-muted-foreground",
               sidebar &&
-                "group-data-[collapsible=icon]:absolute group-data-[collapsible=icon]:-top-1.5 group-data-[collapsible=icon]:-right-1.5 group-data-[collapsible=icon]:size-4 group-data-[collapsible=icon]:rounded-full group-data-[collapsible=icon]:border group-data-[collapsible=icon]:border-foreground/40 group-data-[collapsible=icon]:bg-sidebar group-data-[collapsible=icon]:p-px group-data-[collapsible=icon]:text-foreground"
+                "group-data-[collapsible=icon]:absolute group-data-[collapsible=icon]:inset-x-0 group-data-[collapsible=icon]:bottom-0 group-data-[collapsible=icon]:h-1.5 group-data-[collapsible=icon]:bg-sidebar group-data-[collapsible=icon]:text-sidebar-foreground"
             )}
-          />
+          >
+            <CaretDownIcon
+              className={cn(
+                "size-3.5 shrink-0 transition-transform group-aria-expanded:rotate-180",
+                sidebar &&
+                  "group-data-[collapsible=icon]:size-2.5 group-data-[collapsible=icon]:stroke-current group-data-[collapsible=icon]:stroke-16"
+              )}
+            />
+          </span>
         </PopoverTrigger>
         <PopoverContent
           align="start"
