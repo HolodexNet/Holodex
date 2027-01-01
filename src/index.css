@@ -194,10 +194,9 @@
 }
 
 @utility header-safe {
-  padding-top: var(--header-top);
+  padding-top: var(--safe-top);
   padding-left: env(safe-area-inset-left, 0px);
   padding-right: var(--header-right);
-  margin-bottom: var(--header-lift);
 }
 
 /*
@@ -221,10 +220,8 @@
 
 [data-slot="sidebar-wrapper"] {
   --safe-top: env(safe-area-inset-top, 0px);
-  --header-lift: 0px;
-  --header-top: var(--safe-top);
   --header-right: env(safe-area-inset-right, 0px);
-  --header-offset: calc(var(--header-height) + var(--header-top) + 1px);
+  --header-offset: calc(var(--header-height) + var(--safe-top) + 1px);
 }
 
 /* Safari already positions the viewport below its toolbar. When it collapses,
@@ -256,12 +253,16 @@
   }
 }
 
-/* The flat iPhone Duo inner display has one viewport. In the installed app
-   the status display occupies the upper right corner in portrait. */
-@media (width: 669px) and (height: 951px) {
+/* The Duo's inner display is 669 × 951 in portrait. Match the live width
+   through folding and viewport height changes, allowing for pixel rounding. */
+@media (min-width: 668px) and (max-width: 670px) and (orientation: portrait) {
   [data-ios-standalone] {
-    --header-lift: env(safe-area-inset-top, 0px);
-    --header-top: 0px;
+    /* Center the controls in the 82px status band, beside the widget. */
+    --header-height: max(82px, env(safe-area-inset-top, 0px));
+    --safe-top: 0px;
+  }
+
+  [data-ios-standalone] .header-safe {
     --header-right: max(144px, env(safe-area-inset-right, 0px));
   }
 }

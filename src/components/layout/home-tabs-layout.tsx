@@ -138,11 +138,10 @@ export function HomeTabsLayout({
   return (
     <div className="flex flex-1 flex-col px-3 pb-10 md:px-8">
       {/* The margin makes up for the height lost when stuck, so the page below
-          doesn't move and short pages can't bounce between the two sizes.
-          On Duo, move the top inset below the tabs to keep the feed in place. */}
+          doesn't move and short pages can't bounce between the two sizes. */}
       <div
         ref={toolbarRef}
-        className="group/toolbar sticky top-(--header-offset) z-30 -mx-3 -mt-(--header-lift) mb-(--header-lift) flex items-center border-b border-border/50 bg-background/95 pr-[calc(var(--header-right)+0.75rem)] pl-3 backdrop-blur-md md:-mx-8 md:border-border md:pr-[max(2rem,var(--header-right)+0.75rem)] md:pl-8 md:transition-[margin-bottom] md:duration-200 md:data-stuck:mb-5 md:motion-reduce:transition-none"
+        className="group/toolbar sticky top-(--header-offset) z-30 -mx-3 flex items-center border-b border-border/50 bg-background/95 pr-[calc(var(--header-right)+0.75rem)] pl-3 backdrop-blur-md md:-mx-8 md:border-border md:pr-[max(2rem,var(--header-right)+0.75rem)] md:pl-8 md:transition-[margin-bottom] md:duration-200 md:data-stuck:mb-5 md:motion-reduce:transition-none"
       >
         <Tabs
           value={tab}
