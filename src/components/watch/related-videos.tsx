@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react"
 import { Link } from "react-router"
 
-import { PlaylistIcon, SquaresFourIcon } from "@/components/icons"
+import { ListPlusIcon, SquaresFourIcon } from "@/components/icons"
 import { PlaylistMenuItems } from "@/components/playlist/playlist-menu-items"
 import { SelectionScope } from "@/components/selection/selection-scope"
 import { Button } from "@/components/ui/button"
@@ -139,7 +139,7 @@ function VideoGroup({
                 />
               }
             >
-              <PlaylistIcon />
+              <ListPlusIcon />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-60">
               <PlaylistMenuItems videos={savable} />

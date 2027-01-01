@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router"
 import { cn } from "cn"
+import { useQuery } from "@tanstack/react-query"
 import { AnimatePresence, domMax, LazyMotion, MotionConfig } from "motion/react"
 import * as m from "motion/react-m"
 import {
@@ -12,6 +13,9 @@ import {
   XIcon,
   MusicNotesFillIcon,
   PlaylistIcon,
+  HeartIcon,
+  HeartFillIcon,
+  ThumbsUpIcon,
 } from "@/components/icons"
 import { LogoPattern } from "@/components/common/logo"
 import { MusicArtwork } from "@/components/music/artwork"
@@ -27,6 +31,7 @@ import {
 import { useSettings } from "@/stores/settings"
 import { Button } from "@/components/ui/button"
 import { useLatched } from "@/hooks/use-latched"
+import { useSongLike } from "@/hooks/use-song-like"
 import { musicApi } from "@/lib/musicdex/api"
 import { getT, useT } from "@/lib/i18n"
 import {
@@ -36,6 +41,7 @@ import {
   PreviousIcon,
   ShuffleIcon,
 } from "@/components/music/player/icons"
+import { VolumeControl } from "@/components/music/player/volume"
 import { canAutoSkip, useMusicPlayer, type Track } from "@/stores/music-player"
 import {
   loadYouTube,
@@ -43,6 +49,8 @@ import {
   type YTPlayer,
 } from "@/lib/player/youtube-api"
 import { formatDuration } from "@/lib/time"
+import { extensionDetected, likeOnYoutube } from "@/lib/tlclient/relay"
+import { useAuth } from "@/stores/auth"
 
 let trackedPlaybackId = -1
 const time = (seconds: number) => formatDuration(Math.max(0, seconds) * 1000)
@@ -568,7 +576,8 @@ function MusicPlayerBar({ slideIn }: { slideIn: boolean }) {
         <div
           className={cn(
             "music-player-track min-w-0 [grid-area:track]",
-            expanded ? "block" : "flex items-center gap-3 max-md:gap-2.25"
+            "flex items-center gap-3",
+            !expanded && "max-md:gap-2.25"
           )}
         >
           {!expanded && (
@@ -584,7 +593,7 @@ function MusicPlayerBar({ slideIn }: { slideIn: boolean }) {
           <m.div
             layout="position"
             layoutDependency={expanded}
-            className="min-w-0"
+            className={cn("min-w-0", expanded && "flex-1")}
           >
             <m.div
               key={shown.id}
@@ -666,6 +675,28 @@ function MusicPlayerBar({ slideIn }: { slideIn: boolean }) {
                   {t("musicdex.player.retryRadio")}
                 </button>
               </div>
+            )}
+          </m.div>
+          <m.div
+            layout="position"
+            layoutDependency={expanded}
+            className="flex shrink-0 items-center"
+          >
+            {!shown.watchPath && <SongLikeButton key={shown.id} song={shown} />}
+            {extensionDetected() && (
+              <Button
+                className={expanded ? undefined : "max-md:hidden"}
+                variant="ghost"
+                size="icon-sm"
+                aria-label={t("views.watch.likeOnYoutube")}
+                title={t("views.watch.likeOnYoutube")}
+                onClick={() => {
+                  if (ready.current)
+                    likeOnYoutube(player.current?.getIframe(), shown.video_id)
+                }}
+              >
+                <ThumbsUpIcon />
+              </Button>
             )}
           </m.div>
           {playing && (
@@ -807,30 +838,13 @@ function MusicPlayerBar({ slideIn }: { slideIn: boolean }) {
               "absolute top-5 right-5 max-md:fixed max-md:top-4 max-md:right-3"
           )}
         >
-          <label
+          <VolumeControl
             className={cn(
-              "mr-3.5 flex items-center gap-2",
+              "mr-3.5",
               !expanded && "max-[1101px]:hidden",
-              expanded && "max-md:mr-0.75 max-md:gap-0 max-md:[&_svg]:hidden"
+              expanded && "max-md:mr-0.75 max-md:gap-0.5"
             )}
-          >
-            <span className="sr-only">{t("views.multiview.volume")}</span>
-            <MusicNotesFillIcon className="size-4 text-muted-foreground" />
-            <input
-              aria-label={t("views.multiview.volume")}
-              type="range"
-              className={cn(
-                "h-3 w-16.25 min-w-0 cursor-pointer accent-primary",
-                expanded && "max-md:w-13.5"
-              )}
-              min="0"
-              max="100"
-              value={volume}
-              onChange={(event) =>
-                actions.setVolume(Number(event.target.value))
-              }
-            />
-          </label>
+          />
           {!expanded && (
             <Popover>
               <PopoverTrigger
@@ -939,6 +953,35 @@ function MusicPlayerBar({ slideIn }: { slideIn: boolean }) {
         </m.div>
       )}
     </m.div>
+  )
+}
+
+function SongLikeButton({ song }: { song: Track }) {
+  const { t } = useT()
+  const userId = useAuth((s) => s.user?.id)
+  const loggedIn = useAuth((s) => !!s.jwt)
+  const check = useQuery({
+    queryKey: ["musicdex", "like-check", userId, song.id],
+    enabled: loggedIn,
+    queryFn: ({ signal }) => musicApi.checkLikes([song.id], signal),
+    staleTime: 30 * 60 * 1000,
+  })
+  const liked = check.data?.[0] ?? !!song.liked
+  const { saving, toggleLike } = useSongLike(song.id, liked)
+  const label = liked
+    ? t("musicdex.songList.unlikeSong")
+    : t("musicdex.songList.likeSong")
+  return (
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      aria-label={label}
+      title={label}
+      disabled={saving || check.isLoading}
+      onClick={() => void toggleLike()}
+    >
+      {liked ? <HeartFillIcon className="text-primary" /> : <HeartIcon />}
+    </Button>
   )
 }
 

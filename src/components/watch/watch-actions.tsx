@@ -9,8 +9,8 @@ import {
   ArrowsOutLineHorizontalIcon,
   ChatbubblesIcon,
   LinkIcon,
+  ListPlusIcon,
   MusicNotesFillIcon,
-  PlaylistIcon,
   SquaresFourIcon,
   ThumbsUpIcon,
 } from "@/components/icons"
@@ -29,7 +29,7 @@ import { singleVideoPath } from "@/lib/multiview/codec"
 import { toMultiviewVideo } from "@/lib/multiview/stream"
 import { can } from "@/lib/permissions"
 import { isSavable } from "@/lib/playlists/edits"
-import { extensionDetected } from "@/lib/tlclient/relay"
+import { extensionDetected, likeOnYoutube } from "@/lib/tlclient/relay"
 import type { Video } from "@/lib/types"
 import { watchPath } from "@/lib/video"
 import { canQuickLabelSong } from "@/lib/video-edit/routes"
@@ -79,16 +79,6 @@ function QuickSongButton({ video }: { video: Video }) {
       </DialogContent>
     </Dialog>
   )
-}
-
-/** The Holodex+ extension listens for this inside the player's frame. */
-function sendLike() {
-  document
-    .querySelector<HTMLIFrameElement>(`#${PLAYER_ELEMENT} iframe`)
-    ?.contentWindow?.postMessage(
-      { event: "likeVideo" },
-      "https://www.youtube.com"
-    )
 }
 
 interface Toggle {
@@ -148,7 +138,17 @@ export function WatchActions({
         </Action>
       )}
       {canLike && (
-        <Action label={t("views.watch.likeOnYoutube")} onClick={sendLike}>
+        <Action
+          label={t("views.watch.likeOnYoutube")}
+          onClick={() =>
+            likeOnYoutube(
+              document.querySelector<HTMLIFrameElement>(
+                `#${PLAYER_ELEMENT} iframe`
+              ),
+              video.id
+            )
+          }
+        >
           <ThumbsUpIcon />
         </Action>
       )}
@@ -165,7 +165,7 @@ export function WatchActions({
               />
             }
           >
-            <PlaylistIcon />
+            <ListPlusIcon />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-60">
             <PlaylistMenuItems videos={[video]} toggle />

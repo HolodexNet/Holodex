@@ -32,7 +32,7 @@ export function ControlFrame({
         />
         <Button
           variant="ghost"
-          size="icon-xs"
+          size="icon-sm"
           aria-label={t("views.multiview.control.float")}
           title={t("views.multiview.control.float")}
           onClick={() => {

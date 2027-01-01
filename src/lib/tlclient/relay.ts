@@ -6,6 +6,8 @@ import type { ChatRelay } from "./session.ts"
  * page: "Initiate" sets it up, and any other text is typed into the chat box and
  * sent as the viewer's own account. There is no acknowledgement, so a relay can
  * only ever be "requested", never confirmed.
+ *
+ * Inside an embedded player it also takes `{ event: "likeVideo", videoId }`.
  */
 
 declare global {
@@ -33,6 +35,17 @@ export const HANDSHAKE_DELAY_MS: Record<ChatRelay["provider"], number> = {
 
 export function extensionDetected(): boolean {
   return !!(window.HOLODEX_PLUS_INSTALLED_V3 || window.HOLODEX_PLUS_INSTALLED)
+}
+
+export function likeOnYoutube(
+  player: HTMLIFrameElement | null | undefined,
+  videoId: string
+) {
+  // The frame's URL keeps its first video after `loadVideoById`.
+  player?.contentWindow?.postMessage(
+    { event: "likeVideo", videoId },
+    ORIGINS.youtube
+  )
 }
 
 export function sendHandshake(target: Window, provider: ChatRelay["provider"]) {

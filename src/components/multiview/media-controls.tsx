@@ -2,6 +2,7 @@ import { useMemo } from "react"
 import { Link } from "react-router"
 import { cn } from "cn"
 
+import { VolumeSlider } from "@/components/common/volume-slider"
 import {
   ArrowClockwiseIcon,
   FastForwardIcon,
@@ -30,28 +31,6 @@ import {
 import { ShortcutBadge, ShortcutKeys, useShortcutLabel } from "./shortcut-hint"
 import { StreamAvatar, useStreamName } from "./stream-badge"
 import { useMultiviewCommands } from "./use-commands"
-
-function VolumeSlider({
-  value,
-  onChange,
-  label,
-}: {
-  value: number
-  onChange: (value: number) => void
-  label: string
-}) {
-  return (
-    <input
-      type="range"
-      min={0}
-      max={100}
-      value={value}
-      aria-label={label}
-      onChange={(event) => onChange(Number(event.target.value))}
-      className="h-1 min-w-16 flex-1 cursor-pointer accent-primary"
-    />
-  )
-}
 
 /** Playback for every stream at once, and for each one separately. */
 export function Mixer() {
@@ -192,6 +171,8 @@ function MasterVolume({ cells }: { cells: VideoCell[] }) {
   )
   return (
     <VolumeSlider
+      bubble="bottom"
+      className="mx-1.5 min-w-16 flex-1"
       label={t("views.multiview.volumeAll")}
       value={cells.length && allSame ? first.volume : 0}
       onChange={(value) => {
@@ -288,6 +269,8 @@ function CellControls({ cell }: { cell: VideoCell }) {
             {muted ? <SpeakerSlashIcon /> : <SpeakerHighIcon />}
           </Button>
           <VolumeSlider
+            bubble="bottom"
+            className="mx-1.5 min-w-16 flex-1"
             label={t("views.multiview.volume")}
             value={status.volume}
             onChange={(value) => {

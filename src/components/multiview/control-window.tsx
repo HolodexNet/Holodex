@@ -138,7 +138,7 @@ function FloatingPanel() {
           />
           <Button
             variant="ghost"
-            size="icon-xs"
+            size="icon-sm"
             aria-label={t("views.multiview.control.dock")}
             title={t("views.multiview.control.dock")}
             onClick={() => {
@@ -149,7 +149,7 @@ function FloatingPanel() {
           </Button>
           <Button
             variant="ghost"
-            size="icon-xs"
+            size="icon-sm"
             aria-label={t("views.multiview.control.close")}
             title={t("views.multiview.control.close")}
             onClick={close}

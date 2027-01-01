@@ -54,7 +54,7 @@ export function ControlPanelToggles({
     <Button
       key={panel}
       variant="ghost"
-      size="icon-xs"
+      size="icon-sm"
       aria-label={label}
       aria-pressed={panels[panel]}
       title={label}

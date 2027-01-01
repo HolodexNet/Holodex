@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { cn } from "cn"
-import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { useQuery } from "@tanstack/react-query"
 import { Link } from "react-router"
 import { toast } from "sonner"
 import {
@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { AddSongToPlaylist } from "@/components/music/playlists/shared"
+import { useSongLike } from "@/hooks/use-song-like"
 import { useT } from "@/lib/i18n"
 import { musicApi } from "@/lib/musicdex/api"
 import type { Song } from "@/lib/musicdex/types"
@@ -40,32 +41,12 @@ function SongRow({
 }) {
   const { t } = useT()
   const preferEnglish = useSettings((s) => s.useEnglishName)
-  const loggedIn = useAuth((s) => !!s.jwt)
-  const queryClient = useQueryClient()
   const current = useMusicPlayer((s) => s.current?.id === song.id)
   const playing = useMusicPlayer((s) => s.current?.id === song.id && s.playing)
-  const [saving, setSaving] = useState(false)
   const duration = Math.max(0, song.end - song.start)
   const performed = song.available_at ? new Date(song.available_at) : null
   const sourceUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(song.video_id)}&t=${Math.max(0, Math.floor(song.start || 0))}`
-  const toggleLike = async () => {
-    if (!loggedIn) {
-      toast.error(t("musicdex.songList.signInToLike"))
-      return
-    }
-    setSaving(true)
-    try {
-      await musicApi.likeSong(song.id, !liked)
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["musicdex", "liked"] }),
-        queryClient.invalidateQueries({ queryKey: ["musicdex", "like-check"] }),
-      ])
-    } catch {
-      toast.error(t("musicdex.songList.likeFailed"))
-    } finally {
-      setSaving(false)
-    }
-  }
+  const { saving, toggleLike } = useSongLike(song.id, liked)
   return (
     <div
       className={cn(
