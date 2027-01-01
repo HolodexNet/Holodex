@@ -114,6 +114,7 @@ export function MusicSearchBar(props: SearchBarProps) {
       href={(next) =>
         musicSearchHref(withMusicTokens(urlState ?? emptyMusicSearch(), next))
       }
+      label={t("musicdex.sidebar.searchMusic")}
       placeholder={t("musicdex.search.placeholder")}
       submitLabel={t("musicdex.search.submitLabel")}
     />
