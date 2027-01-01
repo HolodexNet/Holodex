@@ -101,6 +101,11 @@ export function MusicSearchBar(props: SearchBarProps) {
       unprefixed={["search", "song", "artist", "channel", "org"]}
       defaultCategory="search"
       suggest={suggest}
+      guide={
+        category === "from" || category === "to"
+          ? t("component.search.dateFormat")
+          : undefined
+      }
       loading={
         autocomplete.loading ||
         (category === "org" && orgs.isPending) ||
@@ -109,7 +114,6 @@ export function MusicSearchBar(props: SearchBarProps) {
       href={(next) =>
         musicSearchHref(withMusicTokens(urlState ?? emptyMusicSearch(), next))
       }
-      label={t("musicdex.search.inputLabel")}
       placeholder={t("musicdex.search.placeholder")}
       submitLabel={t("musicdex.search.submitLabel")}
     />

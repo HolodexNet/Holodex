@@ -106,6 +106,11 @@ export function SearchBar(props: SearchBarProps) {
       unprefixed={["channel", "topic", "org", "search", "comments"]}
       defaultCategory="search"
       suggest={suggest}
+      guide={
+        category === "from" || category === "to"
+          ? t("component.search.dateFormat")
+          : undefined
+      }
       loading={
         autocomplete.loading ||
         (category === "topic" && topics.isPending) ||

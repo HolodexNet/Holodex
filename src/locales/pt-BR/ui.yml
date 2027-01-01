@@ -143,7 +143,6 @@ component:
     searchLabel: Pesquisar
     searchType: Tipo de pesquisa
     searchVideos: Pesquisar vídeos
-    placeholder: Pesquisar vídeos, canais, tópicos
     removeFilter: Remover {0}
     clearAll: Limpar tudo
     noMatch: Nenhuma correspondência
@@ -151,17 +150,6 @@ component:
     searching: Pesquisando…
     options: Opções de busca
     choose: Escolher
-    hints:
-      search: Palavras no título ou no nome do canal
-      channel: Vídeos com um talento
-      org: Vídeos com talentos de uma organização
-      topic: Assunto da live
-      type: Lives oficiais ou clipes
-      from: A partir desta data, inclusive
-      to: Até esta data, inclusive
-      song: Número de músicas marcadas
-      lang: Idioma do clipe
-      comments: Palavras em comentários com marcações de tempo
     type:
       channel: Canal
       topic: Tópico
@@ -1674,15 +1662,10 @@ musicdex:
     sourceTitle: Pesquisa de música
     queryPlaceholder: Pesquisar músicas ou artistas
     hints:
-      channel: Músicas de um talento
-      org: Músicas de talentos de uma organização
-      suborg: Músicas de um grupo ou geração
       type: Videoclipes ou lives de canto
     matchAny: Músicas que atendem a pelo menos um destes critérios
     songName: Nome da música
-    songPlaceholder: Título da música
     originalArtist: Artista original
-    artistPlaceholder: Quem compôs ou cantou primeiro
     subOrganizations: Suborganizações
     typeStream: Live
     sort: Ordenar

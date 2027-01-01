@@ -145,7 +145,6 @@ component:
     searchLabel: Cari
     searchType: Jenis carian
     searchVideos: Cari video
-    placeholder: Cari video, saluran, topik
     removeFilter: Buang {0}
     clearAll: Kosongkan semua
     noMatch: Tiada padanan
@@ -153,17 +152,6 @@ component:
     searching: Mencari…
     options: Pilihan carian
     choose: Pilih
-    hints:
-      search: Perkataan dalam tajuk atau nama saluran
-      channel: Video yang menampilkan seorang bakat
-      org: Video yang menampilkan bakat daripada sesuatu organisasi
-      topic: Topik siaran
-      type: Siaran rasmi atau klip
-      from: Mulai tarikh yang dipilih
-      to: Sehingga dan termasuk tarikh yang dipilih
-      song: Bilangan lagu yang ditandai
-      lang: Bahasa klip
-      comments: Perkataan dalam komen bercap masa
     type:
       channel: saluran
       topic: topik
@@ -1702,15 +1690,10 @@ musicdex:
     sourceTitle: Carian muzik
     queryPlaceholder: Cari lagu atau artis
     hints:
-      channel: Lagu oleh seorang bakat
-      org: Lagu oleh bakat daripada sesuatu organisasi
-      suborg: Lagu daripada kumpulan atau generasi tertentu
       type: Video muzik atau siaran nyanyian
     matchAny: Lagu yang memenuhi mana-mana syarat ini
     songName: Nama lagu
-    songPlaceholder: Tajuk lagu
     originalArtist: Artis asal
-    artistPlaceholder: Yang menulis atau mula-mula menyanyikannya
     subOrganizations: Subkumpulan
     typeStream: Siaran
     sort: Isih

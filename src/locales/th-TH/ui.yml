@@ -145,7 +145,6 @@ component:
     searchLabel: ค้นหา
     searchType: ประเภทการค้นหา
     searchVideos: ค้นหาวิดีโอ
-    placeholder: ค้นหาวิดีโอ ช่อง หัวข้อ
     removeFilter: นำ {0} ออก
     clearAll: ล้างทั้งหมด
     noMatch: ไม่มีรายการที่ตรงกัน
@@ -153,17 +152,6 @@ component:
     searching: กำลังค้นหา…
     options: ตัวเลือกการค้นหา
     choose: เลือก
-    hints:
-      search: คำในชื่อวิดีโอหรือชื่อช่อง
-      channel: วิดีโอที่มี VTuber ที่ระบุ
-      org: วิดีโอที่มี VTuber จากสังกัดที่ระบุ
-      topic: หัวข้อของสตรีม
-      type: สตรีมทางการหรือคลิป
-      from: ตั้งแต่วันที่ระบุเป็นต้นไป
-      to: จนถึงวันที่ระบุ รวมวันนั้นด้วย
-      song: จำนวนเพลงที่ติดแท็ก
-      lang: ภาษาของคลิป
-      comments: คำในความคิดเห็นที่มีเวลาระบุ
     type:
       channel: ช่อง
       topic: หัวข้อ
@@ -1704,15 +1692,10 @@ musicdex:
     sourceTitle: ค้นหาเพลง
     queryPlaceholder: ค้นหาเพลงหรือศิลปิน
     hints:
-      channel: เพลงของ VTuber ที่ระบุ
-      org: เพลงของ VTuber จากสังกัดที่ระบุ
-      suborg: เพลงจากกลุ่มหรือรุ่นเดียวกัน
       type: มิวสิกวิดีโอหรือสตรีมร้องเพลง
     matchAny: เพลงที่ตรงอย่างน้อยหนึ่งเงื่อนไข
     songName: ชื่อเพลง
-    songPlaceholder: ชื่อของเพลง
     originalArtist: ศิลปินต้นฉบับ
-    artistPlaceholder: ผู้แต่งหรือผู้ที่ร้องเป็นคนแรก
     subOrganizations: สังกัดย่อย
     typeStream: สตรีม
     sort: จัดเรียง

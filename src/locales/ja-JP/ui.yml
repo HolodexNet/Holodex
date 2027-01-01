@@ -143,7 +143,6 @@ component:
     searchLabel: 検索
     searchType: 検索の種類
     searchVideos: 動画を検索
-    placeholder: 動画、チャンネル、トピックを検索
     removeFilter: '{0}を削除'
     clearAll: すべてクリア
     noMatch: 一致するものがありません
@@ -151,17 +150,6 @@ component:
     searching: 検索中…
     options: 検索オプション
     choose: 選択
-    hints:
-      search: タイトルやチャンネル名に含まれる語句
-      channel: 指定したタレントが出演する動画
-      org: 指定した事務所のタレントが出演する動画
-      topic: 配信の内容
-      type: 公式配信または切り抜き
-      from: 指定日以降（当日を含む）
-      to: 指定日以前（当日を含む）
-      song: タグ付けされた曲数
-      lang: 切り抜きの言語
-      comments: タイムスタンプ付きコメントに含まれる語句
     type:
       channel: チャンネル
       topic: 配信内容
@@ -1700,15 +1688,10 @@ musicdex:
     sourceTitle: 音楽検索
     queryPlaceholder: 歌やアーティストを検索
     hints:
-      channel: 指定したタレントの歌
-      org: 指定した事務所のタレントの歌
-      suborg: グループや同期の歌
       type: ミュージックビデオまたは歌枠
     matchAny: いずれかの条件に一致する歌
     songName: 曲名
-    songPlaceholder: 歌のタイトル
     originalArtist: 原曲アーティスト
-    artistPlaceholder: 作った人、または最初に歌った人
     subOrganizations: グループ・世代
     typeStream: 配信
     sort: 並べ替え

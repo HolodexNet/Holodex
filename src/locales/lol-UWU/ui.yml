@@ -143,7 +143,6 @@ component:
     searchLabel: Seawch
     searchType: Seawch type
     searchVideos: Seawch bideos
-    placeholder: Seawch bideos, channews, topics
     removeFilter: Wemove {0}
     clearAll: Cweaw aww
     noMatch: No matches
@@ -151,17 +150,6 @@ component:
     searching: Seawching…
     options: Seawch options
     choose: Choose
-    hints:
-      search: Wowds in da title ow channew names
-      channel: Bideos with a tawent
-      org: Bideos with tawents fwom an owganization
-      topic: What da stweam ish about
-      type: Officiaw stweams ow cwips
-      from: On ow aftew a date
-      to: On ow befowe a date
-      song: Numbew of songs tagged
-      lang: Wanguage of a cwip
-      comments: Wowds in timestamp comments
     type:
       channel: channew
       topic: topic
@@ -1700,15 +1688,10 @@ musicdex:
     sourceTitle: Music seawch
     queryPlaceholder: Seawch songs ow awtists
     hints:
-      channel: Songs by a tawent
-      org: Songs by tawents fwom an owganization
-      suborg: Songs fwom a gwoup ow genewation
       type: Music bideos ow singing stweams
     matchAny: Songs fwom any of dese
     songName: Song name
-    songPlaceholder: Titwe of da song
     originalArtist: Owiginaw awtist
-    artistPlaceholder: Who wwote ow fiwst sang it
     subOrganizations: Sub-owganizations
     typeStream: Stweam
     sort: Sowt

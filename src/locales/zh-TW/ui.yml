@@ -145,7 +145,6 @@ component:
     searchLabel: 搜尋
     searchType: 搜尋類型
     searchVideos: 搜尋影片
-    placeholder: 搜尋影片、頻道、內容標籤
     removeFilter: 移除{0}
     clearAll: 全部清除
     noMatch: 沒有符合的項目
@@ -153,17 +152,6 @@ component:
     searching: 正在搜尋…
     options: 搜尋選項
     choose: 選取
-    hints:
-      search: 標題或頻道名稱中的關鍵字
-      channel: 有指定 VTuber 參與的影片
-      org: 有指定團體成員參與的影片
-      topic: 實況的主題
-      type: 官方實況或剪輯
-      from: 從指定日期起（含當天）
-      to: 截至指定日期（含當天）
-      song: 已標記的歌曲數量
-      lang: 剪輯的語言
-      comments: 含時間戳記的留言中的關鍵字
     type:
       channel: 頻道
       topic: 內容標籤
@@ -1702,15 +1690,10 @@ musicdex:
     sourceTitle: 音樂搜尋
     queryPlaceholder: 搜尋歌曲或歌手
     hints:
-      channel: 指定 VTuber 的歌曲
-      org: 指定團體成員的歌曲
-      suborg: 來自某個小組或世代的歌曲
       type: 音樂影片或歌唱實況
     matchAny: 符合任一條件的歌曲
     songName: 歌名
-    songPlaceholder: 歌曲標題
     originalArtist: 原唱
-    artistPlaceholder: 創作者或首唱者
     subOrganizations: 子團體
     typeStream: 實況
     sort: 排序

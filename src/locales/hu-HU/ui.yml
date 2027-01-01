@@ -145,7 +145,6 @@ component:
     searchLabel: Keresés
     searchType: Keresés típusa
     searchVideos: Videók keresése
-    placeholder: Videók, csatornák, témák keresése
     removeFilter: '{0} eltávolítása'
     clearAll: Összes törlése
     noMatch: Nincs találat
@@ -153,17 +152,6 @@ component:
     searching: Keresés…
     options: Keresési beállítások
     choose: Kiválasztás
-    hints:
-      search: Szavak a címben vagy a csatorna nevében
-      channel: Egy adott VTuber videói és szereplései
-      org: Egy szervezet tagjait szerepeltető videók
-      topic: Miről szól a stream?
-      type: Hivatalos streamek vagy klipek
-      from: A megadott napon vagy később
-      to: A megadott napon vagy korábban
-      song: Megjelölt dalok száma
-      lang: A klip nyelve
-      comments: Szavak az időbélyeges hozzászólásokban
     type:
       channel: csatorna
       topic: téma
@@ -1702,15 +1690,10 @@ musicdex:
     sourceTitle: Zenekereső
     queryPlaceholder: Dalok vagy előadók keresése
     hints:
-      channel: Egy VTuber dalai
-      org: Egy szervezet tagjainak dalai
-      suborg: Egy csoport vagy generáció dalai
       type: Zenei videók vagy éneklős streamek
     matchAny: Legalább egy feltételnek megfelelő dalok
     songName: Dal neve
-    songPlaceholder: A dal címe
     originalArtist: Eredeti előadó
-    artistPlaceholder: Aki írta vagy először énekelte
     subOrganizations: Alszervezetek
     typeStream: Stream
     sort: Rendezés

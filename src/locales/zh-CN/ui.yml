@@ -145,7 +145,6 @@ component:
     searchLabel: 搜索
     searchType: 搜索类型
     searchVideos: 搜索视频
-    placeholder: 搜索视频、频道、标签
     removeFilter: 移除{0}
     clearAll: 全部清除
     noMatch: 没有匹配项
@@ -153,17 +152,6 @@ component:
     searching: 正在搜索…
     options: 搜索选项
     choose: 选择
-    hints:
-      search: 标题或频道名称中的关键词
-      channel: 有指定 VTuber 参与的视频
-      org: 有指定团体成员参与的视频
-      topic: 直播的主题
-      type: 官方直播或剪辑
-      from: 从指定日期起（含当天）
-      to: 截至指定日期（含当天）
-      song: 已标记的歌曲数量
-      lang: 剪辑的语言
-      comments: 含时间戳的评论中的关键词
     type:
       channel: 频道
       topic: 标签
@@ -1704,15 +1692,10 @@ musicdex:
     sourceTitle: 音乐搜索
     queryPlaceholder: 搜索歌曲或歌手
     hints:
-      channel: 指定 VTuber 的歌曲
-      org: 指定团体成员的歌曲
-      suborg: 来自某个小组或世代的歌曲
       type: 音乐视频或歌回直播
     matchAny: 符合任一条件的歌曲
     songName: 歌名
-    songPlaceholder: 歌曲标题
     originalArtist: 原唱
-    artistPlaceholder: 创作者或首唱者
     subOrganizations: 子团体
     typeStream: 直播
     sort: 排序

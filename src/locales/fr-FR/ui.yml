@@ -143,7 +143,6 @@ component:
     searchLabel: Rechercher
     searchType: Type de recherche
     searchVideos: Rechercher des vidéos
-    placeholder: Rechercher des vidéos, des chaines, des sujets
     removeFilter: Retirer {0}
     clearAll: Tout effacer
     noMatch: Aucune correspondance
@@ -151,17 +150,6 @@ component:
     searching: Recherche…
     options: Options de recherche
     choose: Choisir
-    hints:
-      search: Mots du titre ou du nom de la chaîne
-      channel: Vidéos avec un talent
-      org: Vidéos avec des talents d’une organisation
-      topic: Sujet du direct
-      type: Directs officiels ou clips
-      from: À partir d’une date incluse
-      to: Jusqu’à une date incluse
-      song: Nombre de chansons identifiées
-      lang: Langue du clip
-      comments: Mots des commentaires horodatés
     type:
       channel: chaine
       topic: sujet
@@ -1687,15 +1675,10 @@ musicdex:
     sourceTitle: Recherche de musique
     queryPlaceholder: Rechercher des chansons ou des artistes
     hints:
-      channel: Chansons d’un talent
-      org: Chansons des talents d’une organisation
-      suborg: Chansons d’un groupe ou d’une génération
       type: Clips musicaux ou directs de chant
     matchAny: Chansons répondant à au moins un de ces critères
     songName: Nom de la chanson
-    songPlaceholder: Titre de la chanson
     originalArtist: Artiste original
-    artistPlaceholder: Qui l'a écrite ou chantée en premier
     subOrganizations: Sous-organisations
     typeStream: Stream
     sort: Trier

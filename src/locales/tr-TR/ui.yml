@@ -143,7 +143,6 @@ component:
     searchLabel: Arama
     searchType: Arama türü
     searchVideos: Video ara
-    placeholder: Video, kanal, konu ara
     removeFilter: 'Kaldır: {0}'
     clearAll: Tümünü temizle
     noMatch: Eşleşme yok
@@ -151,17 +150,6 @@ component:
     searching: Aranıyor…
     options: Arama seçenekleri
     choose: Seç
-    hints:
-      search: Başlıktaki veya kanal adındaki kelimeler
-      channel: Belirli bir yayıncının yer aldığı videolar
-      org: Bir organizasyona bağlı yayıncıların yer aldığı videolar
-      topic: Yayının konusu
-      type: Resmî yayınlar veya klipler
-      from: Belirtilen tarih ve sonrası
-      to: Belirtilen tarih ve öncesi
-      song: Etiketlenen şarkı sayısı
-      lang: Klibin dili
-      comments: Zaman damgalı yorumlardaki kelimeler
     type:
       channel: kanal
       topic: konu
@@ -1700,15 +1688,10 @@ musicdex:
     sourceTitle: Müzik araması
     queryPlaceholder: Şarkı ya da sanatçı ara
     hints:
-      channel: Bir yayıncının şarkıları
-      org: Bir organizasyona bağlı yayıncıların şarkıları
-      suborg: Bir grup veya neslin şarkıları
       type: Müzik videoları veya şarkı yayınları
     matchAny: Koşullardan en az birini karşılayan şarkılar
     songName: Şarkı adı
-    songPlaceholder: Şarkının adı
     originalArtist: Orijinal sanatçı
-    artistPlaceholder: Yazan ya da ilk söyleyen
     subOrganizations: Alt organizasyonlar
     typeStream: Yayın
     sort: Sırala

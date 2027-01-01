@@ -165,25 +165,26 @@ component:
     searchLabel: Search
     searchType: Search type
     searchVideos: Search videos
-    placeholder: Search videos, channels, topics
+    placeholder: Search videos
     removeFilter: Remove {0}
     clearAll: Clear all
     noMatch: No matches
     typeToSearch: Type to search
+    dateFormat: Type a date as YYYY-MM-DD, or just YYYY-MM or YYYY
     searching: Searching…
     options: Search options
     choose: Choose
     hints:
-      search: Words in the title or channel names
-      channel: Videos with a talent
-      org: Videos with talents from an organization
-      topic: What the stream is about
-      type: Official streams or clips
-      from: On or after a date
-      to: On or before a date
-      song: Number of songs tagged
-      lang: Language of a clip
-      comments: Words in timestamp comments
+      search: Video title
+      channel: Related to talent
+      org: Related to organization
+      topic: Multiple topics is OK
+      type: Stream, clips, or placeholders
+      from: '>= date'
+      to: '<= date'
+      song: By count of songs tagged
+      lang: for searching clips, ignored for streams
+      comments: Phrases in timestamp comments
     type:
       channel: channel
       topic: topic
@@ -1771,22 +1772,21 @@ musicdex:
       video: The songs, in the order they happened.
       mix: Covers, originals, and performances worth coming back to.
   search:
-    inputLabel: Search Musicdex songs and artists
     placeholder: Search songs and artists
     submitLabel: Search music
     documentTitle: Music Search
     sourceTitle: Music search
     queryPlaceholder: Search songs or artists
     hints:
-      channel: Songs by a talent
-      org: Songs by talents from an organization
-      suborg: Songs from a group or generation
+      channel: ''
+      org: ''
+      suborg: Further breakdown by group or generation
       type: Music videos or singing streams
     matchAny: Songs from any of these
     songName: Song name
-    songPlaceholder: Title of the song
+    songPlaceholder: ''
     originalArtist: Original artist
-    artistPlaceholder: Who wrote or first sang it
+    artistPlaceholder: ''
     subOrganizations: Sub-organizations
     typeStream: Stream
     sort: Sort

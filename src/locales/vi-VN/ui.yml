@@ -143,7 +143,6 @@ component:
     searchLabel: Tìm kiếm
     searchType: Loại tìm kiếm
     searchVideos: Tìm video
-    placeholder: Tìm video, kênh, chủ đề
     removeFilter: Xóa {0}
     clearAll: Xóa tất cả
     noMatch: Không có kết quả khớp
@@ -151,17 +150,6 @@ component:
     searching: Đang tìm…
     options: Tùy chọn tìm kiếm
     choose: Chọn
-    hints:
-      search: Từ trong tiêu đề hoặc tên kênh
-      channel: Video có một tài năng góp mặt
-      org: Video có các tài năng của một tổ chức góp mặt
-      topic: Chủ đề của stream
-      type: Stream chính thức hoặc clip
-      from: Từ ngày đã chọn, tính cả ngày đó
-      to: Đến hết ngày đã chọn
-      song: Số bài hát được gắn thẻ
-      lang: Ngôn ngữ của clip
-      comments: Từ trong bình luận có mốc thời gian
     type:
       channel: kênh
       topic: chủ đề
@@ -1695,15 +1683,10 @@ musicdex:
     sourceTitle: Tìm kiếm âm nhạc
     queryPlaceholder: Tìm bài hát hoặc nghệ sĩ
     hints:
-      channel: Bài hát của một tài năng
-      org: Bài hát của các tài năng thuộc một tổ chức
-      suborg: Bài hát của một nhóm hoặc thế hệ
       type: Video âm nhạc hoặc stream ca hát
     matchAny: Bài hát khớp với ít nhất một điều kiện này
     songName: Tên bài hát
-    songPlaceholder: Tựa đề của bài hát
     originalArtist: Nghệ sĩ gốc
-    artistPlaceholder: Người sáng tác hoặc hát đầu tiên
     subOrganizations: Tổ chức con
     typeStream: Stream
     sort: Sắp xếp

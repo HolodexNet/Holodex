@@ -134,7 +134,6 @@ component:
     searchLabel: Saach
     searchType: Saach type
     searchVideos: Video saach
-    placeholder: Video, channeru, topic saach
     removeFilter: '{0} rimubu'
     clearAll: Zenbu cliar
     noMatch: Nai peko
@@ -1550,9 +1549,7 @@ musicdex:
     sourceTitle: Musikku saach
     queryPlaceholder: Songu or artist saach
     songName: Songu name
-    songPlaceholder: Songu no taitoru
     originalArtist: Originaru artist
-    artistPlaceholder: Tsukutta or saisho ni utatta hito
     subOrganizations: Chiisai soshiki
     typeStream: Raibu
     sort: Narabi

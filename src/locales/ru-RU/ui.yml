@@ -143,7 +143,6 @@ component:
     searchLabel: Поиск
     searchType: Тип поиска
     searchVideos: Поиск видео
-    placeholder: Поиск видео, каналов, тем
     removeFilter: Убрать {0}
     clearAll: Очистить всё
     noMatch: Нет совпадений
@@ -151,17 +150,6 @@ component:
     searching: Поиск…
     options: Параметры поиска
     choose: Выбрать
-    hints:
-      search: Слова в заголовке или названии канала
-      channel: Видео с участием конкретного витубера
-      org: Видео с участием витуберов из агентства
-      topic: Тема стрима
-      type: Официальные стримы или клипы
-      from: Начиная с указанной даты
-      to: До указанной даты включительно
-      song: Количество отмеченных песен
-      lang: Язык клипа
-      comments: Слова в комментариях с таймкодами
     type:
       channel: канал
       topic: тема
@@ -1694,15 +1682,10 @@ musicdex:
     sourceTitle: Поиск музыки
     queryPlaceholder: Поиск песен или исполнителей
     hints:
-      channel: Песни витубера
-      org: Песни витуберов из агентства
-      suborg: Песни группы или поколения
       type: Музыкальные клипы или песенные стримы
     matchAny: Песни, соответствующие хотя бы одному условию
     songName: Название песни
-    songPlaceholder: Как называется песня
     originalArtist: Оригинальный исполнитель
-    artistPlaceholder: Кто написал или впервые спел
     subOrganizations: Подразделения
     typeStream: Стрим
     sort: Сортировка

@@ -143,7 +143,6 @@ component:
     searchLabel: Cari
     searchType: Jenis pencarian
     searchVideos: Cari video
-    placeholder: Cari video, saluran, topik
     removeFilter: Hapus {0}
     clearAll: Hapus semua
     noMatch: Tidak ada yang cocok
@@ -151,17 +150,6 @@ component:
     searching: Mencari…
     options: Opsi pencarian
     choose: Pilih
-    hints:
-      search: Kata dalam judul atau nama saluran
-      channel: Video yang menampilkan seorang talenta
-      org: Video yang menampilkan talenta dari suatu organisasi
-      topic: Topik siaran
-      type: Siaran resmi atau klip
-      from: Sejak tanggal tertentu, termasuk tanggal itu
-      to: Hingga tanggal tertentu, termasuk tanggal itu
-      song: Jumlah lagu yang ditandai
-      lang: Bahasa klip
-      comments: Kata dalam komentar dengan penanda waktu
     type:
       channel: Saluran
       topic: topik
@@ -1700,15 +1688,10 @@ musicdex:
     sourceTitle: Pencarian musik
     queryPlaceholder: Cari lagu atau artis
     hints:
-      channel: Lagu dari seorang talenta
-      org: Lagu dari talenta dalam suatu organisasi
-      suborg: Lagu dari grup atau generasi tertentu
       type: Video musik atau siaran menyanyi
     matchAny: Lagu yang memenuhi salah satu kriteria ini
     songName: Nama lagu
-    songPlaceholder: Judul lagunya
     originalArtist: Penyanyi asli
-    artistPlaceholder: Yang menulis atau pertama menyanyikannya
     subOrganizations: Sub-organisasi
     typeStream: Siaran
     sort: Urutkan

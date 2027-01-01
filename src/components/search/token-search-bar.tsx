@@ -41,6 +41,8 @@ interface TokenSearchBarProps<C extends string> extends SearchBarProps {
   /** The category unprefixed text is searched as. */
   defaultCategory: C
   suggest: (category: C) => Suggestion<C>[]
+  /** How to type a value for the filter being entered. */
+  guide?: string
   loading: boolean
   /** The search page showing these filters. */
   href: (tokens: Token<C>[]) => string
@@ -65,6 +67,7 @@ export function TokenSearchBar<C extends string>({
   unprefixed,
   defaultCategory,
   suggest,
+  guide,
   loading,
   href,
   landing,
@@ -410,6 +413,7 @@ export function TokenSearchBar<C extends string>({
             aria-expanded={open && suggestions.length > 0}
             aria-controls={listId}
             aria-autocomplete="list"
+            aria-describedby={open && guide ? `${listId}-guide` : undefined}
             aria-activedescendant={
               open && activeSuggestion ? `${listId}-${activeIndex}` : undefined
             }
@@ -451,9 +455,12 @@ export function TokenSearchBar<C extends string>({
           // Keep focus in the input so the list does not close first.
           onMouseDown={(event) => event.preventDefault()}
         >
-          {browsing && (
-            <p className="px-4 pt-3 pb-1 text-xs text-muted-foreground">
-              {t("component.search.options")}
+          {(browsing || guide) && (
+            <p
+              id={`${listId}-guide`}
+              className="px-4 pt-3 pb-1 text-xs text-muted-foreground"
+            >
+              {guide ?? t("component.search.options")}
             </p>
           )}
           {status && (

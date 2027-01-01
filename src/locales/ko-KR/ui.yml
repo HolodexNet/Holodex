@@ -145,7 +145,6 @@ component:
     searchLabel: 검색
     searchType: 검색 유형
     searchVideos: 동영상 검색
-    placeholder: 동영상, 채널, 주제 검색
     removeFilter: '{0} 제거'
     clearAll: 모두 지우기
     noMatch: 일치하는 항목 없음
@@ -153,17 +152,6 @@ component:
     searching: 검색 중…
     options: 검색 옵션
     choose: 선택
-    hints:
-      search: 제목이나 채널 이름에 포함된 단어
-      channel: 특정 탤런트가 출연한 동영상
-      org: 특정 소속사의 탤런트가 출연한 동영상
-      topic: 방송 주제
-      type: 공식 방송 또는 클립
-      from: 지정일 이후(당일 포함)
-      to: 지정일 이전(당일 포함)
-      song: 태그된 노래 수
-      lang: 클립 언어
-      comments: 타임스탬프가 있는 댓글에 포함된 단어
     type:
       channel: 채널
       topic: 주제
@@ -1702,15 +1690,10 @@ musicdex:
     sourceTitle: 음악 검색
     queryPlaceholder: 노래 또는 아티스트 검색
     hints:
-      channel: 특정 탤런트의 노래
-      org: 특정 소속사 탤런트의 노래
-      suborg: 그룹 또는 기수별 노래
       type: 뮤직비디오 또는 노래 방송
     matchAny: 한 가지 이상 조건을 만족하는 노래
     songName: 노래 이름
-    songPlaceholder: 노래 제목
     originalArtist: 원곡 가수
-    artistPlaceholder: 처음 만들거나 부른 사람
     subOrganizations: 하위 소속
     typeStream: 방송
     sort: 정렬
