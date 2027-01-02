@@ -20,6 +20,8 @@ import { OrgPicker } from "@/components/editor/channels/org-picker"
 import { editorApi, errorMessage } from "@/components/editor/client"
 import { ConfirmDialog } from "@/components/editor/confirm-dialog"
 import {
+  ArrowDownIcon,
+  ArrowUpIcon,
   ArrowsClockwiseIcon,
   MagnifyingGlassIcon,
   UsersThreeIcon,
@@ -75,7 +77,12 @@ const STATUSES: { value: ChannelStatus; label: string }[] = [
   { value: "active", label: "Active" },
   { value: "inactive", label: "Inactive" },
 ]
-const SORTS: ChannelSort[] = ["name", "subscribers", "videos", "added"]
+const SORTS: { value: ChannelSort; label: string }[] = [
+  { value: "subscribers", label: "Subscribers" },
+  { value: "videos", label: "Videos" },
+  { value: "name", label: "Name" },
+  { value: "added", label: "Date added" },
+]
 const channelKey = (id: string | null) => ["editor", "channel", id] as const
 
 export default function ChannelsTool() {
@@ -91,11 +98,16 @@ export default function ChannelsTool() {
   const org = activeView === "vtuber" ? params.get("org") : null
   // New channels are the ones waiting for an org, so they lead that tab.
   const defaultSort = activeView === "ungrouped" ? "added" : "subscribers"
-  const sort = SORTS.find((s) => s === params.get("sort")) ?? defaultSort
+  const sorts: typeof SORTS =
+    activeView === "vtuber"
+      ? [{ value: "group", label: org ? "Group" : "Organization" }, ...SORTS]
+      : SORTS
+  const sort =
+    sorts.find((s) => s.value === params.get("sort"))?.value ?? defaultSort
   const order =
     params.get("order") === "asc" || params.get("order") === "desc"
       ? (params.get("order") as "asc" | "desc")
-      : sort === "name"
+      : sort === "name" || sort === "group"
         ? "asc"
         : "desc"
   const page = Math.max(Number(params.get("page")) || 1, 1)
@@ -154,12 +166,10 @@ export default function ChannelsTool() {
   })
   const channel = selectedId ? detail.data : undefined
 
-  /* The draft belongs to one channel; `revision` resets the form's own state. */
   const [edit, setEdit] = useState<{ id: string | null; draft: ChannelDraft }>({
     id: null,
     draft: {},
   })
-  const [revision, setRevision] = useState(0)
   const draft = edit.id === selectedId ? edit.draft : {}
   const dirty = !!channel && changedFields(channel, draft).length > 0
 
@@ -194,7 +204,6 @@ export default function ChannelsTool() {
   const discard = () => {
     dirtyRef.current = false
     setEdit({ id: null, draft: {} })
-    setRevision((n) => n + 1)
     save.reset()
   }
 
@@ -232,7 +241,6 @@ export default function ChannelsTool() {
       if (selectedRef.current !== id) return
       dirtyRef.current = false
       setEdit({ id: null, draft: {} })
-      setRevision((n) => n + 1)
       if (next) patchParams({ channel: next })
     },
     onError: (error, { id }) => {
@@ -277,6 +285,11 @@ export default function ChannelsTool() {
     return () => window.removeEventListener("keydown", onKey)
   }, [])
 
+  const sortBy = (next: ChannelSort) =>
+    patchParams({ sort: next, order: null, page: null })
+  const flipOrder = () =>
+    patchParams({ sort, order: order === "asc" ? "desc" : "asc", page: null })
+
   const filtered = !!(q || org || status !== "all")
   const clearFilters = () => {
     setSearch("")
@@ -287,7 +300,6 @@ export default function ChannelsTool() {
     <ChannelPanel
       channel={channel}
       draft={draft}
-      formKey={`${channel.id}:${revision}`}
       orgs={orgs.data?.orgs ?? []}
       saving={save.isPending}
       error={
@@ -310,7 +322,6 @@ export default function ChannelsTool() {
         // Undoing the org brings its group back with it.
         if (field === "org") delete next.suborg
         setEdit({ id: channel.id, draft: next })
-        if (field === "org" || field === "suborg") setRevision((n) => n + 1)
       }}
       onDiscard={discard}
       onSave={submit}
@@ -449,6 +460,25 @@ export default function ChannelsTool() {
                 })
               }
             />
+            <div className="flex items-center gap-1">
+              <SimpleSelect
+                aria-label="Sort by"
+                value={sort}
+                options={sorts}
+                onChange={sortBy}
+              />
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label={
+                  order === "asc" ? "Sorted ascending" : "Sorted descending"
+                }
+                title="Reverse the order"
+                onClick={flipOrder}
+              >
+                {order === "asc" ? <ArrowUpIcon /> : <ArrowDownIcon />}
+              </Button>
+            </div>
             <Button
               variant="ghost"
               size="icon"
@@ -477,20 +507,13 @@ export default function ChannelsTool() {
             <>
               <ChannelRows
                 view={activeView}
+                inOrg={!!org}
                 channels={rows}
                 selected={selectedId}
                 onSelect={select}
                 sort={sort}
                 order={order}
-                onSort={(next) =>
-                  patchParams({
-                    sort: next,
-                    // A second click on the sorted column flips it.
-                    order:
-                      next === sort ? (order === "asc" ? "desc" : "asc") : null,
-                    page: null,
-                  })
-                }
+                onSort={(next) => (next === sort ? flipOrder() : sortBy(next))}
                 loading={list.isPending}
                 stale={list.isPlaceholderData}
               />

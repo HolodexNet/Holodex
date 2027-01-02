@@ -103,7 +103,8 @@ export interface OpsResponse {
 
 export type ChannelView = "vtuber" | "ungrouped" | "subber"
 export type ChannelStatus = "all" | "active" | "inactive"
-export type ChannelSort = "name" | "subscribers" | "videos" | "added"
+/** `group` is the order of the public channel list. */
+export type ChannelSort = "name" | "subscribers" | "videos" | "added" | "group"
 
 export interface EditorChannel {
   id: string
@@ -111,7 +112,7 @@ export interface EditorChannel {
   name: string | null
   english_name: string | null
   org: string | null
-  /** Two ordering characters followed by the group's name. */
+  /** A two-character code that orders the list, then the group's name. */
   suborg: string | null
   lang: string | null
   twitter: string | null
@@ -172,10 +173,36 @@ export interface OrgSummary {
   count: number
 }
 
+export interface SuborgCode {
+  code: string
+  count: number
+  /** How many of those are inactive. */
+  inactive: number
+}
+
 export interface Suborg {
-  group: string | null
-  /** Differs from `max` when members disagree on the ordering characters. */
+  /** Empty for a code without a name, which the site lists as "Other". */
+  group: string
   min: string
   max: string
   count: number
+  /** In list order. Members can differ, which orders them within the group. */
+  codes: SuborgCode[]
+}
+
+/** Another YouTube channel whose videos are listed under a VTuber. */
+export interface ExternalChannel {
+  id: string
+  /** Unknown until the channel is first crawled. */
+  name: string | null
+  english_name: string | null
+  photo: string | null
+  yt_handle: string[] | null
+  inactive: boolean
+  /** Videos from it that are listed under the VTuber. */
+  videos: number
+}
+
+export interface ExternalChannels {
+  externals: ExternalChannel[]
 }

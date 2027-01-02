@@ -320,22 +320,29 @@ These are assumptions from the old tool's columns and the maintainer's descripti
 
 ## 10. Channels (admin only)
 
-Edits the VTubers and clippers Holodex indexes. Replaces the external admin tool and covers what the Discord bot's `/vtuber`, `/clipper`, `/setactive` and `/setinactive` change. It does not create or delete channels, and does not list external channels.
+Edits the VTubers and clippers Holodex indexes. Replaces the external admin tool and covers what the Discord bot's `/vtuber`, `/clipper`, `/setactive` and `/setinactive` change. It does not create or delete channels. A VTuber's external channels are managed in its panel.
 
 - Capability `channel.manage`, held by admins only. The tool is absent from the side navigation and its route for anyone else.
 - Every route below also requires the stored role to be `admin` (401 logged out, 403 otherwise, editors included).
 
 | Method and path | Purpose |
 |---|---|
-| GET `/api/editor/channels` | One page of a tab. `view` = `vtuber`, `ungrouped` (VTubers without an org) or `subber`; `q`, `org`, `status` = `all`/`active`/`inactive`, `sort` = `name`/`subscribers`/`videos`/`added`, `order`, `offset`, `limit` (max 100). Returns `{channels, total, counts}`; `counts` is the search's matches per tab |
+| GET `/api/editor/channels` | One page of a tab. `view` = `vtuber`, `ungrouped` (VTubers without an org) or `subber`; `q`, `org`, `status` = `all`/`active`/`inactive`, `sort` = `name`/`subscribers`/`videos`/`added`/`group` (`org`, then `suborg`, as the public list), `order`, `offset`, `limit` (max 100). Returns `{channels, total, counts}`; `counts` is the search's matches per tab |
 | GET `/api/editor/channels/{id}` | One channel |
 | PATCH `/api/editor/channels/{id}` | `{changes, expected}` for `english_name`, `org`, `suborg`, `lang`, `twitter`, `twitch`, `inactive`. Returns `{channel, retagged_videos}`; 409 `{message, current}` if an `expected` value is stale |
 | GET `/api/editor/orgs` | Every organization with its VTuber count |
-| GET `/api/editor/suborgs?org=` | The org's groups from `view_org_rollup`: `{group, min, max, count}` |
+| GET `/api/editor/suborgs?org=` | The org's groups in list order: `{group, min, max, count, codes}`, with `codes` = `{code, count, inactive}[]` |
+| GET `/api/editor/channels/{id}/externals` | `{externals}`: the channels bound to a VTuber, each `{id, name, english_name, photo, yt_handle, inactive, videos}`. Every route below returns the new list |
+| POST `/api/editor/channels/{id}/externals` | `{channel}`, a `UC…` id or `@handle`, looked up on YouTube. Adds `bound: {id, title}`. 409 if it is bound already or has its own Holodex page |
+| PATCH `/api/editor/channels/{id}/externals/{externalId}` | `{inactive}` |
+| DELETE `/api/editor/channels/{id}/externals/{externalId}` | Unbinds |
 
 Write rules:
 
-- `null` unsets a field. `org` must exist. `suborg` is two ordering characters followed by the group name.
+- `null` unsets a field. `org` must exist. `suborg` is a two-character code followed by the group name.
+- Codes sort groups, and members within a group, so one group can hold several. They are often not digits (`c `, `d_`, `0v`), and many orgs give graduated members the code after the active ones'. The public list shows a group at its lowest code. A code without a name (`ZZ`) means no group.
+- External channel changes are saved as they are made, apart from the panel's draft. Binding clears `crawled_at`, so the next crawl is a full one. Unbinding sets `index_all` to false and leaves the videos already collected under the VTuber.
+- Merging a channel that has its own page (`/mergechannel`), swapping which channel is primary (`/swapchannel`) and giving an external channel its own page (`/createchannel`) stay in the Discord bot.
 - Handles are stored without `@`; links are rejected by the server (the page strips them before sending).
 - Clippers cannot be given an org or group.
 - Changing a clipper's `lang` also sets it on their videos and queues them for analysis, as `/clipper` does.

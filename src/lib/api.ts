@@ -7,6 +7,7 @@ import type {
   ChannelPatch,
   ChannelSaveResult,
   EditorChannel,
+  ExternalChannels,
   OrgSummary,
   Suborg,
   EditorTopic,
@@ -178,6 +179,12 @@ const hasResults = (data: unknown) =>
 
 const hasVideoTopics = (data: unknown) =>
   Array.isArray((data as VideoTopicsResponse).videos)
+
+const hasExternals = (data: unknown) =>
+  Array.isArray((data as ExternalChannels).externals)
+
+const externalsPath = (...[id, externalId]: [string, string?]) =>
+  `channels/${encodeURIComponent(id)}/externals${externalId ? `/${encodeURIComponent(externalId)}` : ""}`
 
 const isChannel = (data: unknown) =>
   typeof (data as EditorChannel | undefined)?.id === "string"
@@ -796,8 +803,41 @@ export const api = {
     suborgs: (org: string, signal?: AbortSignal) =>
       editorRequest<{ suborgs: Suborg[] }>(
         "suborgs",
-        (data) => Array.isArray((data as { suborgs: Suborg[] }).suborgs),
+        (data) =>
+          (data as { suborgs?: Suborg[] }).suborgs?.every((group) =>
+            Array.isArray(group.codes)
+          ) ?? false,
         { query: { org }, signal }
+      ),
+    externals: (id: string, signal?: AbortSignal) =>
+      editorRequest<ExternalChannels>(externalsPath(id), hasExternals, {
+        signal,
+      }),
+    /** Takes a channel ID or an @handle. */
+    bindExternal: (id: string, channel: string, signal?: AbortSignal) =>
+      editorRequest<
+        ExternalChannels & { bound: { id: string; title: string } }
+      >(externalsPath(id), hasExternals, {
+        method: "POST",
+        body: { channel },
+        signal,
+      }),
+    updateExternal: (
+      id: string,
+      externalId: string,
+      body: { inactive: boolean },
+      signal?: AbortSignal
+    ) =>
+      editorRequest<ExternalChannels>(
+        externalsPath(id, externalId),
+        hasExternals,
+        { method: "PATCH", body, signal }
+      ),
+    unbindExternal: (id: string, externalId: string, signal?: AbortSignal) =>
+      editorRequest<ExternalChannels>(
+        externalsPath(id, externalId),
+        hasExternals,
+        { method: "DELETE", signal }
       ),
   },
 

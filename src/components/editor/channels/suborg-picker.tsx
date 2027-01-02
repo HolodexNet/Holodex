@@ -1,187 +1,225 @@
-import { useId, useState, type ReactNode } from "react"
+import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { cn } from "cn"
 
 import { editorApi, errorMessage } from "@/components/editor/client"
-import { CheckIcon } from "@/components/icons"
+import { Button, buttonVariants } from "@/components/ui/button"
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxTrigger,
+} from "@/components/ui/combobox"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
+  groupNeighbors,
   joinSuborg,
-  nextSuborgOrder,
+  newGroupCode,
   splitSuborg,
+  usualCode,
 } from "@/lib/editor/channel-draft"
+import type { Suborg, SuborgCode } from "@/lib/editor/types"
 
-function Option({
-  name,
-  checked,
-  onSelect,
-  order,
-  orderTitle,
-  count,
-  children,
-}: {
-  name: string
-  checked: boolean
-  onSelect: () => void
-  order?: ReactNode
-  orderTitle?: string
-  count?: number
-  children: ReactNode
-}) {
-  return (
-    <label className="flex cursor-pointer items-center gap-3 px-3 py-2 transition-colors hover:bg-muted/50 has-checked:bg-primary/8 has-focus-visible:bg-muted">
-      <input
-        type="radio"
-        name={name}
-        className="peer sr-only"
-        checked={checked}
-        onChange={onSelect}
-      />
-      <span
-        title={orderTitle}
-        className={cn(
-          "w-11 shrink-0 font-mono text-xs text-muted-foreground",
-          orderTitle && "text-amber-700 dark:text-amber-400"
-        )}
-      >
-        {order}
-      </span>
-      <span className="min-w-0 flex-1 truncate">{children}</span>
-      {count !== undefined && (
-        <span className="text-xs text-muted-foreground tabular-nums">
-          {count}
-        </span>
-      )}
-      <CheckIcon className="size-4 text-brand opacity-0 peer-checked:opacity-100" />
-    </label>
-  )
+const CREATE = "\u0000create:"
+
+function codeRange({ codes }: Suborg) {
+  const first = codes[0].code
+  const last = codes[codes.length - 1].code
+  return first === last ? first : `${first}–${last}`
 }
 
-/**
- * The groups an organization already has, in the order the site lists them,
- * or a new one. Key it by what it edits, so a discard clears the new-group form.
- */
+function memberCount({ count, inactive }: SuborgCode) {
+  if (!inactive) return String(count)
+  return inactive === count
+    ? `${count} inactive`
+    : `${count}, ${inactive} inactive`
+}
+
+function newGroupHint(groups: Suborg[], suborg: string) {
+  const { after, before } = groupNeighbors(groups, suborg)
+  const places = [
+    after && `after “${after}”`,
+    before && `before “${before}”`,
+  ].filter(Boolean)
+  return places.length
+    ? `New group, listed ${places.join(" and ")}.`
+    : "The first group in this organization."
+}
+
+/** One of an organization's groups or a new one, with the code that orders it. */
 export function SuborgPicker({
+  id,
   org,
   value,
   original,
   onChange,
 }: {
+  id: string
   org: string
   value: string | null
   /** The stored value, if it belongs to this org. */
   original: string | null
   onChange: (suborg: string | null) => void
 }) {
-  const name = useId()
-  const query = useQuery({
+  const suborgs = useQuery({
     queryKey: ["editor", "suborgs", org],
     queryFn: ({ signal }) => editorApi.suborgs(org, signal),
   })
-  const [form, setForm] = useState<{ order: string; name: string } | null>(null)
-  const groups = query.data?.suborgs ?? []
-  const current = value ? splitSuborg(value).name : null
-  // A value no listed group accounts for is shown in the form, so it is visible.
-  const unlisted =
-    !!value &&
-    !query.isPending &&
-    !groups.some((group) => (group.group ?? "") === current)
-  const custom = form ?? (unlisted ? splitSuborg(value) : null)
+  const [query, setQuery] = useState("")
+  /** The code box's text while it is being edited. */
+  const [typedCode, setTypedCode] = useState<string | null>(null)
 
-  const update = (next: { order: string; name: string }) => {
-    setForm(next)
-    onChange(joinSuborg(next.order, next.name))
-  }
-  const pick = (suborg: string | null) => {
-    setForm(null)
-    onChange(suborg)
+  // A code without a name means the same as no group.
+  const groups = (suborgs.data?.suborgs ?? []).filter((group) => group.group)
+  const byName = new Map(groups.map((group) => [group.group, group]))
+  const { code, name } = splitSuborg(value ?? "")
+  const group = byName.get(name)
+  const stored = splitSuborg(original ?? "")
+
+  const typed = query.trim()
+  const lower = typed.toLowerCase()
+  const items = typed
+    ? groups
+        .map((group) => group.group)
+        .filter((name) => name.toLowerCase().includes(lower))
+    : ["", ...groups.map((group) => group.group)]
+  if (typed && !groups.some((group) => group.group.toLowerCase() === lower))
+    items.push(CREATE + typed)
+
+  const pick = (next: string) => {
+    const picked = byName.get(next)
+    if (next === name) return
+    // Going back to the channel's own group restores its own code.
+    if (next === stored.name) onChange(original)
+    else if (picked) onChange(joinSuborg(usualCode(picked), next))
+    else if (next.startsWith(CREATE))
+      onChange(joinSuborg(newGroupCode(groups), next.slice(CREATE.length)))
+    else onChange(null)
   }
 
-  if (query.isPending) return <Skeleton className="h-28" />
+  if (suborgs.isPending) return <Skeleton className="h-9 rounded-4xl" />
 
   return (
     <div className="grid gap-2">
-      {query.isError && (
-        <p className="text-xs text-destructive">{errorMessage(query.error)}</p>
-      )}
-      <div
-        role="radiogroup"
-        aria-label={`Group within ${org}`}
-        className="max-h-60 divide-y overflow-y-auto rounded-xl border text-sm"
-      >
-        <Option
-          name={name}
-          checked={!custom && !value}
-          onSelect={() => pick(null)}
-          order="—"
+      <div className="flex gap-2">
+        <Combobox
+          items={items}
+          filter={null}
+          value={name}
+          inputValue={query}
+          onInputValueChange={setQuery}
+          onValueChange={(next: string | null) => {
+            if (next !== null) pick(next)
+          }}
+          onOpenChange={(open) => {
+            if (!open) setQuery("")
+          }}
+          autoHighlight
         >
-          <span className="text-muted-foreground">No group</span>
-        </Option>
-        {groups.map((group) => {
-          const low = splitSuborg(group.min).order
-          const high = splitSuborg(group.max).order
-          const label = group.group ?? ""
-          return (
-            <Option
-              key={group.max}
-              name={name}
-              checked={!custom && !!value && current === label}
-              // Choosing the channel's own group again keeps its stored value.
-              onSelect={() =>
-                pick(
-                  original && splitSuborg(original).name === label
-                    ? original
-                    : group.max
+          <ComboboxTrigger
+            id={id}
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "min-w-0 flex-1 justify-between font-normal"
+            )}
+          >
+            <span className={cn("truncate", !name && "text-muted-foreground")}>
+              {name || "No group"}
+            </span>
+          </ComboboxTrigger>
+          <ComboboxContent className="min-w-72">
+            <ComboboxInput
+              showTrigger={false}
+              maxLength={98}
+              placeholder="Search or name a new group"
+            />
+            <ComboboxEmpty>No groups</ComboboxEmpty>
+            <ComboboxList>
+              {(item: string) => {
+                const option = byName.get(item)
+                return (
+                  <ComboboxItem key={item} value={item}>
+                    {option ? (
+                      <>
+                        <span className="w-10 shrink-0 font-mono text-xs whitespace-pre text-muted-foreground">
+                          {codeRange(option)}
+                        </span>
+                        <span className="flex-1 truncate">{item}</span>
+                        <span className="text-xs text-muted-foreground tabular-nums">
+                          {option.count}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="truncate">
+                        {item
+                          ? `Create group “${item.slice(CREATE.length)}”`
+                          : "No group"}
+                      </span>
+                    )}
+                  </ComboboxItem>
                 )
-              }
-              order={low === high ? low : `${low}–${high}`}
-              orderTitle={
-                low === high
-                  ? undefined
-                  : "Members of this group use different ordering characters"
-              }
-              count={group.count}
-            >
-              {label || <span className="italic">{group.max}</span>}
-            </Option>
-          )
-        })}
-        <Option
-          name={name}
-          checked={!!custom}
-          onSelect={() =>
-            update({ order: nextSuborgOrder(groups), name: current ?? "" })
-          }
-          order="+"
-        >
-          New group or different order
-        </Option>
-      </div>
-      {custom && (
-        <div className="grid grid-cols-[4.5rem_1fr] gap-2">
+              }}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+        {name && (
           <Input
-            aria-label="Order"
-            title="Two characters that decide where the group is listed"
-            placeholder="00"
+            aria-label="Order code"
+            title="Two characters that decide the order of the list"
+            autoComplete="off"
+            spellCheck={false}
             maxLength={2}
-            className="text-center font-mono"
-            value={custom.order}
-            onChange={(event) =>
-              update({ order: event.target.value, name: custom.name })
-            }
+            className="w-14 shrink-0 text-center font-mono"
+            value={typedCode ?? code}
+            onChange={(event) => {
+              setTypedCode(event.target.value)
+              if (event.target.value.trim())
+                onChange(joinSuborg(event.target.value, name))
+            }}
+            onBlur={() => setTypedCode(null)}
           />
-          <Input
-            aria-label="Group name"
-            placeholder="Group name"
-            maxLength={98}
-            autoFocus={form !== null && !custom.name}
-            value={custom.name}
-            onChange={(event) =>
-              update({ order: custom.order, name: event.target.value })
-            }
-          />
+        )}
+      </div>
+
+      {group && (group.codes.length > 1 || group.codes[0].code !== code) && (
+        <div
+          role="group"
+          aria-label={`Codes used in ${name}`}
+          className="flex flex-wrap gap-1.5"
+        >
+          {group.codes.map((used) => (
+            <Button
+              key={used.code}
+              type="button"
+              variant="outline"
+              size="xs"
+              aria-pressed={used.code === code}
+              className="font-normal aria-pressed:border-primary aria-pressed:bg-primary/8"
+              onClick={() => onChange(joinSuborg(used.code, name))}
+            >
+              <span className="font-mono whitespace-pre">{used.code}</span>
+              <span className="text-muted-foreground">{memberCount(used)}</span>
+            </Button>
+          ))}
         </div>
+      )}
+
+      {suborgs.isError ? (
+        <p role="alert" className="text-xs text-destructive">
+          {errorMessage(suborgs.error)}
+        </p>
+      ) : (
+        <p className="text-xs text-muted-foreground">
+          {!name
+            ? "Listed under “Other” on the site."
+            : group
+              ? "The code orders members within the group. The group itself is listed by its lowest code."
+              : newGroupHint(groups, value ?? "")}
+        </p>
       )}
     </div>
   )

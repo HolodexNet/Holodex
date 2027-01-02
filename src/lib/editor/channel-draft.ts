@@ -4,6 +4,7 @@ import type {
   ChannelPatch,
   EditorChannel,
   Suborg,
+  SuborgCode,
 } from "./types.ts"
 
 export type ChannelField = keyof ChannelFields
@@ -102,21 +103,50 @@ export function handleError(value: string | null, max: number): string | null {
 }
 
 export function splitSuborg(suborg: string) {
-  return { order: suborg.slice(0, 2), name: suborg.slice(2) }
+  return { code: suborg.slice(0, 2), name: suborg.slice(2) }
 }
 
-export function joinSuborg(order: string, name: string): string | null {
-  return name.trim() ? order.trim().padStart(2, "0") + name : null
+/** Codes may end in a space, as in "c 1st Generation", but not start with one. */
+export function joinSuborg(code: string, name: string): string {
+  const typed = code.trimStart()
+  return (/^\d$/.test(typed) ? typed.padStart(2, "0") : typed.padEnd(2)) + name
 }
 
-/** The next free two-digit position after the groups that use digits. */
-export function nextSuborgOrder(groups: readonly Suborg[]): string {
-  const used = groups
-    .map((group) => splitSuborg(group.max).order)
-    .filter((order) => /^\d\d$/.test(order))
-    .map(Number)
-  const next = used.length ? Math.max(...used) + 1 : 0
-  return String(Math.min(next, 99)).padStart(2, "0")
+const CODE_DIGITS = "0123456789abcdefghijklmnopqrstuvwxyz"
+
+/** A code that lists a new group after the ones an organization has. */
+export function newGroupCode(groups: readonly Suborg[]): string {
+  const last = groups.findLast((group) => group.group)
+  if (!last) return "00"
+  const { code } = splitSuborg(last.max)
+  if (/^\d\d$/.test(code) && code !== "99")
+    return String(Number(code) + 1).padStart(2, "0")
+  const [first, second] = [...code.toLowerCase()].map((digit) =>
+    CODE_DIGITS.indexOf(digit)
+  )
+  const next = first * 36 + second + 1
+  return first < 0 || next >= 36 * 36
+    ? "zz"
+    : CODE_DIGITS[Math.floor(next / 36)] + CODE_DIGITS[next % 36]
+}
+
+/** The code most of a group's active members have. */
+export function usualCode({ codes }: Suborg): string {
+  const active = ({ count, inactive }: SuborgCode) => count - inactive
+  return codes.reduce((best, code) =>
+    active(code) > active(best) ? code : best
+  ).code
+}
+
+/** The groups a new one would be listed between. */
+export function groupNeighbors(groups: readonly Suborg[], suborg: string) {
+  const named = groups.filter((group) => group.group)
+  return {
+    after: named.findLast((group) => group.min.localeCompare(suborg, "en") < 0)
+      ?.group,
+    before: named.find((group) => group.min.localeCompare(suborg, "en") > 0)
+      ?.group,
+  }
 }
 
 export function channelTitle(channel: EditorChannel): string {

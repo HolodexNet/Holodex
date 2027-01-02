@@ -37,6 +37,10 @@ export const editorApi: typeof api.editor & {
   updateChannel: (...args) => call(() => api.editor.updateChannel(...args)),
   orgs: (...args) => call(() => api.editor.orgs(...args)),
   suborgs: (...args) => call(() => api.editor.suborgs(...args)),
+  externals: (...args) => call(() => api.editor.externals(...args)),
+  bindExternal: (...args) => call(() => api.editor.bindExternal(...args)),
+  updateExternal: (...args) => call(() => api.editor.updateExternal(...args)),
+  unbindExternal: (...args) => call(() => api.editor.unbindExternal(...args)),
 }
 
 export function errorMessage(error: unknown): string {

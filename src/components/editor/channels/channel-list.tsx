@@ -26,10 +26,10 @@ import { formatCount } from "@/lib/time"
 
 /** Columns drop out as the list narrows; header and rows share this. */
 const GRID =
-  "grid grid-cols-[minmax(0,1fr)_4.5rem] items-center gap-x-4 px-4 @xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_4.5rem] @3xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_4.5rem_4.5rem] @4xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_4.5rem_4.5rem_6.5rem]"
+  "grid grid-cols-[minmax(0,1fr)_5.25rem] items-center gap-x-4 px-4 @xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_5.25rem] @2xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_5.25rem_4rem] @3xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_5.25rem_4rem_5.5rem]"
 const AFFILIATION = "hidden min-w-0 @xl:block"
-const VIDEOS = "hidden text-right @3xl:block"
-const ADDED = "hidden text-right @4xl:block"
+const VIDEOS = "hidden text-right @2xl:block"
+const ADDED = "hidden text-right @3xl:block"
 
 const count = (value: string | number | null) =>
   value === null ? "—" : formatCount(value, "en")
@@ -70,7 +70,14 @@ function SortHeader({
   )
 }
 
-function Affiliation({ channel }: { channel: EditorChannel }) {
+function Affiliation({
+  channel,
+  inOrg,
+}: {
+  channel: EditorChannel
+  /** The list is down to one org, so the group says more than its name. */
+  inOrg: boolean
+}) {
   if (channel.type === "subber")
     return (
       <span className="truncate text-muted-foreground">
@@ -88,12 +95,27 @@ function Affiliation({ channel }: { channel: EditorChannel }) {
         No organization
       </Badge>
     )
+  const { code, name } = splitSuborg(channel.suborg ?? "")
+  if (inOrg)
+    return (
+      <span
+        className={cn(
+          "flex items-baseline gap-2",
+          !name && "text-muted-foreground"
+        )}
+      >
+        <span className="w-4 shrink-0 font-mono text-xs whitespace-pre text-muted-foreground">
+          {code}
+        </span>
+        <span className="truncate">{name || "No group"}</span>
+      </span>
+    )
   return (
     <>
       <span className="block truncate">{channel.org}</span>
-      {channel.suborg && (
+      {name && (
         <span className="block truncate text-xs text-muted-foreground">
-          {splitSuborg(channel.suborg).name}
+          {name}
         </span>
       )}
     </>
@@ -115,6 +137,7 @@ function onArrows(event: KeyboardEvent<HTMLUListElement>) {
 
 export function ChannelRows({
   view,
+  inOrg,
   channels,
   selected,
   onSelect,
@@ -125,6 +148,8 @@ export function ChannelRows({
   stale,
 }: {
   view: ChannelView
+  /** Filtered to one organization. */
+  inOrg: boolean
   channels: EditorChannel[]
   selected: string | null
   onSelect: (id: string) => void
@@ -147,9 +172,15 @@ export function ChannelRows({
         <SortHeader sort="name" {...header}>
           Channel
         </SortHeader>
-        <span className={AFFILIATION}>
-          {view === "subber" ? "Language" : "Organization"}
-        </span>
+        {view === "vtuber" ? (
+          <SortHeader sort="group" className={AFFILIATION} {...header}>
+            {inOrg ? "Group" : "Organization"}
+          </SortHeader>
+        ) : (
+          <span className={AFFILIATION}>
+            {view === "subber" ? "Language" : "Organization"}
+          </span>
+        )}
         <SortHeader sort="subscribers" className="text-right" {...header}>
           Subscribers
         </SortHeader>
@@ -213,12 +244,17 @@ export function ChannelRows({
                         )}
                       </span>
                       <span className="block truncate text-xs text-muted-foreground">
+                        {sort === "added" && (
+                          <span className="@3xl:hidden">
+                            Added {shortDate(channel.created_at)} ·{" "}
+                          </span>
+                        )}
                         {detail.join(" · ") || channel.id}
                       </span>
                     </span>
                   </span>
                   <span className={AFFILIATION}>
-                    <Affiliation channel={channel} />
+                    <Affiliation channel={channel} inOrg={inOrg} />
                   </span>
                   <span className="text-right tabular-nums">
                     {count(channel.subscriber_count)}

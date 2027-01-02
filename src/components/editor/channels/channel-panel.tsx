@@ -41,6 +41,7 @@ import {
 import type { EditorChannel, OrgSummary } from "@/lib/editor/types"
 import { formatCount } from "@/lib/time"
 
+import { ExternalChannelList } from "./external-channels"
 import { OrgPicker } from "./org-picker"
 import { SuborgPicker } from "./suborg-picker"
 
@@ -251,7 +252,6 @@ const langLabel = (value: string | null) =>
 export function ChannelPanel({
   channel,
   draft,
-  formKey,
   orgs,
   saving,
   error,
@@ -263,8 +263,6 @@ export function ChannelPanel({
 }: {
   channel: EditorChannel
   draft: ChannelDraft
-  /** Changes whenever the draft is thrown away. */
-  formKey: string
   orgs: OrgSummary[]
   saving: boolean
   error: string | null
@@ -285,10 +283,6 @@ export function ChannelPanel({
     twitch: changed.has("twitch")
       ? handleError(value.twitch, HANDLE_LIMITS.twitch)
       : null,
-    suborg:
-      changed.has("suborg") && value.suborg && value.suborg.length < 3
-        ? "Give the group a name."
-        : null,
   }
   const invalid = Object.values(errors).some(Boolean)
   const isClipper = channel.type === "subber"
@@ -298,9 +292,8 @@ export function ChannelPanel({
     onUndo: () => onUndo(field),
   })
   const suborgLabel = (suborg: string | null) => {
-    if (!suborg) return "no group"
-    const { order, name } = splitSuborg(suborg)
-    return `${order} · ${name}`
+    const { code, name } = splitSuborg(suborg ?? "")
+    return name ? `${code} · ${name}` : "no group"
   }
 
   const links = (
@@ -359,7 +352,8 @@ export function ChannelPanel({
         if (changed.size && !invalid && !saving) onSave()
       }}
     >
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      {/* Positioned, or visually hidden inputs overflow the card and scroll it away. */}
+      <div className="relative min-h-0 flex-1 overflow-y-auto">
         <Header key={channel.id} channel={channel} />
 
         <Section title="Profile">
@@ -435,12 +429,12 @@ export function ChannelPanel({
             {value.org && (
               <ChangeField
                 label="Group"
-                error={errors.suborg}
-                hint="The number decides where the group is listed."
+                htmlFor={`${id}-suborg`}
                 {...change("suborg", suborgLabel(original.suborg))}
               >
                 <SuborgPicker
-                  key={`${formKey}:${value.org}`}
+                  key={`${channel.id}:${value.org}`}
+                  id={`${id}-suborg`}
                   org={value.org}
                   value={value.suborg}
                   original={value.org === original.org ? original.suborg : null}
@@ -452,6 +446,12 @@ export function ChannelPanel({
         )}
 
         <Section title="Links">{links}</Section>
+
+        {!isClipper && (
+          <Section title="External channels">
+            <ExternalChannelList key={channel.id} channel={channel} />
+          </Section>
+        )}
 
         <Section title="Status">
           <ChangeField

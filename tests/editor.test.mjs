@@ -1,7 +1,14 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 
-import { editDraft, patchOf } from "../src/lib/editor/channel-draft.ts"
+import {
+  editDraft,
+  groupNeighbors,
+  joinSuborg,
+  newGroupCode,
+  patchOf,
+  usualCode,
+} from "../src/lib/editor/channel-draft.ts"
 import { segmentTitle } from "../src/lib/editor/highlight.ts"
 import {
   parseChannelLines,
@@ -91,5 +98,61 @@ test("a channel patch holds only real changes, with the stored values", () => {
   assert.deepEqual(patchOf(channel, draft), {
     changes: { inactive: true },
     expected: { inactive: false },
+  })
+})
+
+const group = (name, ...codes) => ({
+  group: name,
+  min: codes[0][0] + name,
+  max: codes.at(-1)[0] + name,
+  count: codes.reduce((sum, [, count]) => sum + count, 0),
+  codes: codes.map(([code, count, inactive = 0]) => ({
+    code,
+    count,
+    inactive,
+  })),
+})
+
+test("an edited group code keeps the spacing stored codes use", () => {
+  assert.equal(joinSuborg("c ", "1st Generation"), "c 1st Generation")
+  assert.equal(joinSuborg("c", "1st Generation"), "c 1st Generation")
+  assert.equal(joinSuborg("3", "English"), "03English")
+  // The server trims, which would turn a leading space into a shorter code.
+  assert.equal(joinSuborg(" a", "English"), "a English")
+})
+
+test("joining a group uses its active members' code, not the graduates'", () => {
+  assert.equal(usualCode(group("First", ["02", 3], ["03", 6, 6])), "02")
+})
+
+test("a new group gets the code after the last named one", () => {
+  const other = group("", ["ZZ", 9])
+  const after = (code) => newGroupCode([group("Last", [code, 1]), other])
+  assert.equal(newGroupCode([other]), "00")
+  assert.deepEqual(["09", "99", "5k", "1z", "w_", "c ", "zz"].map(after), [
+    "10",
+    "9a",
+    "5l",
+    "20",
+    "w0",
+    "c0",
+    "zz",
+  ])
+})
+
+test("a new group is placed between the groups around its code", () => {
+  const groups = [
+    group("0th", ["0v", 1], ["0z", 1]),
+    group("1st", ["c ", 5]),
+    group("GAMERS", ["d_", 3]),
+    group("", ["ZZ", 9]),
+  ]
+  assert.deepEqual(groupNeighbors(groups, "caNew"), {
+    after: "1st",
+    before: "GAMERS",
+  })
+  assert.deepEqual(groupNeighbors(groups, "xxNew"), {
+    after: "GAMERS",
+    before: undefined,
   })
 })
