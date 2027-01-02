@@ -215,7 +215,15 @@ export const useSettings = create<SettingsStore>()(
         }),
       reset: () => set(defaults()),
     }),
-    { name: "holodex-v3/settings", version: 1 }
+    {
+      name: "holodex-v3/settings",
+      version: 2,
+      migrate: (persisted, version) => {
+        const settings = persisted as SettingsStore
+        // Version 1 could have saved the old off-by-default value.
+        return version < 2 ? { ...settings, hide247: true } : settings
+      },
+    }
   )
 )
 
