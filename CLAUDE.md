@@ -9,7 +9,7 @@
 - API: the `api` object in `src/lib/api.ts`. `request()` adds the JWT via `auth: true | "required"`, enforces a rate-limit budget, throws `ApiError` with `.status`, and returns non-JSON bodies as text. Backend contracts are in `dev-docs-handoff/*.md`.
 - Queries: the shared `queryClient` and common hooks are in `src/lib/queries.ts`; channel hooks (`useChannel`) are in `src/lib/channel-queries.ts`. Search hooks use `useDebounced` and query key `["autocomplete", q]`.
 - Outages: `src/stores/backend.ts` knows when the backend is offline (`useBackend`); API calls go through its `apiFetch`, and polling queries use `pollEvery`. An outage must never redirect, reload or clear a page that has loaded. The main pages show `OfflineNotice`; every other page only gets the toast from `useOfflineToast`.
-- PWA: `vite.config.ts` generates `/sw.js` (keep that name), `src/lib/service-worker.ts` registers it, and `src/stores/pwa.ts` with `components/layout/pwa-host.tsx` handle installing and updates. It only exists in production builds.
+- PWA: `vite.config.ts` generates `/sw.js` (keep that name), `src/lib/service-worker.ts` registers it, and `src/stores/pwa.ts` with `components/layout/pwa-host.tsx` handle installing and updates. It only exists in production builds. A build puts the message in `src/update-message.ts` into `sw.js` for the update toast.
 - Stores: `useAuth` (`user`, `jwt`, `logout`), `useSettings` (`set(key, value)`), `useOrgStore`. Permissions are in `src/lib/permissions.ts`.
 - i18n: get `t`/`tc`/`tl` from `useT()` (`@/lib/i18n`). English source is `src/locales/en/ui.yml`, in vue-i18n format (`{name}`/`{0}`, `a | b` plurals, lists via `tl`). Add new keys to `en` only; other locales fall back to English until Crowdin syncs. Search `ui.yml` for existing, already-translated keys before adding new ones. When modifying existing or removing keys, run `npm run keypurge -- a.b.c a.b.d ...` to remove the TL from other languages too. 
 - Write out every translation key in full: use a `switch` or a table of whole keys, never `` t(`a.b.${x}`) ``. `scripts/vite-messages.ts` drops the messages a build doesn't use and keeps those only lazy code uses out of the main chunk, so it has to find each key in the source. It fails the build on a key put together at runtime.
@@ -20,3 +20,15 @@
 - Comment sparsely when really needed.
 - Testable logic goes in `src/lib` with no React or DOM. Those files import each other by relative path ending in `.ts` (no `@/` alias), because tests run `node --test tests/*.test.mjs` on the `.ts` source directly. Avoid writing tests that tautologically validate small and simple functions, rather, test should only be on complicated business logic.
 - Checks: typecheck with `npx tsc -p tsconfig.app.json --noEmit` (plain `tsc --noEmit` checks nothing), lint with `npm run lint`, test with `npm test`.
+
+## When you finish a feature: update `src/update-message.ts`
+
+If viewers would notice the change, add it to the message before you hand the work over. Skip refactors, tooling, and fixes to things `origin/v4` doesn't have yet. The message covers only what is not on `origin/v4`, which is what viewers have for now (every push to it deploys).
+
+1. Run `git fetch origin v4`, then `git log --oneline origin/v4..HEAD -- src/update-message.ts`.
+2. If that lists a commit, or the file has uncommitted changes to the message, its text is not out yet: append to it. If not, `origin/v4` already has the text: replace it.
+3. Skim `git log --oneline origin/v4..HEAD` to confirm that what the message says is in that range. The commit messages are enough; don't read the diffs.
+
+Write it like a patch note: a few plain words per change ("New volume slider in MultiView"), three changes at most. Don't address the viewer, explain why it's good, or have the message talk about itself.
+
+Show the user the English and wait for their approval before you write it to the file or translate it. Then update `en` and the other languages together, so none of them describes an older update.

@@ -1,8 +1,9 @@
 import { useBackend } from "@/stores/backend"
-import { isIosStandalone } from "@/stores/pwa"
+import { isIosStandalone, type UpdateMessage } from "@/stores/pwa"
 
 const UPDATE_CHECK_MS = 60 * 60_000
 const RESUME_COOLDOWN_MS = 15 * 60_000
+const REPLY_TIMEOUT_MS = 5000
 
 /** Left by the previous UI's worker at this address; nothing prunes them now. */
 const LEGACY_CACHES = [
@@ -26,25 +27,43 @@ export function applyUpdate() {
   registration.waiting.postMessage({ type: "SKIP_WAITING" })
 }
 
+/** Asks the new version what it changes. Workers of older builds never answer. */
+function readUpdateMessage(): Promise<UpdateMessage | null> {
+  return new Promise((resolve) => {
+    const { port1, port2 } = new MessageChannel()
+    port1.onmessage = ({ data }: MessageEvent<UpdateMessage>) => {
+      // The same text as this build's own was announced by an earlier update.
+      const isNew = data.en !== "" && data.en !== __OWN_UPDATE_MESSAGE__
+      resolve(isNew ? data : null)
+    }
+    setTimeout(() => resolve(null), REPLY_TIMEOUT_MS)
+    const worker = registration?.waiting ?? navigator.serviceWorker.controller
+    worker?.postMessage({ type: "UPDATE_MESSAGE" }, [port2])
+  })
+}
+
 /**
  * Keeps the site itself on this device. A new version waits until every tab is
  * closed or the viewer asks for it, so it never reloads a page by itself.
  */
-export async function registerServiceWorker(onUpdateReady: () => void) {
+export async function registerServiceWorker(
+  onUpdateReady: (message: UpdateMessage | null) => void
+) {
   if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return
   const workers = navigator.serviceWorker
+  const offerUpdate = async () => onUpdateReady(await readUpdateMessage())
 
   workers.addEventListener("controllerchange", () => {
     if (reloading) window.location.reload()
     // Another tab updated. This one runs on, but offer it the same.
-    else onUpdateReady()
+    else void offerUpdate()
   })
 
   try {
     const current = await workers.register("/sw.js")
     registration = current
     const announce = () => {
-      if (current.waiting && current.active) onUpdateReady()
+      if (current.waiting && current.active) void offerUpdate()
     }
     const watchInstall = () =>
       current.installing?.addEventListener("statechange", announce)

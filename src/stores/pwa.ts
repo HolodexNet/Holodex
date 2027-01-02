@@ -6,11 +6,15 @@ interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<unknown>
 }
 
+export type UpdateMessage = { en: string; [lang: string]: string }
+
 const DAY = 24 * 60 * 60_000
 
 interface PwaStore {
   /** A newer version of the site is downloaded and waiting. */
   updateReady: boolean
+  /** What that version changes, by language, if it says so. */
+  updateMessage: UpdateMessage | null
   /** The browser's own install dialog, which can be opened once. */
   installPrompt: BeforeInstallPromptEvent | null
   iosGuideOpen: boolean
@@ -24,6 +28,7 @@ export const usePwa = create<PwaStore>()(
   persist(
     (set, get) => ({
       updateReady: false,
+      updateMessage: null,
       installPrompt: null,
       iosGuideOpen: false,
       suggestAfter: 0,

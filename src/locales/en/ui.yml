@@ -558,6 +558,7 @@ views:
     unblock: Unblock
   app:
     update_available: An update is available
+    update_minor: Miscellaneous tiny changes and optimizations
     update_btn: Update
     close_btn: Close
     check_about_page: Visit the About page to see new changes

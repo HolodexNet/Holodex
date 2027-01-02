@@ -8,6 +8,8 @@ import wasm from "vite-plugin-wasm"
 
 import { keypurge } from "./scripts/vite-keypurge.ts"
 import { messages } from "./scripts/vite-messages.ts"
+import { embedUpdateMessage } from "./scripts/vite-update-message.ts"
+import { updateMessage } from "./src/update-message.ts"
 
 const ICONS = /[\\/]src[\\/]components[\\/]icons[\\/]/
 const LATIN_FONT = "assets/inter-latin-wght-normal-*.woff2"
@@ -29,6 +31,10 @@ export default defineConfig(({ command, mode }) => {
   return {
     experimental: {
       bundledDev: true,
+    },
+    define: {
+      // Older pages know which message it has.
+      __OWN_UPDATE_MESSAGE__: JSON.stringify(updateMessage.en),
     },
     plugins: [
       messages(),
@@ -109,6 +115,7 @@ export default defineConfig(({ command, mode }) => {
           ],
         },
       }),
+      embedUpdateMessage(updateMessage),
       visualizer({
         filename: "stats.html",
         gzipSize: true,

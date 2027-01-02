@@ -262,5 +262,7 @@ createRoot(document.getElementById("root")!).render(
 
 // After loading, so that filling its cache does not hold up the first page.
 window.addEventListener("load", () => {
-  void registerServiceWorker(() => usePwa.setState({ updateReady: true }))
+  void registerServiceWorker((updateMessage) =>
+    usePwa.setState({ updateReady: true, updateMessage })
+  )
 })

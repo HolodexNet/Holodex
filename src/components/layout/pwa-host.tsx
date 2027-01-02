@@ -31,11 +31,18 @@ function Text({
   return t(id)
 }
 
+function UpdateMessage() {
+  const { t, lang } = useT()
+  const message = usePwa((s) => s.updateMessage)
+  return message?.[lang] || message?.en || t("views.app.update_minor")
+}
+
 function useUpdateToast() {
   const ready = usePwa((s) => s.updateReady)
   useEffect(() => {
     if (!ready) return
     const id = toast(<Text id="views.app.update_available" />, {
+      description: <UpdateMessage />,
       duration: Infinity,
       closeButton: true,
       action: {
