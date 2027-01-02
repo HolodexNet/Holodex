@@ -52,7 +52,7 @@ const overlayChip =
   "rounded-md bg-black/75 px-1.5 py-0.5 text-xs leading-4 font-medium text-white"
 
 /** Elapsed time of a running stream; the only part that ticks every second. */
-function LiveTimer({ start }: { start: string | number }) {
+export function LiveTimer({ start }: { start: string | number }) {
   const now = useNowSeconds()
   return <>{formatDuration(now - new Date(start).getTime())}</>
 }

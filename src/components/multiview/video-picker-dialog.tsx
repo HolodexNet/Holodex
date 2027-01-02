@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useMemo, useState, type ReactNode } from "react"
 import { Link } from "react-router"
 import { useQuery } from "@tanstack/react-query"
 import { cn } from "cn"
@@ -13,9 +13,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
+import { Separator } from "@/components/ui/separator"
 import { Spinner } from "@/components/ui/spinner"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { VideoThumbnail } from "@/components/video/video-card"
+import { LiveTimer, VideoThumbnail } from "@/components/video/video-card"
+import { VideoTime } from "@/components/video/video-time"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { useT } from "@/lib/i18n"
 import { activeVideos } from "@/lib/multiview/cells"
@@ -23,6 +25,7 @@ import { toMultiviewVideo } from "@/lib/multiview/stream"
 import type { MultiviewVideo } from "@/lib/multiview/types"
 import { playlistOptions, useSavedPlaylists } from "@/lib/playlists/queries"
 import { flattenPages, useVideoFeed } from "@/lib/queries"
+import { formatDuration } from "@/lib/time"
 import type { Video } from "@/lib/types"
 import { channelName, videoTitle } from "@/lib/video"
 import { useAuth } from "@/stores/auth"
@@ -185,6 +188,7 @@ function FeedContent({
         {tab === "live" ? (
           <VideoRows
             videos={live.videos}
+            groupLive
             loading={live.isPending}
             onChoose={onChoose}
           />
@@ -280,10 +284,12 @@ function PlaylistContent({
 
 function VideoRows({
   videos,
+  groupLive = false,
   loading,
   onChoose,
 }: {
   videos: Video[]
+  groupLive?: boolean
   loading: boolean
   onChoose: (video: MultiviewVideo) => void
 }) {
@@ -307,16 +313,31 @@ function VideoRows({
       </p>
     )
   }
+  const current = groupLive
+    ? videos.filter((video) => video.status !== "upcoming")
+    : videos
+  const upcoming = groupLive
+    ? videos.filter((video) => video.status === "upcoming")
+    : []
+  const renderRow = (video: Video) => (
+    <VideoRow
+      key={video.id}
+      video={video}
+      active={active}
+      onChoose={onChoose}
+    />
+  )
   return (
     <div className="grid grid-cols-1 gap-1 md:grid-cols-2">
-      {videos.map((video) => (
-        <VideoRow
-          key={video.id}
-          video={video}
-          active={active}
-          onChoose={onChoose}
-        />
-      ))}
+      {current.map(renderRow)}
+      {current.length > 0 && upcoming.length > 0 && (
+        <div className="col-span-full my-2 flex items-center gap-3 text-xs font-medium text-muted-foreground">
+          <Separator className="flex-1" />
+          {t("views.home.upcomingStreams")}
+          <Separator className="flex-1" />
+        </div>
+      )}
+      {upcoming.map(renderRow)}
     </div>
   )
 }
@@ -333,6 +354,14 @@ function VideoRow({
   const preferEnglish = useSettings((s) => s.useEnglishName)
   const stream = toMultiviewVideo(video)
   const onScreen = !!stream && active.has(stream.id)
+  let time: ReactNode = null
+  if (video.status === "live" && video.start_actual) {
+    time = <LiveTimer start={video.start_actual} />
+  } else if (video.status === "live" || video.status === "upcoming") {
+    time = <VideoTime video={video} compact />
+  } else if (video.duration && video.duration > 0) {
+    time = formatDuration(video.duration * 1000)
+  }
   return (
     <button
       type="button"
@@ -360,8 +389,20 @@ function VideoRow({
         <span className="line-clamp-2 text-sm">
           {videoTitle(video, preferEnglish)}
         </span>
-        <span className="block truncate text-xs text-muted-foreground">
-          {channelName(video.channel, preferEnglish)}
+        <span className="flex items-center gap-1 text-xs text-muted-foreground">
+          <span className="truncate">
+            {channelName(video.channel, preferEnglish)}
+          </span>
+          {time && (
+            <span
+              className={cn(
+                "max-w-2/3 shrink-0 truncate tabular-nums",
+                video.status === "live" && "text-live"
+              )}
+            >
+              · {time}
+            </span>
+          )}
         </span>
       </span>
     </button>

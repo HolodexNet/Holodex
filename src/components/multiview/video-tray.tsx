@@ -1,15 +1,12 @@
 import { memo, useMemo, useState, type DragEvent, type WheelEvent } from "react"
 import { Link } from "react-router"
+import { PreviewCard } from "@base-ui/react/preview-card"
 import { cn } from "cn"
 
 import { ChannelAvatar } from "@/components/common/channel-avatar"
 import { ArrowClockwiseIcon, LogoTwitchIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
+import { VideoCard } from "@/components/video/video-card"
 import { useNowMinutes } from "@/hooks/use-now"
 import { useT } from "@/lib/i18n"
 import { activeVideos } from "@/lib/multiview/cells"
@@ -17,7 +14,7 @@ import { selectTrayVideos, toMultiviewVideo } from "@/lib/multiview/stream"
 import type { MultiviewVideo } from "@/lib/multiview/types"
 import { formatShortDistance } from "@/lib/time"
 import type { Video } from "@/lib/types"
-import { channelName, videoTitle } from "@/lib/video"
+import { channelName } from "@/lib/video"
 import { videoSource } from "@/lib/video-source"
 import { useAuth } from "@/stores/auth"
 import { useMultiview } from "@/stores/multiview"
@@ -158,8 +155,9 @@ const TrayItem = memo(function TrayItem({
   const time = video.start_actual ?? video.start_scheduled
 
   return (
-    <Tooltip>
-      <TooltipTrigger
+    <PreviewCard.Root>
+      <PreviewCard.Trigger
+        delay={250}
         render={
           <button
             type="button"
@@ -191,12 +189,14 @@ const TrayItem = memo(function TrayItem({
             {formatShortDistance(time, now)}
           </span>
         )}
-      </TooltipTrigger>
-      <TooltipContent side="bottom" className="max-w-64">
-        <span className="font-medium">{name}</span>
-        <br />
-        {videoTitle(video, preferEnglish)}
-      </TooltipContent>
-    </Tooltip>
+      </PreviewCard.Trigger>
+      <PreviewCard.Portal>
+        <PreviewCard.Positioner side="bottom" sideOffset={6} className="z-50">
+          <PreviewCard.Popup className="w-72 rounded-2xl border bg-popover p-2 text-popover-foreground shadow-xl">
+            <VideoCard video={video} />
+          </PreviewCard.Popup>
+        </PreviewCard.Positioner>
+      </PreviewCard.Portal>
+    </PreviewCard.Root>
   )
 })

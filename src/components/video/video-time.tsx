@@ -12,7 +12,13 @@ import type { Video } from "@/lib/types"
 import { useSettings } from "@/stores/settings"
 
 /** When a video airs or aired, with the user's chosen time zones on hover. */
-export function VideoTime({ video }: { video: Video }) {
+export function VideoTime({
+  video,
+  compact = false,
+}: {
+  video: Video
+  compact?: boolean
+}) {
   const translator = useT()
   const { t, lang } = translator
   const now = useNowMinutes()
@@ -25,13 +31,13 @@ export function VideoTime({ video }: { video: Video }) {
           video.start_scheduled ?? video.available_at,
           translator,
           now,
-          { future: true }
+          { future: true, compact }
         )
       : isLive
         ? t("component.videoCard.liveNow")
         : formatDistance(video.available_at, translator, now)
 
-  if (!video.available_at) {
+  if (compact || !video.available_at) {
     return <time className={cn(isLive && "font-medium text-live")}>{time}</time>
   }
 

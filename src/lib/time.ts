@@ -101,7 +101,10 @@ export function formatDistance(
   time: WireDate | null | undefined,
   { t, lang }: Translator,
   now: number,
-  { future = false }: { future?: boolean } = {}
+  {
+    future = false,
+    compact = false,
+  }: { future?: boolean; compact?: boolean } = {}
 ): string {
   if (!time) return "?"
   const date = new Date(time)
@@ -116,6 +119,7 @@ export function formatDistance(
   if (diff > 0) {
     const when =
       diff < DAY ? relative(locale, diff) : calendarDay(locale, date, now)
+    if (compact) return when
     return t("time.diff_future_date", [when, time12])
   }
   if (-diff < DAY) return t("time.distance_past_date", [relative(locale, diff)])
